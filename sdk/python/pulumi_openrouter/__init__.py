@@ -43,7 +43,9 @@ from .guardrail_member_assignment import *
 from .guardrail_policy_account_budget import *
 from .guardrail_policy_account_model_availability import *
 from .guardrail_policy_account_moderation import *
+from .guardrail_policy_api_key_assignment import *
 from .guardrail_policy_budget import *
+from .guardrail_policy_member_assignment import *
 from .guardrail_policy_model_availability import *
 from .guardrail_policy_moderation import *
 from .observability_destination import *
@@ -134,10 +136,26 @@ _utilities.register(
  },
  {
   "pkg": "openrouter",
+  "mod": "index/guardrailPolicyApiKeyAssignment",
+  "fqn": "pulumi_openrouter",
+  "classes": {
+   "openrouter:index/guardrailPolicyApiKeyAssignment:GuardrailPolicyApiKeyAssignment": "GuardrailPolicyApiKeyAssignment"
+  }
+ },
+ {
+  "pkg": "openrouter",
   "mod": "index/guardrailPolicyBudget",
   "fqn": "pulumi_openrouter",
   "classes": {
    "openrouter:index/guardrailPolicyBudget:GuardrailPolicyBudget": "GuardrailPolicyBudget"
+  }
+ },
+ {
+  "pkg": "openrouter",
+  "mod": "index/guardrailPolicyMemberAssignment",
+  "fqn": "pulumi_openrouter",
+  "classes": {
+   "openrouter:index/guardrailPolicyMemberAssignment:GuardrailPolicyMemberAssignment": "GuardrailPolicyMemberAssignment"
   }
  },
  {

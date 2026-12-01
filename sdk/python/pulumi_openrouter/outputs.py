@@ -10347,9 +10347,9 @@ class GetApiKeysDataResult(dict):
                  usage_weekly: _builtins.float,
                  workspace_id: _builtins.str):
         """
-        :param _builtins.float byok_usage: Total external BYOK usage (in USD) for the API key
+        :param _builtins.float byok_usage: Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
         :param _builtins.float byok_usage_daily: External BYOK usage (in USD) for the current UTC day
-        :param _builtins.float byok_usage_monthly: External BYOK usage (in USD) for current UTC month
+        :param _builtins.float byok_usage_monthly: External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
         :param _builtins.float byok_usage_weekly: External BYOK usage (in USD) for the current UTC week (Monday-Sunday)
         :param _builtins.str created_at: ISO 8601 timestamp of when the API key was created
         :param _builtins.str creator_user_id: The user ID of the key creator. For organization-owned keys, this is the member who created the key. For individual users, this is the user's own ID.
@@ -10357,18 +10357,18 @@ class GetApiKeysDataResult(dict):
         :param _builtins.str expires_at: ISO 8601 UTC timestamp when the API key expires, or null if no expiration
         :param _builtins.str external_user: Partner's end-user identifier used for attribution.
         :param _builtins.str hash: Unique hash identifier for the API key
-        :param _builtins.bool include_byok_in_limit: Whether to include external BYOK usage in the credit limit
+        :param _builtins.bool include_byok_in_limit: Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
         :param _builtins.str label: Human-readable label for the API key
         :param _builtins.str last_used_at: ISO 8601 UTC timestamp of the most recent usage recorded for the API key, or null if no usage has been recorded since the end of 2025
         :param _builtins.float limit: Spending limit for the API key in USD
-        :param _builtins.float limit_remaining: Remaining spending limit in USD
+        :param _builtins.float limit_remaining: Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `include_byok_in_limit` is true.
         :param _builtins.str limit_reset: Type of limit reset for the API key
         :param _builtins.str name: Name of the API key
         :param _builtins.str updated_at: ISO 8601 timestamp of when the API key was last updated
-        :param _builtins.float usage: Total OpenRouter credit usage (in USD) for the API key
-        :param _builtins.float usage_daily: OpenRouter credit usage (in USD) for the current UTC day
-        :param _builtins.float usage_monthly: OpenRouter credit usage (in USD) for the current UTC month
-        :param _builtins.float usage_weekly: OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
+        :param _builtins.float usage: Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byok_usage`, but a BYOK platform fee, where charged, is credit spend and is included here.
+        :param _builtins.float usage_daily: OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
+        :param _builtins.float usage_monthly: OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
+        :param _builtins.float usage_weekly: OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
         :param _builtins.str workspace_id: The workspace ID this API key belongs to.
         """
         pulumi.set(__self__, "byok_usage", byok_usage)
@@ -10399,7 +10399,7 @@ class GetApiKeysDataResult(dict):
     @pulumi.getter(name="byokUsage")
     def byok_usage(self) -> _builtins.float:
         """
-        Total external BYOK usage (in USD) for the API key
+        Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
         """
         return pulumi.get(self, "byok_usage")
 
@@ -10415,7 +10415,7 @@ class GetApiKeysDataResult(dict):
     @pulumi.getter(name="byokUsageMonthly")
     def byok_usage_monthly(self) -> _builtins.float:
         """
-        External BYOK usage (in USD) for current UTC month
+        External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
         """
         return pulumi.get(self, "byok_usage_monthly")
 
@@ -10479,7 +10479,7 @@ class GetApiKeysDataResult(dict):
     @pulumi.getter(name="includeByokInLimit")
     def include_byok_in_limit(self) -> _builtins.bool:
         """
-        Whether to include external BYOK usage in the credit limit
+        Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
         """
         return pulumi.get(self, "include_byok_in_limit")
 
@@ -10511,7 +10511,7 @@ class GetApiKeysDataResult(dict):
     @pulumi.getter(name="limitRemaining")
     def limit_remaining(self) -> _builtins.float:
         """
-        Remaining spending limit in USD
+        Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `include_byok_in_limit` is true.
         """
         return pulumi.get(self, "limit_remaining")
 
@@ -10543,7 +10543,7 @@ class GetApiKeysDataResult(dict):
     @pulumi.getter
     def usage(self) -> _builtins.float:
         """
-        Total OpenRouter credit usage (in USD) for the API key
+        Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byok_usage`, but a BYOK platform fee, where charged, is credit spend and is included here.
         """
         return pulumi.get(self, "usage")
 
@@ -10551,7 +10551,7 @@ class GetApiKeysDataResult(dict):
     @pulumi.getter(name="usageDaily")
     def usage_daily(self) -> _builtins.float:
         """
-        OpenRouter credit usage (in USD) for the current UTC day
+        OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
         """
         return pulumi.get(self, "usage_daily")
 
@@ -10559,7 +10559,7 @@ class GetApiKeysDataResult(dict):
     @pulumi.getter(name="usageMonthly")
     def usage_monthly(self) -> _builtins.float:
         """
-        OpenRouter credit usage (in USD) for the current UTC month
+        OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
         """
         return pulumi.get(self, "usage_monthly")
 
@@ -10567,7 +10567,7 @@ class GetApiKeysDataResult(dict):
     @pulumi.getter(name="usageWeekly")
     def usage_weekly(self) -> _builtins.float:
         """
-        OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
+        OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
         """
         return pulumi.get(self, "usage_weekly")
 
@@ -12900,7 +12900,7 @@ class GetModelDataPricingResult(dict):
         :param _builtins.str internal_reasoning: Price in USD per internal reasoning token
         :param Sequence['GetModelDataPricingOverrideArgs'] overrides: Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
         :param _builtins.str prompt: Price in USD per token for prompt (input) processing
-        :param _builtins.str request: Price in USD per request
+        :param _builtins.str request: Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
         :param _builtins.str web_search: Price in USD per web search
         """
         pulumi.set(__self__, "audio", audio)
@@ -13036,7 +13036,7 @@ class GetModelDataPricingResult(dict):
     @pulumi.getter
     def request(self) -> _builtins.str:
         """
-        Price in USD per request
+        Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
         """
         return pulumi.get(self, "request")
 
@@ -13975,7 +13975,7 @@ class GetModelsDataPricingResult(dict):
         :param _builtins.str internal_reasoning: Price in USD per internal reasoning token
         :param Sequence['GetModelsDataPricingOverrideArgs'] overrides: Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
         :param _builtins.str prompt: Price in USD per token for prompt (input) processing
-        :param _builtins.str request: Price in USD per request
+        :param _builtins.str request: Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
         :param _builtins.str web_search: Price in USD per web search
         """
         pulumi.set(__self__, "audio", audio)
@@ -14111,7 +14111,7 @@ class GetModelsDataPricingResult(dict):
     @pulumi.getter
     def request(self) -> _builtins.str:
         """
-        Price in USD per request
+        Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
         """
         return pulumi.get(self, "request")
 
@@ -25066,18 +25066,21 @@ class GetObservabilityDestinationsDataWebhookFilterRulesGroupRuleValueResult(dic
 class GetOrganizationMembersDataResult(dict):
     def __init__(__self__, *,
                  email: _builtins.str,
+                 external_id: _builtins.str,
                  first_name: _builtins.str,
                  id: _builtins.str,
                  last_name: _builtins.str,
                  role: _builtins.str):
         """
         :param _builtins.str email: Email address of the member
+        :param _builtins.str external_id: The member's SCIM user ID, which your identity provider stores for their OpenRouter account (Okta shows it as External ID); not the SCIM `externalId` attribute. Set when your organization's SCIM directory provisions, updates or syncs the member. Null when this organization's directory did not provision the member (for example, they were invited, signed up directly, or provisioned by another organization's directory) or has not synced them yet. Members can keep their last synced value after the directory is removed.
         :param _builtins.str first_name: First name of the member
         :param _builtins.str id: User ID of the organization member
         :param _builtins.str last_name: Last name of the member
         :param _builtins.str role: Role of the member in the organization. `org:viewer` is coming soon and not yet available. Once launched, it has read-only organization access: it can view organization settings, billing and workspaces but not change them. Workspace roles can still grant write access in specific workspaces.
         """
         pulumi.set(__self__, "email", email)
+        pulumi.set(__self__, "external_id", external_id)
         pulumi.set(__self__, "first_name", first_name)
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "last_name", last_name)
@@ -25090,6 +25093,14 @@ class GetOrganizationMembersDataResult(dict):
         Email address of the member
         """
         return pulumi.get(self, "email")
+
+    @_builtins.property
+    @pulumi.getter(name="externalId")
+    def external_id(self) -> _builtins.str:
+        """
+        The member's SCIM user ID, which your identity provider stores for their OpenRouter account (Okta shows it as External ID); not the SCIM `externalId` attribute. Set when your organization's SCIM directory provisions, updates or syncs the member. Null when this organization's directory did not provision the member (for example, they were invited, signed up directly, or provisioned by another organization's directory) or has not synced them yet. Members can keep their last synced value after the directory is removed.
+        """
+        return pulumi.get(self, "external_id")
 
     @_builtins.property
     @pulumi.getter(name="firstName")

@@ -14,11 +14,11 @@ import (
 type ApiKey struct {
 	pulumi.CustomResourceState
 
-	// Total external BYOK usage (in USD) for the API key
+	// Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
 	ByokUsage pulumi.Float64Output `pulumi:"byokUsage"`
 	// External BYOK usage (in USD) for the current UTC day
 	ByokUsageDaily pulumi.Float64Output `pulumi:"byokUsageDaily"`
-	// External BYOK usage (in USD) for current UTC month
+	// External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
 	ByokUsageMonthly pulumi.Float64Output `pulumi:"byokUsageMonthly"`
 	// External BYOK usage (in USD) for the current UTC week (Monday-Sunday)
 	ByokUsageWeekly pulumi.Float64Output `pulumi:"byokUsageWeekly"`
@@ -36,7 +36,7 @@ type ApiKey struct {
 	ExternalUser pulumi.StringOutput `pulumi:"externalUser"`
 	// The hash identifier of the API key to update
 	Hash pulumi.StringOutput `pulumi:"hash"`
-	// Whether to include BYOK usage in the limit
+	// Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
 	IncludeByokInLimit pulumi.BoolOutput `pulumi:"includeByokInLimit"`
 	// The actual API key string (only shown once)
 	Key pulumi.StringOutput `pulumi:"key"`
@@ -46,7 +46,7 @@ type ApiKey struct {
 	LastUsedAt pulumi.StringOutput `pulumi:"lastUsedAt"`
 	// New spending limit for the API key in USD
 	Limit pulumi.Float64Output `pulumi:"limit"`
-	// Remaining spending limit in USD
+	// Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `includeByokInLimit` is true.
 	LimitRemaining pulumi.Float64Output `pulumi:"limitRemaining"`
 	// New limit reset type for the API key (daily, weekly, monthly, or null for no reset). Resets happen automatically at midnight UTC, and weeks are Monday through Sunday. must be one of ["daily", "weekly", "monthly"]
 	LimitReset pulumi.StringOutput `pulumi:"limitReset"`
@@ -54,13 +54,13 @@ type ApiKey struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// ISO 8601 timestamp of when the API key was last updated
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
-	// Total OpenRouter credit usage (in USD) for the API key
+	// Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byokUsage`, but a BYOK platform fee, where charged, is credit spend and is included here.
 	Usage pulumi.Float64Output `pulumi:"usage"`
-	// OpenRouter credit usage (in USD) for the current UTC day
+	// OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
 	UsageDaily pulumi.Float64Output `pulumi:"usageDaily"`
-	// OpenRouter credit usage (in USD) for the current UTC month
+	// OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
 	UsageMonthly pulumi.Float64Output `pulumi:"usageMonthly"`
-	// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
+	// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
 	UsageWeekly pulumi.Float64Output `pulumi:"usageWeekly"`
 	// Move the API key to this workspace. The key keeps its value; guardrail selections move with it, except direct guardrail assignments owned by the key's current workspace, which are removed along with the selections derived from them, while other workspace-scoped settings (presets, BYOK keys, broadcast destinations, routing rules) do not. Sending the key's current workspace is a no-op.
 	WorkspaceId pulumi.StringOutput `pulumi:"workspaceId"`
@@ -100,11 +100,11 @@ func GetApiKey(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ApiKey resources.
 type apiKeyState struct {
-	// Total external BYOK usage (in USD) for the API key
+	// Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
 	ByokUsage *float64 `pulumi:"byokUsage"`
 	// External BYOK usage (in USD) for the current UTC day
 	ByokUsageDaily *float64 `pulumi:"byokUsageDaily"`
-	// External BYOK usage (in USD) for current UTC month
+	// External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
 	ByokUsageMonthly *float64 `pulumi:"byokUsageMonthly"`
 	// External BYOK usage (in USD) for the current UTC week (Monday-Sunday)
 	ByokUsageWeekly *float64 `pulumi:"byokUsageWeekly"`
@@ -122,7 +122,7 @@ type apiKeyState struct {
 	ExternalUser *string `pulumi:"externalUser"`
 	// The hash identifier of the API key to update
 	Hash *string `pulumi:"hash"`
-	// Whether to include BYOK usage in the limit
+	// Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
 	IncludeByokInLimit *bool `pulumi:"includeByokInLimit"`
 	// The actual API key string (only shown once)
 	Key *string `pulumi:"key"`
@@ -132,7 +132,7 @@ type apiKeyState struct {
 	LastUsedAt *string `pulumi:"lastUsedAt"`
 	// New spending limit for the API key in USD
 	Limit *float64 `pulumi:"limit"`
-	// Remaining spending limit in USD
+	// Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `includeByokInLimit` is true.
 	LimitRemaining *float64 `pulumi:"limitRemaining"`
 	// New limit reset type for the API key (daily, weekly, monthly, or null for no reset). Resets happen automatically at midnight UTC, and weeks are Monday through Sunday. must be one of ["daily", "weekly", "monthly"]
 	LimitReset *string `pulumi:"limitReset"`
@@ -140,24 +140,24 @@ type apiKeyState struct {
 	Name *string `pulumi:"name"`
 	// ISO 8601 timestamp of when the API key was last updated
 	UpdatedAt *string `pulumi:"updatedAt"`
-	// Total OpenRouter credit usage (in USD) for the API key
+	// Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byokUsage`, but a BYOK platform fee, where charged, is credit spend and is included here.
 	Usage *float64 `pulumi:"usage"`
-	// OpenRouter credit usage (in USD) for the current UTC day
+	// OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
 	UsageDaily *float64 `pulumi:"usageDaily"`
-	// OpenRouter credit usage (in USD) for the current UTC month
+	// OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
 	UsageMonthly *float64 `pulumi:"usageMonthly"`
-	// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
+	// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
 	UsageWeekly *float64 `pulumi:"usageWeekly"`
 	// Move the API key to this workspace. The key keeps its value; guardrail selections move with it, except direct guardrail assignments owned by the key's current workspace, which are removed along with the selections derived from them, while other workspace-scoped settings (presets, BYOK keys, broadcast destinations, routing rules) do not. Sending the key's current workspace is a no-op.
 	WorkspaceId *string `pulumi:"workspaceId"`
 }
 
 type ApiKeyState struct {
-	// Total external BYOK usage (in USD) for the API key
+	// Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
 	ByokUsage pulumi.Float64PtrInput
 	// External BYOK usage (in USD) for the current UTC day
 	ByokUsageDaily pulumi.Float64PtrInput
-	// External BYOK usage (in USD) for current UTC month
+	// External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
 	ByokUsageMonthly pulumi.Float64PtrInput
 	// External BYOK usage (in USD) for the current UTC week (Monday-Sunday)
 	ByokUsageWeekly pulumi.Float64PtrInput
@@ -175,7 +175,7 @@ type ApiKeyState struct {
 	ExternalUser pulumi.StringPtrInput
 	// The hash identifier of the API key to update
 	Hash pulumi.StringPtrInput
-	// Whether to include BYOK usage in the limit
+	// Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
 	IncludeByokInLimit pulumi.BoolPtrInput
 	// The actual API key string (only shown once)
 	Key pulumi.StringPtrInput
@@ -185,7 +185,7 @@ type ApiKeyState struct {
 	LastUsedAt pulumi.StringPtrInput
 	// New spending limit for the API key in USD
 	Limit pulumi.Float64PtrInput
-	// Remaining spending limit in USD
+	// Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `includeByokInLimit` is true.
 	LimitRemaining pulumi.Float64PtrInput
 	// New limit reset type for the API key (daily, weekly, monthly, or null for no reset). Resets happen automatically at midnight UTC, and weeks are Monday through Sunday. must be one of ["daily", "weekly", "monthly"]
 	LimitReset pulumi.StringPtrInput
@@ -193,13 +193,13 @@ type ApiKeyState struct {
 	Name pulumi.StringPtrInput
 	// ISO 8601 timestamp of when the API key was last updated
 	UpdatedAt pulumi.StringPtrInput
-	// Total OpenRouter credit usage (in USD) for the API key
+	// Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byokUsage`, but a BYOK platform fee, where charged, is credit spend and is included here.
 	Usage pulumi.Float64PtrInput
-	// OpenRouter credit usage (in USD) for the current UTC day
+	// OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
 	UsageDaily pulumi.Float64PtrInput
-	// OpenRouter credit usage (in USD) for the current UTC month
+	// OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
 	UsageMonthly pulumi.Float64PtrInput
-	// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
+	// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
 	UsageWeekly pulumi.Float64PtrInput
 	// Move the API key to this workspace. The key keeps its value; guardrail selections move with it, except direct guardrail assignments owned by the key's current workspace, which are removed along with the selections derived from them, while other workspace-scoped settings (presets, BYOK keys, broadcast destinations, routing rules) do not. Sending the key's current workspace is a no-op.
 	WorkspaceId pulumi.StringPtrInput
@@ -224,7 +224,7 @@ type apiKeyArgs struct {
 	ExpiresAt *string `pulumi:"expiresAt"`
 	// Optional partner-defined identity associated with the created API key. Requires replacement if changed.
 	External *ApiKeyExternal `pulumi:"external"`
-	// Whether to include BYOK usage in the limit
+	// Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
 	IncludeByokInLimit *bool `pulumi:"includeByokInLimit"`
 	// New spending limit for the API key in USD
 	Limit *float64 `pulumi:"limit"`
@@ -246,7 +246,7 @@ type ApiKeyArgs struct {
 	ExpiresAt pulumi.StringPtrInput
 	// Optional partner-defined identity associated with the created API key. Requires replacement if changed.
 	External ApiKeyExternalPtrInput
-	// Whether to include BYOK usage in the limit
+	// Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
 	IncludeByokInLimit pulumi.BoolPtrInput
 	// New spending limit for the API key in USD
 	Limit pulumi.Float64PtrInput
@@ -345,7 +345,7 @@ func (o ApiKeyOutput) ToApiKeyOutputWithContext(ctx context.Context) ApiKeyOutpu
 	return o
 }
 
-// Total external BYOK usage (in USD) for the API key
+// Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
 func (o ApiKeyOutput) ByokUsage() pulumi.Float64Output {
 	return o.ApplyT(func(v *ApiKey) pulumi.Float64Output { return v.ByokUsage }).(pulumi.Float64Output)
 }
@@ -355,7 +355,7 @@ func (o ApiKeyOutput) ByokUsageDaily() pulumi.Float64Output {
 	return o.ApplyT(func(v *ApiKey) pulumi.Float64Output { return v.ByokUsageDaily }).(pulumi.Float64Output)
 }
 
-// External BYOK usage (in USD) for current UTC month
+// External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
 func (o ApiKeyOutput) ByokUsageMonthly() pulumi.Float64Output {
 	return o.ApplyT(func(v *ApiKey) pulumi.Float64Output { return v.ByokUsageMonthly }).(pulumi.Float64Output)
 }
@@ -400,7 +400,7 @@ func (o ApiKeyOutput) Hash() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApiKey) pulumi.StringOutput { return v.Hash }).(pulumi.StringOutput)
 }
 
-// Whether to include BYOK usage in the limit
+// Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
 func (o ApiKeyOutput) IncludeByokInLimit() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ApiKey) pulumi.BoolOutput { return v.IncludeByokInLimit }).(pulumi.BoolOutput)
 }
@@ -425,7 +425,7 @@ func (o ApiKeyOutput) Limit() pulumi.Float64Output {
 	return o.ApplyT(func(v *ApiKey) pulumi.Float64Output { return v.Limit }).(pulumi.Float64Output)
 }
 
-// Remaining spending limit in USD
+// Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `includeByokInLimit` is true.
 func (o ApiKeyOutput) LimitRemaining() pulumi.Float64Output {
 	return o.ApplyT(func(v *ApiKey) pulumi.Float64Output { return v.LimitRemaining }).(pulumi.Float64Output)
 }
@@ -445,22 +445,22 @@ func (o ApiKeyOutput) UpdatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApiKey) pulumi.StringOutput { return v.UpdatedAt }).(pulumi.StringOutput)
 }
 
-// Total OpenRouter credit usage (in USD) for the API key
+// Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byokUsage`, but a BYOK platform fee, where charged, is credit spend and is included here.
 func (o ApiKeyOutput) Usage() pulumi.Float64Output {
 	return o.ApplyT(func(v *ApiKey) pulumi.Float64Output { return v.Usage }).(pulumi.Float64Output)
 }
 
-// OpenRouter credit usage (in USD) for the current UTC day
+// OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
 func (o ApiKeyOutput) UsageDaily() pulumi.Float64Output {
 	return o.ApplyT(func(v *ApiKey) pulumi.Float64Output { return v.UsageDaily }).(pulumi.Float64Output)
 }
 
-// OpenRouter credit usage (in USD) for the current UTC month
+// OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
 func (o ApiKeyOutput) UsageMonthly() pulumi.Float64Output {
 	return o.ApplyT(func(v *ApiKey) pulumi.Float64Output { return v.UsageMonthly }).(pulumi.Float64Output)
 }
 
-// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
+// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
 func (o ApiKeyOutput) UsageWeekly() pulumi.Float64Output {
 	return o.ApplyT(func(v *ApiKey) pulumi.Float64Output { return v.UsageWeekly }).(pulumi.Float64Output)
 }

@@ -190,10 +190,20 @@ export type GuardrailPolicyAccountModeration = import("./guardrailPolicyAccountM
 export const GuardrailPolicyAccountModeration: typeof import("./guardrailPolicyAccountModeration").GuardrailPolicyAccountModeration = null as any;
 utilities.lazyLoad(exports, ["GuardrailPolicyAccountModeration"], () => require("./guardrailPolicyAccountModeration"));
 
+export { GuardrailPolicyApiKeyAssignmentArgs, GuardrailPolicyApiKeyAssignmentState } from "./guardrailPolicyApiKeyAssignment";
+export type GuardrailPolicyApiKeyAssignment = import("./guardrailPolicyApiKeyAssignment").GuardrailPolicyApiKeyAssignment;
+export const GuardrailPolicyApiKeyAssignment: typeof import("./guardrailPolicyApiKeyAssignment").GuardrailPolicyApiKeyAssignment = null as any;
+utilities.lazyLoad(exports, ["GuardrailPolicyApiKeyAssignment"], () => require("./guardrailPolicyApiKeyAssignment"));
+
 export { GuardrailPolicyBudgetArgs, GuardrailPolicyBudgetState } from "./guardrailPolicyBudget";
 export type GuardrailPolicyBudget = import("./guardrailPolicyBudget").GuardrailPolicyBudget;
 export const GuardrailPolicyBudget: typeof import("./guardrailPolicyBudget").GuardrailPolicyBudget = null as any;
 utilities.lazyLoad(exports, ["GuardrailPolicyBudget"], () => require("./guardrailPolicyBudget"));
+
+export { GuardrailPolicyMemberAssignmentArgs, GuardrailPolicyMemberAssignmentState } from "./guardrailPolicyMemberAssignment";
+export type GuardrailPolicyMemberAssignment = import("./guardrailPolicyMemberAssignment").GuardrailPolicyMemberAssignment;
+export const GuardrailPolicyMemberAssignment: typeof import("./guardrailPolicyMemberAssignment").GuardrailPolicyMemberAssignment = null as any;
+utilities.lazyLoad(exports, ["GuardrailPolicyMemberAssignment"], () => require("./guardrailPolicyMemberAssignment"));
 
 export { GuardrailPolicyModelAvailabilityArgs, GuardrailPolicyModelAvailabilityState } from "./guardrailPolicyModelAvailability";
 export type GuardrailPolicyModelAvailability = import("./guardrailPolicyModelAvailability").GuardrailPolicyModelAvailability;
@@ -278,8 +288,12 @@ const _module = {
                 return new GuardrailPolicyAccountModelAvailability(name, <any>undefined, { urn })
             case "openrouter:index/guardrailPolicyAccountModeration:GuardrailPolicyAccountModeration":
                 return new GuardrailPolicyAccountModeration(name, <any>undefined, { urn })
+            case "openrouter:index/guardrailPolicyApiKeyAssignment:GuardrailPolicyApiKeyAssignment":
+                return new GuardrailPolicyApiKeyAssignment(name, <any>undefined, { urn })
             case "openrouter:index/guardrailPolicyBudget:GuardrailPolicyBudget":
                 return new GuardrailPolicyBudget(name, <any>undefined, { urn })
+            case "openrouter:index/guardrailPolicyMemberAssignment:GuardrailPolicyMemberAssignment":
+                return new GuardrailPolicyMemberAssignment(name, <any>undefined, { urn })
             case "openrouter:index/guardrailPolicyModelAvailability:GuardrailPolicyModelAvailability":
                 return new GuardrailPolicyModelAvailability(name, <any>undefined, { urn })
             case "openrouter:index/guardrailPolicyModeration:GuardrailPolicyModeration":
@@ -313,7 +327,9 @@ pulumi.runtime.registerResourceModule("openrouter", "index/guardrailMemberAssign
 pulumi.runtime.registerResourceModule("openrouter", "index/guardrailPolicyAccountBudget", _module)
 pulumi.runtime.registerResourceModule("openrouter", "index/guardrailPolicyAccountModelAvailability", _module)
 pulumi.runtime.registerResourceModule("openrouter", "index/guardrailPolicyAccountModeration", _module)
+pulumi.runtime.registerResourceModule("openrouter", "index/guardrailPolicyApiKeyAssignment", _module)
 pulumi.runtime.registerResourceModule("openrouter", "index/guardrailPolicyBudget", _module)
+pulumi.runtime.registerResourceModule("openrouter", "index/guardrailPolicyMemberAssignment", _module)
 pulumi.runtime.registerResourceModule("openrouter", "index/guardrailPolicyModelAvailability", _module)
 pulumi.runtime.registerResourceModule("openrouter", "index/guardrailPolicyModeration", _module)
 pulumi.runtime.registerResourceModule("openrouter", "index/observabilityDestination", _module)
