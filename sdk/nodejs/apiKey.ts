@@ -46,7 +46,7 @@ export class ApiKey extends pulumi.CustomResource {
     }
 
     /**
-     * Total external BYOK usage (in USD) for the API key
+     * Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
      */
     declare public /*out*/ readonly byokUsage: pulumi.Output<number>;
     /**
@@ -54,7 +54,7 @@ export class ApiKey extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly byokUsageDaily: pulumi.Output<number>;
     /**
-     * External BYOK usage (in USD) for current UTC month
+     * External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
      */
     declare public /*out*/ readonly byokUsageMonthly: pulumi.Output<number>;
     /**
@@ -90,7 +90,7 @@ export class ApiKey extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly hash: pulumi.Output<string>;
     /**
-     * Whether to include BYOK usage in the limit
+     * Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
      */
     declare public readonly includeByokInLimit: pulumi.Output<boolean>;
     /**
@@ -110,7 +110,7 @@ export class ApiKey extends pulumi.CustomResource {
      */
     declare public readonly limit: pulumi.Output<number>;
     /**
-     * Remaining spending limit in USD
+     * Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `includeByokInLimit` is true.
      */
     declare public /*out*/ readonly limitRemaining: pulumi.Output<number>;
     /**
@@ -126,19 +126,19 @@ export class ApiKey extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly updatedAt: pulumi.Output<string>;
     /**
-     * Total OpenRouter credit usage (in USD) for the API key
+     * Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byokUsage`, but a BYOK platform fee, where charged, is credit spend and is included here.
      */
     declare public /*out*/ readonly usage: pulumi.Output<number>;
     /**
-     * OpenRouter credit usage (in USD) for the current UTC day
+     * OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
      */
     declare public /*out*/ readonly usageDaily: pulumi.Output<number>;
     /**
-     * OpenRouter credit usage (in USD) for the current UTC month
+     * OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
      */
     declare public /*out*/ readonly usageMonthly: pulumi.Output<number>;
     /**
-     * OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
+     * OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
      */
     declare public /*out*/ readonly usageWeekly: pulumi.Output<number>;
     /**
@@ -224,7 +224,7 @@ export class ApiKey extends pulumi.CustomResource {
  */
 export interface ApiKeyState {
     /**
-     * Total external BYOK usage (in USD) for the API key
+     * Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
      */
     byokUsage?: pulumi.Input<number | undefined>;
     /**
@@ -232,7 +232,7 @@ export interface ApiKeyState {
      */
     byokUsageDaily?: pulumi.Input<number | undefined>;
     /**
-     * External BYOK usage (in USD) for current UTC month
+     * External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
      */
     byokUsageMonthly?: pulumi.Input<number | undefined>;
     /**
@@ -268,7 +268,7 @@ export interface ApiKeyState {
      */
     hash?: pulumi.Input<string | undefined>;
     /**
-     * Whether to include BYOK usage in the limit
+     * Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
      */
     includeByokInLimit?: pulumi.Input<boolean | undefined>;
     /**
@@ -288,7 +288,7 @@ export interface ApiKeyState {
      */
     limit?: pulumi.Input<number | undefined>;
     /**
-     * Remaining spending limit in USD
+     * Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `includeByokInLimit` is true.
      */
     limitRemaining?: pulumi.Input<number | undefined>;
     /**
@@ -304,19 +304,19 @@ export interface ApiKeyState {
      */
     updatedAt?: pulumi.Input<string | undefined>;
     /**
-     * Total OpenRouter credit usage (in USD) for the API key
+     * Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byokUsage`, but a BYOK platform fee, where charged, is credit spend and is included here.
      */
     usage?: pulumi.Input<number | undefined>;
     /**
-     * OpenRouter credit usage (in USD) for the current UTC day
+     * OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
      */
     usageDaily?: pulumi.Input<number | undefined>;
     /**
-     * OpenRouter credit usage (in USD) for the current UTC month
+     * OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
      */
     usageMonthly?: pulumi.Input<number | undefined>;
     /**
-     * OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
+     * OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
      */
     usageWeekly?: pulumi.Input<number | undefined>;
     /**
@@ -346,7 +346,7 @@ export interface ApiKeyArgs {
      */
     external?: pulumi.Input<inputs.ApiKeyExternal | undefined>;
     /**
-     * Whether to include BYOK usage in the limit
+     * Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
      */
     includeByokInLimit?: pulumi.Input<boolean | undefined>;
     /**

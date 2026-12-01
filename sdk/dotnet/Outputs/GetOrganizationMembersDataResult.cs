@@ -18,6 +18,10 @@ namespace Pulumi.Openrouter.Outputs
         /// </summary>
         public readonly string Email;
         /// <summary>
+        /// The member's SCIM user ID, which your identity provider stores for their OpenRouter account (Okta shows it as External ID); not the SCIM `externalId` attribute. Set when your organization's SCIM directory provisions, updates or syncs the member. Null when this organization's directory did not provision the member (for example, they were invited, signed up directly, or provisioned by another organization's directory) or has not synced them yet. Members can keep their last synced value after the directory is removed.
+        /// </summary>
+        public readonly string ExternalId;
+        /// <summary>
         /// First name of the member
         /// </summary>
         public readonly string FirstName;
@@ -38,6 +42,8 @@ namespace Pulumi.Openrouter.Outputs
         private GetOrganizationMembersDataResult(
             string email,
 
+            string externalId,
+
             string firstName,
 
             string id,
@@ -47,6 +53,7 @@ namespace Pulumi.Openrouter.Outputs
             string role)
         {
             Email = email;
+            ExternalId = externalId;
             FirstName = firstName;
             Id = id;
             LastName = lastName;

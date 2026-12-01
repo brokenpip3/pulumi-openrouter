@@ -27615,11 +27615,11 @@ func (o WorkspaceDefaultGuardrailContentFilterBuiltinArrayOutput) Index(i pulumi
 }
 
 type GetApiKeysData struct {
-	// Total external BYOK usage (in USD) for the API key
+	// Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
 	ByokUsage float64 `pulumi:"byokUsage"`
 	// External BYOK usage (in USD) for the current UTC day
 	ByokUsageDaily float64 `pulumi:"byokUsageDaily"`
-	// External BYOK usage (in USD) for current UTC month
+	// External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
 	ByokUsageMonthly float64 `pulumi:"byokUsageMonthly"`
 	// External BYOK usage (in USD) for the current UTC week (Monday-Sunday)
 	ByokUsageWeekly float64 `pulumi:"byokUsageWeekly"`
@@ -27635,7 +27635,7 @@ type GetApiKeysData struct {
 	ExternalUser string `pulumi:"externalUser"`
 	// Unique hash identifier for the API key
 	Hash string `pulumi:"hash"`
-	// Whether to include external BYOK usage in the credit limit
+	// Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
 	IncludeByokInLimit bool `pulumi:"includeByokInLimit"`
 	// Human-readable label for the API key
 	Label string `pulumi:"label"`
@@ -27643,7 +27643,7 @@ type GetApiKeysData struct {
 	LastUsedAt string `pulumi:"lastUsedAt"`
 	// Spending limit for the API key in USD
 	Limit float64 `pulumi:"limit"`
-	// Remaining spending limit in USD
+	// Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `includeByokInLimit` is true.
 	LimitRemaining float64 `pulumi:"limitRemaining"`
 	// Type of limit reset for the API key
 	LimitReset string `pulumi:"limitReset"`
@@ -27651,13 +27651,13 @@ type GetApiKeysData struct {
 	Name string `pulumi:"name"`
 	// ISO 8601 timestamp of when the API key was last updated
 	UpdatedAt string `pulumi:"updatedAt"`
-	// Total OpenRouter credit usage (in USD) for the API key
+	// Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byokUsage`, but a BYOK platform fee, where charged, is credit spend and is included here.
 	Usage float64 `pulumi:"usage"`
-	// OpenRouter credit usage (in USD) for the current UTC day
+	// OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
 	UsageDaily float64 `pulumi:"usageDaily"`
-	// OpenRouter credit usage (in USD) for the current UTC month
+	// OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
 	UsageMonthly float64 `pulumi:"usageMonthly"`
-	// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
+	// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
 	UsageWeekly float64 `pulumi:"usageWeekly"`
 	// The workspace ID this API key belongs to.
 	WorkspaceId string `pulumi:"workspaceId"`
@@ -27675,11 +27675,11 @@ type GetApiKeysDataInput interface {
 }
 
 type GetApiKeysDataArgs struct {
-	// Total external BYOK usage (in USD) for the API key
+	// Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
 	ByokUsage pulumi.Float64Input `pulumi:"byokUsage"`
 	// External BYOK usage (in USD) for the current UTC day
 	ByokUsageDaily pulumi.Float64Input `pulumi:"byokUsageDaily"`
-	// External BYOK usage (in USD) for current UTC month
+	// External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
 	ByokUsageMonthly pulumi.Float64Input `pulumi:"byokUsageMonthly"`
 	// External BYOK usage (in USD) for the current UTC week (Monday-Sunday)
 	ByokUsageWeekly pulumi.Float64Input `pulumi:"byokUsageWeekly"`
@@ -27695,7 +27695,7 @@ type GetApiKeysDataArgs struct {
 	ExternalUser pulumi.StringInput `pulumi:"externalUser"`
 	// Unique hash identifier for the API key
 	Hash pulumi.StringInput `pulumi:"hash"`
-	// Whether to include external BYOK usage in the credit limit
+	// Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
 	IncludeByokInLimit pulumi.BoolInput `pulumi:"includeByokInLimit"`
 	// Human-readable label for the API key
 	Label pulumi.StringInput `pulumi:"label"`
@@ -27703,7 +27703,7 @@ type GetApiKeysDataArgs struct {
 	LastUsedAt pulumi.StringInput `pulumi:"lastUsedAt"`
 	// Spending limit for the API key in USD
 	Limit pulumi.Float64Input `pulumi:"limit"`
-	// Remaining spending limit in USD
+	// Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `includeByokInLimit` is true.
 	LimitRemaining pulumi.Float64Input `pulumi:"limitRemaining"`
 	// Type of limit reset for the API key
 	LimitReset pulumi.StringInput `pulumi:"limitReset"`
@@ -27711,13 +27711,13 @@ type GetApiKeysDataArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// ISO 8601 timestamp of when the API key was last updated
 	UpdatedAt pulumi.StringInput `pulumi:"updatedAt"`
-	// Total OpenRouter credit usage (in USD) for the API key
+	// Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byokUsage`, but a BYOK platform fee, where charged, is credit spend and is included here.
 	Usage pulumi.Float64Input `pulumi:"usage"`
-	// OpenRouter credit usage (in USD) for the current UTC day
+	// OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
 	UsageDaily pulumi.Float64Input `pulumi:"usageDaily"`
-	// OpenRouter credit usage (in USD) for the current UTC month
+	// OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
 	UsageMonthly pulumi.Float64Input `pulumi:"usageMonthly"`
-	// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
+	// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
 	UsageWeekly pulumi.Float64Input `pulumi:"usageWeekly"`
 	// The workspace ID this API key belongs to.
 	WorkspaceId pulumi.StringInput `pulumi:"workspaceId"`
@@ -27774,7 +27774,7 @@ func (o GetApiKeysDataOutput) ToGetApiKeysDataOutputWithContext(ctx context.Cont
 	return o
 }
 
-// Total external BYOK usage (in USD) for the API key
+// Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
 func (o GetApiKeysDataOutput) ByokUsage() pulumi.Float64Output {
 	return o.ApplyT(func(v GetApiKeysData) float64 { return v.ByokUsage }).(pulumi.Float64Output)
 }
@@ -27784,7 +27784,7 @@ func (o GetApiKeysDataOutput) ByokUsageDaily() pulumi.Float64Output {
 	return o.ApplyT(func(v GetApiKeysData) float64 { return v.ByokUsageDaily }).(pulumi.Float64Output)
 }
 
-// External BYOK usage (in USD) for current UTC month
+// External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
 func (o GetApiKeysDataOutput) ByokUsageMonthly() pulumi.Float64Output {
 	return o.ApplyT(func(v GetApiKeysData) float64 { return v.ByokUsageMonthly }).(pulumi.Float64Output)
 }
@@ -27824,7 +27824,7 @@ func (o GetApiKeysDataOutput) Hash() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApiKeysData) string { return v.Hash }).(pulumi.StringOutput)
 }
 
-// Whether to include external BYOK usage in the credit limit
+// Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
 func (o GetApiKeysDataOutput) IncludeByokInLimit() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetApiKeysData) bool { return v.IncludeByokInLimit }).(pulumi.BoolOutput)
 }
@@ -27844,7 +27844,7 @@ func (o GetApiKeysDataOutput) Limit() pulumi.Float64Output {
 	return o.ApplyT(func(v GetApiKeysData) float64 { return v.Limit }).(pulumi.Float64Output)
 }
 
-// Remaining spending limit in USD
+// Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `includeByokInLimit` is true.
 func (o GetApiKeysDataOutput) LimitRemaining() pulumi.Float64Output {
 	return o.ApplyT(func(v GetApiKeysData) float64 { return v.LimitRemaining }).(pulumi.Float64Output)
 }
@@ -27864,22 +27864,22 @@ func (o GetApiKeysDataOutput) UpdatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApiKeysData) string { return v.UpdatedAt }).(pulumi.StringOutput)
 }
 
-// Total OpenRouter credit usage (in USD) for the API key
+// Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byokUsage`, but a BYOK platform fee, where charged, is credit spend and is included here.
 func (o GetApiKeysDataOutput) Usage() pulumi.Float64Output {
 	return o.ApplyT(func(v GetApiKeysData) float64 { return v.Usage }).(pulumi.Float64Output)
 }
 
-// OpenRouter credit usage (in USD) for the current UTC day
+// OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
 func (o GetApiKeysDataOutput) UsageDaily() pulumi.Float64Output {
 	return o.ApplyT(func(v GetApiKeysData) float64 { return v.UsageDaily }).(pulumi.Float64Output)
 }
 
-// OpenRouter credit usage (in USD) for the current UTC month
+// OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
 func (o GetApiKeysDataOutput) UsageMonthly() pulumi.Float64Output {
 	return o.ApplyT(func(v GetApiKeysData) float64 { return v.UsageMonthly }).(pulumi.Float64Output)
 }
 
-// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
+// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
 func (o GetApiKeysDataOutput) UsageWeekly() pulumi.Float64Output {
 	return o.ApplyT(func(v GetApiKeysData) float64 { return v.UsageWeekly }).(pulumi.Float64Output)
 }
@@ -31859,7 +31859,7 @@ type GetModelDataPricing struct {
 	Overrides []GetModelDataPricingOverride `pulumi:"overrides"`
 	// Price in USD per token for prompt (input) processing
 	Prompt string `pulumi:"prompt"`
-	// Price in USD per request
+	// Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
 	Request string `pulumi:"request"`
 	// Price in USD per web search
 	WebSearch string `pulumi:"webSearch"`
@@ -31905,7 +31905,7 @@ type GetModelDataPricingArgs struct {
 	Overrides GetModelDataPricingOverrideArrayInput `pulumi:"overrides"`
 	// Price in USD per token for prompt (input) processing
 	Prompt pulumi.StringInput `pulumi:"prompt"`
-	// Price in USD per request
+	// Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
 	Request pulumi.StringInput `pulumi:"request"`
 	// Price in USD per web search
 	WebSearch pulumi.StringInput `pulumi:"webSearch"`
@@ -32007,7 +32007,7 @@ func (o GetModelDataPricingOutput) Prompt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelDataPricing) string { return v.Prompt }).(pulumi.StringOutput)
 }
 
-// Price in USD per request
+// Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
 func (o GetModelDataPricingOutput) Request() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelDataPricing) string { return v.Request }).(pulumi.StringOutput)
 }
@@ -33372,7 +33372,7 @@ type GetModelsDataPricing struct {
 	Overrides []GetModelsDataPricingOverride `pulumi:"overrides"`
 	// Price in USD per token for prompt (input) processing
 	Prompt string `pulumi:"prompt"`
-	// Price in USD per request
+	// Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
 	Request string `pulumi:"request"`
 	// Price in USD per web search
 	WebSearch string `pulumi:"webSearch"`
@@ -33418,7 +33418,7 @@ type GetModelsDataPricingArgs struct {
 	Overrides GetModelsDataPricingOverrideArrayInput `pulumi:"overrides"`
 	// Price in USD per token for prompt (input) processing
 	Prompt pulumi.StringInput `pulumi:"prompt"`
-	// Price in USD per request
+	// Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
 	Request pulumi.StringInput `pulumi:"request"`
 	// Price in USD per web search
 	WebSearch pulumi.StringInput `pulumi:"webSearch"`
@@ -33520,7 +33520,7 @@ func (o GetModelsDataPricingOutput) Prompt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelsDataPricing) string { return v.Prompt }).(pulumi.StringOutput)
 }
 
-// Price in USD per request
+// Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
 func (o GetModelsDataPricingOutput) Request() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelsDataPricing) string { return v.Request }).(pulumi.StringOutput)
 }
@@ -54093,6 +54093,8 @@ func (o GetObservabilityDestinationsDataWebhookFilterRulesGroupRuleValueOutput) 
 type GetOrganizationMembersData struct {
 	// Email address of the member
 	Email string `pulumi:"email"`
+	// The member's SCIM user ID, which your identity provider stores for their OpenRouter account (Okta shows it as External ID); not the SCIM `externalId` attribute. Set when your organization's SCIM directory provisions, updates or syncs the member. Null when this organization's directory did not provision the member (for example, they were invited, signed up directly, or provisioned by another organization's directory) or has not synced them yet. Members can keep their last synced value after the directory is removed.
+	ExternalId string `pulumi:"externalId"`
 	// First name of the member
 	FirstName string `pulumi:"firstName"`
 	// User ID of the organization member
@@ -54117,6 +54119,8 @@ type GetOrganizationMembersDataInput interface {
 type GetOrganizationMembersDataArgs struct {
 	// Email address of the member
 	Email pulumi.StringInput `pulumi:"email"`
+	// The member's SCIM user ID, which your identity provider stores for their OpenRouter account (Okta shows it as External ID); not the SCIM `externalId` attribute. Set when your organization's SCIM directory provisions, updates or syncs the member. Null when this organization's directory did not provision the member (for example, they were invited, signed up directly, or provisioned by another organization's directory) or has not synced them yet. Members can keep their last synced value after the directory is removed.
+	ExternalId pulumi.StringInput `pulumi:"externalId"`
 	// First name of the member
 	FirstName pulumi.StringInput `pulumi:"firstName"`
 	// User ID of the organization member
@@ -54181,6 +54185,11 @@ func (o GetOrganizationMembersDataOutput) ToGetOrganizationMembersDataOutputWith
 // Email address of the member
 func (o GetOrganizationMembersDataOutput) Email() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOrganizationMembersData) string { return v.Email }).(pulumi.StringOutput)
+}
+
+// The member's SCIM user ID, which your identity provider stores for their OpenRouter account (Okta shows it as External ID); not the SCIM `externalId` attribute. Set when your organization's SCIM directory provisions, updates or syncs the member. Null when this organization's directory did not provision the member (for example, they were invited, signed up directly, or provisioned by another organization's directory) or has not synced them yet. Members can keep their last synced value after the directory is removed.
+func (o GetOrganizationMembersDataOutput) ExternalId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOrganizationMembersData) string { return v.ExternalId }).(pulumi.StringOutput)
 }
 
 // First name of the member

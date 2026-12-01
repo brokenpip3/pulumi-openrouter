@@ -14,7 +14,7 @@ namespace Pulumi.Openrouter.Outputs
     public sealed class GetApiKeysDataResult
     {
         /// <summary>
-        /// Total external BYOK usage (in USD) for the API key
+        /// Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
         /// </summary>
         public readonly double ByokUsage;
         /// <summary>
@@ -22,7 +22,7 @@ namespace Pulumi.Openrouter.Outputs
         /// </summary>
         public readonly double ByokUsageDaily;
         /// <summary>
-        /// External BYOK usage (in USD) for current UTC month
+        /// External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
         /// </summary>
         public readonly double ByokUsageMonthly;
         /// <summary>
@@ -54,7 +54,7 @@ namespace Pulumi.Openrouter.Outputs
         /// </summary>
         public readonly string Hash;
         /// <summary>
-        /// Whether to include external BYOK usage in the credit limit
+        /// Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `Limit`.
         /// </summary>
         public readonly bool IncludeByokInLimit;
         /// <summary>
@@ -70,7 +70,7 @@ namespace Pulumi.Openrouter.Outputs
         /// </summary>
         public readonly double Limit;
         /// <summary>
-        /// Remaining spending limit in USD
+        /// Remaining spending limit in USD. Credit usage always counts toward `Limit`; BYOK usage counts only when `IncludeByokInLimit` is true.
         /// </summary>
         public readonly double LimitRemaining;
         /// <summary>
@@ -86,19 +86,19 @@ namespace Pulumi.Openrouter.Outputs
         /// </summary>
         public readonly string UpdatedAt;
         /// <summary>
-        /// Total OpenRouter credit usage (in USD) for the API key
+        /// Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `ByokUsage`, but a BYOK platform fee, where charged, is credit spend and is included here.
         /// </summary>
         public readonly double Usage;
         /// <summary>
-        /// OpenRouter credit usage (in USD) for the current UTC day
+        /// OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
         /// </summary>
         public readonly double UsageDaily;
         /// <summary>
-        /// OpenRouter credit usage (in USD) for the current UTC month
+        /// OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
         /// </summary>
         public readonly double UsageMonthly;
         /// <summary>
-        /// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
+        /// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
         /// </summary>
         public readonly double UsageWeekly;
         /// <summary>

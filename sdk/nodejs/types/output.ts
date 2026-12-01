@@ -18,7 +18,7 @@ export interface ApiKeyExternal {
 
 export interface GetApiKeysData {
     /**
-     * Total external BYOK usage (in USD) for the API key
+     * Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
      */
     byokUsage: number;
     /**
@@ -26,7 +26,7 @@ export interface GetApiKeysData {
      */
     byokUsageDaily: number;
     /**
-     * External BYOK usage (in USD) for current UTC month
+     * External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
      */
     byokUsageMonthly: number;
     /**
@@ -58,7 +58,7 @@ export interface GetApiKeysData {
      */
     hash: string;
     /**
-     * Whether to include external BYOK usage in the credit limit
+     * Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
      */
     includeByokInLimit: boolean;
     /**
@@ -74,7 +74,7 @@ export interface GetApiKeysData {
      */
     limit: number;
     /**
-     * Remaining spending limit in USD
+     * Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `includeByokInLimit` is true.
      */
     limitRemaining: number;
     /**
@@ -90,19 +90,19 @@ export interface GetApiKeysData {
      */
     updatedAt: string;
     /**
-     * Total OpenRouter credit usage (in USD) for the API key
+     * Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byokUsage`, but a BYOK platform fee, where charged, is credit spend and is included here.
      */
     usage: number;
     /**
-     * OpenRouter credit usage (in USD) for the current UTC day
+     * OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
      */
     usageDaily: number;
     /**
-     * OpenRouter credit usage (in USD) for the current UTC month
+     * OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
      */
     usageMonthly: number;
     /**
-     * OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
+     * OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
      */
     usageWeekly: number;
     /**
@@ -932,7 +932,7 @@ export interface GetModelDataPricing {
      */
     prompt: string;
     /**
-     * Price in USD per request
+     * Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
      */
     request: string;
     /**
@@ -1322,7 +1322,7 @@ export interface GetModelsDataPricing {
      */
     prompt: string;
     /**
-     * Price in USD per request
+     * Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
      */
     request: string;
     /**
@@ -4811,6 +4811,10 @@ export interface GetOrganizationMembersData {
      * Email address of the member
      */
     email: string;
+    /**
+     * The member's SCIM user ID, which your identity provider stores for their OpenRouter account (Okta shows it as External ID); not the SCIM `externalId` attribute. Set when your organization's SCIM directory provisions, updates or syncs the member. Null when this organization's directory did not provision the member (for example, they were invited, signed up directly, or provisioned by another organization's directory) or has not synced them yet. Members can keep their last synced value after the directory is removed.
+     */
+    externalId: string;
     /**
      * First name of the member
      */
