@@ -151,6 +151,9 @@
                     }
                 }
             },
+            "openrouter_guardrail_policy_api_key_assignment": {
+                "current": "openrouter:index/guardrailPolicyApiKeyAssignment:GuardrailPolicyApiKeyAssignment"
+            },
             "openrouter_guardrail_policy_budget": {
                 "current": "openrouter:index/guardrailPolicyBudget:GuardrailPolicyBudget",
                 "fields": {
@@ -173,6 +176,9 @@
                         "maxItemsOne": false
                     }
                 }
+            },
+            "openrouter_guardrail_policy_member_assignment": {
+                "current": "openrouter:index/guardrailPolicyMemberAssignment:GuardrailPolicyMemberAssignment"
             },
             "openrouter_guardrail_policy_model_availability": {
                 "current": "openrouter:index/guardrailPolicyModelAvailability:GuardrailPolicyModelAvailability",
@@ -2130,7 +2136,9 @@
             "openrouter_guardrail_policy_account_budget": {},
             "openrouter_guardrail_policy_account_model_availability": {},
             "openrouter_guardrail_policy_account_moderation": {},
+            "openrouter_guardrail_policy_api_key_assignment": {},
             "openrouter_guardrail_policy_budget": {},
+            "openrouter_guardrail_policy_member_assignment": {},
             "openrouter_guardrail_policy_model_availability": {},
             "openrouter_guardrail_policy_moderation": {},
             "openrouter_observability_destination": {},

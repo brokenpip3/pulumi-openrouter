@@ -5292,7 +5292,7 @@
             "properties": {
                 "byokUsage": {
                     "type": "number",
-                    "description": "Total external BYOK usage (in USD) for the API key\n"
+                    "description": "Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.\n"
                 },
                 "byokUsageDaily": {
                     "type": "number",
@@ -5300,7 +5300,7 @@
                 },
                 "byokUsageMonthly": {
                     "type": "number",
-                    "description": "External BYOK usage (in USD) for current UTC month\n"
+                    "description": "External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.\n"
                 },
                 "byokUsageWeekly": {
                     "type": "number",
@@ -5332,7 +5332,7 @@
                 },
                 "includeByokInLimit": {
                     "type": "boolean",
-                    "description": "Whether to include external BYOK usage in the credit limit\n"
+                    "description": "Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against \u003cspan pulumi-lang-nodejs=\"`limit`\" pulumi-lang-dotnet=\"`Limit`\" pulumi-lang-go=\"`limit`\" pulumi-lang-python=\"`limit`\" pulumi-lang-yaml=\"`limit`\" pulumi-lang-java=\"`limit`\" pulumi-lang-hcl=\"`limit`\"\u003e`limit`\u003c/span\u003e.\n"
                 },
                 "label": {
                     "type": "string",
@@ -5348,7 +5348,7 @@
                 },
                 "limitRemaining": {
                     "type": "number",
-                    "description": "Remaining spending limit in USD\n"
+                    "description": "Remaining spending limit in USD. Credit usage always counts toward \u003cspan pulumi-lang-nodejs=\"`limit`\" pulumi-lang-dotnet=\"`Limit`\" pulumi-lang-go=\"`limit`\" pulumi-lang-python=\"`limit`\" pulumi-lang-yaml=\"`limit`\" pulumi-lang-java=\"`limit`\" pulumi-lang-hcl=\"`limit`\"\u003e`limit`\u003c/span\u003e; BYOK usage counts only when \u003cspan pulumi-lang-nodejs=\"`includeByokInLimit`\" pulumi-lang-dotnet=\"`IncludeByokInLimit`\" pulumi-lang-go=\"`includeByokInLimit`\" pulumi-lang-python=\"`include_byok_in_limit`\" pulumi-lang-yaml=\"`includeByokInLimit`\" pulumi-lang-java=\"`includeByokInLimit`\" pulumi-lang-hcl=\"`include_byok_in_limit`\"\u003e`includeByokInLimit`\u003c/span\u003e is true.\n"
                 },
                 "limitReset": {
                     "type": "string",
@@ -5364,19 +5364,19 @@
                 },
                 "usage": {
                     "type": "number",
-                    "description": "Total OpenRouter credit usage (in USD) for the API key\n"
+                    "description": "Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in \u003cspan pulumi-lang-nodejs=\"`byokUsage`\" pulumi-lang-dotnet=\"`ByokUsage`\" pulumi-lang-go=\"`byokUsage`\" pulumi-lang-python=\"`byok_usage`\" pulumi-lang-yaml=\"`byokUsage`\" pulumi-lang-java=\"`byokUsage`\" pulumi-lang-hcl=\"`byok_usage`\"\u003e`byokUsage`\u003c/span\u003e, but a BYOK platform fee, where charged, is credit spend and is included here.\n"
                 },
                 "usageDaily": {
                     "type": "number",
-                    "description": "OpenRouter credit usage (in USD) for the current UTC day\n"
+                    "description": "OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.\n"
                 },
                 "usageMonthly": {
                     "type": "number",
-                    "description": "OpenRouter credit usage (in USD) for the current UTC month\n"
+                    "description": "OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.\n"
                 },
                 "usageWeekly": {
                     "type": "number",
-                    "description": "OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)\n"
+                    "description": "OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.\n"
                 },
                 "workspaceId": {
                     "type": "string",
@@ -6980,7 +6980,7 @@
                 },
                 "request": {
                     "type": "string",
-                    "description": "Price in USD per request\n"
+                    "description": "Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.\n"
                 },
                 "webSearch": {
                     "type": "string",
@@ -7618,7 +7618,7 @@
                 },
                 "request": {
                     "type": "string",
-                    "description": "Price in USD per request\n"
+                    "description": "Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.\n"
                 },
                 "webSearch": {
                     "type": "string",
@@ -15521,6 +15521,10 @@
                     "type": "string",
                     "description": "Email address of the member\n"
                 },
+                "externalId": {
+                    "type": "string",
+                    "description": "The member's SCIM user ID, which your identity provider stores for their OpenRouter account (Okta shows it as External ID); not the SCIM `externalId` attribute. Set when your organization's SCIM directory provisions, updates or syncs the member. Null when this organization's directory did not provision the member (for example, they were invited, signed up directly, or provisioned by another organization's directory) or has not synced them yet. Members can keep their last synced value after the directory is removed.\n"
+                },
                 "firstName": {
                     "type": "string",
                     "description": "First name of the member\n"
@@ -15541,6 +15545,7 @@
             "type": "object",
             "required": [
                 "email",
+                "externalId",
                 "firstName",
                 "id",
                 "lastName",
@@ -16279,7 +16284,7 @@
             "properties": {
                 "byokUsage": {
                     "type": "number",
-                    "description": "Total external BYOK usage (in USD) for the API key"
+                    "description": "Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields."
                 },
                 "byokUsageDaily": {
                     "type": "number",
@@ -16287,7 +16292,7 @@
                 },
                 "byokUsageMonthly": {
                     "type": "number",
-                    "description": "External BYOK usage (in USD) for current UTC month"
+                    "description": "External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st."
                 },
                 "byokUsageWeekly": {
                     "type": "number",
@@ -16323,7 +16328,7 @@
                 },
                 "includeByokInLimit": {
                     "type": "boolean",
-                    "description": "Whether to include BYOK usage in the limit"
+                    "description": "Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against \u003cspan pulumi-lang-nodejs=\"`limit`\" pulumi-lang-dotnet=\"`Limit`\" pulumi-lang-go=\"`limit`\" pulumi-lang-python=\"`limit`\" pulumi-lang-yaml=\"`limit`\" pulumi-lang-java=\"`limit`\" pulumi-lang-hcl=\"`limit`\"\u003e`limit`\u003c/span\u003e."
                 },
                 "key": {
                     "type": "string",
@@ -16344,7 +16349,7 @@
                 },
                 "limitRemaining": {
                     "type": "number",
-                    "description": "Remaining spending limit in USD"
+                    "description": "Remaining spending limit in USD. Credit usage always counts toward \u003cspan pulumi-lang-nodejs=\"`limit`\" pulumi-lang-dotnet=\"`Limit`\" pulumi-lang-go=\"`limit`\" pulumi-lang-python=\"`limit`\" pulumi-lang-yaml=\"`limit`\" pulumi-lang-java=\"`limit`\" pulumi-lang-hcl=\"`limit`\"\u003e`limit`\u003c/span\u003e; BYOK usage counts only when \u003cspan pulumi-lang-nodejs=\"`includeByokInLimit`\" pulumi-lang-dotnet=\"`IncludeByokInLimit`\" pulumi-lang-go=\"`includeByokInLimit`\" pulumi-lang-python=\"`include_byok_in_limit`\" pulumi-lang-yaml=\"`includeByokInLimit`\" pulumi-lang-java=\"`includeByokInLimit`\" pulumi-lang-hcl=\"`include_byok_in_limit`\"\u003e`includeByokInLimit`\u003c/span\u003e is true."
                 },
                 "limitReset": {
                     "type": "string",
@@ -16360,19 +16365,19 @@
                 },
                 "usage": {
                     "type": "number",
-                    "description": "Total OpenRouter credit usage (in USD) for the API key"
+                    "description": "Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in \u003cspan pulumi-lang-nodejs=\"`byokUsage`\" pulumi-lang-dotnet=\"`ByokUsage`\" pulumi-lang-go=\"`byokUsage`\" pulumi-lang-python=\"`byok_usage`\" pulumi-lang-yaml=\"`byokUsage`\" pulumi-lang-java=\"`byokUsage`\" pulumi-lang-hcl=\"`byok_usage`\"\u003e`byokUsage`\u003c/span\u003e, but a BYOK platform fee, where charged, is credit spend and is included here."
                 },
                 "usageDaily": {
                     "type": "number",
-                    "description": "OpenRouter credit usage (in USD) for the current UTC day"
+                    "description": "OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost."
                 },
                 "usageMonthly": {
                     "type": "number",
-                    "description": "OpenRouter credit usage (in USD) for the current UTC month"
+                    "description": "OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost."
                 },
                 "usageWeekly": {
                     "type": "number",
-                    "description": "OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)"
+                    "description": "OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost."
                 },
                 "workspaceId": {
                     "type": "string",
@@ -16424,7 +16429,7 @@
                 },
                 "includeByokInLimit": {
                     "type": "boolean",
-                    "description": "Whether to include BYOK usage in the limit"
+                    "description": "Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against \u003cspan pulumi-lang-nodejs=\"`limit`\" pulumi-lang-dotnet=\"`Limit`\" pulumi-lang-go=\"`limit`\" pulumi-lang-python=\"`limit`\" pulumi-lang-yaml=\"`limit`\" pulumi-lang-java=\"`limit`\" pulumi-lang-hcl=\"`limit`\"\u003e`limit`\u003c/span\u003e."
                 },
                 "limit": {
                     "type": "number",
@@ -16448,7 +16453,7 @@
                 "properties": {
                     "byokUsage": {
                         "type": "number",
-                        "description": "Total external BYOK usage (in USD) for the API key"
+                        "description": "Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields."
                     },
                     "byokUsageDaily": {
                         "type": "number",
@@ -16456,7 +16461,7 @@
                     },
                     "byokUsageMonthly": {
                         "type": "number",
-                        "description": "External BYOK usage (in USD) for current UTC month"
+                        "description": "External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st."
                     },
                     "byokUsageWeekly": {
                         "type": "number",
@@ -16492,7 +16497,7 @@
                     },
                     "includeByokInLimit": {
                         "type": "boolean",
-                        "description": "Whether to include BYOK usage in the limit"
+                        "description": "Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against \u003cspan pulumi-lang-nodejs=\"`limit`\" pulumi-lang-dotnet=\"`Limit`\" pulumi-lang-go=\"`limit`\" pulumi-lang-python=\"`limit`\" pulumi-lang-yaml=\"`limit`\" pulumi-lang-java=\"`limit`\" pulumi-lang-hcl=\"`limit`\"\u003e`limit`\u003c/span\u003e."
                     },
                     "key": {
                         "type": "string",
@@ -16513,7 +16518,7 @@
                     },
                     "limitRemaining": {
                         "type": "number",
-                        "description": "Remaining spending limit in USD"
+                        "description": "Remaining spending limit in USD. Credit usage always counts toward \u003cspan pulumi-lang-nodejs=\"`limit`\" pulumi-lang-dotnet=\"`Limit`\" pulumi-lang-go=\"`limit`\" pulumi-lang-python=\"`limit`\" pulumi-lang-yaml=\"`limit`\" pulumi-lang-java=\"`limit`\" pulumi-lang-hcl=\"`limit`\"\u003e`limit`\u003c/span\u003e; BYOK usage counts only when \u003cspan pulumi-lang-nodejs=\"`includeByokInLimit`\" pulumi-lang-dotnet=\"`IncludeByokInLimit`\" pulumi-lang-go=\"`includeByokInLimit`\" pulumi-lang-python=\"`include_byok_in_limit`\" pulumi-lang-yaml=\"`includeByokInLimit`\" pulumi-lang-java=\"`includeByokInLimit`\" pulumi-lang-hcl=\"`include_byok_in_limit`\"\u003e`includeByokInLimit`\u003c/span\u003e is true."
                     },
                     "limitReset": {
                         "type": "string",
@@ -16529,19 +16534,19 @@
                     },
                     "usage": {
                         "type": "number",
-                        "description": "Total OpenRouter credit usage (in USD) for the API key"
+                        "description": "Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in \u003cspan pulumi-lang-nodejs=\"`byokUsage`\" pulumi-lang-dotnet=\"`ByokUsage`\" pulumi-lang-go=\"`byokUsage`\" pulumi-lang-python=\"`byok_usage`\" pulumi-lang-yaml=\"`byokUsage`\" pulumi-lang-java=\"`byokUsage`\" pulumi-lang-hcl=\"`byok_usage`\"\u003e`byokUsage`\u003c/span\u003e, but a BYOK platform fee, where charged, is credit spend and is included here."
                     },
                     "usageDaily": {
                         "type": "number",
-                        "description": "OpenRouter credit usage (in USD) for the current UTC day"
+                        "description": "OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost."
                     },
                     "usageMonthly": {
                         "type": "number",
-                        "description": "OpenRouter credit usage (in USD) for the current UTC month"
+                        "description": "OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost."
                     },
                     "usageWeekly": {
                         "type": "number",
-                        "description": "OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)"
+                        "description": "OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost."
                     },
                     "workspaceId": {
                         "type": "string",
@@ -17750,6 +17755,76 @@
                 "type": "object"
             }
         },
+        "openrouter:index/guardrailPolicyApiKeyAssignment:GuardrailPolicyApiKeyAssignment": {
+            "properties": {
+                "keyHash": {
+                    "type": "string",
+                    "description": "Hash of the API key to assign the policy to, for example `openrouter_api_key.example.hash`. Not the secret key itself. Requires replacement if changed."
+                },
+                "policyId": {
+                    "type": "string",
+                    "description": "ID of the policy to assign, for example `openrouter_guardrail_policy_moderation.example.id`. Requires replacement if changed."
+                },
+                "policyType": {
+                    "type": "string",
+                    "description": "Type of the policy being assigned: \u003cspan pulumi-lang-nodejs=\"`budget`\" pulumi-lang-dotnet=\"`Budget`\" pulumi-lang-go=\"`budget`\" pulumi-lang-python=\"`budget`\" pulumi-lang-yaml=\"`budget`\" pulumi-lang-java=\"`budget`\" pulumi-lang-hcl=\"`budget`\"\u003e`budget`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`modelAvailability`\" pulumi-lang-dotnet=\"`ModelAvailability`\" pulumi-lang-go=\"`modelAvailability`\" pulumi-lang-python=\"`model_availability`\" pulumi-lang-yaml=\"`modelAvailability`\" pulumi-lang-java=\"`modelAvailability`\" pulumi-lang-hcl=\"`model_availability`\"\u003e`modelAvailability`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`moderation`\" pulumi-lang-dotnet=\"`Moderation`\" pulumi-lang-go=\"`moderation`\" pulumi-lang-python=\"`moderation`\" pulumi-lang-yaml=\"`moderation`\" pulumi-lang-java=\"`moderation`\" pulumi-lang-hcl=\"`moderation`\"\u003e`moderation`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`rateLimit`\" pulumi-lang-dotnet=\"`RateLimit`\" pulumi-lang-go=\"`rateLimit`\" pulumi-lang-python=\"`rate_limit`\" pulumi-lang-yaml=\"`rateLimit`\" pulumi-lang-java=\"`rateLimit`\" pulumi-lang-hcl=\"`rate_limit`\"\u003e`rateLimit`\u003c/span\u003e. Must match the policy's own type. This provider creates \u003cspan pulumi-lang-nodejs=\"`budget`\" pulumi-lang-dotnet=\"`Budget`\" pulumi-lang-go=\"`budget`\" pulumi-lang-python=\"`budget`\" pulumi-lang-yaml=\"`budget`\" pulumi-lang-java=\"`budget`\" pulumi-lang-hcl=\"`budget`\"\u003e`budget`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`modelAvailability`\" pulumi-lang-dotnet=\"`ModelAvailability`\" pulumi-lang-go=\"`modelAvailability`\" pulumi-lang-python=\"`model_availability`\" pulumi-lang-yaml=\"`modelAvailability`\" pulumi-lang-java=\"`modelAvailability`\" pulumi-lang-hcl=\"`model_availability`\"\u003e`modelAvailability`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`moderation`\" pulumi-lang-dotnet=\"`Moderation`\" pulumi-lang-go=\"`moderation`\" pulumi-lang-python=\"`moderation`\" pulumi-lang-yaml=\"`moderation`\" pulumi-lang-java=\"`moderation`\" pulumi-lang-hcl=\"`moderation`\"\u003e`moderation`\u003c/span\u003e policies; a \u003cspan pulumi-lang-nodejs=\"`rateLimit`\" pulumi-lang-dotnet=\"`RateLimit`\" pulumi-lang-go=\"`rateLimit`\" pulumi-lang-python=\"`rate_limit`\" pulumi-lang-yaml=\"`rateLimit`\" pulumi-lang-java=\"`rateLimit`\" pulumi-lang-hcl=\"`rate_limit`\"\u003e`rateLimit`\u003c/span\u003e policy is created elsewhere. Requires replacement if changed."
+                },
+                "workspaceId": {
+                    "type": "string",
+                    "description": "Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other."
+                }
+            },
+            "required": [
+                "keyHash",
+                "policyId",
+                "policyType"
+            ],
+            "inputProperties": {
+                "keyHash": {
+                    "type": "string",
+                    "description": "Hash of the API key to assign the policy to, for example `openrouter_api_key.example.hash`. Not the secret key itself. Requires replacement if changed."
+                },
+                "policyId": {
+                    "type": "string",
+                    "description": "ID of the policy to assign, for example `openrouter_guardrail_policy_moderation.example.id`. Requires replacement if changed."
+                },
+                "policyType": {
+                    "type": "string",
+                    "description": "Type of the policy being assigned: \u003cspan pulumi-lang-nodejs=\"`budget`\" pulumi-lang-dotnet=\"`Budget`\" pulumi-lang-go=\"`budget`\" pulumi-lang-python=\"`budget`\" pulumi-lang-yaml=\"`budget`\" pulumi-lang-java=\"`budget`\" pulumi-lang-hcl=\"`budget`\"\u003e`budget`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`modelAvailability`\" pulumi-lang-dotnet=\"`ModelAvailability`\" pulumi-lang-go=\"`modelAvailability`\" pulumi-lang-python=\"`model_availability`\" pulumi-lang-yaml=\"`modelAvailability`\" pulumi-lang-java=\"`modelAvailability`\" pulumi-lang-hcl=\"`model_availability`\"\u003e`modelAvailability`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`moderation`\" pulumi-lang-dotnet=\"`Moderation`\" pulumi-lang-go=\"`moderation`\" pulumi-lang-python=\"`moderation`\" pulumi-lang-yaml=\"`moderation`\" pulumi-lang-java=\"`moderation`\" pulumi-lang-hcl=\"`moderation`\"\u003e`moderation`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`rateLimit`\" pulumi-lang-dotnet=\"`RateLimit`\" pulumi-lang-go=\"`rateLimit`\" pulumi-lang-python=\"`rate_limit`\" pulumi-lang-yaml=\"`rateLimit`\" pulumi-lang-java=\"`rateLimit`\" pulumi-lang-hcl=\"`rate_limit`\"\u003e`rateLimit`\u003c/span\u003e. Must match the policy's own type. This provider creates \u003cspan pulumi-lang-nodejs=\"`budget`\" pulumi-lang-dotnet=\"`Budget`\" pulumi-lang-go=\"`budget`\" pulumi-lang-python=\"`budget`\" pulumi-lang-yaml=\"`budget`\" pulumi-lang-java=\"`budget`\" pulumi-lang-hcl=\"`budget`\"\u003e`budget`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`modelAvailability`\" pulumi-lang-dotnet=\"`ModelAvailability`\" pulumi-lang-go=\"`modelAvailability`\" pulumi-lang-python=\"`model_availability`\" pulumi-lang-yaml=\"`modelAvailability`\" pulumi-lang-java=\"`modelAvailability`\" pulumi-lang-hcl=\"`model_availability`\"\u003e`modelAvailability`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`moderation`\" pulumi-lang-dotnet=\"`Moderation`\" pulumi-lang-go=\"`moderation`\" pulumi-lang-python=\"`moderation`\" pulumi-lang-yaml=\"`moderation`\" pulumi-lang-java=\"`moderation`\" pulumi-lang-hcl=\"`moderation`\"\u003e`moderation`\u003c/span\u003e policies; a \u003cspan pulumi-lang-nodejs=\"`rateLimit`\" pulumi-lang-dotnet=\"`RateLimit`\" pulumi-lang-go=\"`rateLimit`\" pulumi-lang-python=\"`rate_limit`\" pulumi-lang-yaml=\"`rateLimit`\" pulumi-lang-java=\"`rateLimit`\" pulumi-lang-hcl=\"`rate_limit`\"\u003e`rateLimit`\u003c/span\u003e policy is created elsewhere. Requires replacement if changed."
+                },
+                "workspaceId": {
+                    "type": "string",
+                    "description": "Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other."
+                }
+            },
+            "requiredInputs": [
+                "keyHash",
+                "policyId",
+                "policyType"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering GuardrailPolicyApiKeyAssignment resources.\n",
+                "properties": {
+                    "keyHash": {
+                        "type": "string",
+                        "description": "Hash of the API key to assign the policy to, for example `openrouter_api_key.example.hash`. Not the secret key itself. Requires replacement if changed."
+                    },
+                    "policyId": {
+                        "type": "string",
+                        "description": "ID of the policy to assign, for example `openrouter_guardrail_policy_moderation.example.id`. Requires replacement if changed."
+                    },
+                    "policyType": {
+                        "type": "string",
+                        "description": "Type of the policy being assigned: \u003cspan pulumi-lang-nodejs=\"`budget`\" pulumi-lang-dotnet=\"`Budget`\" pulumi-lang-go=\"`budget`\" pulumi-lang-python=\"`budget`\" pulumi-lang-yaml=\"`budget`\" pulumi-lang-java=\"`budget`\" pulumi-lang-hcl=\"`budget`\"\u003e`budget`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`modelAvailability`\" pulumi-lang-dotnet=\"`ModelAvailability`\" pulumi-lang-go=\"`modelAvailability`\" pulumi-lang-python=\"`model_availability`\" pulumi-lang-yaml=\"`modelAvailability`\" pulumi-lang-java=\"`modelAvailability`\" pulumi-lang-hcl=\"`model_availability`\"\u003e`modelAvailability`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`moderation`\" pulumi-lang-dotnet=\"`Moderation`\" pulumi-lang-go=\"`moderation`\" pulumi-lang-python=\"`moderation`\" pulumi-lang-yaml=\"`moderation`\" pulumi-lang-java=\"`moderation`\" pulumi-lang-hcl=\"`moderation`\"\u003e`moderation`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`rateLimit`\" pulumi-lang-dotnet=\"`RateLimit`\" pulumi-lang-go=\"`rateLimit`\" pulumi-lang-python=\"`rate_limit`\" pulumi-lang-yaml=\"`rateLimit`\" pulumi-lang-java=\"`rateLimit`\" pulumi-lang-hcl=\"`rate_limit`\"\u003e`rateLimit`\u003c/span\u003e. Must match the policy's own type. This provider creates \u003cspan pulumi-lang-nodejs=\"`budget`\" pulumi-lang-dotnet=\"`Budget`\" pulumi-lang-go=\"`budget`\" pulumi-lang-python=\"`budget`\" pulumi-lang-yaml=\"`budget`\" pulumi-lang-java=\"`budget`\" pulumi-lang-hcl=\"`budget`\"\u003e`budget`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`modelAvailability`\" pulumi-lang-dotnet=\"`ModelAvailability`\" pulumi-lang-go=\"`modelAvailability`\" pulumi-lang-python=\"`model_availability`\" pulumi-lang-yaml=\"`modelAvailability`\" pulumi-lang-java=\"`modelAvailability`\" pulumi-lang-hcl=\"`model_availability`\"\u003e`modelAvailability`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`moderation`\" pulumi-lang-dotnet=\"`Moderation`\" pulumi-lang-go=\"`moderation`\" pulumi-lang-python=\"`moderation`\" pulumi-lang-yaml=\"`moderation`\" pulumi-lang-java=\"`moderation`\" pulumi-lang-hcl=\"`moderation`\"\u003e`moderation`\u003c/span\u003e policies; a \u003cspan pulumi-lang-nodejs=\"`rateLimit`\" pulumi-lang-dotnet=\"`RateLimit`\" pulumi-lang-go=\"`rateLimit`\" pulumi-lang-python=\"`rate_limit`\" pulumi-lang-yaml=\"`rateLimit`\" pulumi-lang-java=\"`rateLimit`\" pulumi-lang-hcl=\"`rate_limit`\"\u003e`rateLimit`\u003c/span\u003e policy is created elsewhere. Requires replacement if changed."
+                    },
+                    "workspaceId": {
+                        "type": "string",
+                        "description": "Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other."
+                    }
+                },
+                "type": "object"
+            }
+        },
         "openrouter:index/guardrailPolicyBudget:GuardrailPolicyBudget": {
             "properties": {
                 "apiKeyHashes": {
@@ -17963,6 +18038,76 @@
                     },
                     "updatedAt": {
                         "type": "string"
+                    },
+                    "workspaceId": {
+                        "type": "string",
+                        "description": "Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "openrouter:index/guardrailPolicyMemberAssignment:GuardrailPolicyMemberAssignment": {
+            "properties": {
+                "memberId": {
+                    "type": "string",
+                    "description": "Organization member user ID to assign the policy to. Requires replacement if changed."
+                },
+                "policyId": {
+                    "type": "string",
+                    "description": "ID of the policy to assign, for example `openrouter_guardrail_policy_moderation.example.id`. Requires replacement if changed."
+                },
+                "policyType": {
+                    "type": "string",
+                    "description": "Type of the policy being assigned: \u003cspan pulumi-lang-nodejs=\"`budget`\" pulumi-lang-dotnet=\"`Budget`\" pulumi-lang-go=\"`budget`\" pulumi-lang-python=\"`budget`\" pulumi-lang-yaml=\"`budget`\" pulumi-lang-java=\"`budget`\" pulumi-lang-hcl=\"`budget`\"\u003e`budget`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`modelAvailability`\" pulumi-lang-dotnet=\"`ModelAvailability`\" pulumi-lang-go=\"`modelAvailability`\" pulumi-lang-python=\"`model_availability`\" pulumi-lang-yaml=\"`modelAvailability`\" pulumi-lang-java=\"`modelAvailability`\" pulumi-lang-hcl=\"`model_availability`\"\u003e`modelAvailability`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`moderation`\" pulumi-lang-dotnet=\"`Moderation`\" pulumi-lang-go=\"`moderation`\" pulumi-lang-python=\"`moderation`\" pulumi-lang-yaml=\"`moderation`\" pulumi-lang-java=\"`moderation`\" pulumi-lang-hcl=\"`moderation`\"\u003e`moderation`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`rateLimit`\" pulumi-lang-dotnet=\"`RateLimit`\" pulumi-lang-go=\"`rateLimit`\" pulumi-lang-python=\"`rate_limit`\" pulumi-lang-yaml=\"`rateLimit`\" pulumi-lang-java=\"`rateLimit`\" pulumi-lang-hcl=\"`rate_limit`\"\u003e`rateLimit`\u003c/span\u003e. Must match the policy's own type. This provider creates \u003cspan pulumi-lang-nodejs=\"`budget`\" pulumi-lang-dotnet=\"`Budget`\" pulumi-lang-go=\"`budget`\" pulumi-lang-python=\"`budget`\" pulumi-lang-yaml=\"`budget`\" pulumi-lang-java=\"`budget`\" pulumi-lang-hcl=\"`budget`\"\u003e`budget`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`modelAvailability`\" pulumi-lang-dotnet=\"`ModelAvailability`\" pulumi-lang-go=\"`modelAvailability`\" pulumi-lang-python=\"`model_availability`\" pulumi-lang-yaml=\"`modelAvailability`\" pulumi-lang-java=\"`modelAvailability`\" pulumi-lang-hcl=\"`model_availability`\"\u003e`modelAvailability`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`moderation`\" pulumi-lang-dotnet=\"`Moderation`\" pulumi-lang-go=\"`moderation`\" pulumi-lang-python=\"`moderation`\" pulumi-lang-yaml=\"`moderation`\" pulumi-lang-java=\"`moderation`\" pulumi-lang-hcl=\"`moderation`\"\u003e`moderation`\u003c/span\u003e policies; a \u003cspan pulumi-lang-nodejs=\"`rateLimit`\" pulumi-lang-dotnet=\"`RateLimit`\" pulumi-lang-go=\"`rateLimit`\" pulumi-lang-python=\"`rate_limit`\" pulumi-lang-yaml=\"`rateLimit`\" pulumi-lang-java=\"`rateLimit`\" pulumi-lang-hcl=\"`rate_limit`\"\u003e`rateLimit`\u003c/span\u003e policy is created elsewhere. Requires replacement if changed."
+                },
+                "workspaceId": {
+                    "type": "string",
+                    "description": "Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other."
+                }
+            },
+            "required": [
+                "memberId",
+                "policyId",
+                "policyType"
+            ],
+            "inputProperties": {
+                "memberId": {
+                    "type": "string",
+                    "description": "Organization member user ID to assign the policy to. Requires replacement if changed."
+                },
+                "policyId": {
+                    "type": "string",
+                    "description": "ID of the policy to assign, for example `openrouter_guardrail_policy_moderation.example.id`. Requires replacement if changed."
+                },
+                "policyType": {
+                    "type": "string",
+                    "description": "Type of the policy being assigned: \u003cspan pulumi-lang-nodejs=\"`budget`\" pulumi-lang-dotnet=\"`Budget`\" pulumi-lang-go=\"`budget`\" pulumi-lang-python=\"`budget`\" pulumi-lang-yaml=\"`budget`\" pulumi-lang-java=\"`budget`\" pulumi-lang-hcl=\"`budget`\"\u003e`budget`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`modelAvailability`\" pulumi-lang-dotnet=\"`ModelAvailability`\" pulumi-lang-go=\"`modelAvailability`\" pulumi-lang-python=\"`model_availability`\" pulumi-lang-yaml=\"`modelAvailability`\" pulumi-lang-java=\"`modelAvailability`\" pulumi-lang-hcl=\"`model_availability`\"\u003e`modelAvailability`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`moderation`\" pulumi-lang-dotnet=\"`Moderation`\" pulumi-lang-go=\"`moderation`\" pulumi-lang-python=\"`moderation`\" pulumi-lang-yaml=\"`moderation`\" pulumi-lang-java=\"`moderation`\" pulumi-lang-hcl=\"`moderation`\"\u003e`moderation`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`rateLimit`\" pulumi-lang-dotnet=\"`RateLimit`\" pulumi-lang-go=\"`rateLimit`\" pulumi-lang-python=\"`rate_limit`\" pulumi-lang-yaml=\"`rateLimit`\" pulumi-lang-java=\"`rateLimit`\" pulumi-lang-hcl=\"`rate_limit`\"\u003e`rateLimit`\u003c/span\u003e. Must match the policy's own type. This provider creates \u003cspan pulumi-lang-nodejs=\"`budget`\" pulumi-lang-dotnet=\"`Budget`\" pulumi-lang-go=\"`budget`\" pulumi-lang-python=\"`budget`\" pulumi-lang-yaml=\"`budget`\" pulumi-lang-java=\"`budget`\" pulumi-lang-hcl=\"`budget`\"\u003e`budget`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`modelAvailability`\" pulumi-lang-dotnet=\"`ModelAvailability`\" pulumi-lang-go=\"`modelAvailability`\" pulumi-lang-python=\"`model_availability`\" pulumi-lang-yaml=\"`modelAvailability`\" pulumi-lang-java=\"`modelAvailability`\" pulumi-lang-hcl=\"`model_availability`\"\u003e`modelAvailability`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`moderation`\" pulumi-lang-dotnet=\"`Moderation`\" pulumi-lang-go=\"`moderation`\" pulumi-lang-python=\"`moderation`\" pulumi-lang-yaml=\"`moderation`\" pulumi-lang-java=\"`moderation`\" pulumi-lang-hcl=\"`moderation`\"\u003e`moderation`\u003c/span\u003e policies; a \u003cspan pulumi-lang-nodejs=\"`rateLimit`\" pulumi-lang-dotnet=\"`RateLimit`\" pulumi-lang-go=\"`rateLimit`\" pulumi-lang-python=\"`rate_limit`\" pulumi-lang-yaml=\"`rateLimit`\" pulumi-lang-java=\"`rateLimit`\" pulumi-lang-hcl=\"`rate_limit`\"\u003e`rateLimit`\u003c/span\u003e policy is created elsewhere. Requires replacement if changed."
+                },
+                "workspaceId": {
+                    "type": "string",
+                    "description": "Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other."
+                }
+            },
+            "requiredInputs": [
+                "memberId",
+                "policyId",
+                "policyType"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering GuardrailPolicyMemberAssignment resources.\n",
+                "properties": {
+                    "memberId": {
+                        "type": "string",
+                        "description": "Organization member user ID to assign the policy to. Requires replacement if changed."
+                    },
+                    "policyId": {
+                        "type": "string",
+                        "description": "ID of the policy to assign, for example `openrouter_guardrail_policy_moderation.example.id`. Requires replacement if changed."
+                    },
+                    "policyType": {
+                        "type": "string",
+                        "description": "Type of the policy being assigned: \u003cspan pulumi-lang-nodejs=\"`budget`\" pulumi-lang-dotnet=\"`Budget`\" pulumi-lang-go=\"`budget`\" pulumi-lang-python=\"`budget`\" pulumi-lang-yaml=\"`budget`\" pulumi-lang-java=\"`budget`\" pulumi-lang-hcl=\"`budget`\"\u003e`budget`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`modelAvailability`\" pulumi-lang-dotnet=\"`ModelAvailability`\" pulumi-lang-go=\"`modelAvailability`\" pulumi-lang-python=\"`model_availability`\" pulumi-lang-yaml=\"`modelAvailability`\" pulumi-lang-java=\"`modelAvailability`\" pulumi-lang-hcl=\"`model_availability`\"\u003e`modelAvailability`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`moderation`\" pulumi-lang-dotnet=\"`Moderation`\" pulumi-lang-go=\"`moderation`\" pulumi-lang-python=\"`moderation`\" pulumi-lang-yaml=\"`moderation`\" pulumi-lang-java=\"`moderation`\" pulumi-lang-hcl=\"`moderation`\"\u003e`moderation`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`rateLimit`\" pulumi-lang-dotnet=\"`RateLimit`\" pulumi-lang-go=\"`rateLimit`\" pulumi-lang-python=\"`rate_limit`\" pulumi-lang-yaml=\"`rateLimit`\" pulumi-lang-java=\"`rateLimit`\" pulumi-lang-hcl=\"`rate_limit`\"\u003e`rateLimit`\u003c/span\u003e. Must match the policy's own type. This provider creates \u003cspan pulumi-lang-nodejs=\"`budget`\" pulumi-lang-dotnet=\"`Budget`\" pulumi-lang-go=\"`budget`\" pulumi-lang-python=\"`budget`\" pulumi-lang-yaml=\"`budget`\" pulumi-lang-java=\"`budget`\" pulumi-lang-hcl=\"`budget`\"\u003e`budget`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`modelAvailability`\" pulumi-lang-dotnet=\"`ModelAvailability`\" pulumi-lang-go=\"`modelAvailability`\" pulumi-lang-python=\"`model_availability`\" pulumi-lang-yaml=\"`modelAvailability`\" pulumi-lang-java=\"`modelAvailability`\" pulumi-lang-hcl=\"`model_availability`\"\u003e`modelAvailability`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`moderation`\" pulumi-lang-dotnet=\"`Moderation`\" pulumi-lang-go=\"`moderation`\" pulumi-lang-python=\"`moderation`\" pulumi-lang-yaml=\"`moderation`\" pulumi-lang-java=\"`moderation`\" pulumi-lang-hcl=\"`moderation`\"\u003e`moderation`\u003c/span\u003e policies; a \u003cspan pulumi-lang-nodejs=\"`rateLimit`\" pulumi-lang-dotnet=\"`RateLimit`\" pulumi-lang-go=\"`rateLimit`\" pulumi-lang-python=\"`rate_limit`\" pulumi-lang-yaml=\"`rateLimit`\" pulumi-lang-java=\"`rateLimit`\" pulumi-lang-hcl=\"`rate_limit`\"\u003e`rateLimit`\u003c/span\u003e policy is created elsewhere. Requires replacement if changed."
                     },
                     "workspaceId": {
                         "type": "string",
