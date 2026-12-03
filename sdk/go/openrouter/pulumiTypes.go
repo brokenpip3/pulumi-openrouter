@@ -54093,7 +54093,7 @@ func (o GetObservabilityDestinationsDataWebhookFilterRulesGroupRuleValueOutput) 
 type GetOrganizationMembersData struct {
 	// Email address of the member
 	Email string `pulumi:"email"`
-	// The member's SCIM user ID, which your identity provider stores for their OpenRouter account (Okta shows it as External ID); not the SCIM `externalId` attribute. Set when your organization's SCIM directory provisions, updates or syncs the member. Null when this organization's directory did not provision the member (for example, they were invited, signed up directly, or provisioned by another organization's directory) or has not synced them yet. Members can keep their last synced value after the directory is removed.
+	// The member's user ID at your identity provider, recorded when they sign in through your organization's SSO connection. Your identity provider must send the user ID attribute that connection reads (for Okta, `id` = `user.id`; for other identity providers, contact support). Set for members your organization's SCIM directory provisioned, once OpenRouter syncs them after that sign-in. Null before then, or when this organization's directory did not provision the member. Members can keep their last synced value after the directory is removed.
 	ExternalId string `pulumi:"externalId"`
 	// First name of the member
 	FirstName string `pulumi:"firstName"`
@@ -54119,7 +54119,7 @@ type GetOrganizationMembersDataInput interface {
 type GetOrganizationMembersDataArgs struct {
 	// Email address of the member
 	Email pulumi.StringInput `pulumi:"email"`
-	// The member's SCIM user ID, which your identity provider stores for their OpenRouter account (Okta shows it as External ID); not the SCIM `externalId` attribute. Set when your organization's SCIM directory provisions, updates or syncs the member. Null when this organization's directory did not provision the member (for example, they were invited, signed up directly, or provisioned by another organization's directory) or has not synced them yet. Members can keep their last synced value after the directory is removed.
+	// The member's user ID at your identity provider, recorded when they sign in through your organization's SSO connection. Your identity provider must send the user ID attribute that connection reads (for Okta, `id` = `user.id`; for other identity providers, contact support). Set for members your organization's SCIM directory provisioned, once OpenRouter syncs them after that sign-in. Null before then, or when this organization's directory did not provision the member. Members can keep their last synced value after the directory is removed.
 	ExternalId pulumi.StringInput `pulumi:"externalId"`
 	// First name of the member
 	FirstName pulumi.StringInput `pulumi:"firstName"`
@@ -54187,7 +54187,7 @@ func (o GetOrganizationMembersDataOutput) Email() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOrganizationMembersData) string { return v.Email }).(pulumi.StringOutput)
 }
 
-// The member's SCIM user ID, which your identity provider stores for their OpenRouter account (Okta shows it as External ID); not the SCIM `externalId` attribute. Set when your organization's SCIM directory provisions, updates or syncs the member. Null when this organization's directory did not provision the member (for example, they were invited, signed up directly, or provisioned by another organization's directory) or has not synced them yet. Members can keep their last synced value after the directory is removed.
+// The member's user ID at your identity provider, recorded when they sign in through your organization's SSO connection. Your identity provider must send the user ID attribute that connection reads (for Okta, `id` = `user.id`; for other identity providers, contact support). Set for members your organization's SCIM directory provisioned, once OpenRouter syncs them after that sign-in. Null before then, or when this organization's directory did not provision the member. Members can keep their last synced value after the directory is removed.
 func (o GetOrganizationMembersDataOutput) ExternalId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOrganizationMembersData) string { return v.ExternalId }).(pulumi.StringOutput)
 }
