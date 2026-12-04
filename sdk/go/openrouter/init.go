@@ -47,6 +47,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &GuardrailPolicyModelAvailability{}
 	case "openrouter:index/guardrailPolicyModeration:GuardrailPolicyModeration":
 		r = &GuardrailPolicyModeration{}
+	case "openrouter:index/guardrailPolicyScimGroupAssignment:GuardrailPolicyScimGroupAssignment":
+		r = &GuardrailPolicyScimGroupAssignment{}
 	case "openrouter:index/observabilityDestination:ObservabilityDestination":
 		r = &ObservabilityDestination{}
 	case "openrouter:index/organizationSettings:OrganizationSettings":
@@ -55,6 +57,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &PrivateEndpoint{}
 	case "openrouter:index/scimGroupMapping:ScimGroupMapping":
 		r = &ScimGroupMapping{}
+	case "openrouter:index/scimOrganizationRoleMapping:ScimOrganizationRoleMapping":
+		r = &ScimOrganizationRoleMapping{}
 	case "openrouter:index/workspace:Workspace":
 		r = &Workspace{}
 	case "openrouter:index/workspaceBudget:WorkspaceBudget":
@@ -161,6 +165,11 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"openrouter",
+		"index/guardrailPolicyScimGroupAssignment",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"openrouter",
 		"index/observabilityDestination",
 		&module{version},
 	)
@@ -177,6 +186,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"openrouter",
 		"index/scimGroupMapping",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"openrouter",
+		"index/scimOrganizationRoleMapping",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

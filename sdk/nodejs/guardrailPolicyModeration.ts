@@ -63,6 +63,10 @@ export class GuardrailPolicyModeration extends pulumi.CustomResource {
      */
     declare public readonly memberIds: pulumi.Output<string[]>;
     /**
+     * When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `false`. Requires replacement if changed.
+     */
+    declare public readonly moveExistingAssignments: pulumi.Output<boolean | undefined>;
+    /**
      * Policy name
      */
     declare public readonly name: pulumi.Output<string>;
@@ -118,6 +122,7 @@ export class GuardrailPolicyModeration extends pulumi.CustomResource {
             resourceInputs["isAccountPolicy"] = state?.isAccountPolicy;
             resourceInputs["isWorkspaceDefault"] = state?.isWorkspaceDefault;
             resourceInputs["memberIds"] = state?.memberIds;
+            resourceInputs["moveExistingAssignments"] = state?.moveExistingAssignments;
             resourceInputs["name"] = state?.name;
             resourceInputs["optedOutApiKeyHashes"] = state?.optedOutApiKeyHashes;
             resourceInputs["optedOutMemberIds"] = state?.optedOutMemberIds;
@@ -140,6 +145,7 @@ export class GuardrailPolicyModeration extends pulumi.CustomResource {
             resourceInputs["config"] = args?.config;
             resourceInputs["isWorkspaceDefault"] = args?.isWorkspaceDefault;
             resourceInputs["memberIds"] = args?.memberIds;
+            resourceInputs["moveExistingAssignments"] = args?.moveExistingAssignments;
             resourceInputs["name"] = args?.name;
             resourceInputs["optedOutApiKeyHashes"] = args?.optedOutApiKeyHashes;
             resourceInputs["optedOutMemberIds"] = args?.optedOutMemberIds;
@@ -178,6 +184,10 @@ export interface GuardrailPolicyModerationState {
      * Organization member user IDs
      */
     memberIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `false`. Requires replacement if changed.
+     */
+    moveExistingAssignments?: pulumi.Input<boolean | undefined>;
     /**
      * Policy name
      */
@@ -234,6 +244,10 @@ export interface GuardrailPolicyModerationArgs {
      * Organization member user IDs
      */
     memberIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `false`. Requires replacement if changed.
+     */
+    moveExistingAssignments?: pulumi.Input<boolean | undefined>;
     /**
      * Policy name
      */

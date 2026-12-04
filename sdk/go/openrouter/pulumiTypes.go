@@ -30279,6 +30279,239 @@ func (o GetGuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput) Index
 	}).(GetGuardrailPolicyModerationConfigContentFilterBuiltinOutput)
 }
 
+type GetGuardrailPolicyScimGroupAssignmentsData struct {
+	Budget             string `pulumi:"budget"`
+	ModelAvailability  string `pulumi:"modelAvailability"`
+	Moderation         string `pulumi:"moderation"`
+	RateLimit          string `pulumi:"rateLimit"`
+	ScimGroupId        string `pulumi:"scimGroupId"`
+	ScimGroupMappingId string `pulumi:"scimGroupMappingId"`
+	WorkspaceId        string `pulumi:"workspaceId"`
+}
+
+// GetGuardrailPolicyScimGroupAssignmentsDataInput is an input type that accepts GetGuardrailPolicyScimGroupAssignmentsDataArgs and GetGuardrailPolicyScimGroupAssignmentsDataOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyScimGroupAssignmentsDataInput` via:
+//
+//	GetGuardrailPolicyScimGroupAssignmentsDataArgs{...}
+type GetGuardrailPolicyScimGroupAssignmentsDataInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyScimGroupAssignmentsDataOutput() GetGuardrailPolicyScimGroupAssignmentsDataOutput
+	ToGetGuardrailPolicyScimGroupAssignmentsDataOutputWithContext(context.Context) GetGuardrailPolicyScimGroupAssignmentsDataOutput
+}
+
+type GetGuardrailPolicyScimGroupAssignmentsDataArgs struct {
+	Budget             pulumi.StringInput `pulumi:"budget"`
+	ModelAvailability  pulumi.StringInput `pulumi:"modelAvailability"`
+	Moderation         pulumi.StringInput `pulumi:"moderation"`
+	RateLimit          pulumi.StringInput `pulumi:"rateLimit"`
+	ScimGroupId        pulumi.StringInput `pulumi:"scimGroupId"`
+	ScimGroupMappingId pulumi.StringInput `pulumi:"scimGroupMappingId"`
+	WorkspaceId        pulumi.StringInput `pulumi:"workspaceId"`
+}
+
+func (GetGuardrailPolicyScimGroupAssignmentsDataArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyScimGroupAssignmentsData)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyScimGroupAssignmentsDataArgs) ToGetGuardrailPolicyScimGroupAssignmentsDataOutput() GetGuardrailPolicyScimGroupAssignmentsDataOutput {
+	return i.ToGetGuardrailPolicyScimGroupAssignmentsDataOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyScimGroupAssignmentsDataArgs) ToGetGuardrailPolicyScimGroupAssignmentsDataOutputWithContext(ctx context.Context) GetGuardrailPolicyScimGroupAssignmentsDataOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyScimGroupAssignmentsDataOutput)
+}
+
+// GetGuardrailPolicyScimGroupAssignmentsDataArrayInput is an input type that accepts GetGuardrailPolicyScimGroupAssignmentsDataArray and GetGuardrailPolicyScimGroupAssignmentsDataArrayOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyScimGroupAssignmentsDataArrayInput` via:
+//
+//	GetGuardrailPolicyScimGroupAssignmentsDataArray{ GetGuardrailPolicyScimGroupAssignmentsDataArgs{...} }
+type GetGuardrailPolicyScimGroupAssignmentsDataArrayInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyScimGroupAssignmentsDataArrayOutput() GetGuardrailPolicyScimGroupAssignmentsDataArrayOutput
+	ToGetGuardrailPolicyScimGroupAssignmentsDataArrayOutputWithContext(context.Context) GetGuardrailPolicyScimGroupAssignmentsDataArrayOutput
+}
+
+type GetGuardrailPolicyScimGroupAssignmentsDataArray []GetGuardrailPolicyScimGroupAssignmentsDataInput
+
+func (GetGuardrailPolicyScimGroupAssignmentsDataArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGuardrailPolicyScimGroupAssignmentsData)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyScimGroupAssignmentsDataArray) ToGetGuardrailPolicyScimGroupAssignmentsDataArrayOutput() GetGuardrailPolicyScimGroupAssignmentsDataArrayOutput {
+	return i.ToGetGuardrailPolicyScimGroupAssignmentsDataArrayOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyScimGroupAssignmentsDataArray) ToGetGuardrailPolicyScimGroupAssignmentsDataArrayOutputWithContext(ctx context.Context) GetGuardrailPolicyScimGroupAssignmentsDataArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyScimGroupAssignmentsDataArrayOutput)
+}
+
+type GetGuardrailPolicyScimGroupAssignmentsDataOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyScimGroupAssignmentsDataOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyScimGroupAssignmentsData)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyScimGroupAssignmentsDataOutput) ToGetGuardrailPolicyScimGroupAssignmentsDataOutput() GetGuardrailPolicyScimGroupAssignmentsDataOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyScimGroupAssignmentsDataOutput) ToGetGuardrailPolicyScimGroupAssignmentsDataOutputWithContext(ctx context.Context) GetGuardrailPolicyScimGroupAssignmentsDataOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyScimGroupAssignmentsDataOutput) Budget() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyScimGroupAssignmentsData) string { return v.Budget }).(pulumi.StringOutput)
+}
+
+func (o GetGuardrailPolicyScimGroupAssignmentsDataOutput) ModelAvailability() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyScimGroupAssignmentsData) string { return v.ModelAvailability }).(pulumi.StringOutput)
+}
+
+func (o GetGuardrailPolicyScimGroupAssignmentsDataOutput) Moderation() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyScimGroupAssignmentsData) string { return v.Moderation }).(pulumi.StringOutput)
+}
+
+func (o GetGuardrailPolicyScimGroupAssignmentsDataOutput) RateLimit() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyScimGroupAssignmentsData) string { return v.RateLimit }).(pulumi.StringOutput)
+}
+
+func (o GetGuardrailPolicyScimGroupAssignmentsDataOutput) ScimGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyScimGroupAssignmentsData) string { return v.ScimGroupId }).(pulumi.StringOutput)
+}
+
+func (o GetGuardrailPolicyScimGroupAssignmentsDataOutput) ScimGroupMappingId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyScimGroupAssignmentsData) string { return v.ScimGroupMappingId }).(pulumi.StringOutput)
+}
+
+func (o GetGuardrailPolicyScimGroupAssignmentsDataOutput) WorkspaceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyScimGroupAssignmentsData) string { return v.WorkspaceId }).(pulumi.StringOutput)
+}
+
+type GetGuardrailPolicyScimGroupAssignmentsDataArrayOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyScimGroupAssignmentsDataArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGuardrailPolicyScimGroupAssignmentsData)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyScimGroupAssignmentsDataArrayOutput) ToGetGuardrailPolicyScimGroupAssignmentsDataArrayOutput() GetGuardrailPolicyScimGroupAssignmentsDataArrayOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyScimGroupAssignmentsDataArrayOutput) ToGetGuardrailPolicyScimGroupAssignmentsDataArrayOutputWithContext(ctx context.Context) GetGuardrailPolicyScimGroupAssignmentsDataArrayOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyScimGroupAssignmentsDataArrayOutput) Index(i pulumi.IntInput) GetGuardrailPolicyScimGroupAssignmentsDataOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetGuardrailPolicyScimGroupAssignmentsData {
+		return vs[0].([]GetGuardrailPolicyScimGroupAssignmentsData)[vs[1].(int)]
+	}).(GetGuardrailPolicyScimGroupAssignmentsDataOutput)
+}
+
+type GetGuardrailPolicyScimGroupOptOutsData struct {
+	PolicyType string `pulumi:"policyType"`
+	// Member who opted out of the group policy.
+	UserId string `pulumi:"userId"`
+}
+
+// GetGuardrailPolicyScimGroupOptOutsDataInput is an input type that accepts GetGuardrailPolicyScimGroupOptOutsDataArgs and GetGuardrailPolicyScimGroupOptOutsDataOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyScimGroupOptOutsDataInput` via:
+//
+//	GetGuardrailPolicyScimGroupOptOutsDataArgs{...}
+type GetGuardrailPolicyScimGroupOptOutsDataInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyScimGroupOptOutsDataOutput() GetGuardrailPolicyScimGroupOptOutsDataOutput
+	ToGetGuardrailPolicyScimGroupOptOutsDataOutputWithContext(context.Context) GetGuardrailPolicyScimGroupOptOutsDataOutput
+}
+
+type GetGuardrailPolicyScimGroupOptOutsDataArgs struct {
+	PolicyType pulumi.StringInput `pulumi:"policyType"`
+	// Member who opted out of the group policy.
+	UserId pulumi.StringInput `pulumi:"userId"`
+}
+
+func (GetGuardrailPolicyScimGroupOptOutsDataArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyScimGroupOptOutsData)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyScimGroupOptOutsDataArgs) ToGetGuardrailPolicyScimGroupOptOutsDataOutput() GetGuardrailPolicyScimGroupOptOutsDataOutput {
+	return i.ToGetGuardrailPolicyScimGroupOptOutsDataOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyScimGroupOptOutsDataArgs) ToGetGuardrailPolicyScimGroupOptOutsDataOutputWithContext(ctx context.Context) GetGuardrailPolicyScimGroupOptOutsDataOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyScimGroupOptOutsDataOutput)
+}
+
+// GetGuardrailPolicyScimGroupOptOutsDataArrayInput is an input type that accepts GetGuardrailPolicyScimGroupOptOutsDataArray and GetGuardrailPolicyScimGroupOptOutsDataArrayOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyScimGroupOptOutsDataArrayInput` via:
+//
+//	GetGuardrailPolicyScimGroupOptOutsDataArray{ GetGuardrailPolicyScimGroupOptOutsDataArgs{...} }
+type GetGuardrailPolicyScimGroupOptOutsDataArrayInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyScimGroupOptOutsDataArrayOutput() GetGuardrailPolicyScimGroupOptOutsDataArrayOutput
+	ToGetGuardrailPolicyScimGroupOptOutsDataArrayOutputWithContext(context.Context) GetGuardrailPolicyScimGroupOptOutsDataArrayOutput
+}
+
+type GetGuardrailPolicyScimGroupOptOutsDataArray []GetGuardrailPolicyScimGroupOptOutsDataInput
+
+func (GetGuardrailPolicyScimGroupOptOutsDataArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGuardrailPolicyScimGroupOptOutsData)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyScimGroupOptOutsDataArray) ToGetGuardrailPolicyScimGroupOptOutsDataArrayOutput() GetGuardrailPolicyScimGroupOptOutsDataArrayOutput {
+	return i.ToGetGuardrailPolicyScimGroupOptOutsDataArrayOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyScimGroupOptOutsDataArray) ToGetGuardrailPolicyScimGroupOptOutsDataArrayOutputWithContext(ctx context.Context) GetGuardrailPolicyScimGroupOptOutsDataArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyScimGroupOptOutsDataArrayOutput)
+}
+
+type GetGuardrailPolicyScimGroupOptOutsDataOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyScimGroupOptOutsDataOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyScimGroupOptOutsData)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyScimGroupOptOutsDataOutput) ToGetGuardrailPolicyScimGroupOptOutsDataOutput() GetGuardrailPolicyScimGroupOptOutsDataOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyScimGroupOptOutsDataOutput) ToGetGuardrailPolicyScimGroupOptOutsDataOutputWithContext(ctx context.Context) GetGuardrailPolicyScimGroupOptOutsDataOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyScimGroupOptOutsDataOutput) PolicyType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyScimGroupOptOutsData) string { return v.PolicyType }).(pulumi.StringOutput)
+}
+
+// Member who opted out of the group policy.
+func (o GetGuardrailPolicyScimGroupOptOutsDataOutput) UserId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyScimGroupOptOutsData) string { return v.UserId }).(pulumi.StringOutput)
+}
+
+type GetGuardrailPolicyScimGroupOptOutsDataArrayOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyScimGroupOptOutsDataArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGuardrailPolicyScimGroupOptOutsData)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyScimGroupOptOutsDataArrayOutput) ToGetGuardrailPolicyScimGroupOptOutsDataArrayOutput() GetGuardrailPolicyScimGroupOptOutsDataArrayOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyScimGroupOptOutsDataArrayOutput) ToGetGuardrailPolicyScimGroupOptOutsDataArrayOutputWithContext(ctx context.Context) GetGuardrailPolicyScimGroupOptOutsDataArrayOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyScimGroupOptOutsDataArrayOutput) Index(i pulumi.IntInput) GetGuardrailPolicyScimGroupOptOutsDataOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetGuardrailPolicyScimGroupOptOutsData {
+		return vs[0].([]GetGuardrailPolicyScimGroupOptOutsData)[vs[1].(int)]
+	}).(GetGuardrailPolicyScimGroupOptOutsDataOutput)
+}
+
 type GetGuardrailsData struct {
 	// Whether requests may use provisional providers, whose security practices have not been reviewed by OpenRouter. false excludes them. true and null never override an account that excludes them. Inherits the account setting when not provided.
 	AllowProvisionalProviders bool `pulumi:"allowProvisionalProviders"`
@@ -30916,6 +31149,8 @@ type GetModelData struct {
 	HuggingFaceId string `pulumi:"huggingFaceId"`
 	// Unique identifier for the model
 	Id string `pulumi:"id"`
+	// Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.
+	IsOpenWeight bool `pulumi:"isOpenWeight"`
 	// The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.
 	KnowledgeCutoff string `pulumi:"knowledgeCutoff"`
 	// Related API endpoints and resources for this model.
@@ -30972,6 +31207,8 @@ type GetModelDataArgs struct {
 	HuggingFaceId pulumi.StringInput `pulumi:"huggingFaceId"`
 	// Unique identifier for the model
 	Id pulumi.StringInput `pulumi:"id"`
+	// Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.
+	IsOpenWeight pulumi.BoolInput `pulumi:"isOpenWeight"`
 	// The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.
 	KnowledgeCutoff pulumi.StringInput `pulumi:"knowledgeCutoff"`
 	// Related API endpoints and resources for this model.
@@ -31076,6 +31313,11 @@ func (o GetModelDataOutput) HuggingFaceId() pulumi.StringOutput {
 // Unique identifier for the model
 func (o GetModelDataOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelData) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.
+func (o GetModelDataOutput) IsOpenWeight() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetModelData) bool { return v.IsOpenWeight }).(pulumi.BoolOutput)
 }
 
 // The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.
@@ -31859,7 +32101,7 @@ type GetModelDataPricing struct {
 	Overrides []GetModelDataPricingOverride `pulumi:"overrides"`
 	// Price in USD per token for prompt (input) processing
 	Prompt string `pulumi:"prompt"`
-	// Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
+	// Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
 	Request string `pulumi:"request"`
 	// Price in USD per web search
 	WebSearch string `pulumi:"webSearch"`
@@ -31905,7 +32147,7 @@ type GetModelDataPricingArgs struct {
 	Overrides GetModelDataPricingOverrideArrayInput `pulumi:"overrides"`
 	// Price in USD per token for prompt (input) processing
 	Prompt pulumi.StringInput `pulumi:"prompt"`
-	// Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
+	// Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
 	Request pulumi.StringInput `pulumi:"request"`
 	// Price in USD per web search
 	WebSearch pulumi.StringInput `pulumi:"webSearch"`
@@ -32007,7 +32249,7 @@ func (o GetModelDataPricingOutput) Prompt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelDataPricing) string { return v.Prompt }).(pulumi.StringOutput)
 }
 
-// Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
+// Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
 func (o GetModelDataPricingOutput) Request() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelDataPricing) string { return v.Request }).(pulumi.StringOutput)
 }
@@ -32384,6 +32626,8 @@ type GetModelsData struct {
 	HuggingFaceId string `pulumi:"huggingFaceId"`
 	// Unique identifier for the model
 	Id string `pulumi:"id"`
+	// Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.
+	IsOpenWeight bool `pulumi:"isOpenWeight"`
 	// The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.
 	KnowledgeCutoff string `pulumi:"knowledgeCutoff"`
 	// Related API endpoints and resources for this model.
@@ -32440,6 +32684,8 @@ type GetModelsDataArgs struct {
 	HuggingFaceId pulumi.StringInput `pulumi:"huggingFaceId"`
 	// Unique identifier for the model
 	Id pulumi.StringInput `pulumi:"id"`
+	// Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.
+	IsOpenWeight pulumi.BoolInput `pulumi:"isOpenWeight"`
 	// The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.
 	KnowledgeCutoff pulumi.StringInput `pulumi:"knowledgeCutoff"`
 	// Related API endpoints and resources for this model.
@@ -32569,6 +32815,11 @@ func (o GetModelsDataOutput) HuggingFaceId() pulumi.StringOutput {
 // Unique identifier for the model
 func (o GetModelsDataOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelsData) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.
+func (o GetModelsDataOutput) IsOpenWeight() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetModelsData) bool { return v.IsOpenWeight }).(pulumi.BoolOutput)
 }
 
 // The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.
@@ -33372,7 +33623,7 @@ type GetModelsDataPricing struct {
 	Overrides []GetModelsDataPricingOverride `pulumi:"overrides"`
 	// Price in USD per token for prompt (input) processing
 	Prompt string `pulumi:"prompt"`
-	// Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
+	// Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
 	Request string `pulumi:"request"`
 	// Price in USD per web search
 	WebSearch string `pulumi:"webSearch"`
@@ -33418,7 +33669,7 @@ type GetModelsDataPricingArgs struct {
 	Overrides GetModelsDataPricingOverrideArrayInput `pulumi:"overrides"`
 	// Price in USD per token for prompt (input) processing
 	Prompt pulumi.StringInput `pulumi:"prompt"`
-	// Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
+	// Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
 	Request pulumi.StringInput `pulumi:"request"`
 	// Price in USD per web search
 	WebSearch pulumi.StringInput `pulumi:"webSearch"`
@@ -33520,7 +33771,7 @@ func (o GetModelsDataPricingOutput) Prompt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelsDataPricing) string { return v.Prompt }).(pulumi.StringOutput)
 }
 
-// Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
+// Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
 func (o GetModelsDataPricingOutput) Request() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelsDataPricing) string { return v.Request }).(pulumi.StringOutput)
 }
@@ -54093,7 +54344,7 @@ func (o GetObservabilityDestinationsDataWebhookFilterRulesGroupRuleValueOutput) 
 type GetOrganizationMembersData struct {
 	// Email address of the member
 	Email string `pulumi:"email"`
-	// The member's SCIM user ID, which your identity provider stores for their OpenRouter account (Okta shows it as External ID); not the SCIM `externalId` attribute. Set when your organization's SCIM directory provisions, updates or syncs the member. Null when this organization's directory did not provision the member (for example, they were invited, signed up directly, or provisioned by another organization's directory) or has not synced them yet. Members can keep their last synced value after the directory is removed.
+	// The member's user ID at your identity provider, recorded when they sign in through your organization's SSO connection. Your identity provider must send the user ID attribute that connection reads (for Okta, `id` = `user.id`; for other identity providers, contact support). Set for members your organization's SCIM directory provisioned, once OpenRouter syncs them after that sign-in. Null before then, or when this organization's directory did not provision the member. Members can keep their last synced value after the directory is removed.
 	ExternalId string `pulumi:"externalId"`
 	// First name of the member
 	FirstName string `pulumi:"firstName"`
@@ -54119,7 +54370,7 @@ type GetOrganizationMembersDataInput interface {
 type GetOrganizationMembersDataArgs struct {
 	// Email address of the member
 	Email pulumi.StringInput `pulumi:"email"`
-	// The member's SCIM user ID, which your identity provider stores for their OpenRouter account (Okta shows it as External ID); not the SCIM `externalId` attribute. Set when your organization's SCIM directory provisions, updates or syncs the member. Null when this organization's directory did not provision the member (for example, they were invited, signed up directly, or provisioned by another organization's directory) or has not synced them yet. Members can keep their last synced value after the directory is removed.
+	// The member's user ID at your identity provider, recorded when they sign in through your organization's SSO connection. Your identity provider must send the user ID attribute that connection reads (for Okta, `id` = `user.id`; for other identity providers, contact support). Set for members your organization's SCIM directory provisioned, once OpenRouter syncs them after that sign-in. Null before then, or when this organization's directory did not provision the member. Members can keep their last synced value after the directory is removed.
 	ExternalId pulumi.StringInput `pulumi:"externalId"`
 	// First name of the member
 	FirstName pulumi.StringInput `pulumi:"firstName"`
@@ -54187,7 +54438,7 @@ func (o GetOrganizationMembersDataOutput) Email() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOrganizationMembersData) string { return v.Email }).(pulumi.StringOutput)
 }
 
-// The member's SCIM user ID, which your identity provider stores for their OpenRouter account (Okta shows it as External ID); not the SCIM `externalId` attribute. Set when your organization's SCIM directory provisions, updates or syncs the member. Null when this organization's directory did not provision the member (for example, they were invited, signed up directly, or provisioned by another organization's directory) or has not synced them yet. Members can keep their last synced value after the directory is removed.
+// The member's user ID at your identity provider, recorded when they sign in through your organization's SSO connection. Your identity provider must send the user ID attribute that connection reads (for Okta, `id` = `user.id`; for other identity providers, contact support). Set for members your organization's SCIM directory provisioned, once OpenRouter syncs them after that sign-in. Null before then, or when this organization's directory did not provision the member. Members can keep their last synced value after the directory is removed.
 func (o GetOrganizationMembersDataOutput) ExternalId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOrganizationMembersData) string { return v.ExternalId }).(pulumi.StringOutput)
 }
@@ -55302,6 +55553,136 @@ func (o GetProvidersDataArrayOutput) Index(i pulumi.IntInput) GetProvidersDataOu
 	}).(GetProvidersDataOutput)
 }
 
+type GetScimGroupMappingsData struct {
+	CreatedAt      string `pulumi:"createdAt"`
+	Id             string `pulumi:"id"`
+	OrganizationId string `pulumi:"organizationId"`
+	Role           string `pulumi:"role"`
+	ScimGroupId    string `pulumi:"scimGroupId"`
+	UpdatedAt      string `pulumi:"updatedAt"`
+	WorkspaceId    string `pulumi:"workspaceId"`
+}
+
+// GetScimGroupMappingsDataInput is an input type that accepts GetScimGroupMappingsDataArgs and GetScimGroupMappingsDataOutput values.
+// You can construct a concrete instance of `GetScimGroupMappingsDataInput` via:
+//
+//	GetScimGroupMappingsDataArgs{...}
+type GetScimGroupMappingsDataInput interface {
+	pulumi.Input
+
+	ToGetScimGroupMappingsDataOutput() GetScimGroupMappingsDataOutput
+	ToGetScimGroupMappingsDataOutputWithContext(context.Context) GetScimGroupMappingsDataOutput
+}
+
+type GetScimGroupMappingsDataArgs struct {
+	CreatedAt      pulumi.StringInput `pulumi:"createdAt"`
+	Id             pulumi.StringInput `pulumi:"id"`
+	OrganizationId pulumi.StringInput `pulumi:"organizationId"`
+	Role           pulumi.StringInput `pulumi:"role"`
+	ScimGroupId    pulumi.StringInput `pulumi:"scimGroupId"`
+	UpdatedAt      pulumi.StringInput `pulumi:"updatedAt"`
+	WorkspaceId    pulumi.StringInput `pulumi:"workspaceId"`
+}
+
+func (GetScimGroupMappingsDataArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetScimGroupMappingsData)(nil)).Elem()
+}
+
+func (i GetScimGroupMappingsDataArgs) ToGetScimGroupMappingsDataOutput() GetScimGroupMappingsDataOutput {
+	return i.ToGetScimGroupMappingsDataOutputWithContext(context.Background())
+}
+
+func (i GetScimGroupMappingsDataArgs) ToGetScimGroupMappingsDataOutputWithContext(ctx context.Context) GetScimGroupMappingsDataOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetScimGroupMappingsDataOutput)
+}
+
+// GetScimGroupMappingsDataArrayInput is an input type that accepts GetScimGroupMappingsDataArray and GetScimGroupMappingsDataArrayOutput values.
+// You can construct a concrete instance of `GetScimGroupMappingsDataArrayInput` via:
+//
+//	GetScimGroupMappingsDataArray{ GetScimGroupMappingsDataArgs{...} }
+type GetScimGroupMappingsDataArrayInput interface {
+	pulumi.Input
+
+	ToGetScimGroupMappingsDataArrayOutput() GetScimGroupMappingsDataArrayOutput
+	ToGetScimGroupMappingsDataArrayOutputWithContext(context.Context) GetScimGroupMappingsDataArrayOutput
+}
+
+type GetScimGroupMappingsDataArray []GetScimGroupMappingsDataInput
+
+func (GetScimGroupMappingsDataArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetScimGroupMappingsData)(nil)).Elem()
+}
+
+func (i GetScimGroupMappingsDataArray) ToGetScimGroupMappingsDataArrayOutput() GetScimGroupMappingsDataArrayOutput {
+	return i.ToGetScimGroupMappingsDataArrayOutputWithContext(context.Background())
+}
+
+func (i GetScimGroupMappingsDataArray) ToGetScimGroupMappingsDataArrayOutputWithContext(ctx context.Context) GetScimGroupMappingsDataArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetScimGroupMappingsDataArrayOutput)
+}
+
+type GetScimGroupMappingsDataOutput struct{ *pulumi.OutputState }
+
+func (GetScimGroupMappingsDataOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetScimGroupMappingsData)(nil)).Elem()
+}
+
+func (o GetScimGroupMappingsDataOutput) ToGetScimGroupMappingsDataOutput() GetScimGroupMappingsDataOutput {
+	return o
+}
+
+func (o GetScimGroupMappingsDataOutput) ToGetScimGroupMappingsDataOutputWithContext(ctx context.Context) GetScimGroupMappingsDataOutput {
+	return o
+}
+
+func (o GetScimGroupMappingsDataOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScimGroupMappingsData) string { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+func (o GetScimGroupMappingsDataOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScimGroupMappingsData) string { return v.Id }).(pulumi.StringOutput)
+}
+
+func (o GetScimGroupMappingsDataOutput) OrganizationId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScimGroupMappingsData) string { return v.OrganizationId }).(pulumi.StringOutput)
+}
+
+func (o GetScimGroupMappingsDataOutput) Role() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScimGroupMappingsData) string { return v.Role }).(pulumi.StringOutput)
+}
+
+func (o GetScimGroupMappingsDataOutput) ScimGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScimGroupMappingsData) string { return v.ScimGroupId }).(pulumi.StringOutput)
+}
+
+func (o GetScimGroupMappingsDataOutput) UpdatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScimGroupMappingsData) string { return v.UpdatedAt }).(pulumi.StringOutput)
+}
+
+func (o GetScimGroupMappingsDataOutput) WorkspaceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScimGroupMappingsData) string { return v.WorkspaceId }).(pulumi.StringOutput)
+}
+
+type GetScimGroupMappingsDataArrayOutput struct{ *pulumi.OutputState }
+
+func (GetScimGroupMappingsDataArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetScimGroupMappingsData)(nil)).Elem()
+}
+
+func (o GetScimGroupMappingsDataArrayOutput) ToGetScimGroupMappingsDataArrayOutput() GetScimGroupMappingsDataArrayOutput {
+	return o
+}
+
+func (o GetScimGroupMappingsDataArrayOutput) ToGetScimGroupMappingsDataArrayOutputWithContext(ctx context.Context) GetScimGroupMappingsDataArrayOutput {
+	return o
+}
+
+func (o GetScimGroupMappingsDataArrayOutput) Index(i pulumi.IntInput) GetScimGroupMappingsDataOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetScimGroupMappingsData {
+		return vs[0].([]GetScimGroupMappingsData)[vs[1].(int)]
+	}).(GetScimGroupMappingsDataOutput)
+}
+
 type GetScimGroupsData struct {
 	CreatedAt      string `pulumi:"createdAt"`
 	DisplayName    string `pulumi:"displayName"`
@@ -55424,6 +55805,145 @@ func (o GetScimGroupsDataArrayOutput) Index(i pulumi.IntInput) GetScimGroupsData
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetScimGroupsData {
 		return vs[0].([]GetScimGroupsData)[vs[1].(int)]
 	}).(GetScimGroupsDataOutput)
+}
+
+type GetScimOrganizationRoleMappingsData struct {
+	CreatedAt string `pulumi:"createdAt"`
+	Id        string `pulumi:"id"`
+	// Resolution order when a user is in several mapped groups; lower wins.
+	Precedence int `pulumi:"precedence"`
+	// Organization role granted to members of the mapped SCIM group.
+	Role                 string `pulumi:"role"`
+	ScimGroupDisplayName string `pulumi:"scimGroupDisplayName"`
+	// ID of the SCIM group (from `GET /scim/groups`). `null` when the identity provider group has not been synced yet.
+	ScimGroupId string `pulumi:"scimGroupId"`
+	UpdatedAt   string `pulumi:"updatedAt"`
+}
+
+// GetScimOrganizationRoleMappingsDataInput is an input type that accepts GetScimOrganizationRoleMappingsDataArgs and GetScimOrganizationRoleMappingsDataOutput values.
+// You can construct a concrete instance of `GetScimOrganizationRoleMappingsDataInput` via:
+//
+//	GetScimOrganizationRoleMappingsDataArgs{...}
+type GetScimOrganizationRoleMappingsDataInput interface {
+	pulumi.Input
+
+	ToGetScimOrganizationRoleMappingsDataOutput() GetScimOrganizationRoleMappingsDataOutput
+	ToGetScimOrganizationRoleMappingsDataOutputWithContext(context.Context) GetScimOrganizationRoleMappingsDataOutput
+}
+
+type GetScimOrganizationRoleMappingsDataArgs struct {
+	CreatedAt pulumi.StringInput `pulumi:"createdAt"`
+	Id        pulumi.StringInput `pulumi:"id"`
+	// Resolution order when a user is in several mapped groups; lower wins.
+	Precedence pulumi.IntInput `pulumi:"precedence"`
+	// Organization role granted to members of the mapped SCIM group.
+	Role                 pulumi.StringInput `pulumi:"role"`
+	ScimGroupDisplayName pulumi.StringInput `pulumi:"scimGroupDisplayName"`
+	// ID of the SCIM group (from `GET /scim/groups`). `null` when the identity provider group has not been synced yet.
+	ScimGroupId pulumi.StringInput `pulumi:"scimGroupId"`
+	UpdatedAt   pulumi.StringInput `pulumi:"updatedAt"`
+}
+
+func (GetScimOrganizationRoleMappingsDataArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetScimOrganizationRoleMappingsData)(nil)).Elem()
+}
+
+func (i GetScimOrganizationRoleMappingsDataArgs) ToGetScimOrganizationRoleMappingsDataOutput() GetScimOrganizationRoleMappingsDataOutput {
+	return i.ToGetScimOrganizationRoleMappingsDataOutputWithContext(context.Background())
+}
+
+func (i GetScimOrganizationRoleMappingsDataArgs) ToGetScimOrganizationRoleMappingsDataOutputWithContext(ctx context.Context) GetScimOrganizationRoleMappingsDataOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetScimOrganizationRoleMappingsDataOutput)
+}
+
+// GetScimOrganizationRoleMappingsDataArrayInput is an input type that accepts GetScimOrganizationRoleMappingsDataArray and GetScimOrganizationRoleMappingsDataArrayOutput values.
+// You can construct a concrete instance of `GetScimOrganizationRoleMappingsDataArrayInput` via:
+//
+//	GetScimOrganizationRoleMappingsDataArray{ GetScimOrganizationRoleMappingsDataArgs{...} }
+type GetScimOrganizationRoleMappingsDataArrayInput interface {
+	pulumi.Input
+
+	ToGetScimOrganizationRoleMappingsDataArrayOutput() GetScimOrganizationRoleMappingsDataArrayOutput
+	ToGetScimOrganizationRoleMappingsDataArrayOutputWithContext(context.Context) GetScimOrganizationRoleMappingsDataArrayOutput
+}
+
+type GetScimOrganizationRoleMappingsDataArray []GetScimOrganizationRoleMappingsDataInput
+
+func (GetScimOrganizationRoleMappingsDataArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetScimOrganizationRoleMappingsData)(nil)).Elem()
+}
+
+func (i GetScimOrganizationRoleMappingsDataArray) ToGetScimOrganizationRoleMappingsDataArrayOutput() GetScimOrganizationRoleMappingsDataArrayOutput {
+	return i.ToGetScimOrganizationRoleMappingsDataArrayOutputWithContext(context.Background())
+}
+
+func (i GetScimOrganizationRoleMappingsDataArray) ToGetScimOrganizationRoleMappingsDataArrayOutputWithContext(ctx context.Context) GetScimOrganizationRoleMappingsDataArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetScimOrganizationRoleMappingsDataArrayOutput)
+}
+
+type GetScimOrganizationRoleMappingsDataOutput struct{ *pulumi.OutputState }
+
+func (GetScimOrganizationRoleMappingsDataOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetScimOrganizationRoleMappingsData)(nil)).Elem()
+}
+
+func (o GetScimOrganizationRoleMappingsDataOutput) ToGetScimOrganizationRoleMappingsDataOutput() GetScimOrganizationRoleMappingsDataOutput {
+	return o
+}
+
+func (o GetScimOrganizationRoleMappingsDataOutput) ToGetScimOrganizationRoleMappingsDataOutputWithContext(ctx context.Context) GetScimOrganizationRoleMappingsDataOutput {
+	return o
+}
+
+func (o GetScimOrganizationRoleMappingsDataOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScimOrganizationRoleMappingsData) string { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+func (o GetScimOrganizationRoleMappingsDataOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScimOrganizationRoleMappingsData) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Resolution order when a user is in several mapped groups; lower wins.
+func (o GetScimOrganizationRoleMappingsDataOutput) Precedence() pulumi.IntOutput {
+	return o.ApplyT(func(v GetScimOrganizationRoleMappingsData) int { return v.Precedence }).(pulumi.IntOutput)
+}
+
+// Organization role granted to members of the mapped SCIM group.
+func (o GetScimOrganizationRoleMappingsDataOutput) Role() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScimOrganizationRoleMappingsData) string { return v.Role }).(pulumi.StringOutput)
+}
+
+func (o GetScimOrganizationRoleMappingsDataOutput) ScimGroupDisplayName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScimOrganizationRoleMappingsData) string { return v.ScimGroupDisplayName }).(pulumi.StringOutput)
+}
+
+// ID of the SCIM group (from `GET /scim/groups`). `null` when the identity provider group has not been synced yet.
+func (o GetScimOrganizationRoleMappingsDataOutput) ScimGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScimOrganizationRoleMappingsData) string { return v.ScimGroupId }).(pulumi.StringOutput)
+}
+
+func (o GetScimOrganizationRoleMappingsDataOutput) UpdatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScimOrganizationRoleMappingsData) string { return v.UpdatedAt }).(pulumi.StringOutput)
+}
+
+type GetScimOrganizationRoleMappingsDataArrayOutput struct{ *pulumi.OutputState }
+
+func (GetScimOrganizationRoleMappingsDataArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetScimOrganizationRoleMappingsData)(nil)).Elem()
+}
+
+func (o GetScimOrganizationRoleMappingsDataArrayOutput) ToGetScimOrganizationRoleMappingsDataArrayOutput() GetScimOrganizationRoleMappingsDataArrayOutput {
+	return o
+}
+
+func (o GetScimOrganizationRoleMappingsDataArrayOutput) ToGetScimOrganizationRoleMappingsDataArrayOutputWithContext(ctx context.Context) GetScimOrganizationRoleMappingsDataArrayOutput {
+	return o
+}
+
+func (o GetScimOrganizationRoleMappingsDataArrayOutput) Index(i pulumi.IntInput) GetScimOrganizationRoleMappingsDataOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetScimOrganizationRoleMappingsData {
+		return vs[0].([]GetScimOrganizationRoleMappingsData)[vs[1].(int)]
+	}).(GetScimOrganizationRoleMappingsDataOutput)
 }
 
 type GetWorkspaceBudgetsData struct {
@@ -56289,6 +56809,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyModerationConfigContentFilterArrayInput)(nil)).Elem(), GetGuardrailPolicyModerationConfigContentFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyModerationConfigContentFilterBuiltinInput)(nil)).Elem(), GetGuardrailPolicyModerationConfigContentFilterBuiltinArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyModerationConfigContentFilterBuiltinArrayInput)(nil)).Elem(), GetGuardrailPolicyModerationConfigContentFilterBuiltinArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyScimGroupAssignmentsDataInput)(nil)).Elem(), GetGuardrailPolicyScimGroupAssignmentsDataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyScimGroupAssignmentsDataArrayInput)(nil)).Elem(), GetGuardrailPolicyScimGroupAssignmentsDataArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyScimGroupOptOutsDataInput)(nil)).Elem(), GetGuardrailPolicyScimGroupOptOutsDataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyScimGroupOptOutsDataArrayInput)(nil)).Elem(), GetGuardrailPolicyScimGroupOptOutsDataArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailsDataInput)(nil)).Elem(), GetGuardrailsDataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailsDataArrayInput)(nil)).Elem(), GetGuardrailsDataArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailsDataContentFilterInput)(nil)).Elem(), GetGuardrailsDataContentFilterArgs{})
@@ -56616,8 +57140,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPrivateEndpointSettingsToolChoiceInput)(nil)).Elem(), GetPrivateEndpointSettingsToolChoiceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetProvidersDataInput)(nil)).Elem(), GetProvidersDataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetProvidersDataArrayInput)(nil)).Elem(), GetProvidersDataArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetScimGroupMappingsDataInput)(nil)).Elem(), GetScimGroupMappingsDataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetScimGroupMappingsDataArrayInput)(nil)).Elem(), GetScimGroupMappingsDataArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetScimGroupsDataInput)(nil)).Elem(), GetScimGroupsDataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetScimGroupsDataArrayInput)(nil)).Elem(), GetScimGroupsDataArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetScimOrganizationRoleMappingsDataInput)(nil)).Elem(), GetScimOrganizationRoleMappingsDataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetScimOrganizationRoleMappingsDataArrayInput)(nil)).Elem(), GetScimOrganizationRoleMappingsDataArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceBudgetsDataInput)(nil)).Elem(), GetWorkspaceBudgetsDataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceBudgetsDataArrayInput)(nil)).Elem(), GetWorkspaceBudgetsDataArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceMembersDataInput)(nil)).Elem(), GetWorkspaceMembersDataArgs{})
@@ -56961,6 +57489,10 @@ func init() {
 	pulumi.RegisterOutputType(GetGuardrailPolicyModerationConfigContentFilterArrayOutput{})
 	pulumi.RegisterOutputType(GetGuardrailPolicyModerationConfigContentFilterBuiltinOutput{})
 	pulumi.RegisterOutputType(GetGuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyScimGroupAssignmentsDataOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyScimGroupAssignmentsDataArrayOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyScimGroupOptOutsDataOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyScimGroupOptOutsDataArrayOutput{})
 	pulumi.RegisterOutputType(GetGuardrailsDataOutput{})
 	pulumi.RegisterOutputType(GetGuardrailsDataArrayOutput{})
 	pulumi.RegisterOutputType(GetGuardrailsDataContentFilterOutput{})
@@ -57288,8 +57820,12 @@ func init() {
 	pulumi.RegisterOutputType(GetPrivateEndpointSettingsToolChoiceOutput{})
 	pulumi.RegisterOutputType(GetProvidersDataOutput{})
 	pulumi.RegisterOutputType(GetProvidersDataArrayOutput{})
+	pulumi.RegisterOutputType(GetScimGroupMappingsDataOutput{})
+	pulumi.RegisterOutputType(GetScimGroupMappingsDataArrayOutput{})
 	pulumi.RegisterOutputType(GetScimGroupsDataOutput{})
 	pulumi.RegisterOutputType(GetScimGroupsDataArrayOutput{})
+	pulumi.RegisterOutputType(GetScimOrganizationRoleMappingsDataOutput{})
+	pulumi.RegisterOutputType(GetScimOrganizationRoleMappingsDataArrayOutput{})
 	pulumi.RegisterOutputType(GetWorkspaceBudgetsDataOutput{})
 	pulumi.RegisterOutputType(GetWorkspaceBudgetsDataArrayOutput{})
 	pulumi.RegisterOutputType(GetWorkspaceMembersDataOutput{})

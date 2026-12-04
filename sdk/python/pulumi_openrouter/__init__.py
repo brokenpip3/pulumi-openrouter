@@ -19,6 +19,9 @@ from .get_guardrail_member_assignments import *
 from .get_guardrail_policy_budget import *
 from .get_guardrail_policy_model_availability import *
 from .get_guardrail_policy_moderation import *
+from .get_guardrail_policy_scim_group_assignment import *
+from .get_guardrail_policy_scim_group_assignments import *
+from .get_guardrail_policy_scim_group_opt_outs import *
 from .get_guardrails import *
 from .get_model import *
 from .get_models import *
@@ -31,7 +34,9 @@ from .get_presets import *
 from .get_private_endpoint import *
 from .get_providers import *
 from .get_scim_group_mapping import *
+from .get_scim_group_mappings import *
 from .get_scim_groups import *
+from .get_scim_organization_role_mappings import *
 from .get_workspace import *
 from .get_workspace_budget import *
 from .get_workspace_budgets import *
@@ -48,11 +53,13 @@ from .guardrail_policy_budget import *
 from .guardrail_policy_member_assignment import *
 from .guardrail_policy_model_availability import *
 from .guardrail_policy_moderation import *
+from .guardrail_policy_scim_group_assignment import *
 from .observability_destination import *
 from .organization_settings import *
 from .private_endpoint import *
 from .provider import *
 from .scim_group_mapping import *
+from .scim_organization_role_mapping import *
 from .workspace import *
 from .workspace_budget import *
 from .workspace_default_guardrail import *
@@ -176,6 +183,14 @@ _utilities.register(
  },
  {
   "pkg": "openrouter",
+  "mod": "index/guardrailPolicyScimGroupAssignment",
+  "fqn": "pulumi_openrouter",
+  "classes": {
+   "openrouter:index/guardrailPolicyScimGroupAssignment:GuardrailPolicyScimGroupAssignment": "GuardrailPolicyScimGroupAssignment"
+  }
+ },
+ {
+  "pkg": "openrouter",
   "mod": "index/observabilityDestination",
   "fqn": "pulumi_openrouter",
   "classes": {
@@ -204,6 +219,14 @@ _utilities.register(
   "fqn": "pulumi_openrouter",
   "classes": {
    "openrouter:index/scimGroupMapping:ScimGroupMapping": "ScimGroupMapping"
+  }
+ },
+ {
+  "pkg": "openrouter",
+  "mod": "index/scimOrganizationRoleMapping",
+  "fqn": "pulumi_openrouter",
+  "classes": {
+   "openrouter:index/scimOrganizationRoleMapping:ScimOrganizationRoleMapping": "ScimOrganizationRoleMapping"
   }
  },
  {
