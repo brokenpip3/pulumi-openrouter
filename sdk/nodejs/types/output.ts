@@ -470,6 +470,24 @@ export interface GetGuardrailPolicyModerationConfigContentFilterBuiltin {
     slug: string;
 }
 
+export interface GetGuardrailPolicyScimGroupAssignmentsData {
+    budget: string;
+    modelAvailability: string;
+    moderation: string;
+    rateLimit: string;
+    scimGroupId: string;
+    scimGroupMappingId: string;
+    workspaceId: string;
+}
+
+export interface GetGuardrailPolicyScimGroupOptOutsData {
+    policyType: string;
+    /**
+     * Member who opted out of the group policy.
+     */
+    userId: string;
+}
+
 export interface GetGuardrailsData {
     /**
      * Whether requests may use provisional providers, whose security practices have not been reviewed by OpenRouter. false excludes them. true and null never override an account that excludes them. Inherits the account setting when not provided.
@@ -682,6 +700,10 @@ export interface GetModelData {
      * Unique identifier for the model
      */
     id: string;
+    /**
+     * Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.
+     */
+    isOpenWeight: boolean;
     /**
      * The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.
      */
@@ -932,7 +954,7 @@ export interface GetModelDataPricing {
      */
     prompt: string;
     /**
-     * Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
+     * Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
      */
     request: string;
     /**
@@ -1072,6 +1094,10 @@ export interface GetModelsData {
      * Unique identifier for the model
      */
     id: string;
+    /**
+     * Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.
+     */
+    isOpenWeight: boolean;
     /**
      * The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.
      */
@@ -1322,7 +1348,7 @@ export interface GetModelsDataPricing {
      */
     prompt: string;
     /**
-     * Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
+     * Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
      */
     request: string;
     /**
@@ -4812,7 +4838,7 @@ export interface GetOrganizationMembersData {
      */
     email: string;
     /**
-     * The member's SCIM user ID, which your identity provider stores for their OpenRouter account (Okta shows it as External ID); not the SCIM `externalId` attribute. Set when your organization's SCIM directory provisions, updates or syncs the member. Null when this organization's directory did not provision the member (for example, they were invited, signed up directly, or provisioned by another organization's directory) or has not synced them yet. Members can keep their last synced value after the directory is removed.
+     * The member's user ID at your identity provider, recorded when they sign in through your organization's SSO connection. Your identity provider must send the user ID attribute that connection reads (for Okta, `id` = `user.id`; for other identity providers, contact support). Set for members your organization's SCIM directory provisioned, once OpenRouter syncs them after that sign-in. Null before then, or when this organization's directory did not provision the member. Members can keep their last synced value after the directory is removed.
      */
     externalId: string;
     /**
@@ -5038,12 +5064,41 @@ export interface GetProvidersData {
     termsOfServiceUrl: string;
 }
 
+export interface GetScimGroupMappingsData {
+    createdAt: string;
+    id: string;
+    organizationId: string;
+    role: string;
+    scimGroupId: string;
+    updatedAt: string;
+    workspaceId: string;
+}
+
 export interface GetScimGroupsData {
     createdAt: string;
     displayName: string;
     externalId: string;
     id: string;
     organizationId: string;
+    updatedAt: string;
+}
+
+export interface GetScimOrganizationRoleMappingsData {
+    createdAt: string;
+    id: string;
+    /**
+     * Resolution order when a user is in several mapped groups; lower wins.
+     */
+    precedence: number;
+    /**
+     * Organization role granted to members of the mapped SCIM group.
+     */
+    role: string;
+    scimGroupDisplayName: string;
+    /**
+     * ID of the SCIM group (from `GET /scim/groups`). `null` when the identity provider group has not been synced yet.
+     */
+    scimGroupId: string;
     updatedAt: string;
 }
 

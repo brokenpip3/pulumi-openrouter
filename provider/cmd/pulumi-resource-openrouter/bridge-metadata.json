@@ -294,6 +294,9 @@
                     }
                 }
             },
+            "openrouter_guardrail_policy_scim_group_assignment": {
+                "current": "openrouter:index/guardrailPolicyScimGroupAssignment:GuardrailPolicyScimGroupAssignment"
+            },
             "openrouter_observability_destination": {
                 "current": "openrouter:index/observabilityDestination:ObservabilityDestination",
                 "fields": {
@@ -751,6 +754,9 @@
             "openrouter_scim_group_mapping": {
                 "current": "openrouter:index/scimGroupMapping:ScimGroupMapping"
             },
+            "openrouter_scim_organization_role_mapping": {
+                "current": "openrouter:index/scimOrganizationRoleMapping:ScimOrganizationRoleMapping"
+            },
             "openrouter_workspace": {
                 "current": "openrouter:index/workspace:Workspace",
                 "fields": {
@@ -1020,6 +1026,25 @@
                         "maxItemsOne": false
                     },
                     "overridden_member_ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "openrouter_guardrail_policy_scim_group_assignment": {
+                "current": "openrouter:index/getGuardrailPolicyScimGroupAssignment:getGuardrailPolicyScimGroupAssignment"
+            },
+            "openrouter_guardrail_policy_scim_group_assignments": {
+                "current": "openrouter:index/getGuardrailPolicyScimGroupAssignments:getGuardrailPolicyScimGroupAssignments",
+                "fields": {
+                    "data": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "openrouter_guardrail_policy_scim_group_opt_outs": {
+                "current": "openrouter:index/getGuardrailPolicyScimGroupOptOuts:getGuardrailPolicyScimGroupOptOuts",
+                "fields": {
+                    "data": {
                         "maxItemsOne": false
                     }
                 }
@@ -2063,8 +2088,24 @@
             "openrouter_scim_group_mapping": {
                 "current": "openrouter:index/getScimGroupMapping:getScimGroupMapping"
             },
+            "openrouter_scim_group_mappings": {
+                "current": "openrouter:index/getScimGroupMappings:getScimGroupMappings",
+                "fields": {
+                    "data": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "openrouter_scim_groups": {
                 "current": "openrouter:index/getScimGroups:getScimGroups",
+                "fields": {
+                    "data": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "openrouter_scim_organization_role_mappings": {
+                "current": "openrouter:index/getScimOrganizationRoleMappings:getScimOrganizationRoleMappings",
                 "fields": {
                     "data": {
                         "maxItemsOne": false
@@ -2141,10 +2182,12 @@
             "openrouter_guardrail_policy_member_assignment": {},
             "openrouter_guardrail_policy_model_availability": {},
             "openrouter_guardrail_policy_moderation": {},
+            "openrouter_guardrail_policy_scim_group_assignment": {},
             "openrouter_observability_destination": {},
             "openrouter_organization_settings": {},
             "openrouter_private_endpoint": {},
             "openrouter_scim_group_mapping": {},
+            "openrouter_scim_organization_role_mapping": {},
             "openrouter_workspace": {},
             "openrouter_workspace_budget": {},
             "openrouter_workspace_default_guardrail": {},

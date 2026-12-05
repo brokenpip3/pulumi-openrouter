@@ -190,6 +190,8 @@ __all__ = [
     'GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleResult',
     'GetGuardrailPolicyModerationConfigContentFilterResult',
     'GetGuardrailPolicyModerationConfigContentFilterBuiltinResult',
+    'GetGuardrailPolicyScimGroupAssignmentsDataResult',
+    'GetGuardrailPolicyScimGroupOptOutsDataResult',
     'GetGuardrailsDataResult',
     'GetGuardrailsDataContentFilterResult',
     'GetGuardrailsDataContentFilterBuiltinResult',
@@ -437,7 +439,9 @@ __all__ = [
     'GetPrivateEndpointSettingsReasoningResult',
     'GetPrivateEndpointSettingsToolChoiceResult',
     'GetProvidersDataResult',
+    'GetScimGroupMappingsDataResult',
     'GetScimGroupsDataResult',
+    'GetScimOrganizationRoleMappingsDataResult',
     'GetWorkspaceBudgetsDataResult',
     'GetWorkspaceMembersDataResult',
     'GetWorkspacesDataResult',
@@ -11761,6 +11765,85 @@ class GetGuardrailPolicyModerationConfigContentFilterBuiltinResult(dict):
 
 
 @pulumi.output_type
+class GetGuardrailPolicyScimGroupAssignmentsDataResult(dict):
+    def __init__(__self__, *,
+                 budget: _builtins.str,
+                 model_availability: _builtins.str,
+                 moderation: _builtins.str,
+                 rate_limit: _builtins.str,
+                 scim_group_id: _builtins.str,
+                 scim_group_mapping_id: _builtins.str,
+                 workspace_id: _builtins.str):
+        pulumi.set(__self__, "budget", budget)
+        pulumi.set(__self__, "model_availability", model_availability)
+        pulumi.set(__self__, "moderation", moderation)
+        pulumi.set(__self__, "rate_limit", rate_limit)
+        pulumi.set(__self__, "scim_group_id", scim_group_id)
+        pulumi.set(__self__, "scim_group_mapping_id", scim_group_mapping_id)
+        pulumi.set(__self__, "workspace_id", workspace_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def budget(self) -> _builtins.str:
+        return pulumi.get(self, "budget")
+
+    @_builtins.property
+    @pulumi.getter(name="modelAvailability")
+    def model_availability(self) -> _builtins.str:
+        return pulumi.get(self, "model_availability")
+
+    @_builtins.property
+    @pulumi.getter
+    def moderation(self) -> _builtins.str:
+        return pulumi.get(self, "moderation")
+
+    @_builtins.property
+    @pulumi.getter(name="rateLimit")
+    def rate_limit(self) -> _builtins.str:
+        return pulumi.get(self, "rate_limit")
+
+    @_builtins.property
+    @pulumi.getter(name="scimGroupId")
+    def scim_group_id(self) -> _builtins.str:
+        return pulumi.get(self, "scim_group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="scimGroupMappingId")
+    def scim_group_mapping_id(self) -> _builtins.str:
+        return pulumi.get(self, "scim_group_mapping_id")
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceId")
+    def workspace_id(self) -> _builtins.str:
+        return pulumi.get(self, "workspace_id")
+
+
+@pulumi.output_type
+class GetGuardrailPolicyScimGroupOptOutsDataResult(dict):
+    def __init__(__self__, *,
+                 policy_type: _builtins.str,
+                 user_id: _builtins.str):
+        """
+        :param _builtins.str user_id: Member who opted out of the group policy.
+        """
+        pulumi.set(__self__, "policy_type", policy_type)
+        pulumi.set(__self__, "user_id", user_id)
+
+    @_builtins.property
+    @pulumi.getter(name="policyType")
+    def policy_type(self) -> _builtins.str:
+        return pulumi.get(self, "policy_type")
+
+    @_builtins.property
+    @pulumi.getter(name="userId")
+    def user_id(self) -> _builtins.str:
+        """
+        Member who opted out of the group policy.
+        """
+        return pulumi.get(self, "user_id")
+
+
+@pulumi.output_type
 class GetGuardrailsDataResult(dict):
     def __init__(__self__, *,
                  allow_provisional_providers: _builtins.bool,
@@ -12215,6 +12298,7 @@ class GetModelDataResult(dict):
                  expiration_date: _builtins.str,
                  hugging_face_id: _builtins.str,
                  id: _builtins.str,
+                 is_open_weight: _builtins.bool,
                  knowledge_cutoff: _builtins.str,
                  links: 'outputs.GetModelDataLinksResult',
                  name: _builtins.str,
@@ -12237,6 +12321,7 @@ class GetModelDataResult(dict):
         :param _builtins.str expiration_date: The date after which the model may be removed. ISO 8601 date string (YYYY-MM-DD) or null if no expiration.
         :param _builtins.str hugging_face_id: Hugging Face model identifier, if applicable
         :param _builtins.str id: Unique identifier for the model
+        :param _builtins.bool is_open_weight: Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.
         :param _builtins.str knowledge_cutoff: The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.
         :param 'GetModelDataLinksArgs' links: Related API endpoints and resources for this model.
         :param _builtins.str name: Display name of the model
@@ -12259,6 +12344,7 @@ class GetModelDataResult(dict):
         pulumi.set(__self__, "expiration_date", expiration_date)
         pulumi.set(__self__, "hugging_face_id", hugging_face_id)
         pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "is_open_weight", is_open_weight)
         pulumi.set(__self__, "knowledge_cutoff", knowledge_cutoff)
         pulumi.set(__self__, "links", links)
         pulumi.set(__self__, "name", name)
@@ -12364,6 +12450,14 @@ class GetModelDataResult(dict):
         Unique identifier for the model
         """
         return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="isOpenWeight")
+    def is_open_weight(self) -> _builtins.bool:
+        """
+        Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.
+        """
+        return pulumi.get(self, "is_open_weight")
 
     @_builtins.property
     @pulumi.getter(name="knowledgeCutoff")
@@ -12900,7 +12994,7 @@ class GetModelDataPricingResult(dict):
         :param _builtins.str internal_reasoning: Price in USD per internal reasoning token
         :param Sequence['GetModelDataPricingOverrideArgs'] overrides: Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
         :param _builtins.str prompt: Price in USD per token for prompt (input) processing
-        :param _builtins.str request: Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
+        :param _builtins.str request: Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
         :param _builtins.str web_search: Price in USD per web search
         """
         pulumi.set(__self__, "audio", audio)
@@ -13036,7 +13130,7 @@ class GetModelDataPricingResult(dict):
     @pulumi.getter
     def request(self) -> _builtins.str:
         """
-        Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
+        Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
         """
         return pulumi.get(self, "request")
 
@@ -13290,6 +13384,7 @@ class GetModelsDataResult(dict):
                  expiration_date: _builtins.str,
                  hugging_face_id: _builtins.str,
                  id: _builtins.str,
+                 is_open_weight: _builtins.bool,
                  knowledge_cutoff: _builtins.str,
                  links: 'outputs.GetModelsDataLinksResult',
                  name: _builtins.str,
@@ -13312,6 +13407,7 @@ class GetModelsDataResult(dict):
         :param _builtins.str expiration_date: The date after which the model may be removed. ISO 8601 date string (YYYY-MM-DD) or null if no expiration.
         :param _builtins.str hugging_face_id: Hugging Face model identifier, if applicable
         :param _builtins.str id: Unique identifier for the model
+        :param _builtins.bool is_open_weight: Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.
         :param _builtins.str knowledge_cutoff: The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.
         :param 'GetModelsDataLinksArgs' links: Related API endpoints and resources for this model.
         :param _builtins.str name: Display name of the model
@@ -13334,6 +13430,7 @@ class GetModelsDataResult(dict):
         pulumi.set(__self__, "expiration_date", expiration_date)
         pulumi.set(__self__, "hugging_face_id", hugging_face_id)
         pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "is_open_weight", is_open_weight)
         pulumi.set(__self__, "knowledge_cutoff", knowledge_cutoff)
         pulumi.set(__self__, "links", links)
         pulumi.set(__self__, "name", name)
@@ -13439,6 +13536,14 @@ class GetModelsDataResult(dict):
         Unique identifier for the model
         """
         return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="isOpenWeight")
+    def is_open_weight(self) -> _builtins.bool:
+        """
+        Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.
+        """
+        return pulumi.get(self, "is_open_weight")
 
     @_builtins.property
     @pulumi.getter(name="knowledgeCutoff")
@@ -13975,7 +14080,7 @@ class GetModelsDataPricingResult(dict):
         :param _builtins.str internal_reasoning: Price in USD per internal reasoning token
         :param Sequence['GetModelsDataPricingOverrideArgs'] overrides: Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
         :param _builtins.str prompt: Price in USD per token for prompt (input) processing
-        :param _builtins.str request: Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
+        :param _builtins.str request: Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
         :param _builtins.str web_search: Price in USD per web search
         """
         pulumi.set(__self__, "audio", audio)
@@ -14111,7 +14216,7 @@ class GetModelsDataPricingResult(dict):
     @pulumi.getter
     def request(self) -> _builtins.str:
         """
-        Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
+        Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
         """
         return pulumi.get(self, "request")
 
@@ -25073,7 +25178,7 @@ class GetOrganizationMembersDataResult(dict):
                  role: _builtins.str):
         """
         :param _builtins.str email: Email address of the member
-        :param _builtins.str external_id: The member's SCIM user ID, which your identity provider stores for their OpenRouter account (Okta shows it as External ID); not the SCIM `externalId` attribute. Set when your organization's SCIM directory provisions, updates or syncs the member. Null when this organization's directory did not provision the member (for example, they were invited, signed up directly, or provisioned by another organization's directory) or has not synced them yet. Members can keep their last synced value after the directory is removed.
+        :param _builtins.str external_id: The member's user ID at your identity provider, recorded when they sign in through your organization's SSO connection. Your identity provider must send the user ID attribute that connection reads (for Okta, `id` = `user.id`; for other identity providers, contact support). Set for members your organization's SCIM directory provisioned, once OpenRouter syncs them after that sign-in. Null before then, or when this organization's directory did not provision the member. Members can keep their last synced value after the directory is removed.
         :param _builtins.str first_name: First name of the member
         :param _builtins.str id: User ID of the organization member
         :param _builtins.str last_name: Last name of the member
@@ -25098,7 +25203,7 @@ class GetOrganizationMembersDataResult(dict):
     @pulumi.getter(name="externalId")
     def external_id(self) -> _builtins.str:
         """
-        The member's SCIM user ID, which your identity provider stores for their OpenRouter account (Okta shows it as External ID); not the SCIM `externalId` attribute. Set when your organization's SCIM directory provisions, updates or syncs the member. Null when this organization's directory did not provision the member (for example, they were invited, signed up directly, or provisioned by another organization's directory) or has not synced them yet. Members can keep their last synced value after the directory is removed.
+        The member's user ID at your identity provider, recorded when they sign in through your organization's SSO connection. Your identity provider must send the user ID attribute that connection reads (for Okta, `id` = `user.id`; for other identity providers, contact support). Set for members your organization's SCIM directory provisioned, once OpenRouter syncs them after that sign-in. Null before then, or when this organization's directory did not provision the member. Members can keep their last synced value after the directory is removed.
         """
         return pulumi.get(self, "external_id")
 
@@ -25820,6 +25925,60 @@ class GetProvidersDataResult(dict):
 
 
 @pulumi.output_type
+class GetScimGroupMappingsDataResult(dict):
+    def __init__(__self__, *,
+                 created_at: _builtins.str,
+                 id: _builtins.str,
+                 organization_id: _builtins.str,
+                 role: _builtins.str,
+                 scim_group_id: _builtins.str,
+                 updated_at: _builtins.str,
+                 workspace_id: _builtins.str):
+        pulumi.set(__self__, "created_at", created_at)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "organization_id", organization_id)
+        pulumi.set(__self__, "role", role)
+        pulumi.set(__self__, "scim_group_id", scim_group_id)
+        pulumi.set(__self__, "updated_at", updated_at)
+        pulumi.set(__self__, "workspace_id", workspace_id)
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> _builtins.str:
+        return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="organizationId")
+    def organization_id(self) -> _builtins.str:
+        return pulumi.get(self, "organization_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def role(self) -> _builtins.str:
+        return pulumi.get(self, "role")
+
+    @_builtins.property
+    @pulumi.getter(name="scimGroupId")
+    def scim_group_id(self) -> _builtins.str:
+        return pulumi.get(self, "scim_group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> _builtins.str:
+        return pulumi.get(self, "updated_at")
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceId")
+    def workspace_id(self) -> _builtins.str:
+        return pulumi.get(self, "workspace_id")
+
+
+@pulumi.output_type
 class GetScimGroupsDataResult(dict):
     def __init__(__self__, *,
                  created_at: _builtins.str,
@@ -25859,6 +26018,74 @@ class GetScimGroupsDataResult(dict):
     @pulumi.getter(name="organizationId")
     def organization_id(self) -> _builtins.str:
         return pulumi.get(self, "organization_id")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> _builtins.str:
+        return pulumi.get(self, "updated_at")
+
+
+@pulumi.output_type
+class GetScimOrganizationRoleMappingsDataResult(dict):
+    def __init__(__self__, *,
+                 created_at: _builtins.str,
+                 id: _builtins.str,
+                 precedence: _builtins.int,
+                 role: _builtins.str,
+                 scim_group_display_name: _builtins.str,
+                 scim_group_id: _builtins.str,
+                 updated_at: _builtins.str):
+        """
+        :param _builtins.int precedence: Resolution order when a user is in several mapped groups; lower wins.
+        :param _builtins.str role: Organization role granted to members of the mapped SCIM group.
+        :param _builtins.str scim_group_id: ID of the SCIM group (from `GET /scim/groups`). `null` when the identity provider group has not been synced yet.
+        """
+        pulumi.set(__self__, "created_at", created_at)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "precedence", precedence)
+        pulumi.set(__self__, "role", role)
+        pulumi.set(__self__, "scim_group_display_name", scim_group_display_name)
+        pulumi.set(__self__, "scim_group_id", scim_group_id)
+        pulumi.set(__self__, "updated_at", updated_at)
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> _builtins.str:
+        return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def precedence(self) -> _builtins.int:
+        """
+        Resolution order when a user is in several mapped groups; lower wins.
+        """
+        return pulumi.get(self, "precedence")
+
+    @_builtins.property
+    @pulumi.getter
+    def role(self) -> _builtins.str:
+        """
+        Organization role granted to members of the mapped SCIM group.
+        """
+        return pulumi.get(self, "role")
+
+    @_builtins.property
+    @pulumi.getter(name="scimGroupDisplayName")
+    def scim_group_display_name(self) -> _builtins.str:
+        return pulumi.get(self, "scim_group_display_name")
+
+    @_builtins.property
+    @pulumi.getter(name="scimGroupId")
+    def scim_group_id(self) -> _builtins.str:
+        """
+        ID of the SCIM group (from `GET /scim/groups`). `null` when the identity provider group has not been synced yet.
+        """
+        return pulumi.get(self, "scim_group_id")
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")

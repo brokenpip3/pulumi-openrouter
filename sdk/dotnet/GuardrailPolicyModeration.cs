@@ -40,6 +40,12 @@ namespace Pulumi.Openrouter
         public Output<ImmutableArray<string>> MemberIds { get; private set; } = null!;
 
         /// <summary>
+        /// When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `False`. Requires replacement if changed.
+        /// </summary>
+        [Output("moveExistingAssignments")]
+        public Output<bool?> MoveExistingAssignments { get; private set; } = null!;
+
+        /// <summary>
         /// Policy name
         /// </summary>
         [Output("name")]
@@ -177,6 +183,12 @@ namespace Pulumi.Openrouter
         }
 
         /// <summary>
+        /// When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `False`. Requires replacement if changed.
+        /// </summary>
+        [Input("moveExistingAssignments")]
+        public Input<bool>? MoveExistingAssignments { get; set; }
+
+        /// <summary>
         /// Policy name
         /// </summary>
         [Input("name")]
@@ -264,6 +276,12 @@ namespace Pulumi.Openrouter
             get => _memberIds ?? (_memberIds = new InputList<string>());
             set => _memberIds = value;
         }
+
+        /// <summary>
+        /// When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `False`. Requires replacement if changed.
+        /// </summary>
+        [Input("moveExistingAssignments")]
+        public Input<bool>? MoveExistingAssignments { get; set; }
 
         /// <summary>
         /// Policy name

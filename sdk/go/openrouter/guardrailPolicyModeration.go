@@ -24,6 +24,8 @@ type GuardrailPolicyModeration struct {
 	IsWorkspaceDefault pulumi.BoolOutput `pulumi:"isWorkspaceDefault"`
 	// Organization member user IDs
 	MemberIds pulumi.StringArrayOutput `pulumi:"memberIds"`
+	// When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `false`. Requires replacement if changed.
+	MoveExistingAssignments pulumi.BoolPtrOutput `pulumi:"moveExistingAssignments"`
 	// Policy name
 	Name pulumi.StringOutput `pulumi:"name"`
 	// API keys that should not inherit the policy when it is the workspace default
@@ -90,6 +92,8 @@ type guardrailPolicyModerationState struct {
 	IsWorkspaceDefault *bool `pulumi:"isWorkspaceDefault"`
 	// Organization member user IDs
 	MemberIds []string `pulumi:"memberIds"`
+	// When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `false`. Requires replacement if changed.
+	MoveExistingAssignments *bool `pulumi:"moveExistingAssignments"`
 	// Policy name
 	Name *string `pulumi:"name"`
 	// API keys that should not inherit the policy when it is the workspace default
@@ -121,6 +125,8 @@ type GuardrailPolicyModerationState struct {
 	IsWorkspaceDefault pulumi.BoolPtrInput
 	// Organization member user IDs
 	MemberIds pulumi.StringArrayInput
+	// When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `false`. Requires replacement if changed.
+	MoveExistingAssignments pulumi.BoolPtrInput
 	// Policy name
 	Name pulumi.StringPtrInput
 	// API keys that should not inherit the policy when it is the workspace default
@@ -160,6 +166,8 @@ type guardrailPolicyModerationArgs struct {
 	IsWorkspaceDefault *bool `pulumi:"isWorkspaceDefault"`
 	// Organization member user IDs
 	MemberIds []string `pulumi:"memberIds"`
+	// When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `false`. Requires replacement if changed.
+	MoveExistingAssignments *bool `pulumi:"moveExistingAssignments"`
 	// Policy name
 	Name *string `pulumi:"name"`
 	// API keys that should not inherit the policy when it is the workspace default
@@ -181,6 +189,8 @@ type GuardrailPolicyModerationArgs struct {
 	IsWorkspaceDefault pulumi.BoolPtrInput
 	// Organization member user IDs
 	MemberIds pulumi.StringArrayInput
+	// When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `false`. Requires replacement if changed.
+	MoveExistingAssignments pulumi.BoolPtrInput
 	// Policy name
 	Name pulumi.StringPtrInput
 	// API keys that should not inherit the policy when it is the workspace default
@@ -302,6 +312,11 @@ func (o GuardrailPolicyModerationOutput) IsWorkspaceDefault() pulumi.BoolOutput 
 // Organization member user IDs
 func (o GuardrailPolicyModerationOutput) MemberIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *GuardrailPolicyModeration) pulumi.StringArrayOutput { return v.MemberIds }).(pulumi.StringArrayOutput)
+}
+
+// When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `false`. Requires replacement if changed.
+func (o GuardrailPolicyModerationOutput) MoveExistingAssignments() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModeration) pulumi.BoolPtrOutput { return v.MoveExistingAssignments }).(pulumi.BoolPtrOutput)
 }
 
 // Policy name

@@ -26,6 +26,7 @@ class GuardrailPolicyBudgetArgs:
                  api_key_hashes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  is_workspace_default: pulumi.Input[Optional[_builtins.bool]] = None,
                  member_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 move_existing_assignments: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  opted_out_api_key_hashes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  opted_out_member_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -37,6 +38,7 @@ class GuardrailPolicyBudgetArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] api_key_hashes: API key hashes
         :param pulumi.Input[_builtins.bool] is_workspace_default: Make this the workspace default for its policy type. Defaults to `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] member_ids: Organization member user IDs
+        :param pulumi.Input[_builtins.bool] move_existing_assignments: When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `false`. Requires replacement if changed.
         :param pulumi.Input[_builtins.str] name: Policy name
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] opted_out_api_key_hashes: API keys that should not inherit the policy when it is the workspace default
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] opted_out_member_ids: Members that should not inherit the policy when it is the workspace default
@@ -50,6 +52,8 @@ class GuardrailPolicyBudgetArgs:
             pulumi.set(__self__, "is_workspace_default", is_workspace_default)
         if member_ids is not None:
             pulumi.set(__self__, "member_ids", member_ids)
+        if move_existing_assignments is not None:
+            pulumi.set(__self__, "move_existing_assignments", move_existing_assignments)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if opted_out_api_key_hashes is not None:
@@ -117,6 +121,18 @@ class GuardrailPolicyBudgetArgs:
         pulumi.set(self, "member_ids", value)
 
     @_builtins.property
+    @pulumi.getter(name="moveExistingAssignments")
+    def move_existing_assignments(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `false`. Requires replacement if changed.
+        """
+        return pulumi.get(self, "move_existing_assignments")
+
+    @move_existing_assignments.setter
+    def move_existing_assignments(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "move_existing_assignments", value)
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -172,6 +188,7 @@ class _GuardrailPolicyBudgetState:
                  config: pulumi.Input[Optional['GuardrailPolicyBudgetConfigArgs']] = None,
                  is_workspace_default: pulumi.Input[Optional[_builtins.bool]] = None,
                  member_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 move_existing_assignments: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  opted_out_api_key_hashes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  opted_out_member_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -188,6 +205,7 @@ class _GuardrailPolicyBudgetState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] api_key_hashes: API key hashes
         :param pulumi.Input[_builtins.bool] is_workspace_default: Make this the workspace default for its policy type. Defaults to `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] member_ids: Organization member user IDs
+        :param pulumi.Input[_builtins.bool] move_existing_assignments: When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `false`. Requires replacement if changed.
         :param pulumi.Input[_builtins.str] name: Policy name
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] opted_out_api_key_hashes: API keys that should not inherit the policy when it is the workspace default
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] opted_out_member_ids: Members that should not inherit the policy when it is the workspace default
@@ -206,6 +224,8 @@ class _GuardrailPolicyBudgetState:
             pulumi.set(__self__, "is_workspace_default", is_workspace_default)
         if member_ids is not None:
             pulumi.set(__self__, "member_ids", member_ids)
+        if move_existing_assignments is not None:
+            pulumi.set(__self__, "move_existing_assignments", move_existing_assignments)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if opted_out_api_key_hashes is not None:
@@ -271,6 +291,18 @@ class _GuardrailPolicyBudgetState:
     @member_ids.setter
     def member_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "member_ids", value)
+
+    @_builtins.property
+    @pulumi.getter(name="moveExistingAssignments")
+    def move_existing_assignments(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `false`. Requires replacement if changed.
+        """
+        return pulumi.get(self, "move_existing_assignments")
+
+    @move_existing_assignments.setter
+    def move_existing_assignments(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "move_existing_assignments", value)
 
     @_builtins.property
     @pulumi.getter
@@ -400,6 +432,7 @@ class GuardrailPolicyBudget(pulumi.CustomResource):
                  config: pulumi.Input[Optional[Union['GuardrailPolicyBudgetConfigArgs', 'GuardrailPolicyBudgetConfigArgsDict', 'outputs.GuardrailPolicyBudgetConfig']]] = None,
                  is_workspace_default: pulumi.Input[Optional[_builtins.bool]] = None,
                  member_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 move_existing_assignments: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  opted_out_api_key_hashes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  opted_out_member_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -414,6 +447,7 @@ class GuardrailPolicyBudget(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] api_key_hashes: API key hashes
         :param pulumi.Input[_builtins.bool] is_workspace_default: Make this the workspace default for its policy type. Defaults to `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] member_ids: Organization member user IDs
+        :param pulumi.Input[_builtins.bool] move_existing_assignments: When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `false`. Requires replacement if changed.
         :param pulumi.Input[_builtins.str] name: Policy name
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] opted_out_api_key_hashes: API keys that should not inherit the policy when it is the workspace default
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] opted_out_member_ids: Members that should not inherit the policy when it is the workspace default
@@ -448,6 +482,7 @@ class GuardrailPolicyBudget(pulumi.CustomResource):
                  config: pulumi.Input[Optional[Union['GuardrailPolicyBudgetConfigArgs', 'GuardrailPolicyBudgetConfigArgsDict', 'outputs.GuardrailPolicyBudgetConfig']]] = None,
                  is_workspace_default: pulumi.Input[Optional[_builtins.bool]] = None,
                  member_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 move_existing_assignments: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  opted_out_api_key_hashes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  opted_out_member_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -468,6 +503,7 @@ class GuardrailPolicyBudget(pulumi.CustomResource):
             __props__.__dict__["config"] = config
             __props__.__dict__["is_workspace_default"] = is_workspace_default
             __props__.__dict__["member_ids"] = member_ids
+            __props__.__dict__["move_existing_assignments"] = move_existing_assignments
             __props__.__dict__["name"] = name
             __props__.__dict__["opted_out_api_key_hashes"] = opted_out_api_key_hashes
             __props__.__dict__["opted_out_member_ids"] = opted_out_member_ids
@@ -494,6 +530,7 @@ class GuardrailPolicyBudget(pulumi.CustomResource):
             config: pulumi.Input[Optional[Union['GuardrailPolicyBudgetConfigArgs', 'GuardrailPolicyBudgetConfigArgsDict', 'outputs.GuardrailPolicyBudgetConfig']]] = None,
             is_workspace_default: pulumi.Input[Optional[_builtins.bool]] = None,
             member_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            move_existing_assignments: pulumi.Input[Optional[_builtins.bool]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             opted_out_api_key_hashes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             opted_out_member_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -514,6 +551,7 @@ class GuardrailPolicyBudget(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] api_key_hashes: API key hashes
         :param pulumi.Input[_builtins.bool] is_workspace_default: Make this the workspace default for its policy type. Defaults to `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] member_ids: Organization member user IDs
+        :param pulumi.Input[_builtins.bool] move_existing_assignments: When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `false`. Requires replacement if changed.
         :param pulumi.Input[_builtins.str] name: Policy name
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] opted_out_api_key_hashes: API keys that should not inherit the policy when it is the workspace default
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] opted_out_member_ids: Members that should not inherit the policy when it is the workspace default
@@ -532,6 +570,7 @@ class GuardrailPolicyBudget(pulumi.CustomResource):
         __props__.__dict__["config"] = config
         __props__.__dict__["is_workspace_default"] = is_workspace_default
         __props__.__dict__["member_ids"] = member_ids
+        __props__.__dict__["move_existing_assignments"] = move_existing_assignments
         __props__.__dict__["name"] = name
         __props__.__dict__["opted_out_api_key_hashes"] = opted_out_api_key_hashes
         __props__.__dict__["opted_out_member_ids"] = opted_out_member_ids
@@ -551,6 +590,7 @@ class GuardrailPolicyBudget(pulumi.CustomResource):
             config: pulumi.Input[Optional[Union['GuardrailPolicyBudgetConfigArgs', 'GuardrailPolicyBudgetConfigArgsDict', 'outputs.GuardrailPolicyBudgetConfig']]] = None,
             is_workspace_default: pulumi.Input[Optional[_builtins.bool]] = None,
             member_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            move_existing_assignments: pulumi.Input[Optional[_builtins.bool]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             opted_out_api_key_hashes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             opted_out_member_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -566,6 +606,7 @@ class GuardrailPolicyBudget(pulumi.CustomResource):
         __props__["config"] = config
         __props__["isWorkspaceDefault"] = is_workspace_default
         __props__["memberIds"] = member_ids
+        __props__["moveExistingAssignments"] = move_existing_assignments
         __props__["name"] = name
         __props__["optedOutApiKeyHashes"] = opted_out_api_key_hashes
         __props__["optedOutMemberIds"] = opted_out_member_ids
@@ -606,6 +647,14 @@ class GuardrailPolicyBudget(pulumi.CustomResource):
         Organization member user IDs
         """
         return pulumi.get(self, "member_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="moveExistingAssignments")
+    def move_existing_assignments(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `false`. Requires replacement if changed.
+        """
+        return pulumi.get(self, "move_existing_assignments")
 
     @_builtins.property
     @pulumi.getter

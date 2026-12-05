@@ -6262,6 +6262,67 @@
                 }
             }
         },
+        "openrouter:index/getGuardrailPolicyScimGroupAssignmentsData:getGuardrailPolicyScimGroupAssignmentsData": {
+            "properties": {
+                "budget": {
+                    "type": "string"
+                },
+                "modelAvailability": {
+                    "type": "string"
+                },
+                "moderation": {
+                    "type": "string"
+                },
+                "rateLimit": {
+                    "type": "string"
+                },
+                "scimGroupId": {
+                    "type": "string"
+                },
+                "scimGroupMappingId": {
+                    "type": "string"
+                },
+                "workspaceId": {
+                    "type": "string"
+                }
+            },
+            "type": "object",
+            "required": [
+                "budget",
+                "modelAvailability",
+                "moderation",
+                "rateLimit",
+                "scimGroupId",
+                "scimGroupMappingId",
+                "workspaceId"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "openrouter:index/getGuardrailPolicyScimGroupOptOutsData:getGuardrailPolicyScimGroupOptOutsData": {
+            "properties": {
+                "policyType": {
+                    "type": "string"
+                },
+                "userId": {
+                    "type": "string",
+                    "description": "Member who opted out of the group policy.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "policyType",
+                "userId"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
         "openrouter:index/getGuardrailsData:getGuardrailsData": {
             "properties": {
                 "allowProvisionalProviders": {
@@ -6563,6 +6624,10 @@
                     "type": "string",
                     "description": "Unique identifier for the model\n"
                 },
+                "isOpenWeight": {
+                    "type": "boolean",
+                    "description": "Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.\n"
+                },
                 "knowledgeCutoff": {
                     "type": "string",
                     "description": "The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.\n"
@@ -6620,6 +6685,7 @@
                 "expirationDate",
                 "huggingFaceId",
                 "id",
+                "isOpenWeight",
                 "knowledgeCutoff",
                 "links",
                 "name",
@@ -6980,7 +7046,7 @@
                 },
                 "request": {
                     "type": "string",
-                    "description": "Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.\n"
+                    "description": "Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.\n"
                 },
                 "webSearch": {
                     "type": "string",
@@ -7201,6 +7267,10 @@
                     "type": "string",
                     "description": "Unique identifier for the model\n"
                 },
+                "isOpenWeight": {
+                    "type": "boolean",
+                    "description": "Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.\n"
+                },
                 "knowledgeCutoff": {
                     "type": "string",
                     "description": "The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.\n"
@@ -7258,6 +7328,7 @@
                 "expirationDate",
                 "huggingFaceId",
                 "id",
+                "isOpenWeight",
                 "knowledgeCutoff",
                 "links",
                 "name",
@@ -7618,7 +7689,7 @@
                 },
                 "request": {
                     "type": "string",
-                    "description": "Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.\n"
+                    "description": "Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.\n"
                 },
                 "webSearch": {
                     "type": "string",
@@ -15523,7 +15594,7 @@
                 },
                 "externalId": {
                     "type": "string",
-                    "description": "The member's SCIM user ID, which your identity provider stores for their OpenRouter account (Okta shows it as External ID); not the SCIM `externalId` attribute. Set when your organization's SCIM directory provisions, updates or syncs the member. Null when this organization's directory did not provision the member (for example, they were invited, signed up directly, or provisioned by another organization's directory) or has not synced them yet. Members can keep their last synced value after the directory is removed.\n"
+                    "description": "The member's user ID at your identity provider, recorded when they sign in through your organization's SSO connection. Your identity provider must send the user ID attribute that connection reads (for Okta, \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e = `user.id`; for other identity providers, contact support). Set for members your organization's SCIM directory provisioned, once OpenRouter syncs them after that sign-in. Null before then, or when this organization's directory did not provision the member. Members can keep their last synced value after the directory is removed.\n"
                 },
                 "firstName": {
                     "type": "string",
@@ -16001,6 +16072,46 @@
                 }
             }
         },
+        "openrouter:index/getScimGroupMappingsData:getScimGroupMappingsData": {
+            "properties": {
+                "createdAt": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "organizationId": {
+                    "type": "string"
+                },
+                "role": {
+                    "type": "string"
+                },
+                "scimGroupId": {
+                    "type": "string"
+                },
+                "updatedAt": {
+                    "type": "string"
+                },
+                "workspaceId": {
+                    "type": "string"
+                }
+            },
+            "type": "object",
+            "required": [
+                "createdAt",
+                "id",
+                "organizationId",
+                "role",
+                "scimGroupId",
+                "updatedAt",
+                "workspaceId"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
         "openrouter:index/getScimGroupsData:getScimGroupsData": {
             "properties": {
                 "createdAt": {
@@ -16029,6 +16140,49 @@
                 "externalId",
                 "id",
                 "organizationId",
+                "updatedAt"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "openrouter:index/getScimOrganizationRoleMappingsData:getScimOrganizationRoleMappingsData": {
+            "properties": {
+                "createdAt": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "precedence": {
+                    "type": "integer",
+                    "description": "Resolution order when a user is in several mapped groups; lower wins.\n"
+                },
+                "role": {
+                    "type": "string",
+                    "description": "Organization role granted to members of the mapped SCIM group.\n"
+                },
+                "scimGroupDisplayName": {
+                    "type": "string"
+                },
+                "scimGroupId": {
+                    "type": "string",
+                    "description": "ID of the SCIM group (from `GET /scim/groups`). \u003cspan pulumi-lang-nodejs=\"`null`\" pulumi-lang-dotnet=\"`Null`\" pulumi-lang-go=\"`null`\" pulumi-lang-python=\"`null`\" pulumi-lang-yaml=\"`null`\" pulumi-lang-java=\"`null`\" pulumi-lang-hcl=\"`null`\"\u003e`null`\u003c/span\u003e when the identity provider group has not been synced yet.\n"
+                },
+                "updatedAt": {
+                    "type": "string"
+                }
+            },
+            "type": "object",
+            "required": [
+                "createdAt",
+                "id",
+                "precedence",
+                "role",
+                "scimGroupDisplayName",
+                "scimGroupId",
                 "updatedAt"
             ],
             "language": {
@@ -16635,7 +16789,7 @@
                 },
                 "providerSlug": {
                     "type": "string",
-                    "description": "The upstream provider this credential authenticates against, as a lowercase slug (e.g. \u003cspan pulumi-lang-nodejs=\"`openai`\" pulumi-lang-dotnet=\"`Openai`\" pulumi-lang-go=\"`openai`\" pulumi-lang-python=\"`openai`\" pulumi-lang-yaml=\"`openai`\" pulumi-lang-java=\"`openai`\" pulumi-lang-hcl=\"`openai`\"\u003e`openai`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`anthropic`\" pulumi-lang-dotnet=\"`Anthropic`\" pulumi-lang-go=\"`anthropic`\" pulumi-lang-python=\"`anthropic`\" pulumi-lang-yaml=\"`anthropic`\" pulumi-lang-java=\"`anthropic`\" pulumi-lang-hcl=\"`anthropic`\"\u003e`anthropic`\u003c/span\u003e, `amazon-bedrock`). must be one of [\"ai21\", \"aion-labs\", \"akashml\", \"alibaba\", \"amazon-bedrock\", \"amazon-bedrock/claude-on-aws\", \"amazon-nova\", \"ambient\", \"antdigital\", \"anthropic\", \"anthropic/2\", \"arcee-ai\", \"assemblyai\", \"atlas-cloud\", \"avian\", \"azure\", \"baidu\", \"baseten\", \"black-forest-labs\", \"byteplus\", \"cerebras\", \"chutes\", \"cirrascale\", \"clarifai\", \"claude-on-aws\", \"cloudflare\", \"cohere\", \"coreweave\", \"cosine\", \"crusoe\", \"darkbloom\", \"databricks\", \"decart\", \"deepgram\", \"deepinfra\", \"deepseek\", \"dekallm\", \"digitalocean\", \"doubleword\", \"elevenlabs\", \"featherless\", \"fireworks\", \"fish-audio\", \"friendli\", \"gmicloud\", \"google-ai-studio\", \"google-vertex\", \"groq\", \"heygen\", \"inception\", \"inceptron\", \"inferact-vllm\", \"inference-net\", \"infermatic\", \"inflection\", \"io-net\", \"ionstream\", \"krea\", \"kt\", \"liquid\", \"makora\", \"mancer\", \"mara\", \"meta\", \"minimax\", \"mistral\", \"modal\", \"modelrun\", \"modular\", \"moonshotai\", \"morph\", \"near-ai\", \"nebius\", \"nex-agi\", \"nextbit\", \"novita\", \"nvidia\", \"ollama\", \"open-inference\", \"openai\", \"parallel\", \"parasail\", \"pareto-alpha\", \"pareto-inference\", \"particle-ai\", \"pearl-research\", \"perceptron\", \"perplexity\", \"phala\", \"poolside\", \"primalabs\", \"primeintellect\", \"quiver\", \"recraft\", \"recursive\", \"reka\", \"relace\", \"respan\", \"river\", \"runway\", \"sail-research\", \"sakana\", \"sakana-ai\", \"sambanova\", \"scaledown\", \"seed\", \"siliconflow\", \"sourceful\", \"speechify\", \"stepfun\", \"streamlake\", \"switchpoint\", \"tencent\", \"tenstorrent\", \"thinkingmachines\", \"together\", \"typesafe\", \"unbiased\", \"upstage\", \"venice\", \"voyageai\", \"wafer\", \"wandb\", \"wandb-legacy\", \"xai\", \"xiaomi\", \"z-ai\"]; Requires replacement if changed."
+                    "description": "The upstream provider this credential authenticates against, as a lowercase slug (e.g. \u003cspan pulumi-lang-nodejs=\"`openai`\" pulumi-lang-dotnet=\"`Openai`\" pulumi-lang-go=\"`openai`\" pulumi-lang-python=\"`openai`\" pulumi-lang-yaml=\"`openai`\" pulumi-lang-java=\"`openai`\" pulumi-lang-hcl=\"`openai`\"\u003e`openai`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`anthropic`\" pulumi-lang-dotnet=\"`Anthropic`\" pulumi-lang-go=\"`anthropic`\" pulumi-lang-python=\"`anthropic`\" pulumi-lang-yaml=\"`anthropic`\" pulumi-lang-java=\"`anthropic`\" pulumi-lang-hcl=\"`anthropic`\"\u003e`anthropic`\u003c/span\u003e, `amazon-bedrock`). must be one of [\"ai21\", \"aion-labs\", \"akashml\", \"alibaba\", \"amazon-bedrock\", \"amazon-bedrock/claude-on-aws\", \"amazon-nova\", \"ambient\", \"antdigital\", \"anthropic\", \"anthropic/2\", \"arcee-ai\", \"assemblyai\", \"atlas-cloud\", \"avian\", \"azure\", \"baidu\", \"baseten\", \"black-forest-labs\", \"byteplus\", \"celeris\", \"cerebras\", \"chutes\", \"cirrascale\", \"clarifai\", \"claude-on-aws\", \"cloudflare\", \"cohere\", \"coreweave\", \"cosine\", \"crusoe\", \"darkbloom\", \"databricks\", \"decart\", \"deepgram\", \"deepinfra\", \"deepseek\", \"dekallm\", \"digitalocean\", \"doubleword\", \"elevenlabs\", \"featherless\", \"fireworks\", \"fish-audio\", \"friendli\", \"gmicloud\", \"google-ai-studio\", \"google-vertex\", \"groq\", \"heygen\", \"inception\", \"inceptron\", \"inferact-vllm\", \"inference-net\", \"infermatic\", \"inflection\", \"io-net\", \"ionstream\", \"krea\", \"kt\", \"langchain\", \"liquid\", \"makora\", \"mancer\", \"mara\", \"meta\", \"minimax\", \"mistral\", \"modal\", \"modelrun\", \"modular\", \"moonshotai\", \"morph\", \"near-ai\", \"nebius\", \"nex-agi\", \"nextbit\", \"novita\", \"nvidia\", \"ollama\", \"open-inference\", \"openai\", \"parallel\", \"parasail\", \"pareto-alpha\", \"pareto-inference\", \"particle-ai\", \"pearl-research\", \"perceptron\", \"perplexity\", \"phala\", \"poolside\", \"primalabs\", \"primeintellect\", \"quiver\", \"recraft\", \"recursive\", \"reka\", \"relace\", \"respan\", \"river\", \"runway\", \"sail-research\", \"sakana\", \"sakana-ai\", \"sambanova\", \"scaledown\", \"seed\", \"siliconflow\", \"sourceful\", \"speechify\", \"stepfun\", \"streamlake\", \"switchpoint\", \"tencent\", \"tenstorrent\", \"thinkingmachines\", \"together\", \"typesafe\", \"unbiased\", \"upstage\", \"venice\", \"voyageai\", \"wafer\", \"wandb\", \"wandb-legacy\", \"xai\", \"xiaomi\", \"z-ai\"]; Requires replacement if changed."
                 },
                 "sortOrder": {
                     "type": "integer",
@@ -16734,7 +16888,7 @@
                 },
                 "providerSlug": {
                     "type": "string",
-                    "description": "The upstream provider this credential authenticates against, as a lowercase slug (e.g. \u003cspan pulumi-lang-nodejs=\"`openai`\" pulumi-lang-dotnet=\"`Openai`\" pulumi-lang-go=\"`openai`\" pulumi-lang-python=\"`openai`\" pulumi-lang-yaml=\"`openai`\" pulumi-lang-java=\"`openai`\" pulumi-lang-hcl=\"`openai`\"\u003e`openai`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`anthropic`\" pulumi-lang-dotnet=\"`Anthropic`\" pulumi-lang-go=\"`anthropic`\" pulumi-lang-python=\"`anthropic`\" pulumi-lang-yaml=\"`anthropic`\" pulumi-lang-java=\"`anthropic`\" pulumi-lang-hcl=\"`anthropic`\"\u003e`anthropic`\u003c/span\u003e, `amazon-bedrock`). must be one of [\"ai21\", \"aion-labs\", \"akashml\", \"alibaba\", \"amazon-bedrock\", \"amazon-bedrock/claude-on-aws\", \"amazon-nova\", \"ambient\", \"antdigital\", \"anthropic\", \"anthropic/2\", \"arcee-ai\", \"assemblyai\", \"atlas-cloud\", \"avian\", \"azure\", \"baidu\", \"baseten\", \"black-forest-labs\", \"byteplus\", \"cerebras\", \"chutes\", \"cirrascale\", \"clarifai\", \"claude-on-aws\", \"cloudflare\", \"cohere\", \"coreweave\", \"cosine\", \"crusoe\", \"darkbloom\", \"databricks\", \"decart\", \"deepgram\", \"deepinfra\", \"deepseek\", \"dekallm\", \"digitalocean\", \"doubleword\", \"elevenlabs\", \"featherless\", \"fireworks\", \"fish-audio\", \"friendli\", \"gmicloud\", \"google-ai-studio\", \"google-vertex\", \"groq\", \"heygen\", \"inception\", \"inceptron\", \"inferact-vllm\", \"inference-net\", \"infermatic\", \"inflection\", \"io-net\", \"ionstream\", \"krea\", \"kt\", \"liquid\", \"makora\", \"mancer\", \"mara\", \"meta\", \"minimax\", \"mistral\", \"modal\", \"modelrun\", \"modular\", \"moonshotai\", \"morph\", \"near-ai\", \"nebius\", \"nex-agi\", \"nextbit\", \"novita\", \"nvidia\", \"ollama\", \"open-inference\", \"openai\", \"parallel\", \"parasail\", \"pareto-alpha\", \"pareto-inference\", \"particle-ai\", \"pearl-research\", \"perceptron\", \"perplexity\", \"phala\", \"poolside\", \"primalabs\", \"primeintellect\", \"quiver\", \"recraft\", \"recursive\", \"reka\", \"relace\", \"respan\", \"river\", \"runway\", \"sail-research\", \"sakana\", \"sakana-ai\", \"sambanova\", \"scaledown\", \"seed\", \"siliconflow\", \"sourceful\", \"speechify\", \"stepfun\", \"streamlake\", \"switchpoint\", \"tencent\", \"tenstorrent\", \"thinkingmachines\", \"together\", \"typesafe\", \"unbiased\", \"upstage\", \"venice\", \"voyageai\", \"wafer\", \"wandb\", \"wandb-legacy\", \"xai\", \"xiaomi\", \"z-ai\"]; Requires replacement if changed."
+                    "description": "The upstream provider this credential authenticates against, as a lowercase slug (e.g. \u003cspan pulumi-lang-nodejs=\"`openai`\" pulumi-lang-dotnet=\"`Openai`\" pulumi-lang-go=\"`openai`\" pulumi-lang-python=\"`openai`\" pulumi-lang-yaml=\"`openai`\" pulumi-lang-java=\"`openai`\" pulumi-lang-hcl=\"`openai`\"\u003e`openai`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`anthropic`\" pulumi-lang-dotnet=\"`Anthropic`\" pulumi-lang-go=\"`anthropic`\" pulumi-lang-python=\"`anthropic`\" pulumi-lang-yaml=\"`anthropic`\" pulumi-lang-java=\"`anthropic`\" pulumi-lang-hcl=\"`anthropic`\"\u003e`anthropic`\u003c/span\u003e, `amazon-bedrock`). must be one of [\"ai21\", \"aion-labs\", \"akashml\", \"alibaba\", \"amazon-bedrock\", \"amazon-bedrock/claude-on-aws\", \"amazon-nova\", \"ambient\", \"antdigital\", \"anthropic\", \"anthropic/2\", \"arcee-ai\", \"assemblyai\", \"atlas-cloud\", \"avian\", \"azure\", \"baidu\", \"baseten\", \"black-forest-labs\", \"byteplus\", \"celeris\", \"cerebras\", \"chutes\", \"cirrascale\", \"clarifai\", \"claude-on-aws\", \"cloudflare\", \"cohere\", \"coreweave\", \"cosine\", \"crusoe\", \"darkbloom\", \"databricks\", \"decart\", \"deepgram\", \"deepinfra\", \"deepseek\", \"dekallm\", \"digitalocean\", \"doubleword\", \"elevenlabs\", \"featherless\", \"fireworks\", \"fish-audio\", \"friendli\", \"gmicloud\", \"google-ai-studio\", \"google-vertex\", \"groq\", \"heygen\", \"inception\", \"inceptron\", \"inferact-vllm\", \"inference-net\", \"infermatic\", \"inflection\", \"io-net\", \"ionstream\", \"krea\", \"kt\", \"langchain\", \"liquid\", \"makora\", \"mancer\", \"mara\", \"meta\", \"minimax\", \"mistral\", \"modal\", \"modelrun\", \"modular\", \"moonshotai\", \"morph\", \"near-ai\", \"nebius\", \"nex-agi\", \"nextbit\", \"novita\", \"nvidia\", \"ollama\", \"open-inference\", \"openai\", \"parallel\", \"parasail\", \"pareto-alpha\", \"pareto-inference\", \"particle-ai\", \"pearl-research\", \"perceptron\", \"perplexity\", \"phala\", \"poolside\", \"primalabs\", \"primeintellect\", \"quiver\", \"recraft\", \"recursive\", \"reka\", \"relace\", \"respan\", \"river\", \"runway\", \"sail-research\", \"sakana\", \"sakana-ai\", \"sambanova\", \"scaledown\", \"seed\", \"siliconflow\", \"sourceful\", \"speechify\", \"stepfun\", \"streamlake\", \"switchpoint\", \"tencent\", \"tenstorrent\", \"thinkingmachines\", \"together\", \"typesafe\", \"unbiased\", \"upstage\", \"venice\", \"voyageai\", \"wafer\", \"wandb\", \"wandb-legacy\", \"xai\", \"xiaomi\", \"z-ai\"]; Requires replacement if changed."
                 },
                 "workspaceId": {
                     "type": "string",
@@ -16824,7 +16978,7 @@
                     },
                     "providerSlug": {
                         "type": "string",
-                        "description": "The upstream provider this credential authenticates against, as a lowercase slug (e.g. \u003cspan pulumi-lang-nodejs=\"`openai`\" pulumi-lang-dotnet=\"`Openai`\" pulumi-lang-go=\"`openai`\" pulumi-lang-python=\"`openai`\" pulumi-lang-yaml=\"`openai`\" pulumi-lang-java=\"`openai`\" pulumi-lang-hcl=\"`openai`\"\u003e`openai`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`anthropic`\" pulumi-lang-dotnet=\"`Anthropic`\" pulumi-lang-go=\"`anthropic`\" pulumi-lang-python=\"`anthropic`\" pulumi-lang-yaml=\"`anthropic`\" pulumi-lang-java=\"`anthropic`\" pulumi-lang-hcl=\"`anthropic`\"\u003e`anthropic`\u003c/span\u003e, `amazon-bedrock`). must be one of [\"ai21\", \"aion-labs\", \"akashml\", \"alibaba\", \"amazon-bedrock\", \"amazon-bedrock/claude-on-aws\", \"amazon-nova\", \"ambient\", \"antdigital\", \"anthropic\", \"anthropic/2\", \"arcee-ai\", \"assemblyai\", \"atlas-cloud\", \"avian\", \"azure\", \"baidu\", \"baseten\", \"black-forest-labs\", \"byteplus\", \"cerebras\", \"chutes\", \"cirrascale\", \"clarifai\", \"claude-on-aws\", \"cloudflare\", \"cohere\", \"coreweave\", \"cosine\", \"crusoe\", \"darkbloom\", \"databricks\", \"decart\", \"deepgram\", \"deepinfra\", \"deepseek\", \"dekallm\", \"digitalocean\", \"doubleword\", \"elevenlabs\", \"featherless\", \"fireworks\", \"fish-audio\", \"friendli\", \"gmicloud\", \"google-ai-studio\", \"google-vertex\", \"groq\", \"heygen\", \"inception\", \"inceptron\", \"inferact-vllm\", \"inference-net\", \"infermatic\", \"inflection\", \"io-net\", \"ionstream\", \"krea\", \"kt\", \"liquid\", \"makora\", \"mancer\", \"mara\", \"meta\", \"minimax\", \"mistral\", \"modal\", \"modelrun\", \"modular\", \"moonshotai\", \"morph\", \"near-ai\", \"nebius\", \"nex-agi\", \"nextbit\", \"novita\", \"nvidia\", \"ollama\", \"open-inference\", \"openai\", \"parallel\", \"parasail\", \"pareto-alpha\", \"pareto-inference\", \"particle-ai\", \"pearl-research\", \"perceptron\", \"perplexity\", \"phala\", \"poolside\", \"primalabs\", \"primeintellect\", \"quiver\", \"recraft\", \"recursive\", \"reka\", \"relace\", \"respan\", \"river\", \"runway\", \"sail-research\", \"sakana\", \"sakana-ai\", \"sambanova\", \"scaledown\", \"seed\", \"siliconflow\", \"sourceful\", \"speechify\", \"stepfun\", \"streamlake\", \"switchpoint\", \"tencent\", \"tenstorrent\", \"thinkingmachines\", \"together\", \"typesafe\", \"unbiased\", \"upstage\", \"venice\", \"voyageai\", \"wafer\", \"wandb\", \"wandb-legacy\", \"xai\", \"xiaomi\", \"z-ai\"]; Requires replacement if changed."
+                        "description": "The upstream provider this credential authenticates against, as a lowercase slug (e.g. \u003cspan pulumi-lang-nodejs=\"`openai`\" pulumi-lang-dotnet=\"`Openai`\" pulumi-lang-go=\"`openai`\" pulumi-lang-python=\"`openai`\" pulumi-lang-yaml=\"`openai`\" pulumi-lang-java=\"`openai`\" pulumi-lang-hcl=\"`openai`\"\u003e`openai`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`anthropic`\" pulumi-lang-dotnet=\"`Anthropic`\" pulumi-lang-go=\"`anthropic`\" pulumi-lang-python=\"`anthropic`\" pulumi-lang-yaml=\"`anthropic`\" pulumi-lang-java=\"`anthropic`\" pulumi-lang-hcl=\"`anthropic`\"\u003e`anthropic`\u003c/span\u003e, `amazon-bedrock`). must be one of [\"ai21\", \"aion-labs\", \"akashml\", \"alibaba\", \"amazon-bedrock\", \"amazon-bedrock/claude-on-aws\", \"amazon-nova\", \"ambient\", \"antdigital\", \"anthropic\", \"anthropic/2\", \"arcee-ai\", \"assemblyai\", \"atlas-cloud\", \"avian\", \"azure\", \"baidu\", \"baseten\", \"black-forest-labs\", \"byteplus\", \"celeris\", \"cerebras\", \"chutes\", \"cirrascale\", \"clarifai\", \"claude-on-aws\", \"cloudflare\", \"cohere\", \"coreweave\", \"cosine\", \"crusoe\", \"darkbloom\", \"databricks\", \"decart\", \"deepgram\", \"deepinfra\", \"deepseek\", \"dekallm\", \"digitalocean\", \"doubleword\", \"elevenlabs\", \"featherless\", \"fireworks\", \"fish-audio\", \"friendli\", \"gmicloud\", \"google-ai-studio\", \"google-vertex\", \"groq\", \"heygen\", \"inception\", \"inceptron\", \"inferact-vllm\", \"inference-net\", \"infermatic\", \"inflection\", \"io-net\", \"ionstream\", \"krea\", \"kt\", \"langchain\", \"liquid\", \"makora\", \"mancer\", \"mara\", \"meta\", \"minimax\", \"mistral\", \"modal\", \"modelrun\", \"modular\", \"moonshotai\", \"morph\", \"near-ai\", \"nebius\", \"nex-agi\", \"nextbit\", \"novita\", \"nvidia\", \"ollama\", \"open-inference\", \"openai\", \"parallel\", \"parasail\", \"pareto-alpha\", \"pareto-inference\", \"particle-ai\", \"pearl-research\", \"perceptron\", \"perplexity\", \"phala\", \"poolside\", \"primalabs\", \"primeintellect\", \"quiver\", \"recraft\", \"recursive\", \"reka\", \"relace\", \"respan\", \"river\", \"runway\", \"sail-research\", \"sakana\", \"sakana-ai\", \"sambanova\", \"scaledown\", \"seed\", \"siliconflow\", \"sourceful\", \"speechify\", \"stepfun\", \"streamlake\", \"switchpoint\", \"tencent\", \"tenstorrent\", \"thinkingmachines\", \"together\", \"typesafe\", \"unbiased\", \"upstage\", \"venice\", \"voyageai\", \"wafer\", \"wandb\", \"wandb-legacy\", \"xai\", \"xiaomi\", \"z-ai\"]; Requires replacement if changed."
                     },
                     "sortOrder": {
                         "type": "integer",
@@ -17848,6 +18002,10 @@
                     },
                     "description": "Organization member user IDs"
                 },
+                "moveExistingAssignments": {
+                    "type": "boolean",
+                    "description": "When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e. Requires replacement if changed."
+                },
                 "name": {
                     "type": "string",
                     "description": "Policy name"
@@ -17937,6 +18095,10 @@
                     },
                     "description": "Organization member user IDs"
                 },
+                "moveExistingAssignments": {
+                    "type": "boolean",
+                    "description": "When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e. Requires replacement if changed."
+                },
                 "name": {
                     "type": "string",
                     "description": "Policy name"
@@ -17991,6 +18153,10 @@
                             "type": "string"
                         },
                         "description": "Organization member user IDs"
+                    },
+                    "moveExistingAssignments": {
+                        "type": "boolean",
+                        "description": "When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e. Requires replacement if changed."
                     },
                     "name": {
                         "type": "string",
@@ -18140,6 +18306,10 @@
                     },
                     "description": "Organization member user IDs"
                 },
+                "moveExistingAssignments": {
+                    "type": "boolean",
+                    "description": "When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e. Requires replacement if changed."
+                },
                 "name": {
                     "type": "string",
                     "description": "Policy name"
@@ -18229,6 +18399,10 @@
                     },
                     "description": "Organization member user IDs"
                 },
+                "moveExistingAssignments": {
+                    "type": "boolean",
+                    "description": "When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e. Requires replacement if changed."
+                },
                 "name": {
                     "type": "string",
                     "description": "Policy name"
@@ -18283,6 +18457,10 @@
                             "type": "string"
                         },
                         "description": "Organization member user IDs"
+                    },
+                    "moveExistingAssignments": {
+                        "type": "boolean",
+                        "description": "When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e. Requires replacement if changed."
                     },
                     "name": {
                         "type": "string",
@@ -18365,6 +18543,10 @@
                         "type": "string"
                     },
                     "description": "Organization member user IDs"
+                },
+                "moveExistingAssignments": {
+                    "type": "boolean",
+                    "description": "When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e. Requires replacement if changed."
                 },
                 "name": {
                     "type": "string",
@@ -18456,6 +18638,10 @@
                     },
                     "description": "Organization member user IDs"
                 },
+                "moveExistingAssignments": {
+                    "type": "boolean",
+                    "description": "When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e. Requires replacement if changed."
+                },
                 "name": {
                     "type": "string",
                     "description": "Policy name"
@@ -18515,6 +18701,10 @@
                         },
                         "description": "Organization member user IDs"
                     },
+                    "moveExistingAssignments": {
+                        "type": "boolean",
+                        "description": "When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e. Requires replacement if changed."
+                    },
                     "name": {
                         "type": "string",
                         "description": "Policy name"
@@ -18565,6 +18755,102 @@
                     "workspaceId": {
                         "type": "string",
                         "description": "Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "openrouter:index/guardrailPolicyScimGroupAssignment:GuardrailPolicyScimGroupAssignment": {
+            "properties": {
+                "budget": {
+                    "type": "string",
+                    "description": "ID of the budget guardrail policy (\u003cspan pulumi-lang-nodejs=\"`openrouter.GuardrailPolicyBudget`\" pulumi-lang-dotnet=\"`openrouter.GuardrailPolicyBudget`\" pulumi-lang-go=\"`GuardrailPolicyBudget`\" pulumi-lang-python=\"`GuardrailPolicyBudget`\" pulumi-lang-yaml=\"`openrouter.GuardrailPolicyBudget`\" pulumi-lang-java=\"`openrouter.GuardrailPolicyBudget`\" pulumi-lang-hcl=\"`openrouter_guardrail_policy_budget`\"\u003e`openrouter.GuardrailPolicyBudget`\u003c/span\u003e) to attach to this SCIM group mapping. Omit or set to \u003cspan pulumi-lang-nodejs=\"`null`\" pulumi-lang-dotnet=\"`Null`\" pulumi-lang-go=\"`null`\" pulumi-lang-python=\"`null`\" pulumi-lang-yaml=\"`null`\" pulumi-lang-java=\"`null`\" pulumi-lang-hcl=\"`null`\"\u003e`null`\u003c/span\u003e to clear."
+                },
+                "mappingId": {
+                    "type": "string",
+                    "description": "ID of the SCIM group mapping (`openrouter_scim_group_mapping.example.id`). Requires replacement if changed."
+                },
+                "modelAvailability": {
+                    "type": "string",
+                    "description": "ID of the model availability guardrail policy (\u003cspan pulumi-lang-nodejs=\"`openrouter.GuardrailPolicyModelAvailability`\" pulumi-lang-dotnet=\"`openrouter.GuardrailPolicyModelAvailability`\" pulumi-lang-go=\"`GuardrailPolicyModelAvailability`\" pulumi-lang-python=\"`GuardrailPolicyModelAvailability`\" pulumi-lang-yaml=\"`openrouter.GuardrailPolicyModelAvailability`\" pulumi-lang-java=\"`openrouter.GuardrailPolicyModelAvailability`\" pulumi-lang-hcl=\"`openrouter_guardrail_policy_model_availability`\"\u003e`openrouter.GuardrailPolicyModelAvailability`\u003c/span\u003e) to attach to this SCIM group mapping. Omit or set to \u003cspan pulumi-lang-nodejs=\"`null`\" pulumi-lang-dotnet=\"`Null`\" pulumi-lang-go=\"`null`\" pulumi-lang-python=\"`null`\" pulumi-lang-yaml=\"`null`\" pulumi-lang-java=\"`null`\" pulumi-lang-hcl=\"`null`\"\u003e`null`\u003c/span\u003e to clear."
+                },
+                "moderation": {
+                    "type": "string",
+                    "description": "ID of the moderation guardrail policy (\u003cspan pulumi-lang-nodejs=\"`openrouter.GuardrailPolicyModeration`\" pulumi-lang-dotnet=\"`openrouter.GuardrailPolicyModeration`\" pulumi-lang-go=\"`GuardrailPolicyModeration`\" pulumi-lang-python=\"`GuardrailPolicyModeration`\" pulumi-lang-yaml=\"`openrouter.GuardrailPolicyModeration`\" pulumi-lang-java=\"`openrouter.GuardrailPolicyModeration`\" pulumi-lang-hcl=\"`openrouter_guardrail_policy_moderation`\"\u003e`openrouter.GuardrailPolicyModeration`\u003c/span\u003e) to attach to this SCIM group mapping. Omit or set to \u003cspan pulumi-lang-nodejs=\"`null`\" pulumi-lang-dotnet=\"`Null`\" pulumi-lang-go=\"`null`\" pulumi-lang-python=\"`null`\" pulumi-lang-yaml=\"`null`\" pulumi-lang-java=\"`null`\" pulumi-lang-hcl=\"`null`\"\u003e`null`\u003c/span\u003e to clear."
+                },
+                "rateLimit": {
+                    "type": "string",
+                    "description": "ID of the capacity (\u003cspan pulumi-lang-nodejs=\"`rateLimit`\" pulumi-lang-dotnet=\"`RateLimit`\" pulumi-lang-go=\"`rateLimit`\" pulumi-lang-python=\"`rate_limit`\" pulumi-lang-yaml=\"`rateLimit`\" pulumi-lang-java=\"`rateLimit`\" pulumi-lang-hcl=\"`rate_limit`\"\u003e`rateLimit`\u003c/span\u003e) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (a custom plan); the API answers \u003cspan pulumi-lang-nodejs=\"`403`\" pulumi-lang-dotnet=\"`403`\" pulumi-lang-go=\"`403`\" pulumi-lang-python=\"`403`\" pulumi-lang-yaml=\"`403`\" pulumi-lang-java=\"`403`\" pulumi-lang-hcl=\"`403`\"\u003e`403`\u003c/span\u003e otherwise. Only sent when configured or when clearing a previously set value."
+                },
+                "scimGroupId": {
+                    "type": "string",
+                    "description": "SCIM group ID associated with the mapping."
+                },
+                "workspaceId": {
+                    "type": "string",
+                    "description": "Workspace ID associated with the mapping."
+                }
+            },
+            "required": [
+                "mappingId",
+                "scimGroupId",
+                "workspaceId"
+            ],
+            "inputProperties": {
+                "budget": {
+                    "type": "string",
+                    "description": "ID of the budget guardrail policy (\u003cspan pulumi-lang-nodejs=\"`openrouter.GuardrailPolicyBudget`\" pulumi-lang-dotnet=\"`openrouter.GuardrailPolicyBudget`\" pulumi-lang-go=\"`GuardrailPolicyBudget`\" pulumi-lang-python=\"`GuardrailPolicyBudget`\" pulumi-lang-yaml=\"`openrouter.GuardrailPolicyBudget`\" pulumi-lang-java=\"`openrouter.GuardrailPolicyBudget`\" pulumi-lang-hcl=\"`openrouter_guardrail_policy_budget`\"\u003e`openrouter.GuardrailPolicyBudget`\u003c/span\u003e) to attach to this SCIM group mapping. Omit or set to \u003cspan pulumi-lang-nodejs=\"`null`\" pulumi-lang-dotnet=\"`Null`\" pulumi-lang-go=\"`null`\" pulumi-lang-python=\"`null`\" pulumi-lang-yaml=\"`null`\" pulumi-lang-java=\"`null`\" pulumi-lang-hcl=\"`null`\"\u003e`null`\u003c/span\u003e to clear."
+                },
+                "mappingId": {
+                    "type": "string",
+                    "description": "ID of the SCIM group mapping (`openrouter_scim_group_mapping.example.id`). Requires replacement if changed."
+                },
+                "modelAvailability": {
+                    "type": "string",
+                    "description": "ID of the model availability guardrail policy (\u003cspan pulumi-lang-nodejs=\"`openrouter.GuardrailPolicyModelAvailability`\" pulumi-lang-dotnet=\"`openrouter.GuardrailPolicyModelAvailability`\" pulumi-lang-go=\"`GuardrailPolicyModelAvailability`\" pulumi-lang-python=\"`GuardrailPolicyModelAvailability`\" pulumi-lang-yaml=\"`openrouter.GuardrailPolicyModelAvailability`\" pulumi-lang-java=\"`openrouter.GuardrailPolicyModelAvailability`\" pulumi-lang-hcl=\"`openrouter_guardrail_policy_model_availability`\"\u003e`openrouter.GuardrailPolicyModelAvailability`\u003c/span\u003e) to attach to this SCIM group mapping. Omit or set to \u003cspan pulumi-lang-nodejs=\"`null`\" pulumi-lang-dotnet=\"`Null`\" pulumi-lang-go=\"`null`\" pulumi-lang-python=\"`null`\" pulumi-lang-yaml=\"`null`\" pulumi-lang-java=\"`null`\" pulumi-lang-hcl=\"`null`\"\u003e`null`\u003c/span\u003e to clear."
+                },
+                "moderation": {
+                    "type": "string",
+                    "description": "ID of the moderation guardrail policy (\u003cspan pulumi-lang-nodejs=\"`openrouter.GuardrailPolicyModeration`\" pulumi-lang-dotnet=\"`openrouter.GuardrailPolicyModeration`\" pulumi-lang-go=\"`GuardrailPolicyModeration`\" pulumi-lang-python=\"`GuardrailPolicyModeration`\" pulumi-lang-yaml=\"`openrouter.GuardrailPolicyModeration`\" pulumi-lang-java=\"`openrouter.GuardrailPolicyModeration`\" pulumi-lang-hcl=\"`openrouter_guardrail_policy_moderation`\"\u003e`openrouter.GuardrailPolicyModeration`\u003c/span\u003e) to attach to this SCIM group mapping. Omit or set to \u003cspan pulumi-lang-nodejs=\"`null`\" pulumi-lang-dotnet=\"`Null`\" pulumi-lang-go=\"`null`\" pulumi-lang-python=\"`null`\" pulumi-lang-yaml=\"`null`\" pulumi-lang-java=\"`null`\" pulumi-lang-hcl=\"`null`\"\u003e`null`\u003c/span\u003e to clear."
+                },
+                "rateLimit": {
+                    "type": "string",
+                    "description": "ID of the capacity (\u003cspan pulumi-lang-nodejs=\"`rateLimit`\" pulumi-lang-dotnet=\"`RateLimit`\" pulumi-lang-go=\"`rateLimit`\" pulumi-lang-python=\"`rate_limit`\" pulumi-lang-yaml=\"`rateLimit`\" pulumi-lang-java=\"`rateLimit`\" pulumi-lang-hcl=\"`rate_limit`\"\u003e`rateLimit`\u003c/span\u003e) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (a custom plan); the API answers \u003cspan pulumi-lang-nodejs=\"`403`\" pulumi-lang-dotnet=\"`403`\" pulumi-lang-go=\"`403`\" pulumi-lang-python=\"`403`\" pulumi-lang-yaml=\"`403`\" pulumi-lang-java=\"`403`\" pulumi-lang-hcl=\"`403`\"\u003e`403`\u003c/span\u003e otherwise. Only sent when configured or when clearing a previously set value."
+                }
+            },
+            "requiredInputs": [
+                "mappingId"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering GuardrailPolicyScimGroupAssignment resources.\n",
+                "properties": {
+                    "budget": {
+                        "type": "string",
+                        "description": "ID of the budget guardrail policy (\u003cspan pulumi-lang-nodejs=\"`openrouter.GuardrailPolicyBudget`\" pulumi-lang-dotnet=\"`openrouter.GuardrailPolicyBudget`\" pulumi-lang-go=\"`GuardrailPolicyBudget`\" pulumi-lang-python=\"`GuardrailPolicyBudget`\" pulumi-lang-yaml=\"`openrouter.GuardrailPolicyBudget`\" pulumi-lang-java=\"`openrouter.GuardrailPolicyBudget`\" pulumi-lang-hcl=\"`openrouter_guardrail_policy_budget`\"\u003e`openrouter.GuardrailPolicyBudget`\u003c/span\u003e) to attach to this SCIM group mapping. Omit or set to \u003cspan pulumi-lang-nodejs=\"`null`\" pulumi-lang-dotnet=\"`Null`\" pulumi-lang-go=\"`null`\" pulumi-lang-python=\"`null`\" pulumi-lang-yaml=\"`null`\" pulumi-lang-java=\"`null`\" pulumi-lang-hcl=\"`null`\"\u003e`null`\u003c/span\u003e to clear."
+                    },
+                    "mappingId": {
+                        "type": "string",
+                        "description": "ID of the SCIM group mapping (`openrouter_scim_group_mapping.example.id`). Requires replacement if changed."
+                    },
+                    "modelAvailability": {
+                        "type": "string",
+                        "description": "ID of the model availability guardrail policy (\u003cspan pulumi-lang-nodejs=\"`openrouter.GuardrailPolicyModelAvailability`\" pulumi-lang-dotnet=\"`openrouter.GuardrailPolicyModelAvailability`\" pulumi-lang-go=\"`GuardrailPolicyModelAvailability`\" pulumi-lang-python=\"`GuardrailPolicyModelAvailability`\" pulumi-lang-yaml=\"`openrouter.GuardrailPolicyModelAvailability`\" pulumi-lang-java=\"`openrouter.GuardrailPolicyModelAvailability`\" pulumi-lang-hcl=\"`openrouter_guardrail_policy_model_availability`\"\u003e`openrouter.GuardrailPolicyModelAvailability`\u003c/span\u003e) to attach to this SCIM group mapping. Omit or set to \u003cspan pulumi-lang-nodejs=\"`null`\" pulumi-lang-dotnet=\"`Null`\" pulumi-lang-go=\"`null`\" pulumi-lang-python=\"`null`\" pulumi-lang-yaml=\"`null`\" pulumi-lang-java=\"`null`\" pulumi-lang-hcl=\"`null`\"\u003e`null`\u003c/span\u003e to clear."
+                    },
+                    "moderation": {
+                        "type": "string",
+                        "description": "ID of the moderation guardrail policy (\u003cspan pulumi-lang-nodejs=\"`openrouter.GuardrailPolicyModeration`\" pulumi-lang-dotnet=\"`openrouter.GuardrailPolicyModeration`\" pulumi-lang-go=\"`GuardrailPolicyModeration`\" pulumi-lang-python=\"`GuardrailPolicyModeration`\" pulumi-lang-yaml=\"`openrouter.GuardrailPolicyModeration`\" pulumi-lang-java=\"`openrouter.GuardrailPolicyModeration`\" pulumi-lang-hcl=\"`openrouter_guardrail_policy_moderation`\"\u003e`openrouter.GuardrailPolicyModeration`\u003c/span\u003e) to attach to this SCIM group mapping. Omit or set to \u003cspan pulumi-lang-nodejs=\"`null`\" pulumi-lang-dotnet=\"`Null`\" pulumi-lang-go=\"`null`\" pulumi-lang-python=\"`null`\" pulumi-lang-yaml=\"`null`\" pulumi-lang-java=\"`null`\" pulumi-lang-hcl=\"`null`\"\u003e`null`\u003c/span\u003e to clear."
+                    },
+                    "rateLimit": {
+                        "type": "string",
+                        "description": "ID of the capacity (\u003cspan pulumi-lang-nodejs=\"`rateLimit`\" pulumi-lang-dotnet=\"`RateLimit`\" pulumi-lang-go=\"`rateLimit`\" pulumi-lang-python=\"`rate_limit`\" pulumi-lang-yaml=\"`rateLimit`\" pulumi-lang-java=\"`rateLimit`\" pulumi-lang-hcl=\"`rate_limit`\"\u003e`rateLimit`\u003c/span\u003e) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (a custom plan); the API answers \u003cspan pulumi-lang-nodejs=\"`403`\" pulumi-lang-dotnet=\"`403`\" pulumi-lang-go=\"`403`\" pulumi-lang-python=\"`403`\" pulumi-lang-yaml=\"`403`\" pulumi-lang-java=\"`403`\" pulumi-lang-hcl=\"`403`\"\u003e`403`\u003c/span\u003e otherwise. Only sent when configured or when clearing a previously set value."
+                    },
+                    "scimGroupId": {
+                        "type": "string",
+                        "description": "SCIM group ID associated with the mapping."
+                    },
+                    "workspaceId": {
+                        "type": "string",
+                        "description": "Workspace ID associated with the mapping."
                     }
                 },
                 "type": "object"
@@ -19326,6 +19612,86 @@
                     "workspaceId": {
                         "type": "string",
                         "description": "Requires replacement if changed."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "openrouter:index/scimOrganizationRoleMapping:ScimOrganizationRoleMapping": {
+            "properties": {
+                "createdAt": {
+                    "type": "string",
+                    "description": "ISO 8601 timestamp of when the mapping was created."
+                },
+                "precedence": {
+                    "type": "integer",
+                    "description": "Resolution order when a user belongs to several mapped groups; lower values take precedence."
+                },
+                "role": {
+                    "type": "string",
+                    "description": "Organization role granted to members of the mapped SCIM group. Must be one of \u003cspan pulumi-lang-nodejs=\"`admin`\" pulumi-lang-dotnet=\"`Admin`\" pulumi-lang-go=\"`admin`\" pulumi-lang-python=\"`admin`\" pulumi-lang-yaml=\"`admin`\" pulumi-lang-java=\"`admin`\" pulumi-lang-hcl=\"`admin`\"\u003e`admin`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`member`\" pulumi-lang-dotnet=\"`Member`\" pulumi-lang-go=\"`member`\" pulumi-lang-python=\"`member`\" pulumi-lang-yaml=\"`member`\" pulumi-lang-java=\"`member`\" pulumi-lang-hcl=\"`member`\"\u003e`member`\u003c/span\u003e. Requires replacement if changed."
+                },
+                "scimGroupDisplayName": {
+                    "type": "string",
+                    "description": "Display name of the mapped SCIM group."
+                },
+                "scimGroupId": {
+                    "type": "string",
+                    "description": "ID of the SCIM group (from `data.openrouter_scim_groups`). Requires replacement if changed."
+                },
+                "updatedAt": {
+                    "type": "string",
+                    "description": "ISO 8601 timestamp of when the mapping was last updated."
+                }
+            },
+            "required": [
+                "createdAt",
+                "precedence",
+                "role",
+                "scimGroupDisplayName",
+                "scimGroupId",
+                "updatedAt"
+            ],
+            "inputProperties": {
+                "role": {
+                    "type": "string",
+                    "description": "Organization role granted to members of the mapped SCIM group. Must be one of \u003cspan pulumi-lang-nodejs=\"`admin`\" pulumi-lang-dotnet=\"`Admin`\" pulumi-lang-go=\"`admin`\" pulumi-lang-python=\"`admin`\" pulumi-lang-yaml=\"`admin`\" pulumi-lang-java=\"`admin`\" pulumi-lang-hcl=\"`admin`\"\u003e`admin`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`member`\" pulumi-lang-dotnet=\"`Member`\" pulumi-lang-go=\"`member`\" pulumi-lang-python=\"`member`\" pulumi-lang-yaml=\"`member`\" pulumi-lang-java=\"`member`\" pulumi-lang-hcl=\"`member`\"\u003e`member`\u003c/span\u003e. Requires replacement if changed."
+                },
+                "scimGroupId": {
+                    "type": "string",
+                    "description": "ID of the SCIM group (from `data.openrouter_scim_groups`). Requires replacement if changed."
+                }
+            },
+            "requiredInputs": [
+                "role",
+                "scimGroupId"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering ScimOrganizationRoleMapping resources.\n",
+                "properties": {
+                    "createdAt": {
+                        "type": "string",
+                        "description": "ISO 8601 timestamp of when the mapping was created."
+                    },
+                    "precedence": {
+                        "type": "integer",
+                        "description": "Resolution order when a user belongs to several mapped groups; lower values take precedence."
+                    },
+                    "role": {
+                        "type": "string",
+                        "description": "Organization role granted to members of the mapped SCIM group. Must be one of \u003cspan pulumi-lang-nodejs=\"`admin`\" pulumi-lang-dotnet=\"`Admin`\" pulumi-lang-go=\"`admin`\" pulumi-lang-python=\"`admin`\" pulumi-lang-yaml=\"`admin`\" pulumi-lang-java=\"`admin`\" pulumi-lang-hcl=\"`admin`\"\u003e`admin`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`member`\" pulumi-lang-dotnet=\"`Member`\" pulumi-lang-go=\"`member`\" pulumi-lang-python=\"`member`\" pulumi-lang-yaml=\"`member`\" pulumi-lang-java=\"`member`\" pulumi-lang-hcl=\"`member`\"\u003e`member`\u003c/span\u003e. Requires replacement if changed."
+                    },
+                    "scimGroupDisplayName": {
+                        "type": "string",
+                        "description": "Display name of the mapped SCIM group."
+                    },
+                    "scimGroupId": {
+                        "type": "string",
+                        "description": "ID of the SCIM group (from `data.openrouter_scim_groups`). Requires replacement if changed."
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "description": "ISO 8601 timestamp of when the mapping was last updated."
                     }
                 },
                 "type": "object"
@@ -21044,6 +21410,110 @@
                 "type": "object"
             }
         },
+        "openrouter:index/getGuardrailPolicyScimGroupAssignment:getGuardrailPolicyScimGroupAssignment": {
+            "inputs": {
+                "description": "A collection of arguments for invoking getGuardrailPolicyScimGroupAssignment.\n",
+                "properties": {
+                    "mappingId": {
+                        "type": "string"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "mappingId"
+                ]
+            },
+            "outputs": {
+                "description": "A collection of values returned by getGuardrailPolicyScimGroupAssignment.\n",
+                "properties": {
+                    "budget": {
+                        "type": "string"
+                    },
+                    "mappingId": {
+                        "type": "string"
+                    },
+                    "modelAvailability": {
+                        "type": "string"
+                    },
+                    "moderation": {
+                        "type": "string"
+                    },
+                    "rateLimit": {
+                        "type": "string"
+                    },
+                    "scimGroupId": {
+                        "type": "string"
+                    },
+                    "scimGroupMappingId": {
+                        "type": "string"
+                    },
+                    "workspaceId": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "budget",
+                    "mappingId",
+                    "modelAvailability",
+                    "moderation",
+                    "rateLimit",
+                    "scimGroupId",
+                    "scimGroupMappingId",
+                    "workspaceId"
+                ],
+                "type": "object"
+            }
+        },
+        "openrouter:index/getGuardrailPolicyScimGroupAssignments:getGuardrailPolicyScimGroupAssignments": {
+            "outputs": {
+                "description": "A collection of values returned by getGuardrailPolicyScimGroupAssignments.\n",
+                "properties": {
+                    "datas": {
+                        "items": {
+                            "$ref": "#/types/openrouter:index/getGuardrailPolicyScimGroupAssignmentsData:getGuardrailPolicyScimGroupAssignmentsData"
+                        },
+                        "type": "array"
+                    }
+                },
+                "required": [
+                    "datas"
+                ],
+                "type": "object"
+            }
+        },
+        "openrouter:index/getGuardrailPolicyScimGroupOptOuts:getGuardrailPolicyScimGroupOptOuts": {
+            "inputs": {
+                "description": "A collection of arguments for invoking getGuardrailPolicyScimGroupOptOuts.\n",
+                "properties": {
+                    "mappingId": {
+                        "type": "string"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "mappingId"
+                ]
+            },
+            "outputs": {
+                "description": "A collection of values returned by getGuardrailPolicyScimGroupOptOuts.\n",
+                "properties": {
+                    "datas": {
+                        "items": {
+                            "$ref": "#/types/openrouter:index/getGuardrailPolicyScimGroupOptOutsData:getGuardrailPolicyScimGroupOptOutsData"
+                        },
+                        "type": "array"
+                    },
+                    "mappingId": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "datas",
+                    "mappingId"
+                ],
+                "type": "object"
+            }
+        },
         "openrouter:index/getGuardrails:getGuardrails": {
             "inputs": {
                 "description": "A collection of arguments for invoking getGuardrails.\n",
@@ -21904,6 +22374,27 @@
                 "type": "object"
             }
         },
+        "openrouter:index/getScimGroupMappings:getScimGroupMappings": {
+            "outputs": {
+                "description": "A collection of values returned by getScimGroupMappings.\n",
+                "properties": {
+                    "datas": {
+                        "items": {
+                            "$ref": "#/types/openrouter:index/getScimGroupMappingsData:getScimGroupMappingsData"
+                        },
+                        "type": "array"
+                    },
+                    "totalCount": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "datas",
+                    "totalCount"
+                ],
+                "type": "object"
+            }
+        },
         "openrouter:index/getScimGroups:getScimGroups": {
             "inputs": {
                 "description": "A collection of arguments for invoking getScimGroups.\n",
@@ -21938,6 +22429,31 @@
                 },
                 "required": [
                     "datas",
+                    "totalCount"
+                ],
+                "type": "object"
+            }
+        },
+        "openrouter:index/getScimOrganizationRoleMappings:getScimOrganizationRoleMappings": {
+            "outputs": {
+                "description": "A collection of values returned by getScimOrganizationRoleMappings.\n",
+                "properties": {
+                    "datas": {
+                        "items": {
+                            "$ref": "#/types/openrouter:index/getScimOrganizationRoleMappingsData:getScimOrganizationRoleMappingsData"
+                        },
+                        "type": "array"
+                    },
+                    "roleMappingEnabled": {
+                        "type": "boolean"
+                    },
+                    "totalCount": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "datas",
+                    "roleMappingEnabled",
                     "totalCount"
                 ],
                 "type": "object"
