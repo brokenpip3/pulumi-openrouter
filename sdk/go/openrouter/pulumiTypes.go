@@ -169,6 +169,112 @@ func (o ApiKeyExternalPtrOutput) User() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+type ApiKeyTag struct {
+	// Tag key, as it was entered. Not Null
+	Key *string `pulumi:"key"`
+	// Tag value, as it was entered, or null when the tag is just a key.
+	Value *string `pulumi:"value"`
+}
+
+// ApiKeyTagInput is an input type that accepts ApiKeyTagArgs and ApiKeyTagOutput values.
+// You can construct a concrete instance of `ApiKeyTagInput` via:
+//
+//	ApiKeyTagArgs{...}
+type ApiKeyTagInput interface {
+	pulumi.Input
+
+	ToApiKeyTagOutput() ApiKeyTagOutput
+	ToApiKeyTagOutputWithContext(context.Context) ApiKeyTagOutput
+}
+
+type ApiKeyTagArgs struct {
+	// Tag key, as it was entered. Not Null
+	Key pulumi.StringPtrInput `pulumi:"key"`
+	// Tag value, as it was entered, or null when the tag is just a key.
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (ApiKeyTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ApiKeyTag)(nil)).Elem()
+}
+
+func (i ApiKeyTagArgs) ToApiKeyTagOutput() ApiKeyTagOutput {
+	return i.ToApiKeyTagOutputWithContext(context.Background())
+}
+
+func (i ApiKeyTagArgs) ToApiKeyTagOutputWithContext(ctx context.Context) ApiKeyTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ApiKeyTagOutput)
+}
+
+// ApiKeyTagArrayInput is an input type that accepts ApiKeyTagArray and ApiKeyTagArrayOutput values.
+// You can construct a concrete instance of `ApiKeyTagArrayInput` via:
+//
+//	ApiKeyTagArray{ ApiKeyTagArgs{...} }
+type ApiKeyTagArrayInput interface {
+	pulumi.Input
+
+	ToApiKeyTagArrayOutput() ApiKeyTagArrayOutput
+	ToApiKeyTagArrayOutputWithContext(context.Context) ApiKeyTagArrayOutput
+}
+
+type ApiKeyTagArray []ApiKeyTagInput
+
+func (ApiKeyTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ApiKeyTag)(nil)).Elem()
+}
+
+func (i ApiKeyTagArray) ToApiKeyTagArrayOutput() ApiKeyTagArrayOutput {
+	return i.ToApiKeyTagArrayOutputWithContext(context.Background())
+}
+
+func (i ApiKeyTagArray) ToApiKeyTagArrayOutputWithContext(ctx context.Context) ApiKeyTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ApiKeyTagArrayOutput)
+}
+
+type ApiKeyTagOutput struct{ *pulumi.OutputState }
+
+func (ApiKeyTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ApiKeyTag)(nil)).Elem()
+}
+
+func (o ApiKeyTagOutput) ToApiKeyTagOutput() ApiKeyTagOutput {
+	return o
+}
+
+func (o ApiKeyTagOutput) ToApiKeyTagOutputWithContext(ctx context.Context) ApiKeyTagOutput {
+	return o
+}
+
+// Tag key, as it was entered. Not Null
+func (o ApiKeyTagOutput) Key() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ApiKeyTag) *string { return v.Key }).(pulumi.StringPtrOutput)
+}
+
+// Tag value, as it was entered, or null when the tag is just a key.
+func (o ApiKeyTagOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ApiKeyTag) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type ApiKeyTagArrayOutput struct{ *pulumi.OutputState }
+
+func (ApiKeyTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ApiKeyTag)(nil)).Elem()
+}
+
+func (o ApiKeyTagArrayOutput) ToApiKeyTagArrayOutput() ApiKeyTagArrayOutput {
+	return o
+}
+
+func (o ApiKeyTagArrayOutput) ToApiKeyTagArrayOutputWithContext(ctx context.Context) ApiKeyTagArrayOutput {
+	return o
+}
+
+func (o ApiKeyTagArrayOutput) Index(i pulumi.IntInput) ApiKeyTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ApiKeyTag {
+		return vs[0].([]ApiKeyTag)[vs[1].(int)]
+	}).(ApiKeyTagOutput)
+}
+
 type GuardrailContentFilter struct {
 	// Action taken when the pattern matches. Not Null; must be one of ["redact", "block", "flag"]
 	Action *string `pulumi:"action"`
@@ -27614,6 +27720,112 @@ func (o WorkspaceDefaultGuardrailContentFilterBuiltinArrayOutput) Index(i pulumi
 	}).(WorkspaceDefaultGuardrailContentFilterBuiltinOutput)
 }
 
+type GetApiKeyTag struct {
+	// Tag key, as it was entered.
+	Key string `pulumi:"key"`
+	// Tag value, as it was entered, or null when the tag is just a key.
+	Value string `pulumi:"value"`
+}
+
+// GetApiKeyTagInput is an input type that accepts GetApiKeyTagArgs and GetApiKeyTagOutput values.
+// You can construct a concrete instance of `GetApiKeyTagInput` via:
+//
+//	GetApiKeyTagArgs{...}
+type GetApiKeyTagInput interface {
+	pulumi.Input
+
+	ToGetApiKeyTagOutput() GetApiKeyTagOutput
+	ToGetApiKeyTagOutputWithContext(context.Context) GetApiKeyTagOutput
+}
+
+type GetApiKeyTagArgs struct {
+	// Tag key, as it was entered.
+	Key pulumi.StringInput `pulumi:"key"`
+	// Tag value, as it was entered, or null when the tag is just a key.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetApiKeyTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetApiKeyTag)(nil)).Elem()
+}
+
+func (i GetApiKeyTagArgs) ToGetApiKeyTagOutput() GetApiKeyTagOutput {
+	return i.ToGetApiKeyTagOutputWithContext(context.Background())
+}
+
+func (i GetApiKeyTagArgs) ToGetApiKeyTagOutputWithContext(ctx context.Context) GetApiKeyTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetApiKeyTagOutput)
+}
+
+// GetApiKeyTagArrayInput is an input type that accepts GetApiKeyTagArray and GetApiKeyTagArrayOutput values.
+// You can construct a concrete instance of `GetApiKeyTagArrayInput` via:
+//
+//	GetApiKeyTagArray{ GetApiKeyTagArgs{...} }
+type GetApiKeyTagArrayInput interface {
+	pulumi.Input
+
+	ToGetApiKeyTagArrayOutput() GetApiKeyTagArrayOutput
+	ToGetApiKeyTagArrayOutputWithContext(context.Context) GetApiKeyTagArrayOutput
+}
+
+type GetApiKeyTagArray []GetApiKeyTagInput
+
+func (GetApiKeyTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetApiKeyTag)(nil)).Elem()
+}
+
+func (i GetApiKeyTagArray) ToGetApiKeyTagArrayOutput() GetApiKeyTagArrayOutput {
+	return i.ToGetApiKeyTagArrayOutputWithContext(context.Background())
+}
+
+func (i GetApiKeyTagArray) ToGetApiKeyTagArrayOutputWithContext(ctx context.Context) GetApiKeyTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetApiKeyTagArrayOutput)
+}
+
+type GetApiKeyTagOutput struct{ *pulumi.OutputState }
+
+func (GetApiKeyTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetApiKeyTag)(nil)).Elem()
+}
+
+func (o GetApiKeyTagOutput) ToGetApiKeyTagOutput() GetApiKeyTagOutput {
+	return o
+}
+
+func (o GetApiKeyTagOutput) ToGetApiKeyTagOutputWithContext(ctx context.Context) GetApiKeyTagOutput {
+	return o
+}
+
+// Tag key, as it was entered.
+func (o GetApiKeyTagOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApiKeyTag) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// Tag value, as it was entered, or null when the tag is just a key.
+func (o GetApiKeyTagOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApiKeyTag) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetApiKeyTagArrayOutput struct{ *pulumi.OutputState }
+
+func (GetApiKeyTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetApiKeyTag)(nil)).Elem()
+}
+
+func (o GetApiKeyTagArrayOutput) ToGetApiKeyTagArrayOutput() GetApiKeyTagArrayOutput {
+	return o
+}
+
+func (o GetApiKeyTagArrayOutput) ToGetApiKeyTagArrayOutputWithContext(ctx context.Context) GetApiKeyTagArrayOutput {
+	return o
+}
+
+func (o GetApiKeyTagArrayOutput) Index(i pulumi.IntInput) GetApiKeyTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetApiKeyTag {
+		return vs[0].([]GetApiKeyTag)[vs[1].(int)]
+	}).(GetApiKeyTagOutput)
+}
+
 type GetApiKeysData struct {
 	// Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
 	ByokUsage float64 `pulumi:"byokUsage"`
@@ -27649,6 +27861,8 @@ type GetApiKeysData struct {
 	LimitReset string `pulumi:"limitReset"`
 	// Name of the API key
 	Name string `pulumi:"name"`
+	// Custom key-value tags attached to this API key.
+	Tags []GetApiKeysDataTag `pulumi:"tags"`
 	// ISO 8601 timestamp of when the API key was last updated
 	UpdatedAt string `pulumi:"updatedAt"`
 	// Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byokUsage`, but a BYOK platform fee, where charged, is credit spend and is included here.
@@ -27709,6 +27923,8 @@ type GetApiKeysDataArgs struct {
 	LimitReset pulumi.StringInput `pulumi:"limitReset"`
 	// Name of the API key
 	Name pulumi.StringInput `pulumi:"name"`
+	// Custom key-value tags attached to this API key.
+	Tags GetApiKeysDataTagArrayInput `pulumi:"tags"`
 	// ISO 8601 timestamp of when the API key was last updated
 	UpdatedAt pulumi.StringInput `pulumi:"updatedAt"`
 	// Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byokUsage`, but a BYOK platform fee, where charged, is credit spend and is included here.
@@ -27859,6 +28075,11 @@ func (o GetApiKeysDataOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApiKeysData) string { return v.Name }).(pulumi.StringOutput)
 }
 
+// Custom key-value tags attached to this API key.
+func (o GetApiKeysDataOutput) Tags() GetApiKeysDataTagArrayOutput {
+	return o.ApplyT(func(v GetApiKeysData) []GetApiKeysDataTag { return v.Tags }).(GetApiKeysDataTagArrayOutput)
+}
+
 // ISO 8601 timestamp of when the API key was last updated
 func (o GetApiKeysDataOutput) UpdatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApiKeysData) string { return v.UpdatedAt }).(pulumi.StringOutput)
@@ -27907,6 +28128,112 @@ func (o GetApiKeysDataArrayOutput) Index(i pulumi.IntInput) GetApiKeysDataOutput
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetApiKeysData {
 		return vs[0].([]GetApiKeysData)[vs[1].(int)]
 	}).(GetApiKeysDataOutput)
+}
+
+type GetApiKeysDataTag struct {
+	// Tag key, as it was entered.
+	Key string `pulumi:"key"`
+	// Tag value, as it was entered, or null when the tag is just a key.
+	Value string `pulumi:"value"`
+}
+
+// GetApiKeysDataTagInput is an input type that accepts GetApiKeysDataTagArgs and GetApiKeysDataTagOutput values.
+// You can construct a concrete instance of `GetApiKeysDataTagInput` via:
+//
+//	GetApiKeysDataTagArgs{...}
+type GetApiKeysDataTagInput interface {
+	pulumi.Input
+
+	ToGetApiKeysDataTagOutput() GetApiKeysDataTagOutput
+	ToGetApiKeysDataTagOutputWithContext(context.Context) GetApiKeysDataTagOutput
+}
+
+type GetApiKeysDataTagArgs struct {
+	// Tag key, as it was entered.
+	Key pulumi.StringInput `pulumi:"key"`
+	// Tag value, as it was entered, or null when the tag is just a key.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetApiKeysDataTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetApiKeysDataTag)(nil)).Elem()
+}
+
+func (i GetApiKeysDataTagArgs) ToGetApiKeysDataTagOutput() GetApiKeysDataTagOutput {
+	return i.ToGetApiKeysDataTagOutputWithContext(context.Background())
+}
+
+func (i GetApiKeysDataTagArgs) ToGetApiKeysDataTagOutputWithContext(ctx context.Context) GetApiKeysDataTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetApiKeysDataTagOutput)
+}
+
+// GetApiKeysDataTagArrayInput is an input type that accepts GetApiKeysDataTagArray and GetApiKeysDataTagArrayOutput values.
+// You can construct a concrete instance of `GetApiKeysDataTagArrayInput` via:
+//
+//	GetApiKeysDataTagArray{ GetApiKeysDataTagArgs{...} }
+type GetApiKeysDataTagArrayInput interface {
+	pulumi.Input
+
+	ToGetApiKeysDataTagArrayOutput() GetApiKeysDataTagArrayOutput
+	ToGetApiKeysDataTagArrayOutputWithContext(context.Context) GetApiKeysDataTagArrayOutput
+}
+
+type GetApiKeysDataTagArray []GetApiKeysDataTagInput
+
+func (GetApiKeysDataTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetApiKeysDataTag)(nil)).Elem()
+}
+
+func (i GetApiKeysDataTagArray) ToGetApiKeysDataTagArrayOutput() GetApiKeysDataTagArrayOutput {
+	return i.ToGetApiKeysDataTagArrayOutputWithContext(context.Background())
+}
+
+func (i GetApiKeysDataTagArray) ToGetApiKeysDataTagArrayOutputWithContext(ctx context.Context) GetApiKeysDataTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetApiKeysDataTagArrayOutput)
+}
+
+type GetApiKeysDataTagOutput struct{ *pulumi.OutputState }
+
+func (GetApiKeysDataTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetApiKeysDataTag)(nil)).Elem()
+}
+
+func (o GetApiKeysDataTagOutput) ToGetApiKeysDataTagOutput() GetApiKeysDataTagOutput {
+	return o
+}
+
+func (o GetApiKeysDataTagOutput) ToGetApiKeysDataTagOutputWithContext(ctx context.Context) GetApiKeysDataTagOutput {
+	return o
+}
+
+// Tag key, as it was entered.
+func (o GetApiKeysDataTagOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApiKeysDataTag) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// Tag value, as it was entered, or null when the tag is just a key.
+func (o GetApiKeysDataTagOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApiKeysDataTag) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetApiKeysDataTagArrayOutput struct{ *pulumi.OutputState }
+
+func (GetApiKeysDataTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetApiKeysDataTag)(nil)).Elem()
+}
+
+func (o GetApiKeysDataTagArrayOutput) ToGetApiKeysDataTagArrayOutput() GetApiKeysDataTagArrayOutput {
+	return o
+}
+
+func (o GetApiKeysDataTagArrayOutput) ToGetApiKeysDataTagArrayOutputWithContext(ctx context.Context) GetApiKeysDataTagArrayOutput {
+	return o
+}
+
+func (o GetApiKeysDataTagArrayOutput) Index(i pulumi.IntInput) GetApiKeysDataTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetApiKeysDataTag {
+		return vs[0].([]GetApiKeysDataTag)[vs[1].(int)]
+	}).(GetApiKeysDataTagOutput)
 }
 
 type GetByokKeysData struct {
@@ -56474,6 +56801,8 @@ func (o GetWorkspacesDataArrayOutput) Index(i pulumi.IntInput) GetWorkspacesData
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ApiKeyExternalInput)(nil)).Elem(), ApiKeyExternalArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ApiKeyExternalPtrInput)(nil)).Elem(), ApiKeyExternalArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ApiKeyTagInput)(nil)).Elem(), ApiKeyTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ApiKeyTagArrayInput)(nil)).Elem(), ApiKeyTagArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailContentFilterInput)(nil)).Elem(), GuardrailContentFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailContentFilterArrayInput)(nil)).Elem(), GuardrailContentFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailContentFilterBuiltinInput)(nil)).Elem(), GuardrailContentFilterBuiltinArgs{})
@@ -56774,8 +57103,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceDefaultGuardrailContentFilterArrayInput)(nil)).Elem(), WorkspaceDefaultGuardrailContentFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceDefaultGuardrailContentFilterBuiltinInput)(nil)).Elem(), WorkspaceDefaultGuardrailContentFilterBuiltinArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceDefaultGuardrailContentFilterBuiltinArrayInput)(nil)).Elem(), WorkspaceDefaultGuardrailContentFilterBuiltinArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetApiKeyTagInput)(nil)).Elem(), GetApiKeyTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetApiKeyTagArrayInput)(nil)).Elem(), GetApiKeyTagArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetApiKeysDataInput)(nil)).Elem(), GetApiKeysDataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetApiKeysDataArrayInput)(nil)).Elem(), GetApiKeysDataArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetApiKeysDataTagInput)(nil)).Elem(), GetApiKeysDataTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetApiKeysDataTagArrayInput)(nil)).Elem(), GetApiKeysDataTagArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetByokKeysDataInput)(nil)).Elem(), GetByokKeysDataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetByokKeysDataArrayInput)(nil)).Elem(), GetByokKeysDataArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCreditsDataInput)(nil)).Elem(), GetCreditsDataArgs{})
@@ -57154,6 +57487,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspacesDataArrayInput)(nil)).Elem(), GetWorkspacesDataArray{})
 	pulumi.RegisterOutputType(ApiKeyExternalOutput{})
 	pulumi.RegisterOutputType(ApiKeyExternalPtrOutput{})
+	pulumi.RegisterOutputType(ApiKeyTagOutput{})
+	pulumi.RegisterOutputType(ApiKeyTagArrayOutput{})
 	pulumi.RegisterOutputType(GuardrailContentFilterOutput{})
 	pulumi.RegisterOutputType(GuardrailContentFilterArrayOutput{})
 	pulumi.RegisterOutputType(GuardrailContentFilterBuiltinOutput{})
@@ -57454,8 +57789,12 @@ func init() {
 	pulumi.RegisterOutputType(WorkspaceDefaultGuardrailContentFilterArrayOutput{})
 	pulumi.RegisterOutputType(WorkspaceDefaultGuardrailContentFilterBuiltinOutput{})
 	pulumi.RegisterOutputType(WorkspaceDefaultGuardrailContentFilterBuiltinArrayOutput{})
+	pulumi.RegisterOutputType(GetApiKeyTagOutput{})
+	pulumi.RegisterOutputType(GetApiKeyTagArrayOutput{})
 	pulumi.RegisterOutputType(GetApiKeysDataOutput{})
 	pulumi.RegisterOutputType(GetApiKeysDataArrayOutput{})
+	pulumi.RegisterOutputType(GetApiKeysDataTagOutput{})
+	pulumi.RegisterOutputType(GetApiKeysDataTagArrayOutput{})
 	pulumi.RegisterOutputType(GetByokKeysDataOutput{})
 	pulumi.RegisterOutputType(GetByokKeysDataArrayOutput{})
 	pulumi.RegisterOutputType(GetCreditsDataOutput{})

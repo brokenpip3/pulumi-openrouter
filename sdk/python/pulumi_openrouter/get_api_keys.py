@@ -27,7 +27,7 @@ class GetApiKeysResult:
     """
     A collection of values returned by getApiKeys.
     """
-    def __init__(__self__, creator_user_id=None, datas=None, include_disabled=None, include_expired=None, workspace_id=None):
+    def __init__(__self__, creator_user_id=None, datas=None, include_disabled=None, include_expired=None, tag=None, workspace_id=None):
         if creator_user_id and not isinstance(creator_user_id, str):
             raise TypeError("Expected argument 'creator_user_id' to be a str")
         pulumi.set(__self__, "creator_user_id", creator_user_id)
@@ -40,6 +40,9 @@ class GetApiKeysResult:
         if include_expired and not isinstance(include_expired, str):
             raise TypeError("Expected argument 'include_expired' to be a str")
         pulumi.set(__self__, "include_expired", include_expired)
+        if tag and not isinstance(tag, str):
+            raise TypeError("Expected argument 'tag' to be a str")
+        pulumi.set(__self__, "tag", tag)
         if workspace_id and not isinstance(workspace_id, str):
             raise TypeError("Expected argument 'workspace_id' to be a str")
         pulumi.set(__self__, "workspace_id", workspace_id)
@@ -65,6 +68,11 @@ class GetApiKeysResult:
         return pulumi.get(self, "include_expired")
 
     @_builtins.property
+    @pulumi.getter
+    def tag(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "tag")
+
+    @_builtins.property
     @pulumi.getter(name="workspaceId")
     def workspace_id(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "workspace_id")
@@ -80,12 +88,14 @@ class AwaitableGetApiKeysResult(GetApiKeysResult):
             datas=self.datas,
             include_disabled=self.include_disabled,
             include_expired=self.include_expired,
+            tag=self.tag,
             workspace_id=self.workspace_id)
 
 
 def get_api_keys(creator_user_id: Optional[_builtins.str] = None,
                  include_disabled: Optional[_builtins.str] = None,
                  include_expired: Optional[_builtins.str] = None,
+                 tag: Optional[_builtins.str] = None,
                  workspace_id: Optional[_builtins.str] = None,
                  opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetApiKeysResult:
     """
@@ -95,6 +105,7 @@ def get_api_keys(creator_user_id: Optional[_builtins.str] = None,
     __args__['creatorUserId'] = creator_user_id
     __args__['includeDisabled'] = include_disabled
     __args__['includeExpired'] = include_expired
+    __args__['tag'] = tag
     __args__['workspaceId'] = workspace_id
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('openrouter:index/getApiKeys:getApiKeys', __args__, opts=opts, typ=GetApiKeysResult).value
@@ -104,10 +115,12 @@ def get_api_keys(creator_user_id: Optional[_builtins.str] = None,
         datas=pulumi.get(__ret__, 'datas'),
         include_disabled=pulumi.get(__ret__, 'include_disabled'),
         include_expired=pulumi.get(__ret__, 'include_expired'),
+        tag=pulumi.get(__ret__, 'tag'),
         workspace_id=pulumi.get(__ret__, 'workspace_id'))
 def get_api_keys_output(creator_user_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                         include_disabled: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                         include_expired: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                        tag: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                         workspace_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetApiKeysResult]:
     """
@@ -117,6 +130,7 @@ def get_api_keys_output(creator_user_id: pulumi.Input[Optional[Optional[_builtin
     __args__['creatorUserId'] = creator_user_id
     __args__['includeDisabled'] = include_disabled
     __args__['includeExpired'] = include_expired
+    __args__['tag'] = tag
     __args__['workspaceId'] = workspace_id
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('openrouter:index/getApiKeys:getApiKeys', __args__, opts=opts, typ=GetApiKeysResult)
@@ -125,4 +139,5 @@ def get_api_keys_output(creator_user_id: pulumi.Input[Optional[Optional[_builtin
         datas=pulumi.get(__response__, 'datas'),
         include_disabled=pulumi.get(__response__, 'include_disabled'),
         include_expired=pulumi.get(__response__, 'include_expired'),
+        tag=pulumi.get(__response__, 'tag'),
         workspace_id=pulumi.get(__response__, 'workspace_id')))

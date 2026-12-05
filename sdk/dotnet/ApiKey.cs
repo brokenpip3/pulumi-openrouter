@@ -127,6 +127,12 @@ namespace Pulumi.Openrouter
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
+        /// Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
+        /// </summary>
+        [Output("tags")]
+        public Output<ImmutableArray<Outputs.ApiKeyTag>> Tags { get; private set; } = null!;
+
+        /// <summary>
         /// ISO 8601 timestamp of when the API key was last updated
         /// </summary>
         [Output("updatedAt")]
@@ -260,6 +266,18 @@ namespace Pulumi.Openrouter
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
+
+        [Input("tags")]
+        private InputList<Inputs.ApiKeyTagArgs>? _tags;
+
+        /// <summary>
+        /// Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
+        /// </summary>
+        public InputList<Inputs.ApiKeyTagArgs> Tags
+        {
+            get => _tags ?? (_tags = new InputList<Inputs.ApiKeyTagArgs>());
+            set => _tags = value;
+        }
 
         /// <summary>
         /// Move the API key to this workspace. The key keeps its value; guardrail selections move with it, except direct guardrail assignments owned by the key's current workspace, which are removed along with the selections derived from them, while other workspace-scoped settings (presets, BYOK keys, broadcast destinations, routing rules) do not. Sending the key's current workspace is a no-op.
@@ -398,6 +416,18 @@ namespace Pulumi.Openrouter
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
+
+        [Input("tags")]
+        private InputList<Inputs.ApiKeyTagGetArgs>? _tags;
+
+        /// <summary>
+        /// Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
+        /// </summary>
+        public InputList<Inputs.ApiKeyTagGetArgs> Tags
+        {
+            get => _tags ?? (_tags = new InputList<Inputs.ApiKeyTagGetArgs>());
+            set => _tags = value;
+        }
 
         /// <summary>
         /// ISO 8601 timestamp of when the API key was last updated

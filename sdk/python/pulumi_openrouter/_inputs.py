@@ -17,6 +17,8 @@ from . import _utilities
 __all__ = [
     'ApiKeyExternalArgs',
     'ApiKeyExternalArgsDict',
+    'ApiKeyTagArgs',
+    'ApiKeyTagArgsDict',
     'GuardrailContentFilterArgs',
     'GuardrailContentFilterArgsDict',
     'GuardrailContentFilterBuiltinArgs',
@@ -365,6 +367,55 @@ class ApiKeyExternalArgs:
     @api_key.setter
     def api_key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "api_key", value)
+
+
+class ApiKeyTagArgsDict(TypedDict):
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Tag key, as it was entered. Not Null
+    """
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Tag value, as it was entered, or null when the tag is just a key.
+    """
+
+@pulumi.input_type
+class ApiKeyTagArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] key: Tag key, as it was entered. Not Null
+        :param pulumi.Input[_builtins.str] value: Tag value, as it was entered, or null when the tag is just a key.
+        """
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Tag key, as it was entered. Not Null
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Tag value, as it was entered, or null when the tag is just a key.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
 
 
 class GuardrailContentFilterArgsDict(TypedDict):

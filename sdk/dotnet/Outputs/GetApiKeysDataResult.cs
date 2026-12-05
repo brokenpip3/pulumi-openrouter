@@ -82,6 +82,10 @@ namespace Pulumi.Openrouter.Outputs
         /// </summary>
         public readonly string Name;
         /// <summary>
+        /// Custom key-value tags attached to this API key.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetApiKeysDataTagResult> Tags;
+        /// <summary>
         /// ISO 8601 timestamp of when the API key was last updated
         /// </summary>
         public readonly string UpdatedAt;
@@ -142,6 +146,8 @@ namespace Pulumi.Openrouter.Outputs
 
             string name,
 
+            ImmutableArray<Outputs.GetApiKeysDataTagResult> tags,
+
             string updatedAt,
 
             double usage,
@@ -171,6 +177,7 @@ namespace Pulumi.Openrouter.Outputs
             LimitRemaining = limitRemaining;
             LimitReset = limitReset;
             Name = name;
+            Tags = tags;
             UpdatedAt = updatedAt;
             Usage = usage;
             UsageDaily = usageDaily;
