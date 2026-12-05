@@ -65,6 +65,7 @@ namespace Pulumi.Openrouter
         public readonly double LimitRemaining;
         public readonly string LimitReset;
         public readonly string Name;
+        public readonly ImmutableArray<Outputs.GetApiKeyTagResult> Tags;
         public readonly string UpdatedAt;
         public readonly double Usage;
         public readonly double UsageDaily;
@@ -108,6 +109,8 @@ namespace Pulumi.Openrouter
 
             string name,
 
+            ImmutableArray<Outputs.GetApiKeyTagResult> tags,
+
             string updatedAt,
 
             double usage,
@@ -137,6 +140,7 @@ namespace Pulumi.Openrouter
             LimitRemaining = limitRemaining;
             LimitReset = limitReset;
             Name = name;
+            Tags = tags;
             UpdatedAt = updatedAt;
             Usage = usage;
             UsageDaily = usageDaily;

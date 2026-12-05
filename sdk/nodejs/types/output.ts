@@ -16,6 +16,28 @@ export interface ApiKeyExternal {
     user: string;
 }
 
+export interface ApiKeyTag {
+    /**
+     * Tag key, as it was entered. Not Null
+     */
+    key: string;
+    /**
+     * Tag value, as it was entered, or null when the tag is just a key.
+     */
+    value: string;
+}
+
+export interface GetApiKeyTag {
+    /**
+     * Tag key, as it was entered.
+     */
+    key: string;
+    /**
+     * Tag value, as it was entered, or null when the tag is just a key.
+     */
+    value: string;
+}
+
 export interface GetApiKeysData {
     /**
      * Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
@@ -86,6 +108,10 @@ export interface GetApiKeysData {
      */
     name: string;
     /**
+     * Custom key-value tags attached to this API key.
+     */
+    tags: outputs.GetApiKeysDataTag[];
+    /**
      * ISO 8601 timestamp of when the API key was last updated
      */
     updatedAt: string;
@@ -109,6 +135,17 @@ export interface GetApiKeysData {
      * The workspace ID this API key belongs to.
      */
     workspaceId: string;
+}
+
+export interface GetApiKeysDataTag {
+    /**
+     * Tag key, as it was entered.
+     */
+    key: string;
+    /**
+     * Tag value, as it was entered, or null when the tag is just a key.
+     */
+    value: string;
 }
 
 export interface GetByokKeysData {

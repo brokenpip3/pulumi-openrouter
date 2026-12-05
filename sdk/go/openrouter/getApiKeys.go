@@ -26,6 +26,7 @@ type GetApiKeysArgs struct {
 	CreatorUserId   *string `pulumi:"creatorUserId"`
 	IncludeDisabled *string `pulumi:"includeDisabled"`
 	IncludeExpired  *string `pulumi:"includeExpired"`
+	Tag             *string `pulumi:"tag"`
 	WorkspaceId     *string `pulumi:"workspaceId"`
 }
 
@@ -35,6 +36,7 @@ type GetApiKeysResult struct {
 	Datas           []GetApiKeysData `pulumi:"datas"`
 	IncludeDisabled *string          `pulumi:"includeDisabled"`
 	IncludeExpired  *string          `pulumi:"includeExpired"`
+	Tag             *string          `pulumi:"tag"`
 	WorkspaceId     *string          `pulumi:"workspaceId"`
 }
 
@@ -48,6 +50,7 @@ type GetApiKeysOutputArgs struct {
 	CreatorUserId   pulumi.StringPtrInput `pulumi:"creatorUserId"`
 	IncludeDisabled pulumi.StringPtrInput `pulumi:"includeDisabled"`
 	IncludeExpired  pulumi.StringPtrInput `pulumi:"includeExpired"`
+	Tag             pulumi.StringPtrInput `pulumi:"tag"`
 	WorkspaceId     pulumi.StringPtrInput `pulumi:"workspaceId"`
 }
 
@@ -84,6 +87,10 @@ func (o GetApiKeysResultOutput) IncludeDisabled() pulumi.StringPtrOutput {
 
 func (o GetApiKeysResultOutput) IncludeExpired() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetApiKeysResult) *string { return v.IncludeExpired }).(pulumi.StringPtrOutput)
+}
+
+func (o GetApiKeysResultOutput) Tag() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetApiKeysResult) *string { return v.Tag }).(pulumi.StringPtrOutput)
 }
 
 func (o GetApiKeysResultOutput) WorkspaceId() pulumi.StringPtrOutput {

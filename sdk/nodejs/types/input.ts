@@ -16,6 +16,17 @@ export interface ApiKeyExternal {
     user: pulumi.Input<string>;
 }
 
+export interface ApiKeyTag {
+    /**
+     * Tag key, as it was entered. Not Null
+     */
+    key?: pulumi.Input<string | undefined>;
+    /**
+     * Tag value, as it was entered, or null when the tag is just a key.
+     */
+    value?: pulumi.Input<string | undefined>;
+}
+
 export interface GuardrailContentFilter {
     /**
      * Action taken when the pattern matches. Not Null; must be one of ["redact", "block", "flag"]

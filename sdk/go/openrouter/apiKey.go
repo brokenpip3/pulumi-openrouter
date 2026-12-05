@@ -52,6 +52,8 @@ type ApiKey struct {
 	LimitReset pulumi.StringOutput `pulumi:"limitReset"`
 	// New name for the API key
 	Name pulumi.StringOutput `pulumi:"name"`
+	// Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
+	Tags ApiKeyTagArrayOutput `pulumi:"tags"`
 	// ISO 8601 timestamp of when the API key was last updated
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
 	// Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byokUsage`, but a BYOK platform fee, where charged, is credit spend and is included here.
@@ -138,6 +140,8 @@ type apiKeyState struct {
 	LimitReset *string `pulumi:"limitReset"`
 	// New name for the API key
 	Name *string `pulumi:"name"`
+	// Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
+	Tags []ApiKeyTag `pulumi:"tags"`
 	// ISO 8601 timestamp of when the API key was last updated
 	UpdatedAt *string `pulumi:"updatedAt"`
 	// Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byokUsage`, but a BYOK platform fee, where charged, is credit spend and is included here.
@@ -191,6 +195,8 @@ type ApiKeyState struct {
 	LimitReset pulumi.StringPtrInput
 	// New name for the API key
 	Name pulumi.StringPtrInput
+	// Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
+	Tags ApiKeyTagArrayInput
 	// ISO 8601 timestamp of when the API key was last updated
 	UpdatedAt pulumi.StringPtrInput
 	// Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byokUsage`, but a BYOK platform fee, where charged, is credit spend and is included here.
@@ -232,6 +238,8 @@ type apiKeyArgs struct {
 	LimitReset *string `pulumi:"limitReset"`
 	// New name for the API key
 	Name *string `pulumi:"name"`
+	// Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
+	Tags []ApiKeyTag `pulumi:"tags"`
 	// Move the API key to this workspace. The key keeps its value; guardrail selections move with it, except direct guardrail assignments owned by the key's current workspace, which are removed along with the selections derived from them, while other workspace-scoped settings (presets, BYOK keys, broadcast destinations, routing rules) do not. Sending the key's current workspace is a no-op.
 	WorkspaceId *string `pulumi:"workspaceId"`
 }
@@ -254,6 +262,8 @@ type ApiKeyArgs struct {
 	LimitReset pulumi.StringPtrInput
 	// New name for the API key
 	Name pulumi.StringPtrInput
+	// Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
+	Tags ApiKeyTagArrayInput
 	// Move the API key to this workspace. The key keeps its value; guardrail selections move with it, except direct guardrail assignments owned by the key's current workspace, which are removed along with the selections derived from them, while other workspace-scoped settings (presets, BYOK keys, broadcast destinations, routing rules) do not. Sending the key's current workspace is a no-op.
 	WorkspaceId pulumi.StringPtrInput
 }
@@ -438,6 +448,11 @@ func (o ApiKeyOutput) LimitReset() pulumi.StringOutput {
 // New name for the API key
 func (o ApiKeyOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApiKey) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
+}
+
+// Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
+func (o ApiKeyOutput) Tags() ApiKeyTagArrayOutput {
+	return o.ApplyT(func(v *ApiKey) ApiKeyTagArrayOutput { return v.Tags }).(ApiKeyTagArrayOutput)
 }
 
 // ISO 8601 timestamp of when the API key was last updated
