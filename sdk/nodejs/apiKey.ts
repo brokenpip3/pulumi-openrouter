@@ -122,6 +122,10 @@ export class ApiKey extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
+     * Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
+     */
+    declare public readonly tags: pulumi.Output<outputs.ApiKeyTag[]>;
+    /**
      * ISO 8601 timestamp of when the API key was last updated
      */
     declare public /*out*/ readonly updatedAt: pulumi.Output<string>;
@@ -178,6 +182,7 @@ export class ApiKey extends pulumi.CustomResource {
             resourceInputs["limitRemaining"] = state?.limitRemaining;
             resourceInputs["limitReset"] = state?.limitReset;
             resourceInputs["name"] = state?.name;
+            resourceInputs["tags"] = state?.tags;
             resourceInputs["updatedAt"] = state?.updatedAt;
             resourceInputs["usage"] = state?.usage;
             resourceInputs["usageDaily"] = state?.usageDaily;
@@ -194,6 +199,7 @@ export class ApiKey extends pulumi.CustomResource {
             resourceInputs["limit"] = args?.limit;
             resourceInputs["limitReset"] = args?.limitReset;
             resourceInputs["name"] = args?.name;
+            resourceInputs["tags"] = args?.tags;
             resourceInputs["workspaceId"] = args?.workspaceId;
             resourceInputs["byokUsage"] = undefined /*out*/;
             resourceInputs["byokUsageDaily"] = undefined /*out*/;
@@ -300,6 +306,10 @@ export interface ApiKeyState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
+     * Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
+     */
+    tags?: pulumi.Input<pulumi.Input<inputs.ApiKeyTag>[] | undefined>;
+    /**
      * ISO 8601 timestamp of when the API key was last updated
      */
     updatedAt?: pulumi.Input<string | undefined>;
@@ -361,6 +371,10 @@ export interface ApiKeyArgs {
      * New name for the API key
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
+     */
+    tags?: pulumi.Input<pulumi.Input<inputs.ApiKeyTag>[] | undefined>;
     /**
      * Move the API key to this workspace. The key keeps its value; guardrail selections move with it, except direct guardrail assignments owned by the key's current workspace, which are removed along with the selections derived from them, while other workspace-scoped settings (presets, BYOK keys, broadcast destinations, routing rules) do not. Sending the key's current workspace is a no-op.
      */

@@ -14,21 +14,13 @@ namespace Pulumi.Openrouter.Outputs
     public sealed class ApiKeyExternal
     {
         /// <summary>
-        /// Optional partner-supplied API key with a minimum length of 32 characters and sufficient entropy. Stored as a SHA-256 hash and never returned. Requires replacement if changed.
-        /// </summary>
-        public readonly string? ApiKey;
-        /// <summary>
         /// Partner's external user identifier for attribution: 1 to 512 characters after surrounding whitespace is trimmed, well-formed Unicode, no NUL. For organization keys outside HIPAA workspaces, the value is registered as an external user if it does not exist yet, and the key is linked to it. Requires replacement if changed.
         /// </summary>
         public readonly string User;
 
         [OutputConstructor]
-        private ApiKeyExternal(
-            string? apiKey,
-
-            string user)
+        private ApiKeyExternal(string user)
         {
-            ApiKey = apiKey;
             User = user;
         }
     }

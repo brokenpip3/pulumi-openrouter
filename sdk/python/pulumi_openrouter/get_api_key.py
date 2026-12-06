@@ -13,6 +13,7 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
+from . import outputs
 
 __all__ = [
     'GetApiKeyResult',
@@ -26,7 +27,7 @@ class GetApiKeyResult:
     """
     A collection of values returned by getApiKey.
     """
-    def __init__(__self__, byok_usage=None, byok_usage_daily=None, byok_usage_monthly=None, byok_usage_weekly=None, created_at=None, creator_user_id=None, disabled=None, expires_at=None, external_user=None, hash=None, include_byok_in_limit=None, label=None, last_used_at=None, limit=None, limit_remaining=None, limit_reset=None, name=None, updated_at=None, usage=None, usage_daily=None, usage_monthly=None, usage_weekly=None, workspace_id=None):
+    def __init__(__self__, byok_usage=None, byok_usage_daily=None, byok_usage_monthly=None, byok_usage_weekly=None, created_at=None, creator_user_id=None, disabled=None, expires_at=None, external_user=None, hash=None, include_byok_in_limit=None, label=None, last_used_at=None, limit=None, limit_remaining=None, limit_reset=None, name=None, tags=None, updated_at=None, usage=None, usage_daily=None, usage_monthly=None, usage_weekly=None, workspace_id=None):
         if byok_usage and not isinstance(byok_usage, float):
             raise TypeError("Expected argument 'byok_usage' to be a float")
         pulumi.set(__self__, "byok_usage", byok_usage)
@@ -78,6 +79,9 @@ class GetApiKeyResult:
         if name and not isinstance(name, str):
             raise TypeError("Expected argument 'name' to be a str")
         pulumi.set(__self__, "name", name)
+        if tags and not isinstance(tags, list):
+            raise TypeError("Expected argument 'tags' to be a list")
+        pulumi.set(__self__, "tags", tags)
         if updated_at and not isinstance(updated_at, str):
             raise TypeError("Expected argument 'updated_at' to be a str")
         pulumi.set(__self__, "updated_at", updated_at)
@@ -183,6 +187,11 @@ class GetApiKeyResult:
         return pulumi.get(self, "name")
 
     @_builtins.property
+    @pulumi.getter
+    def tags(self) -> Sequence['outputs.GetApiKeyTagResult']:
+        return pulumi.get(self, "tags")
+
+    @_builtins.property
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> _builtins.str:
         return pulumi.get(self, "updated_at")
@@ -236,6 +245,7 @@ class AwaitableGetApiKeyResult(GetApiKeyResult):
             limit_remaining=self.limit_remaining,
             limit_reset=self.limit_reset,
             name=self.name,
+            tags=self.tags,
             updated_at=self.updated_at,
             usage=self.usage,
             usage_daily=self.usage_daily,
@@ -272,6 +282,7 @@ def get_api_key(hash: Optional[_builtins.str] = None,
         limit_remaining=pulumi.get(__ret__, 'limit_remaining'),
         limit_reset=pulumi.get(__ret__, 'limit_reset'),
         name=pulumi.get(__ret__, 'name'),
+        tags=pulumi.get(__ret__, 'tags'),
         updated_at=pulumi.get(__ret__, 'updated_at'),
         usage=pulumi.get(__ret__, 'usage'),
         usage_daily=pulumi.get(__ret__, 'usage_daily'),
@@ -305,6 +316,7 @@ def get_api_key_output(hash: pulumi.Input[Optional[_builtins.str]] = None,
         limit_remaining=pulumi.get(__response__, 'limit_remaining'),
         limit_reset=pulumi.get(__response__, 'limit_reset'),
         name=pulumi.get(__response__, 'name'),
+        tags=pulumi.get(__response__, 'tags'),
         updated_at=pulumi.get(__response__, 'updated_at'),
         usage=pulumi.get(__response__, 'usage'),
         usage_daily=pulumi.get(__response__, 'usage_daily'),

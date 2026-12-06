@@ -29,6 +29,7 @@ class ApiKeyArgs:
                  limit: pulumi.Input[Optional[_builtins.float]] = None,
                  limit_reset: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input['ApiKeyTagArgs']]]] = None,
                  workspace_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a ApiKey resource.
@@ -41,6 +42,7 @@ class ApiKeyArgs:
         :param pulumi.Input[_builtins.float] limit: New spending limit for the API key in USD
         :param pulumi.Input[_builtins.str] limit_reset: New limit reset type for the API key (daily, weekly, monthly, or null for no reset). Resets happen automatically at midnight UTC, and weeks are Monday through Sunday. must be one of ["daily", "weekly", "monthly"]
         :param pulumi.Input[_builtins.str] name: New name for the API key
+        :param pulumi.Input[Sequence[pulumi.Input['ApiKeyTagArgs']]] tags: Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
         :param pulumi.Input[_builtins.str] workspace_id: Move the API key to this workspace. The key keeps its value; guardrail selections move with it, except direct guardrail assignments owned by the key's current workspace, which are removed along with the selections derived from them, while other workspace-scoped settings (presets, BYOK keys, broadcast destinations, routing rules) do not. Sending the key's current workspace is a no-op.
         """
         if creator_user_id is not None:
@@ -59,6 +61,8 @@ class ApiKeyArgs:
             pulumi.set(__self__, "limit_reset", limit_reset)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if tags is not None:
+            pulumi.set(__self__, "tags", tags)
         if workspace_id is not None:
             pulumi.set(__self__, "workspace_id", workspace_id)
 
@@ -159,6 +163,18 @@ class ApiKeyArgs:
         pulumi.set(self, "name", value)
 
     @_builtins.property
+    @pulumi.getter
+    def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ApiKeyTagArgs']]]]:
+        """
+        Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
+        """
+        return pulumi.get(self, "tags")
+
+    @tags.setter
+    def tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ApiKeyTagArgs']]]]):
+        pulumi.set(self, "tags", value)
+
+    @_builtins.property
     @pulumi.getter(name="workspaceId")
     def workspace_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -193,6 +209,7 @@ class _ApiKeyState:
                  limit_remaining: pulumi.Input[Optional[_builtins.float]] = None,
                  limit_reset: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input['ApiKeyTagArgs']]]] = None,
                  updated_at: pulumi.Input[Optional[_builtins.str]] = None,
                  usage: pulumi.Input[Optional[_builtins.float]] = None,
                  usage_daily: pulumi.Input[Optional[_builtins.float]] = None,
@@ -221,6 +238,7 @@ class _ApiKeyState:
         :param pulumi.Input[_builtins.float] limit_remaining: Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `include_byok_in_limit` is true.
         :param pulumi.Input[_builtins.str] limit_reset: New limit reset type for the API key (daily, weekly, monthly, or null for no reset). Resets happen automatically at midnight UTC, and weeks are Monday through Sunday. must be one of ["daily", "weekly", "monthly"]
         :param pulumi.Input[_builtins.str] name: New name for the API key
+        :param pulumi.Input[Sequence[pulumi.Input['ApiKeyTagArgs']]] tags: Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
         :param pulumi.Input[_builtins.str] updated_at: ISO 8601 timestamp of when the API key was last updated
         :param pulumi.Input[_builtins.float] usage: Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byok_usage`, but a BYOK platform fee, where charged, is credit spend and is included here.
         :param pulumi.Input[_builtins.float] usage_daily: OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
@@ -266,6 +284,8 @@ class _ApiKeyState:
             pulumi.set(__self__, "limit_reset", limit_reset)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if tags is not None:
+            pulumi.set(__self__, "tags", tags)
         if updated_at is not None:
             pulumi.set(__self__, "updated_at", updated_at)
         if usage is not None:
@@ -508,6 +528,18 @@ class _ApiKeyState:
         pulumi.set(self, "name", value)
 
     @_builtins.property
+    @pulumi.getter
+    def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ApiKeyTagArgs']]]]:
+        """
+        Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
+        """
+        return pulumi.get(self, "tags")
+
+    @tags.setter
+    def tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ApiKeyTagArgs']]]]):
+        pulumi.set(self, "tags", value)
+
+    @_builtins.property
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -594,6 +626,7 @@ class ApiKey(pulumi.CustomResource):
                  limit: pulumi.Input[Optional[_builtins.float]] = None,
                  limit_reset: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ApiKeyTagArgs', 'ApiKeyTagArgsDict', 'outputs.ApiKeyTag']]]]] = None,
                  workspace_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
@@ -609,6 +642,7 @@ class ApiKey(pulumi.CustomResource):
         :param pulumi.Input[_builtins.float] limit: New spending limit for the API key in USD
         :param pulumi.Input[_builtins.str] limit_reset: New limit reset type for the API key (daily, weekly, monthly, or null for no reset). Resets happen automatically at midnight UTC, and weeks are Monday through Sunday. must be one of ["daily", "weekly", "monthly"]
         :param pulumi.Input[_builtins.str] name: New name for the API key
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ApiKeyTagArgs', 'ApiKeyTagArgsDict', 'outputs.ApiKeyTag']]]] tags: Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
         :param pulumi.Input[_builtins.str] workspace_id: Move the API key to this workspace. The key keeps its value; guardrail selections move with it, except direct guardrail assignments owned by the key's current workspace, which are removed along with the selections derived from them, while other workspace-scoped settings (presets, BYOK keys, broadcast destinations, routing rules) do not. Sending the key's current workspace is a no-op.
         """
         ...
@@ -643,6 +677,7 @@ class ApiKey(pulumi.CustomResource):
                  limit: pulumi.Input[Optional[_builtins.float]] = None,
                  limit_reset: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ApiKeyTagArgs', 'ApiKeyTagArgsDict', 'outputs.ApiKeyTag']]]]] = None,
                  workspace_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -661,6 +696,7 @@ class ApiKey(pulumi.CustomResource):
             __props__.__dict__["limit"] = limit
             __props__.__dict__["limit_reset"] = limit_reset
             __props__.__dict__["name"] = name
+            __props__.__dict__["tags"] = tags
             __props__.__dict__["workspace_id"] = workspace_id
             __props__.__dict__["byok_usage"] = None
             __props__.__dict__["byok_usage_daily"] = None
@@ -709,6 +745,7 @@ class ApiKey(pulumi.CustomResource):
             limit_remaining: pulumi.Input[Optional[_builtins.float]] = None,
             limit_reset: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ApiKeyTagArgs', 'ApiKeyTagArgsDict', 'outputs.ApiKeyTag']]]]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
             usage: pulumi.Input[Optional[_builtins.float]] = None,
             usage_daily: pulumi.Input[Optional[_builtins.float]] = None,
@@ -741,6 +778,7 @@ class ApiKey(pulumi.CustomResource):
         :param pulumi.Input[_builtins.float] limit_remaining: Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `include_byok_in_limit` is true.
         :param pulumi.Input[_builtins.str] limit_reset: New limit reset type for the API key (daily, weekly, monthly, or null for no reset). Resets happen automatically at midnight UTC, and weeks are Monday through Sunday. must be one of ["daily", "weekly", "monthly"]
         :param pulumi.Input[_builtins.str] name: New name for the API key
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ApiKeyTagArgs', 'ApiKeyTagArgsDict', 'outputs.ApiKeyTag']]]] tags: Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
         :param pulumi.Input[_builtins.str] updated_at: ISO 8601 timestamp of when the API key was last updated
         :param pulumi.Input[_builtins.float] usage: Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byok_usage`, but a BYOK platform fee, where charged, is credit spend and is included here.
         :param pulumi.Input[_builtins.float] usage_daily: OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
@@ -771,6 +809,7 @@ class ApiKey(pulumi.CustomResource):
         __props__.__dict__["limit_remaining"] = limit_remaining
         __props__.__dict__["limit_reset"] = limit_reset
         __props__.__dict__["name"] = name
+        __props__.__dict__["tags"] = tags
         __props__.__dict__["updated_at"] = updated_at
         __props__.__dict__["usage"] = usage
         __props__.__dict__["usage_daily"] = usage_daily
@@ -801,6 +840,7 @@ class ApiKey(pulumi.CustomResource):
             limit_remaining: pulumi.Input[Optional[_builtins.float]] = None,
             limit_reset: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ApiKeyTagArgs', 'ApiKeyTagArgsDict', 'outputs.ApiKeyTag']]]]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
             usage: pulumi.Input[Optional[_builtins.float]] = None,
             usage_daily: pulumi.Input[Optional[_builtins.float]] = None,
@@ -827,6 +867,7 @@ class ApiKey(pulumi.CustomResource):
         __props__["limitRemaining"] = limit_remaining
         __props__["limitReset"] = limit_reset
         __props__["name"] = name
+        __props__["tags"] = tags
         __props__["updatedAt"] = updated_at
         __props__["usage"] = usage
         __props__["usageDaily"] = usage_daily
@@ -986,6 +1027,14 @@ class ApiKey(pulumi.CustomResource):
         New name for the API key
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> pulumi.Output[Sequence['outputs.ApiKeyTag']]:
+        """
+        Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
+        """
+        return pulumi.get(self, "tags")
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")

@@ -7,13 +7,20 @@ import * as outputs from "../types/output";
 
 export interface ApiKeyExternal {
     /**
-     * Optional partner-supplied API key with a minimum length of 32 characters and sufficient entropy. Stored as a SHA-256 hash and never returned. Requires replacement if changed.
-     */
-    apiKey?: pulumi.Input<string | undefined>;
-    /**
      * Partner's external user identifier for attribution: 1 to 512 characters after surrounding whitespace is trimmed, well-formed Unicode, no NUL. For organization keys outside HIPAA workspaces, the value is registered as an external user if it does not exist yet, and the key is linked to it. Requires replacement if changed.
      */
     user: pulumi.Input<string>;
+}
+
+export interface ApiKeyTag {
+    /**
+     * Tag key, as it was entered. Not Null
+     */
+    key?: pulumi.Input<string | undefined>;
+    /**
+     * Tag value, as it was entered, or null when the tag is just a key.
+     */
+    value?: pulumi.Input<string | undefined>;
 }
 
 export interface GuardrailContentFilter {
