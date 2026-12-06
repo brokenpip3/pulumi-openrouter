@@ -17,6 +17,7 @@ from . import outputs
 
 __all__ = [
     'ApiKeyExternal',
+    'ApiKeyTag',
     'GuardrailContentFilter',
     'GuardrailContentFilterBuiltin',
     'GuardrailPolicyAccountBudgetConfig',
@@ -167,7 +168,9 @@ __all__ = [
     'PrivateEndpointSettingsToolChoice',
     'WorkspaceDefaultGuardrailContentFilter',
     'WorkspaceDefaultGuardrailContentFilterBuiltin',
+    'GetApiKeyTagResult',
     'GetApiKeysDataResult',
+    'GetApiKeysDataTagResult',
     'GetByokKeysDataResult',
     'GetCreditsDataResult',
     'GetGuardrailContentFilterResult',
@@ -449,33 +452,12 @@ __all__ = [
 
 @pulumi.output_type
 class ApiKeyExternal(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "apiKey":
-            suggest = "api_key"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ApiKeyExternal. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        ApiKeyExternal.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        ApiKeyExternal.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
-                 user: _builtins.str,
-                 api_key: Optional[_builtins.str] = None):
+                 user: _builtins.str):
         """
         :param _builtins.str user: Partner's external user identifier for attribution: 1 to 512 characters after surrounding whitespace is trimmed, well-formed Unicode, no NUL. For organization keys outside HIPAA workspaces, the value is registered as an external user if it does not exist yet, and the key is linked to it. Requires replacement if changed.
-        :param _builtins.str api_key: Optional partner-supplied API key with a minimum length of 32 characters and sufficient entropy. Stored as a SHA-256 hash and never returned. Requires replacement if changed.
         """
         pulumi.set(__self__, "user", user)
-        if api_key is not None:
-            pulumi.set(__self__, "api_key", api_key)
 
     @_builtins.property
     @pulumi.getter
@@ -485,13 +467,36 @@ class ApiKeyExternal(dict):
         """
         return pulumi.get(self, "user")
 
+
+@pulumi.output_type
+class ApiKeyTag(dict):
+    def __init__(__self__, *,
+                 key: Optional[_builtins.str] = None,
+                 value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str key: Tag key, as it was entered. Not Null
+        :param _builtins.str value: Tag value, as it was entered, or null when the tag is just a key.
+        """
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
     @_builtins.property
-    @pulumi.getter(name="apiKey")
-    def api_key(self) -> Optional[_builtins.str]:
+    @pulumi.getter
+    def key(self) -> Optional[_builtins.str]:
         """
-        Optional partner-supplied API key with a minimum length of 32 characters and sufficient entropy. Stored as a SHA-256 hash and never returned. Requires replacement if changed.
+        Tag key, as it was entered. Not Null
         """
-        return pulumi.get(self, "api_key")
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> Optional[_builtins.str]:
+        """
+        Tag value, as it was entered, or null when the tag is just a key.
+        """
+        return pulumi.get(self, "value")
 
 
 @pulumi.output_type
@@ -10325,6 +10330,35 @@ class WorkspaceDefaultGuardrailContentFilterBuiltin(dict):
 
 
 @pulumi.output_type
+class GetApiKeyTagResult(dict):
+    def __init__(__self__, *,
+                 key: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str key: Tag key, as it was entered.
+        :param _builtins.str value: Tag value, as it was entered, or null when the tag is just a key.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        """
+        Tag key, as it was entered.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Tag value, as it was entered, or null when the tag is just a key.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
 class GetApiKeysDataResult(dict):
     def __init__(__self__, *,
                  byok_usage: _builtins.float,
@@ -10344,6 +10378,7 @@ class GetApiKeysDataResult(dict):
                  limit_remaining: _builtins.float,
                  limit_reset: _builtins.str,
                  name: _builtins.str,
+                 tags: Sequence['outputs.GetApiKeysDataTagResult'],
                  updated_at: _builtins.str,
                  usage: _builtins.float,
                  usage_daily: _builtins.float,
@@ -10368,6 +10403,7 @@ class GetApiKeysDataResult(dict):
         :param _builtins.float limit_remaining: Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `include_byok_in_limit` is true.
         :param _builtins.str limit_reset: Type of limit reset for the API key
         :param _builtins.str name: Name of the API key
+        :param Sequence['GetApiKeysDataTagArgs'] tags: Custom key-value tags attached to this API key.
         :param _builtins.str updated_at: ISO 8601 timestamp of when the API key was last updated
         :param _builtins.float usage: Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byok_usage`, but a BYOK platform fee, where charged, is credit spend and is included here.
         :param _builtins.float usage_daily: OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
@@ -10392,6 +10428,7 @@ class GetApiKeysDataResult(dict):
         pulumi.set(__self__, "limit_remaining", limit_remaining)
         pulumi.set(__self__, "limit_reset", limit_reset)
         pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "tags", tags)
         pulumi.set(__self__, "updated_at", updated_at)
         pulumi.set(__self__, "usage", usage)
         pulumi.set(__self__, "usage_daily", usage_daily)
@@ -10536,6 +10573,14 @@ class GetApiKeysDataResult(dict):
         return pulumi.get(self, "name")
 
     @_builtins.property
+    @pulumi.getter
+    def tags(self) -> Sequence['outputs.GetApiKeysDataTagResult']:
+        """
+        Custom key-value tags attached to this API key.
+        """
+        return pulumi.get(self, "tags")
+
+    @_builtins.property
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> _builtins.str:
         """
@@ -10582,6 +10627,35 @@ class GetApiKeysDataResult(dict):
         The workspace ID this API key belongs to.
         """
         return pulumi.get(self, "workspace_id")
+
+
+@pulumi.output_type
+class GetApiKeysDataTagResult(dict):
+    def __init__(__self__, *,
+                 key: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str key: Tag key, as it was entered.
+        :param _builtins.str value: Tag value, as it was entered, or null when the tag is just a key.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        """
+        Tag key, as it was entered.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Tag value, as it was entered, or null when the tag is just a key.
+        """
+        return pulumi.get(self, "value")
 
 
 @pulumi.output_type

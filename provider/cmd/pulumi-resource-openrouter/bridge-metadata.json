@@ -2,7 +2,12 @@
     "auto-aliasing": {
         "resources": {
             "openrouter_api_key": {
-                "current": "openrouter:index/apiKey:ApiKey"
+                "current": "openrouter:index/apiKey:ApiKey",
+                "fields": {
+                    "tags": {
+                        "maxItemsOne": false
+                    }
+                }
             },
             "openrouter_byok_key": {
                 "current": "openrouter:index/byokKey:ByokKey",
@@ -803,13 +808,25 @@
         },
         "datasources": {
             "openrouter_api_key": {
-                "current": "openrouter:index/getApiKey:getApiKey"
+                "current": "openrouter:index/getApiKey:getApiKey",
+                "fields": {
+                    "tags": {
+                        "maxItemsOne": false
+                    }
+                }
             },
             "openrouter_api_keys": {
                 "current": "openrouter:index/getApiKeys:getApiKeys",
                 "fields": {
                     "data": {
-                        "maxItemsOne": false
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "tags": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
                     }
                 }
             },

@@ -17,6 +17,8 @@ from . import _utilities
 __all__ = [
     'ApiKeyExternalArgs',
     'ApiKeyExternalArgsDict',
+    'ApiKeyTagArgs',
+    'ApiKeyTagArgsDict',
     'GuardrailContentFilterArgs',
     'GuardrailContentFilterArgsDict',
     'GuardrailContentFilterBuiltinArgs',
@@ -324,23 +326,15 @@ class ApiKeyExternalArgsDict(TypedDict):
     """
     Partner's external user identifier for attribution: 1 to 512 characters after surrounding whitespace is trimmed, well-formed Unicode, no NUL. For organization keys outside HIPAA workspaces, the value is registered as an external user if it does not exist yet, and the key is linked to it. Requires replacement if changed.
     """
-    api_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Optional partner-supplied API key with a minimum length of 32 characters and sufficient entropy. Stored as a SHA-256 hash and never returned. Requires replacement if changed.
-    """
 
 @pulumi.input_type
 class ApiKeyExternalArgs:
     def __init__(__self__, *,
-                 user: pulumi.Input[_builtins.str],
-                 api_key: pulumi.Input[Optional[_builtins.str]] = None):
+                 user: pulumi.Input[_builtins.str]):
         """
         :param pulumi.Input[_builtins.str] user: Partner's external user identifier for attribution: 1 to 512 characters after surrounding whitespace is trimmed, well-formed Unicode, no NUL. For organization keys outside HIPAA workspaces, the value is registered as an external user if it does not exist yet, and the key is linked to it. Requires replacement if changed.
-        :param pulumi.Input[_builtins.str] api_key: Optional partner-supplied API key with a minimum length of 32 characters and sufficient entropy. Stored as a SHA-256 hash and never returned. Requires replacement if changed.
         """
         pulumi.set(__self__, "user", user)
-        if api_key is not None:
-            pulumi.set(__self__, "api_key", api_key)
 
     @_builtins.property
     @pulumi.getter
@@ -354,17 +348,54 @@ class ApiKeyExternalArgs:
     def user(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "user", value)
 
-    @_builtins.property
-    @pulumi.getter(name="apiKey")
-    def api_key(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Optional partner-supplied API key with a minimum length of 32 characters and sufficient entropy. Stored as a SHA-256 hash and never returned. Requires replacement if changed.
-        """
-        return pulumi.get(self, "api_key")
 
-    @api_key.setter
-    def api_key(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "api_key", value)
+class ApiKeyTagArgsDict(TypedDict):
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Tag key, as it was entered. Not Null
+    """
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Tag value, as it was entered, or null when the tag is just a key.
+    """
+
+@pulumi.input_type
+class ApiKeyTagArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] key: Tag key, as it was entered. Not Null
+        :param pulumi.Input[_builtins.str] value: Tag value, as it was entered, or null when the tag is just a key.
+        """
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Tag key, as it was entered. Not Null
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Tag value, as it was entered, or null when the tag is just a key.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
 
 
 class GuardrailContentFilterArgsDict(TypedDict):

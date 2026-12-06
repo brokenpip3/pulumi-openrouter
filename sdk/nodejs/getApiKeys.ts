@@ -13,6 +13,7 @@ export function getApiKeys(args?: GetApiKeysArgs, opts?: pulumi.InvokeOptions): 
         "creatorUserId": args.creatorUserId,
         "includeDisabled": args.includeDisabled,
         "includeExpired": args.includeExpired,
+        "tag": args.tag,
         "workspaceId": args.workspaceId,
     }, opts);
 }
@@ -24,6 +25,7 @@ export interface GetApiKeysArgs {
     creatorUserId?: string;
     includeDisabled?: string;
     includeExpired?: string;
+    tag?: string;
     workspaceId?: string;
 }
 
@@ -35,6 +37,7 @@ export interface GetApiKeysResult {
     readonly datas: outputs.GetApiKeysData[];
     readonly includeDisabled?: string;
     readonly includeExpired?: string;
+    readonly tag?: string;
     readonly workspaceId?: string;
 }
 export function getApiKeysOutput(args?: GetApiKeysOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetApiKeysResult> {
@@ -44,6 +47,7 @@ export function getApiKeysOutput(args?: GetApiKeysOutputArgs, opts?: pulumi.Invo
         "creatorUserId": args.creatorUserId,
         "includeDisabled": args.includeDisabled,
         "includeExpired": args.includeExpired,
+        "tag": args.tag,
         "workspaceId": args.workspaceId,
     }, opts);
 }
@@ -55,5 +59,6 @@ export interface GetApiKeysOutputArgs {
     creatorUserId?: pulumi.Input<string | undefined>;
     includeDisabled?: pulumi.Input<string | undefined>;
     includeExpired?: pulumi.Input<string | undefined>;
+    tag?: pulumi.Input<string | undefined>;
     workspaceId?: pulumi.Input<string | undefined>;
 }

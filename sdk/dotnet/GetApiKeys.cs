@@ -33,6 +33,9 @@ namespace Pulumi.Openrouter
         [Input("includeExpired")]
         public string? IncludeExpired { get; set; }
 
+        [Input("tag")]
+        public string? Tag { get; set; }
+
         [Input("workspaceId")]
         public string? WorkspaceId { get; set; }
 
@@ -53,6 +56,9 @@ namespace Pulumi.Openrouter
         [Input("includeExpired")]
         public Input<string>? IncludeExpired { get; set; }
 
+        [Input("tag")]
+        public Input<string>? Tag { get; set; }
+
         [Input("workspaceId")]
         public Input<string>? WorkspaceId { get; set; }
 
@@ -70,6 +76,7 @@ namespace Pulumi.Openrouter
         public readonly ImmutableArray<Outputs.GetApiKeysDataResult> Datas;
         public readonly string? IncludeDisabled;
         public readonly string? IncludeExpired;
+        public readonly string? Tag;
         public readonly string? WorkspaceId;
 
         [OutputConstructor]
@@ -82,12 +89,15 @@ namespace Pulumi.Openrouter
 
             string? includeExpired,
 
+            string? tag,
+
             string? workspaceId)
         {
             CreatorUserId = creatorUserId;
             Datas = datas;
             IncludeDisabled = includeDisabled;
             IncludeExpired = includeExpired;
+            Tag = tag;
             WorkspaceId = workspaceId;
         }
     }
