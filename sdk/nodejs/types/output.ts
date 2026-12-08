@@ -337,6 +337,40 @@ export interface GetGuardrailPolicyBudgetConfig {
     resetInterval: string;
 }
 
+export interface GetGuardrailPolicyCapacityConfig {
+    /**
+     * Distinct dimensions defining each rate-limit bucket. Must include `member` or `apiKey` and end with `model`.
+     */
+    bucketBies: string[];
+    /**
+     * One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
+     */
+    limits: outputs.GetGuardrailPolicyCapacityConfigLimit[];
+}
+
+export interface GetGuardrailPolicyCapacityConfigLimit {
+    /**
+     * Bucket capacity and per-minute refill rate.
+     */
+    limit: number;
+    /**
+     * Either `"all"` to cover every model or a non-empty list of exact model slugs.
+     */
+    models: outputs.GetGuardrailPolicyCapacityConfigLimitModels;
+    /**
+     * Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).
+     */
+    unit: string;
+}
+
+export interface GetGuardrailPolicyCapacityConfigLimitModels {
+    arrayOfStrs: string[];
+    /**
+     * Apply this limit to every model.
+     */
+    modelsEnum: string;
+}
+
 export interface GetGuardrailPolicyModelAvailabilityConfig {
     allowProvisionalProviders: boolean;
     allowSafetyRetentionGoogle: boolean;
@@ -866,7 +900,7 @@ export interface GetModelDataBenchmarksArtificialAnalysis {
      */
     legalIndex: number;
     /**
-     * Artificial Analysis Multilingual Index score, as a fraction from 0 to 1: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+     * Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
      */
     multilingualIndex: number;
     /**
@@ -1260,7 +1294,7 @@ export interface GetModelsDataBenchmarksArtificialAnalysis {
      */
     legalIndex: number;
     /**
-     * Artificial Analysis Multilingual Index score, as a fraction from 0 to 1: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+     * Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
      */
     multilingualIndex: number;
     /**
@@ -5527,6 +5561,40 @@ export interface GuardrailPolicyBudgetConfig {
      * Interval at which the limit resets (daily, weekly, monthly). must be one of ["daily", "weekly", "monthly"]
      */
     resetInterval?: string;
+}
+
+export interface GuardrailPolicyCapacityConfig {
+    /**
+     * Distinct dimensions defining each rate-limit bucket. Must include `member` or `apiKey` and end with `model`.
+     */
+    bucketBies: string[];
+    /**
+     * One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
+     */
+    limits: outputs.GuardrailPolicyCapacityConfigLimit[];
+}
+
+export interface GuardrailPolicyCapacityConfigLimit {
+    /**
+     * Bucket capacity and per-minute refill rate. Not Null
+     */
+    limit: number;
+    /**
+     * Either `"all"` to cover every model or a non-empty list of exact model slugs. Not Null
+     */
+    models: outputs.GuardrailPolicyCapacityConfigLimitModels;
+    /**
+     * Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`). Not Null; must be one of ["tokens", "requests"]
+     */
+    unit: string;
+}
+
+export interface GuardrailPolicyCapacityConfigLimitModels {
+    arrayOfStrs?: string[];
+    /**
+     * Apply this limit to every model. must be "all"
+     */
+    modelsEnum?: string;
 }
 
 export interface GuardrailPolicyModelAvailabilityConfig {
