@@ -710,6 +710,70 @@
                 "includeByokInBudgets"
             ]
         },
+        "openrouter:index/GuardrailPolicyCapacityConfig:GuardrailPolicyCapacityConfig": {
+            "properties": {
+                "bucketBies": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Distinct dimensions defining each rate-limit bucket. Must include \u003cspan pulumi-lang-nodejs=\"`member`\" pulumi-lang-dotnet=\"`Member`\" pulumi-lang-go=\"`member`\" pulumi-lang-python=\"`member`\" pulumi-lang-yaml=\"`member`\" pulumi-lang-java=\"`member`\" pulumi-lang-hcl=\"`member`\"\u003e`member`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`apiKey`\" pulumi-lang-dotnet=\"`ApiKey`\" pulumi-lang-go=\"`apiKey`\" pulumi-lang-python=\"`api_key`\" pulumi-lang-yaml=\"`apiKey`\" pulumi-lang-java=\"`apiKey`\" pulumi-lang-hcl=\"`api_key`\"\u003e`apiKey`\u003c/span\u003e and end with \u003cspan pulumi-lang-nodejs=\"`model`\" pulumi-lang-dotnet=\"`Model`\" pulumi-lang-go=\"`model`\" pulumi-lang-python=\"`model`\" pulumi-lang-yaml=\"`model`\" pulumi-lang-java=\"`model`\" pulumi-lang-hcl=\"`model`\"\u003e`model`\u003c/span\u003e.\n"
+                },
+                "limits": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/openrouter:index/GuardrailPolicyCapacityConfigLimit:GuardrailPolicyCapacityConfigLimit"
+                    },
+                    "description": "One or more per-minute token or request limits (up to 200 entries and 200 listed models total).\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "bucketBies",
+                "limits"
+            ]
+        },
+        "openrouter:index/GuardrailPolicyCapacityConfigLimit:GuardrailPolicyCapacityConfigLimit": {
+            "properties": {
+                "limit": {
+                    "type": "integer",
+                    "description": "Bucket capacity and per-minute refill rate. Not Null\n"
+                },
+                "models": {
+                    "$ref": "#/types/openrouter:index/GuardrailPolicyCapacityConfigLimitModels:GuardrailPolicyCapacityConfigLimitModels",
+                    "description": "Either `\"all\"` to cover every model or a non-empty list of exact model slugs. Not Null\n"
+                },
+                "unit": {
+                    "type": "string",
+                    "description": "Rate-limit unit: per-minute tokens (\u003cspan pulumi-lang-nodejs=\"`tokens`\" pulumi-lang-dotnet=\"`Tokens`\" pulumi-lang-go=\"`tokens`\" pulumi-lang-python=\"`tokens`\" pulumi-lang-yaml=\"`tokens`\" pulumi-lang-java=\"`tokens`\" pulumi-lang-hcl=\"`tokens`\"\u003e`tokens`\u003c/span\u003e) or requests (\u003cspan pulumi-lang-nodejs=\"`requests`\" pulumi-lang-dotnet=\"`Requests`\" pulumi-lang-go=\"`requests`\" pulumi-lang-python=\"`requests`\" pulumi-lang-yaml=\"`requests`\" pulumi-lang-java=\"`requests`\" pulumi-lang-hcl=\"`requests`\"\u003e`requests`\u003c/span\u003e). Not Null; must be one of [\"tokens\", \"requests\"]\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "limit",
+                        "models",
+                        "unit"
+                    ]
+                }
+            }
+        },
+        "openrouter:index/GuardrailPolicyCapacityConfigLimitModels:GuardrailPolicyCapacityConfigLimitModels": {
+            "properties": {
+                "arrayOfStrs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "modelsEnum": {
+                    "type": "string",
+                    "description": "Apply this limit to every model. must be \"all\"\n"
+                }
+            },
+            "type": "object"
+        },
         "openrouter:index/GuardrailPolicyModelAvailabilityConfig:GuardrailPolicyModelAvailabilityConfig": {
             "properties": {
                 "allowProvisionalProviders": {
@@ -5792,6 +5856,85 @@
                 }
             }
         },
+        "openrouter:index/getGuardrailPolicyCapacityConfig:getGuardrailPolicyCapacityConfig": {
+            "properties": {
+                "bucketBies": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Distinct dimensions defining each rate-limit bucket. Must include \u003cspan pulumi-lang-nodejs=\"`member`\" pulumi-lang-dotnet=\"`Member`\" pulumi-lang-go=\"`member`\" pulumi-lang-python=\"`member`\" pulumi-lang-yaml=\"`member`\" pulumi-lang-java=\"`member`\" pulumi-lang-hcl=\"`member`\"\u003e`member`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`apiKey`\" pulumi-lang-dotnet=\"`ApiKey`\" pulumi-lang-go=\"`apiKey`\" pulumi-lang-python=\"`api_key`\" pulumi-lang-yaml=\"`apiKey`\" pulumi-lang-java=\"`apiKey`\" pulumi-lang-hcl=\"`api_key`\"\u003e`apiKey`\u003c/span\u003e and end with \u003cspan pulumi-lang-nodejs=\"`model`\" pulumi-lang-dotnet=\"`Model`\" pulumi-lang-go=\"`model`\" pulumi-lang-python=\"`model`\" pulumi-lang-yaml=\"`model`\" pulumi-lang-java=\"`model`\" pulumi-lang-hcl=\"`model`\"\u003e`model`\u003c/span\u003e.\n"
+                },
+                "limits": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/openrouter:index/getGuardrailPolicyCapacityConfigLimit:getGuardrailPolicyCapacityConfigLimit"
+                    },
+                    "description": "One or more per-minute token or request limits (up to 200 entries and 200 listed models total).\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "bucketBies",
+                "limits"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "openrouter:index/getGuardrailPolicyCapacityConfigLimit:getGuardrailPolicyCapacityConfigLimit": {
+            "properties": {
+                "limit": {
+                    "type": "integer",
+                    "description": "Bucket capacity and per-minute refill rate.\n"
+                },
+                "models": {
+                    "$ref": "#/types/openrouter:index/getGuardrailPolicyCapacityConfigLimitModels:getGuardrailPolicyCapacityConfigLimitModels",
+                    "description": "Either `\"all\"` to cover every model or a non-empty list of exact model slugs.\n"
+                },
+                "unit": {
+                    "type": "string",
+                    "description": "Rate-limit unit: per-minute tokens (\u003cspan pulumi-lang-nodejs=\"`tokens`\" pulumi-lang-dotnet=\"`Tokens`\" pulumi-lang-go=\"`tokens`\" pulumi-lang-python=\"`tokens`\" pulumi-lang-yaml=\"`tokens`\" pulumi-lang-java=\"`tokens`\" pulumi-lang-hcl=\"`tokens`\"\u003e`tokens`\u003c/span\u003e) or requests (\u003cspan pulumi-lang-nodejs=\"`requests`\" pulumi-lang-dotnet=\"`Requests`\" pulumi-lang-go=\"`requests`\" pulumi-lang-python=\"`requests`\" pulumi-lang-yaml=\"`requests`\" pulumi-lang-java=\"`requests`\" pulumi-lang-hcl=\"`requests`\"\u003e`requests`\u003c/span\u003e).\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "limit",
+                "models",
+                "unit"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "openrouter:index/getGuardrailPolicyCapacityConfigLimitModels:getGuardrailPolicyCapacityConfigLimitModels": {
+            "properties": {
+                "arrayOfStrs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "modelsEnum": {
+                    "type": "string",
+                    "description": "Apply this limit to every model.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "arrayOfStrs",
+                "modelsEnum"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
         "openrouter:index/getGuardrailPolicyModelAvailabilityConfig:getGuardrailPolicyModelAvailabilityConfig": {
             "properties": {
                 "allowProvisionalProviders": {
@@ -6907,7 +7050,7 @@
                 },
                 "multilingualIndex": {
                     "type": "number",
-                    "description": "Artificial Analysis Multilingual Index score, as a fraction from 0 to 1: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.\n"
+                    "description": "Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.\n"
                 },
                 "opennessIndex": {
                     "type": "number",
@@ -7550,7 +7693,7 @@
                 },
                 "multilingualIndex": {
                     "type": "number",
-                    "description": "Artificial Analysis Multilingual Index score, as a fraction from 0 to 1: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.\n"
+                    "description": "Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.\n"
                 },
                 "opennessIndex": {
                     "type": "number",
@@ -16880,7 +17023,7 @@
                 },
                 "providerSlug": {
                     "type": "string",
-                    "description": "The upstream provider this credential authenticates against, as a lowercase slug (e.g. \u003cspan pulumi-lang-nodejs=\"`openai`\" pulumi-lang-dotnet=\"`Openai`\" pulumi-lang-go=\"`openai`\" pulumi-lang-python=\"`openai`\" pulumi-lang-yaml=\"`openai`\" pulumi-lang-java=\"`openai`\" pulumi-lang-hcl=\"`openai`\"\u003e`openai`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`anthropic`\" pulumi-lang-dotnet=\"`Anthropic`\" pulumi-lang-go=\"`anthropic`\" pulumi-lang-python=\"`anthropic`\" pulumi-lang-yaml=\"`anthropic`\" pulumi-lang-java=\"`anthropic`\" pulumi-lang-hcl=\"`anthropic`\"\u003e`anthropic`\u003c/span\u003e, `amazon-bedrock`). must be one of [\"ai21\", \"aion-labs\", \"akashml\", \"alibaba\", \"amazon-bedrock\", \"amazon-bedrock/claude-on-aws\", \"amazon-nova\", \"ambient\", \"antdigital\", \"anthropic\", \"anthropic/2\", \"arcee-ai\", \"assemblyai\", \"atlas-cloud\", \"avian\", \"azure\", \"baidu\", \"baseten\", \"black-forest-labs\", \"byteplus\", \"celeris\", \"cerebras\", \"chutes\", \"cirrascale\", \"clarifai\", \"claude-on-aws\", \"cloudflare\", \"cohere\", \"coreweave\", \"cosine\", \"crusoe\", \"darkbloom\", \"databricks\", \"decart\", \"deepgram\", \"deepinfra\", \"deepseek\", \"dekallm\", \"digitalocean\", \"doubleword\", \"elevenlabs\", \"featherless\", \"fireworks\", \"fish-audio\", \"friendli\", \"gmicloud\", \"google-ai-studio\", \"google-vertex\", \"groq\", \"heygen\", \"inception\", \"inceptron\", \"inferact-vllm\", \"inference-net\", \"infermatic\", \"inflection\", \"io-net\", \"ionstream\", \"krea\", \"kt\", \"langchain\", \"liquid\", \"makora\", \"mancer\", \"mara\", \"meta\", \"minimax\", \"mistral\", \"modal\", \"modelrun\", \"modular\", \"moonshotai\", \"morph\", \"near-ai\", \"nebius\", \"nex-agi\", \"nextbit\", \"novita\", \"nvidia\", \"ollama\", \"open-inference\", \"openai\", \"parallel\", \"parasail\", \"pareto-alpha\", \"pareto-inference\", \"particle-ai\", \"pearl-research\", \"perceptron\", \"perplexity\", \"phala\", \"poolside\", \"primalabs\", \"primeintellect\", \"quiver\", \"recraft\", \"recursive\", \"reka\", \"relace\", \"respan\", \"river\", \"runway\", \"sail-research\", \"sakana\", \"sakana-ai\", \"sambanova\", \"scaledown\", \"seed\", \"siliconflow\", \"sourceful\", \"speechify\", \"stepfun\", \"streamlake\", \"switchpoint\", \"tencent\", \"tenstorrent\", \"thinkingmachines\", \"together\", \"typesafe\", \"unbiased\", \"upstage\", \"venice\", \"voyageai\", \"wafer\", \"wandb\", \"wandb-legacy\", \"xai\", \"xiaomi\", \"z-ai\"]; Requires replacement if changed."
+                    "description": "The upstream provider this credential authenticates against, as a lowercase slug (e.g. \u003cspan pulumi-lang-nodejs=\"`openai`\" pulumi-lang-dotnet=\"`Openai`\" pulumi-lang-go=\"`openai`\" pulumi-lang-python=\"`openai`\" pulumi-lang-yaml=\"`openai`\" pulumi-lang-java=\"`openai`\" pulumi-lang-hcl=\"`openai`\"\u003e`openai`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`anthropic`\" pulumi-lang-dotnet=\"`Anthropic`\" pulumi-lang-go=\"`anthropic`\" pulumi-lang-python=\"`anthropic`\" pulumi-lang-yaml=\"`anthropic`\" pulumi-lang-java=\"`anthropic`\" pulumi-lang-hcl=\"`anthropic`\"\u003e`anthropic`\u003c/span\u003e, `amazon-bedrock`). must be one of [\"ai21\", \"aion-labs\", \"akashml\", \"alibaba\", \"amazon-bedrock\", \"amazon-bedrock/claude-on-aws\", \"amazon-nova\", \"ambient\", \"antdigital\", \"anthropic\", \"anthropic/2\", \"anyscale\", \"arcee-ai\", \"assemblyai\", \"atlas-cloud\", \"avian\", \"azure\", \"baidu\", \"baseten\", \"black-forest-labs\", \"byteplus\", \"celeris\", \"cerebras\", \"chutes\", \"cirrascale\", \"clarifai\", \"claude-on-aws\", \"cloudflare\", \"cohere\", \"coreweave\", \"cosine\", \"crusoe\", \"darkbloom\", \"databricks\", \"decart\", \"deepgram\", \"deepinfra\", \"deepseek\", \"dekallm\", \"digitalocean\", \"doubleword\", \"elevenlabs\", \"fal\", \"featherless\", \"fireworks\", \"fish-audio\", \"friendli\", \"gmicloud\", \"google-ai-studio\", \"google-vertex\", \"groq\", \"heygen\", \"hyperbolic\", \"inception\", \"inceptron\", \"inferact-vllm\", \"inference-net\", \"infermatic\", \"inflection\", \"io-net\", \"ionstream\", \"krea\", \"kt\", \"langchain\", \"liquid\", \"makora\", \"mancer\", \"mara\", \"meta\", \"minimax\", \"mistral\", \"modal\", \"modelrun\", \"modular\", \"moonshotai\", \"morph\", \"near-ai\", \"nebius\", \"nex-agi\", \"nextbit\", \"novita\", \"nvidia\", \"ollama\", \"open-inference\", \"openai\", \"parallel\", \"parasail\", \"pareto-alpha\", \"pareto-inference\", \"particle-ai\", \"pearl-research\", \"perceptron\", \"perplexity\", \"phala\", \"poolside\", \"primalabs\", \"primeintellect\", \"quiver\", \"recraft\", \"recursive\", \"reka\", \"relace\", \"respan\", \"river\", \"runway\", \"sail-research\", \"sakana\", \"sakana-ai\", \"sambanova\", \"scaledown\", \"seed\", \"siliconflow\", \"sourceful\", \"speechify\", \"stepfun\", \"streamlake\", \"switchpoint\", \"tencent\", \"tenstorrent\", \"thinkingmachines\", \"together\", \"typesafe\", \"unbiased\", \"upstage\", \"venice\", \"voyageai\", \"wafer\", \"wandb\", \"wandb-legacy\", \"xai\", \"xiaomi\", \"z-ai\"]; Requires replacement if changed."
                 },
                 "sortOrder": {
                     "type": "integer",
@@ -16979,7 +17122,7 @@
                 },
                 "providerSlug": {
                     "type": "string",
-                    "description": "The upstream provider this credential authenticates against, as a lowercase slug (e.g. \u003cspan pulumi-lang-nodejs=\"`openai`\" pulumi-lang-dotnet=\"`Openai`\" pulumi-lang-go=\"`openai`\" pulumi-lang-python=\"`openai`\" pulumi-lang-yaml=\"`openai`\" pulumi-lang-java=\"`openai`\" pulumi-lang-hcl=\"`openai`\"\u003e`openai`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`anthropic`\" pulumi-lang-dotnet=\"`Anthropic`\" pulumi-lang-go=\"`anthropic`\" pulumi-lang-python=\"`anthropic`\" pulumi-lang-yaml=\"`anthropic`\" pulumi-lang-java=\"`anthropic`\" pulumi-lang-hcl=\"`anthropic`\"\u003e`anthropic`\u003c/span\u003e, `amazon-bedrock`). must be one of [\"ai21\", \"aion-labs\", \"akashml\", \"alibaba\", \"amazon-bedrock\", \"amazon-bedrock/claude-on-aws\", \"amazon-nova\", \"ambient\", \"antdigital\", \"anthropic\", \"anthropic/2\", \"arcee-ai\", \"assemblyai\", \"atlas-cloud\", \"avian\", \"azure\", \"baidu\", \"baseten\", \"black-forest-labs\", \"byteplus\", \"celeris\", \"cerebras\", \"chutes\", \"cirrascale\", \"clarifai\", \"claude-on-aws\", \"cloudflare\", \"cohere\", \"coreweave\", \"cosine\", \"crusoe\", \"darkbloom\", \"databricks\", \"decart\", \"deepgram\", \"deepinfra\", \"deepseek\", \"dekallm\", \"digitalocean\", \"doubleword\", \"elevenlabs\", \"featherless\", \"fireworks\", \"fish-audio\", \"friendli\", \"gmicloud\", \"google-ai-studio\", \"google-vertex\", \"groq\", \"heygen\", \"inception\", \"inceptron\", \"inferact-vllm\", \"inference-net\", \"infermatic\", \"inflection\", \"io-net\", \"ionstream\", \"krea\", \"kt\", \"langchain\", \"liquid\", \"makora\", \"mancer\", \"mara\", \"meta\", \"minimax\", \"mistral\", \"modal\", \"modelrun\", \"modular\", \"moonshotai\", \"morph\", \"near-ai\", \"nebius\", \"nex-agi\", \"nextbit\", \"novita\", \"nvidia\", \"ollama\", \"open-inference\", \"openai\", \"parallel\", \"parasail\", \"pareto-alpha\", \"pareto-inference\", \"particle-ai\", \"pearl-research\", \"perceptron\", \"perplexity\", \"phala\", \"poolside\", \"primalabs\", \"primeintellect\", \"quiver\", \"recraft\", \"recursive\", \"reka\", \"relace\", \"respan\", \"river\", \"runway\", \"sail-research\", \"sakana\", \"sakana-ai\", \"sambanova\", \"scaledown\", \"seed\", \"siliconflow\", \"sourceful\", \"speechify\", \"stepfun\", \"streamlake\", \"switchpoint\", \"tencent\", \"tenstorrent\", \"thinkingmachines\", \"together\", \"typesafe\", \"unbiased\", \"upstage\", \"venice\", \"voyageai\", \"wafer\", \"wandb\", \"wandb-legacy\", \"xai\", \"xiaomi\", \"z-ai\"]; Requires replacement if changed."
+                    "description": "The upstream provider this credential authenticates against, as a lowercase slug (e.g. \u003cspan pulumi-lang-nodejs=\"`openai`\" pulumi-lang-dotnet=\"`Openai`\" pulumi-lang-go=\"`openai`\" pulumi-lang-python=\"`openai`\" pulumi-lang-yaml=\"`openai`\" pulumi-lang-java=\"`openai`\" pulumi-lang-hcl=\"`openai`\"\u003e`openai`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`anthropic`\" pulumi-lang-dotnet=\"`Anthropic`\" pulumi-lang-go=\"`anthropic`\" pulumi-lang-python=\"`anthropic`\" pulumi-lang-yaml=\"`anthropic`\" pulumi-lang-java=\"`anthropic`\" pulumi-lang-hcl=\"`anthropic`\"\u003e`anthropic`\u003c/span\u003e, `amazon-bedrock`). must be one of [\"ai21\", \"aion-labs\", \"akashml\", \"alibaba\", \"amazon-bedrock\", \"amazon-bedrock/claude-on-aws\", \"amazon-nova\", \"ambient\", \"antdigital\", \"anthropic\", \"anthropic/2\", \"anyscale\", \"arcee-ai\", \"assemblyai\", \"atlas-cloud\", \"avian\", \"azure\", \"baidu\", \"baseten\", \"black-forest-labs\", \"byteplus\", \"celeris\", \"cerebras\", \"chutes\", \"cirrascale\", \"clarifai\", \"claude-on-aws\", \"cloudflare\", \"cohere\", \"coreweave\", \"cosine\", \"crusoe\", \"darkbloom\", \"databricks\", \"decart\", \"deepgram\", \"deepinfra\", \"deepseek\", \"dekallm\", \"digitalocean\", \"doubleword\", \"elevenlabs\", \"fal\", \"featherless\", \"fireworks\", \"fish-audio\", \"friendli\", \"gmicloud\", \"google-ai-studio\", \"google-vertex\", \"groq\", \"heygen\", \"hyperbolic\", \"inception\", \"inceptron\", \"inferact-vllm\", \"inference-net\", \"infermatic\", \"inflection\", \"io-net\", \"ionstream\", \"krea\", \"kt\", \"langchain\", \"liquid\", \"makora\", \"mancer\", \"mara\", \"meta\", \"minimax\", \"mistral\", \"modal\", \"modelrun\", \"modular\", \"moonshotai\", \"morph\", \"near-ai\", \"nebius\", \"nex-agi\", \"nextbit\", \"novita\", \"nvidia\", \"ollama\", \"open-inference\", \"openai\", \"parallel\", \"parasail\", \"pareto-alpha\", \"pareto-inference\", \"particle-ai\", \"pearl-research\", \"perceptron\", \"perplexity\", \"phala\", \"poolside\", \"primalabs\", \"primeintellect\", \"quiver\", \"recraft\", \"recursive\", \"reka\", \"relace\", \"respan\", \"river\", \"runway\", \"sail-research\", \"sakana\", \"sakana-ai\", \"sambanova\", \"scaledown\", \"seed\", \"siliconflow\", \"sourceful\", \"speechify\", \"stepfun\", \"streamlake\", \"switchpoint\", \"tencent\", \"tenstorrent\", \"thinkingmachines\", \"together\", \"typesafe\", \"unbiased\", \"upstage\", \"venice\", \"voyageai\", \"wafer\", \"wandb\", \"wandb-legacy\", \"xai\", \"xiaomi\", \"z-ai\"]; Requires replacement if changed."
                 },
                 "workspaceId": {
                     "type": "string",
@@ -17069,7 +17212,7 @@
                     },
                     "providerSlug": {
                         "type": "string",
-                        "description": "The upstream provider this credential authenticates against, as a lowercase slug (e.g. \u003cspan pulumi-lang-nodejs=\"`openai`\" pulumi-lang-dotnet=\"`Openai`\" pulumi-lang-go=\"`openai`\" pulumi-lang-python=\"`openai`\" pulumi-lang-yaml=\"`openai`\" pulumi-lang-java=\"`openai`\" pulumi-lang-hcl=\"`openai`\"\u003e`openai`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`anthropic`\" pulumi-lang-dotnet=\"`Anthropic`\" pulumi-lang-go=\"`anthropic`\" pulumi-lang-python=\"`anthropic`\" pulumi-lang-yaml=\"`anthropic`\" pulumi-lang-java=\"`anthropic`\" pulumi-lang-hcl=\"`anthropic`\"\u003e`anthropic`\u003c/span\u003e, `amazon-bedrock`). must be one of [\"ai21\", \"aion-labs\", \"akashml\", \"alibaba\", \"amazon-bedrock\", \"amazon-bedrock/claude-on-aws\", \"amazon-nova\", \"ambient\", \"antdigital\", \"anthropic\", \"anthropic/2\", \"arcee-ai\", \"assemblyai\", \"atlas-cloud\", \"avian\", \"azure\", \"baidu\", \"baseten\", \"black-forest-labs\", \"byteplus\", \"celeris\", \"cerebras\", \"chutes\", \"cirrascale\", \"clarifai\", \"claude-on-aws\", \"cloudflare\", \"cohere\", \"coreweave\", \"cosine\", \"crusoe\", \"darkbloom\", \"databricks\", \"decart\", \"deepgram\", \"deepinfra\", \"deepseek\", \"dekallm\", \"digitalocean\", \"doubleword\", \"elevenlabs\", \"featherless\", \"fireworks\", \"fish-audio\", \"friendli\", \"gmicloud\", \"google-ai-studio\", \"google-vertex\", \"groq\", \"heygen\", \"inception\", \"inceptron\", \"inferact-vllm\", \"inference-net\", \"infermatic\", \"inflection\", \"io-net\", \"ionstream\", \"krea\", \"kt\", \"langchain\", \"liquid\", \"makora\", \"mancer\", \"mara\", \"meta\", \"minimax\", \"mistral\", \"modal\", \"modelrun\", \"modular\", \"moonshotai\", \"morph\", \"near-ai\", \"nebius\", \"nex-agi\", \"nextbit\", \"novita\", \"nvidia\", \"ollama\", \"open-inference\", \"openai\", \"parallel\", \"parasail\", \"pareto-alpha\", \"pareto-inference\", \"particle-ai\", \"pearl-research\", \"perceptron\", \"perplexity\", \"phala\", \"poolside\", \"primalabs\", \"primeintellect\", \"quiver\", \"recraft\", \"recursive\", \"reka\", \"relace\", \"respan\", \"river\", \"runway\", \"sail-research\", \"sakana\", \"sakana-ai\", \"sambanova\", \"scaledown\", \"seed\", \"siliconflow\", \"sourceful\", \"speechify\", \"stepfun\", \"streamlake\", \"switchpoint\", \"tencent\", \"tenstorrent\", \"thinkingmachines\", \"together\", \"typesafe\", \"unbiased\", \"upstage\", \"venice\", \"voyageai\", \"wafer\", \"wandb\", \"wandb-legacy\", \"xai\", \"xiaomi\", \"z-ai\"]; Requires replacement if changed."
+                        "description": "The upstream provider this credential authenticates against, as a lowercase slug (e.g. \u003cspan pulumi-lang-nodejs=\"`openai`\" pulumi-lang-dotnet=\"`Openai`\" pulumi-lang-go=\"`openai`\" pulumi-lang-python=\"`openai`\" pulumi-lang-yaml=\"`openai`\" pulumi-lang-java=\"`openai`\" pulumi-lang-hcl=\"`openai`\"\u003e`openai`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`anthropic`\" pulumi-lang-dotnet=\"`Anthropic`\" pulumi-lang-go=\"`anthropic`\" pulumi-lang-python=\"`anthropic`\" pulumi-lang-yaml=\"`anthropic`\" pulumi-lang-java=\"`anthropic`\" pulumi-lang-hcl=\"`anthropic`\"\u003e`anthropic`\u003c/span\u003e, `amazon-bedrock`). must be one of [\"ai21\", \"aion-labs\", \"akashml\", \"alibaba\", \"amazon-bedrock\", \"amazon-bedrock/claude-on-aws\", \"amazon-nova\", \"ambient\", \"antdigital\", \"anthropic\", \"anthropic/2\", \"anyscale\", \"arcee-ai\", \"assemblyai\", \"atlas-cloud\", \"avian\", \"azure\", \"baidu\", \"baseten\", \"black-forest-labs\", \"byteplus\", \"celeris\", \"cerebras\", \"chutes\", \"cirrascale\", \"clarifai\", \"claude-on-aws\", \"cloudflare\", \"cohere\", \"coreweave\", \"cosine\", \"crusoe\", \"darkbloom\", \"databricks\", \"decart\", \"deepgram\", \"deepinfra\", \"deepseek\", \"dekallm\", \"digitalocean\", \"doubleword\", \"elevenlabs\", \"fal\", \"featherless\", \"fireworks\", \"fish-audio\", \"friendli\", \"gmicloud\", \"google-ai-studio\", \"google-vertex\", \"groq\", \"heygen\", \"hyperbolic\", \"inception\", \"inceptron\", \"inferact-vllm\", \"inference-net\", \"infermatic\", \"inflection\", \"io-net\", \"ionstream\", \"krea\", \"kt\", \"langchain\", \"liquid\", \"makora\", \"mancer\", \"mara\", \"meta\", \"minimax\", \"mistral\", \"modal\", \"modelrun\", \"modular\", \"moonshotai\", \"morph\", \"near-ai\", \"nebius\", \"nex-agi\", \"nextbit\", \"novita\", \"nvidia\", \"ollama\", \"open-inference\", \"openai\", \"parallel\", \"parasail\", \"pareto-alpha\", \"pareto-inference\", \"particle-ai\", \"pearl-research\", \"perceptron\", \"perplexity\", \"phala\", \"poolside\", \"primalabs\", \"primeintellect\", \"quiver\", \"recraft\", \"recursive\", \"reka\", \"relace\", \"respan\", \"river\", \"runway\", \"sail-research\", \"sakana\", \"sakana-ai\", \"sambanova\", \"scaledown\", \"seed\", \"siliconflow\", \"sourceful\", \"speechify\", \"stepfun\", \"streamlake\", \"switchpoint\", \"tencent\", \"tenstorrent\", \"thinkingmachines\", \"together\", \"typesafe\", \"unbiased\", \"upstage\", \"venice\", \"voyageai\", \"wafer\", \"wandb\", \"wandb-legacy\", \"xai\", \"xiaomi\", \"z-ai\"]; Requires replacement if changed."
                     },
                     "sortOrder": {
                         "type": "integer",
@@ -18299,6 +18442,233 @@
                     "workspaceId": {
                         "type": "string",
                         "description": "Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "openrouter:index/guardrailPolicyCapacity:GuardrailPolicyCapacity": {
+            "properties": {
+                "apiKeyHashes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "API key hashes"
+                },
+                "config": {
+                    "$ref": "#/types/openrouter:index/GuardrailPolicyCapacityConfig:GuardrailPolicyCapacityConfig"
+                },
+                "isWorkspaceDefault": {
+                    "type": "boolean",
+                    "description": "Make this the workspace default for its policy type. Defaults to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e."
+                },
+                "memberIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Organization member user IDs"
+                },
+                "moveExistingAssignments": {
+                    "type": "boolean",
+                    "description": "When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e. Requires replacement if changed."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Policy name"
+                },
+                "optedOutApiKeyHashes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "API keys that should not inherit the policy when it is the workspace default"
+                },
+                "optedOutMemberIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Members that should not inherit the policy when it is the workspace default"
+                },
+                "overriddenApiKeyHashes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "API keys that have a different policy of this type assigned directly"
+                },
+                "overriddenMemberIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Members that have a different policy of this type assigned directly"
+                },
+                "policyType": {
+                    "type": "string",
+                    "description": "must be \u003cspan pulumi-lang-nodejs=\"\"rateLimit\"\" pulumi-lang-dotnet=\"\"RateLimit\"\" pulumi-lang-go=\"\"rateLimit\"\" pulumi-lang-python=\"\"rate_limit\"\" pulumi-lang-yaml=\"\"rateLimit\"\" pulumi-lang-java=\"\"rateLimit\"\" pulumi-lang-hcl=\"\"rate_limit\"\"\u003e\"rateLimit\"\u003c/span\u003e; Requires replacement if changed."
+                },
+                "reference": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`legacyMapping`\" pulumi-lang-dotnet=\"`LegacyMapping`\" pulumi-lang-go=\"`legacyMapping`\" pulumi-lang-python=\"`legacy_mapping`\" pulumi-lang-yaml=\"`legacyMapping`\" pulumi-lang-java=\"`legacyMapping`\" pulumi-lang-hcl=\"`legacy_mapping`\"\u003e`legacyMapping`\u003c/span\u003e when the policy is synced from a v1 guardrail, \u003cspan pulumi-lang-nodejs=\"`accountDefault`\" pulumi-lang-dotnet=\"`AccountDefault`\" pulumi-lang-go=\"`accountDefault`\" pulumi-lang-python=\"`account_default`\" pulumi-lang-yaml=\"`accountDefault`\" pulumi-lang-java=\"`accountDefault`\" pulumi-lang-hcl=\"`account_default`\"\u003e`accountDefault`\u003c/span\u003e when it is an account-wide default, otherwise \u003cspan pulumi-lang-nodejs=\"`null`\" pulumi-lang-dotnet=\"`Null`\" pulumi-lang-go=\"`null`\" pulumi-lang-python=\"`null`\" pulumi-lang-yaml=\"`null`\" pulumi-lang-java=\"`null`\" pulumi-lang-hcl=\"`null`\"\u003e`null`\u003c/span\u003e"
+                },
+                "updatedAt": {
+                    "type": "string"
+                },
+                "workspaceId": {
+                    "type": "string",
+                    "description": "Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key."
+                }
+            },
+            "required": [
+                "apiKeyHashes",
+                "config",
+                "isWorkspaceDefault",
+                "memberIds",
+                "name",
+                "optedOutApiKeyHashes",
+                "optedOutMemberIds",
+                "overriddenApiKeyHashes",
+                "overriddenMemberIds",
+                "policyType",
+                "reference",
+                "updatedAt",
+                "workspaceId"
+            ],
+            "inputProperties": {
+                "apiKeyHashes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "API key hashes"
+                },
+                "config": {
+                    "$ref": "#/types/openrouter:index/GuardrailPolicyCapacityConfig:GuardrailPolicyCapacityConfig"
+                },
+                "isWorkspaceDefault": {
+                    "type": "boolean",
+                    "description": "Make this the workspace default for its policy type. Defaults to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e."
+                },
+                "memberIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Organization member user IDs"
+                },
+                "moveExistingAssignments": {
+                    "type": "boolean",
+                    "description": "When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e. Requires replacement if changed."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Policy name"
+                },
+                "optedOutApiKeyHashes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "API keys that should not inherit the policy when it is the workspace default"
+                },
+                "optedOutMemberIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Members that should not inherit the policy when it is the workspace default"
+                },
+                "policyType": {
+                    "type": "string",
+                    "description": "must be \u003cspan pulumi-lang-nodejs=\"\"rateLimit\"\" pulumi-lang-dotnet=\"\"RateLimit\"\" pulumi-lang-go=\"\"rateLimit\"\" pulumi-lang-python=\"\"rate_limit\"\" pulumi-lang-yaml=\"\"rateLimit\"\" pulumi-lang-java=\"\"rateLimit\"\" pulumi-lang-hcl=\"\"rate_limit\"\"\u003e\"rateLimit\"\u003c/span\u003e; Requires replacement if changed."
+                },
+                "workspaceId": {
+                    "type": "string",
+                    "description": "Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key."
+                }
+            },
+            "requiredInputs": [
+                "config",
+                "policyType",
+                "workspaceId"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering GuardrailPolicyCapacity resources.\n",
+                "properties": {
+                    "apiKeyHashes": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "API key hashes"
+                    },
+                    "config": {
+                        "$ref": "#/types/openrouter:index/GuardrailPolicyCapacityConfig:GuardrailPolicyCapacityConfig"
+                    },
+                    "isWorkspaceDefault": {
+                        "type": "boolean",
+                        "description": "Make this the workspace default for its policy type. Defaults to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e."
+                    },
+                    "memberIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Organization member user IDs"
+                    },
+                    "moveExistingAssignments": {
+                        "type": "boolean",
+                        "description": "When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e. Requires replacement if changed."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Policy name"
+                    },
+                    "optedOutApiKeyHashes": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "API keys that should not inherit the policy when it is the workspace default"
+                    },
+                    "optedOutMemberIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Members that should not inherit the policy when it is the workspace default"
+                    },
+                    "overriddenApiKeyHashes": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "API keys that have a different policy of this type assigned directly"
+                    },
+                    "overriddenMemberIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Members that have a different policy of this type assigned directly"
+                    },
+                    "policyType": {
+                        "type": "string",
+                        "description": "must be \u003cspan pulumi-lang-nodejs=\"\"rateLimit\"\" pulumi-lang-dotnet=\"\"RateLimit\"\" pulumi-lang-go=\"\"rateLimit\"\" pulumi-lang-python=\"\"rate_limit\"\" pulumi-lang-yaml=\"\"rateLimit\"\" pulumi-lang-java=\"\"rateLimit\"\" pulumi-lang-hcl=\"\"rate_limit\"\"\u003e\"rateLimit\"\u003c/span\u003e; Requires replacement if changed."
+                    },
+                    "reference": {
+                        "type": "string",
+                        "description": "\u003cspan pulumi-lang-nodejs=\"`legacyMapping`\" pulumi-lang-dotnet=\"`LegacyMapping`\" pulumi-lang-go=\"`legacyMapping`\" pulumi-lang-python=\"`legacy_mapping`\" pulumi-lang-yaml=\"`legacyMapping`\" pulumi-lang-java=\"`legacyMapping`\" pulumi-lang-hcl=\"`legacy_mapping`\"\u003e`legacyMapping`\u003c/span\u003e when the policy is synced from a v1 guardrail, \u003cspan pulumi-lang-nodejs=\"`accountDefault`\" pulumi-lang-dotnet=\"`AccountDefault`\" pulumi-lang-go=\"`accountDefault`\" pulumi-lang-python=\"`account_default`\" pulumi-lang-yaml=\"`accountDefault`\" pulumi-lang-java=\"`accountDefault`\" pulumi-lang-hcl=\"`account_default`\"\u003e`accountDefault`\u003c/span\u003e when it is an account-wide default, otherwise \u003cspan pulumi-lang-nodejs=\"`null`\" pulumi-lang-dotnet=\"`Null`\" pulumi-lang-go=\"`null`\" pulumi-lang-python=\"`null`\" pulumi-lang-yaml=\"`null`\" pulumi-lang-java=\"`null`\" pulumi-lang-hcl=\"`null`\"\u003e`null`\u003c/span\u003e"
+                    },
+                    "updatedAt": {
+                        "type": "string"
+                    },
+                    "workspaceId": {
+                        "type": "string",
+                        "description": "Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key."
                     }
                 },
                 "type": "object"
@@ -21302,6 +21672,106 @@
                     "reference",
                     "replacesLegacyDefault",
                     "updatedAt"
+                ],
+                "type": "object"
+            }
+        },
+        "openrouter:index/getGuardrailPolicyCapacity:getGuardrailPolicyCapacity": {
+            "inputs": {
+                "description": "A collection of arguments for invoking getGuardrailPolicyCapacity.\n",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "workspaceId": {
+                        "type": "string"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "workspaceId"
+                ]
+            },
+            "outputs": {
+                "description": "A collection of values returned by getGuardrailPolicyCapacity.\n",
+                "properties": {
+                    "apiKeyHashes": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "config": {
+                        "$ref": "#/types/openrouter:index/getGuardrailPolicyCapacityConfig:getGuardrailPolicyCapacityConfig"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "isWorkspaceDefault": {
+                        "type": "boolean"
+                    },
+                    "memberIds": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "optedOutApiKeyHashes": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "optedOutMemberIds": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "overriddenApiKeyHashes": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "overriddenMemberIds": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "policyType": {
+                        "type": "string"
+                    },
+                    "reference": {
+                        "type": "string"
+                    },
+                    "updatedAt": {
+                        "type": "string"
+                    },
+                    "workspaceId": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "apiKeyHashes",
+                    "config",
+                    "id",
+                    "isWorkspaceDefault",
+                    "memberIds",
+                    "name",
+                    "optedOutApiKeyHashes",
+                    "optedOutMemberIds",
+                    "overriddenApiKeyHashes",
+                    "overriddenMemberIds",
+                    "policyType",
+                    "reference",
+                    "updatedAt",
+                    "workspaceId"
                 ],
                 "type": "object"
             }
