@@ -57,6 +57,12 @@ __all__ = [
     'GuardrailPolicyAccountModerationConfigContentFilterBuiltinArgsDict',
     'GuardrailPolicyBudgetConfigArgs',
     'GuardrailPolicyBudgetConfigArgsDict',
+    'GuardrailPolicyCapacityConfigArgs',
+    'GuardrailPolicyCapacityConfigArgsDict',
+    'GuardrailPolicyCapacityConfigLimitArgs',
+    'GuardrailPolicyCapacityConfigLimitArgsDict',
+    'GuardrailPolicyCapacityConfigLimitModelsArgs',
+    'GuardrailPolicyCapacityConfigLimitModelsArgsDict',
     'GuardrailPolicyModelAvailabilityConfigArgs',
     'GuardrailPolicyModelAvailabilityConfigArgsDict',
     'GuardrailPolicyModerationConfigArgs',
@@ -1975,6 +1981,164 @@ class GuardrailPolicyBudgetConfigArgs:
     @reset_interval.setter
     def reset_interval(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "reset_interval", value)
+
+
+class GuardrailPolicyCapacityConfigArgsDict(TypedDict):
+    bucket_bies: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    Distinct dimensions defining each rate-limit bucket. Must include `member` or `api_key` and end with `model`.
+    """
+    limits: pulumi.Input[Sequence[pulumi.Input['GuardrailPolicyCapacityConfigLimitArgsDict']]]
+    """
+    One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
+    """
+
+@pulumi.input_type
+class GuardrailPolicyCapacityConfigArgs:
+    def __init__(__self__, *,
+                 bucket_bies: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 limits: pulumi.Input[Sequence[pulumi.Input['GuardrailPolicyCapacityConfigLimitArgs']]]):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] bucket_bies: Distinct dimensions defining each rate-limit bucket. Must include `member` or `api_key` and end with `model`.
+        :param pulumi.Input[Sequence[pulumi.Input['GuardrailPolicyCapacityConfigLimitArgs']]] limits: One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
+        """
+        pulumi.set(__self__, "bucket_bies", bucket_bies)
+        pulumi.set(__self__, "limits", limits)
+
+    @_builtins.property
+    @pulumi.getter(name="bucketBies")
+    def bucket_bies(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        Distinct dimensions defining each rate-limit bucket. Must include `member` or `api_key` and end with `model`.
+        """
+        return pulumi.get(self, "bucket_bies")
+
+    @bucket_bies.setter
+    def bucket_bies(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "bucket_bies", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def limits(self) -> pulumi.Input[Sequence[pulumi.Input['GuardrailPolicyCapacityConfigLimitArgs']]]:
+        """
+        One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
+        """
+        return pulumi.get(self, "limits")
+
+    @limits.setter
+    def limits(self, value: pulumi.Input[Sequence[pulumi.Input['GuardrailPolicyCapacityConfigLimitArgs']]]):
+        pulumi.set(self, "limits", value)
+
+
+class GuardrailPolicyCapacityConfigLimitArgsDict(TypedDict):
+    limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Bucket capacity and per-minute refill rate. Not Null
+    """
+    models: NotRequired[pulumi.Input[Optional['GuardrailPolicyCapacityConfigLimitModelsArgsDict']]]
+    """
+    Either `"all"` to cover every model or a non-empty list of exact model slugs. Not Null
+    """
+    unit: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`). Not Null; must be one of ["tokens", "requests"]
+    """
+
+@pulumi.input_type
+class GuardrailPolicyCapacityConfigLimitArgs:
+    def __init__(__self__, *,
+                 limit: pulumi.Input[Optional[_builtins.int]] = None,
+                 models: pulumi.Input[Optional['GuardrailPolicyCapacityConfigLimitModelsArgs']] = None,
+                 unit: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.int] limit: Bucket capacity and per-minute refill rate. Not Null
+        :param pulumi.Input['GuardrailPolicyCapacityConfigLimitModelsArgs'] models: Either `"all"` to cover every model or a non-empty list of exact model slugs. Not Null
+        :param pulumi.Input[_builtins.str] unit: Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`). Not Null; must be one of ["tokens", "requests"]
+        """
+        if limit is not None:
+            pulumi.set(__self__, "limit", limit)
+        if models is not None:
+            pulumi.set(__self__, "models", models)
+        if unit is not None:
+            pulumi.set(__self__, "unit", unit)
+
+    @_builtins.property
+    @pulumi.getter
+    def limit(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Bucket capacity and per-minute refill rate. Not Null
+        """
+        return pulumi.get(self, "limit")
+
+    @limit.setter
+    def limit(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "limit", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def models(self) -> pulumi.Input[Optional['GuardrailPolicyCapacityConfigLimitModelsArgs']]:
+        """
+        Either `"all"` to cover every model or a non-empty list of exact model slugs. Not Null
+        """
+        return pulumi.get(self, "models")
+
+    @models.setter
+    def models(self, value: pulumi.Input[Optional['GuardrailPolicyCapacityConfigLimitModelsArgs']]):
+        pulumi.set(self, "models", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def unit(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`). Not Null; must be one of ["tokens", "requests"]
+        """
+        return pulumi.get(self, "unit")
+
+    @unit.setter
+    def unit(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "unit", value)
+
+
+class GuardrailPolicyCapacityConfigLimitModelsArgsDict(TypedDict):
+    array_of_strs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    models_enum: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Apply this limit to every model. must be "all"
+    """
+
+@pulumi.input_type
+class GuardrailPolicyCapacityConfigLimitModelsArgs:
+    def __init__(__self__, *,
+                 array_of_strs: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 models_enum: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] models_enum: Apply this limit to every model. must be "all"
+        """
+        if array_of_strs is not None:
+            pulumi.set(__self__, "array_of_strs", array_of_strs)
+        if models_enum is not None:
+            pulumi.set(__self__, "models_enum", models_enum)
+
+    @_builtins.property
+    @pulumi.getter(name="arrayOfStrs")
+    def array_of_strs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "array_of_strs")
+
+    @array_of_strs.setter
+    def array_of_strs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "array_of_strs", value)
+
+    @_builtins.property
+    @pulumi.getter(name="modelsEnum")
+    def models_enum(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Apply this limit to every model. must be "all"
+        """
+        return pulumi.get(self, "models_enum")
+
+    @models_enum.setter
+    def models_enum(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "models_enum", value)
 
 
 class GuardrailPolicyModelAvailabilityConfigArgsDict(TypedDict):

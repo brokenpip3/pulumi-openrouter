@@ -37,6 +37,9 @@ __all__ = [
     'GuardrailPolicyAccountModerationConfigContentFilter',
     'GuardrailPolicyAccountModerationConfigContentFilterBuiltin',
     'GuardrailPolicyBudgetConfig',
+    'GuardrailPolicyCapacityConfig',
+    'GuardrailPolicyCapacityConfigLimit',
+    'GuardrailPolicyCapacityConfigLimitModels',
     'GuardrailPolicyModelAvailabilityConfig',
     'GuardrailPolicyModerationConfig',
     'GuardrailPolicyModerationConfigArmor',
@@ -178,6 +181,9 @@ __all__ = [
     'GetGuardrailKeyAssignmentsDataResult',
     'GetGuardrailMemberAssignmentsDataResult',
     'GetGuardrailPolicyBudgetConfigResult',
+    'GetGuardrailPolicyCapacityConfigResult',
+    'GetGuardrailPolicyCapacityConfigLimitResult',
+    'GetGuardrailPolicyCapacityConfigLimitModelsResult',
     'GetGuardrailPolicyModelAvailabilityConfigResult',
     'GetGuardrailPolicyModerationConfigResult',
     'GetGuardrailPolicyModerationConfigArmorResult',
@@ -1791,6 +1797,141 @@ class GuardrailPolicyBudgetConfig(dict):
         Interval at which the limit resets (daily, weekly, monthly). must be one of ["daily", "weekly", "monthly"]
         """
         return pulumi.get(self, "reset_interval")
+
+
+@pulumi.output_type
+class GuardrailPolicyCapacityConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "bucketBies":
+            suggest = "bucket_bies"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in GuardrailPolicyCapacityConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        GuardrailPolicyCapacityConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        GuardrailPolicyCapacityConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 bucket_bies: Sequence[_builtins.str],
+                 limits: Sequence['outputs.GuardrailPolicyCapacityConfigLimit']):
+        """
+        :param Sequence[_builtins.str] bucket_bies: Distinct dimensions defining each rate-limit bucket. Must include `member` or `api_key` and end with `model`.
+        :param Sequence['GuardrailPolicyCapacityConfigLimitArgs'] limits: One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
+        """
+        pulumi.set(__self__, "bucket_bies", bucket_bies)
+        pulumi.set(__self__, "limits", limits)
+
+    @_builtins.property
+    @pulumi.getter(name="bucketBies")
+    def bucket_bies(self) -> Sequence[_builtins.str]:
+        """
+        Distinct dimensions defining each rate-limit bucket. Must include `member` or `api_key` and end with `model`.
+        """
+        return pulumi.get(self, "bucket_bies")
+
+    @_builtins.property
+    @pulumi.getter
+    def limits(self) -> Sequence['outputs.GuardrailPolicyCapacityConfigLimit']:
+        """
+        One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
+        """
+        return pulumi.get(self, "limits")
+
+
+@pulumi.output_type
+class GuardrailPolicyCapacityConfigLimit(dict):
+    def __init__(__self__, *,
+                 limit: Optional[_builtins.int] = None,
+                 models: Optional['outputs.GuardrailPolicyCapacityConfigLimitModels'] = None,
+                 unit: Optional[_builtins.str] = None):
+        """
+        :param _builtins.int limit: Bucket capacity and per-minute refill rate. Not Null
+        :param 'GuardrailPolicyCapacityConfigLimitModelsArgs' models: Either `"all"` to cover every model or a non-empty list of exact model slugs. Not Null
+        :param _builtins.str unit: Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`). Not Null; must be one of ["tokens", "requests"]
+        """
+        if limit is not None:
+            pulumi.set(__self__, "limit", limit)
+        if models is not None:
+            pulumi.set(__self__, "models", models)
+        if unit is not None:
+            pulumi.set(__self__, "unit", unit)
+
+    @_builtins.property
+    @pulumi.getter
+    def limit(self) -> Optional[_builtins.int]:
+        """
+        Bucket capacity and per-minute refill rate. Not Null
+        """
+        return pulumi.get(self, "limit")
+
+    @_builtins.property
+    @pulumi.getter
+    def models(self) -> Optional['outputs.GuardrailPolicyCapacityConfigLimitModels']:
+        """
+        Either `"all"` to cover every model or a non-empty list of exact model slugs. Not Null
+        """
+        return pulumi.get(self, "models")
+
+    @_builtins.property
+    @pulumi.getter
+    def unit(self) -> Optional[_builtins.str]:
+        """
+        Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`). Not Null; must be one of ["tokens", "requests"]
+        """
+        return pulumi.get(self, "unit")
+
+
+@pulumi.output_type
+class GuardrailPolicyCapacityConfigLimitModels(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "arrayOfStrs":
+            suggest = "array_of_strs"
+        elif key == "modelsEnum":
+            suggest = "models_enum"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in GuardrailPolicyCapacityConfigLimitModels. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        GuardrailPolicyCapacityConfigLimitModels.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        GuardrailPolicyCapacityConfigLimitModels.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 array_of_strs: Optional[Sequence[_builtins.str]] = None,
+                 models_enum: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str models_enum: Apply this limit to every model. must be "all"
+        """
+        if array_of_strs is not None:
+            pulumi.set(__self__, "array_of_strs", array_of_strs)
+        if models_enum is not None:
+            pulumi.set(__self__, "models_enum", models_enum)
+
+    @_builtins.property
+    @pulumi.getter(name="arrayOfStrs")
+    def array_of_strs(self) -> Optional[Sequence[_builtins.str]]:
+        return pulumi.get(self, "array_of_strs")
+
+    @_builtins.property
+    @pulumi.getter(name="modelsEnum")
+    def models_enum(self) -> Optional[_builtins.str]:
+        """
+        Apply this limit to every model. must be "all"
+        """
+        return pulumi.get(self, "models_enum")
 
 
 @pulumi.output_type
@@ -11181,6 +11322,100 @@ class GetGuardrailPolicyBudgetConfigResult(dict):
 
 
 @pulumi.output_type
+class GetGuardrailPolicyCapacityConfigResult(dict):
+    def __init__(__self__, *,
+                 bucket_bies: Sequence[_builtins.str],
+                 limits: Sequence['outputs.GetGuardrailPolicyCapacityConfigLimitResult']):
+        """
+        :param Sequence[_builtins.str] bucket_bies: Distinct dimensions defining each rate-limit bucket. Must include `member` or `api_key` and end with `model`.
+        :param Sequence['GetGuardrailPolicyCapacityConfigLimitArgs'] limits: One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
+        """
+        pulumi.set(__self__, "bucket_bies", bucket_bies)
+        pulumi.set(__self__, "limits", limits)
+
+    @_builtins.property
+    @pulumi.getter(name="bucketBies")
+    def bucket_bies(self) -> Sequence[_builtins.str]:
+        """
+        Distinct dimensions defining each rate-limit bucket. Must include `member` or `api_key` and end with `model`.
+        """
+        return pulumi.get(self, "bucket_bies")
+
+    @_builtins.property
+    @pulumi.getter
+    def limits(self) -> Sequence['outputs.GetGuardrailPolicyCapacityConfigLimitResult']:
+        """
+        One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
+        """
+        return pulumi.get(self, "limits")
+
+
+@pulumi.output_type
+class GetGuardrailPolicyCapacityConfigLimitResult(dict):
+    def __init__(__self__, *,
+                 limit: _builtins.int,
+                 models: 'outputs.GetGuardrailPolicyCapacityConfigLimitModelsResult',
+                 unit: _builtins.str):
+        """
+        :param _builtins.int limit: Bucket capacity and per-minute refill rate.
+        :param 'GetGuardrailPolicyCapacityConfigLimitModelsArgs' models: Either `"all"` to cover every model or a non-empty list of exact model slugs.
+        :param _builtins.str unit: Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).
+        """
+        pulumi.set(__self__, "limit", limit)
+        pulumi.set(__self__, "models", models)
+        pulumi.set(__self__, "unit", unit)
+
+    @_builtins.property
+    @pulumi.getter
+    def limit(self) -> _builtins.int:
+        """
+        Bucket capacity and per-minute refill rate.
+        """
+        return pulumi.get(self, "limit")
+
+    @_builtins.property
+    @pulumi.getter
+    def models(self) -> 'outputs.GetGuardrailPolicyCapacityConfigLimitModelsResult':
+        """
+        Either `"all"` to cover every model or a non-empty list of exact model slugs.
+        """
+        return pulumi.get(self, "models")
+
+    @_builtins.property
+    @pulumi.getter
+    def unit(self) -> _builtins.str:
+        """
+        Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).
+        """
+        return pulumi.get(self, "unit")
+
+
+@pulumi.output_type
+class GetGuardrailPolicyCapacityConfigLimitModelsResult(dict):
+    def __init__(__self__, *,
+                 array_of_strs: Sequence[_builtins.str],
+                 models_enum: _builtins.str):
+        """
+        :param _builtins.str models_enum: Apply this limit to every model.
+        """
+        pulumi.set(__self__, "array_of_strs", array_of_strs)
+        pulumi.set(__self__, "models_enum", models_enum)
+
+    @_builtins.property
+    @pulumi.getter(name="arrayOfStrs")
+    def array_of_strs(self) -> Sequence[_builtins.str]:
+        return pulumi.get(self, "array_of_strs")
+
+    @_builtins.property
+    @pulumi.getter(name="modelsEnum")
+    def models_enum(self) -> _builtins.str:
+        """
+        Apply this limit to every model.
+        """
+        return pulumi.get(self, "models_enum")
+
+
+@pulumi.output_type
 class GetGuardrailPolicyModelAvailabilityConfigResult(dict):
     def __init__(__self__, *,
                  allow_provisional_providers: _builtins.bool,
@@ -12753,7 +12988,7 @@ class GetModelDataBenchmarksArtificialAnalysisResult(dict):
         :param _builtins.float healthcare_and_medical_index: Artificial Analysis Healthcare & Medical Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
         :param _builtins.float intelligence_index: Artificial Analysis Intelligence Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
         :param _builtins.float legal_index: Artificial Analysis Legal Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-        :param _builtins.float multilingual_index: Artificial Analysis Multilingual Index score, as a fraction from 0 to 1: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+        :param _builtins.float multilingual_index: Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
         :param _builtins.float openness_index: Artificial Analysis Openness Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
         :param _builtins.float strategy_and_ops_index: Artificial Analysis Strategy & Ops Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
         """
@@ -12857,7 +13092,7 @@ class GetModelDataBenchmarksArtificialAnalysisResult(dict):
     @pulumi.getter(name="multilingualIndex")
     def multilingual_index(self) -> _builtins.float:
         """
-        Artificial Analysis Multilingual Index score, as a fraction from 0 to 1: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+        Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
         """
         return pulumi.get(self, "multilingual_index")
 
@@ -13839,7 +14074,7 @@ class GetModelsDataBenchmarksArtificialAnalysisResult(dict):
         :param _builtins.float healthcare_and_medical_index: Artificial Analysis Healthcare & Medical Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
         :param _builtins.float intelligence_index: Artificial Analysis Intelligence Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
         :param _builtins.float legal_index: Artificial Analysis Legal Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-        :param _builtins.float multilingual_index: Artificial Analysis Multilingual Index score, as a fraction from 0 to 1: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+        :param _builtins.float multilingual_index: Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
         :param _builtins.float openness_index: Artificial Analysis Openness Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
         :param _builtins.float strategy_and_ops_index: Artificial Analysis Strategy & Ops Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
         """
@@ -13943,7 +14178,7 @@ class GetModelsDataBenchmarksArtificialAnalysisResult(dict):
     @pulumi.getter(name="multilingualIndex")
     def multilingual_index(self) -> _builtins.float:
         """
-        Artificial Analysis Multilingual Index score, as a fraction from 0 to 1: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+        Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
         """
         return pulumi.get(self, "multilingual_index")
 
@@ -25252,7 +25487,7 @@ class GetOrganizationMembersDataResult(dict):
                  role: _builtins.str):
         """
         :param _builtins.str email: Email address of the member
-        :param _builtins.str external_id: The member's user ID at your identity provider, recorded when they sign in through your organization's SSO connection. Your identity provider must send the user ID attribute that connection reads (for Okta, `id` = `user.id`; for other identity providers, contact support). Set for members your organization's SCIM directory provisioned, once OpenRouter syncs them after that sign-in. Null before then, or when this organization's directory did not provision the member. Members can keep their last synced value after the directory is removed.
+        :param _builtins.str external_id: The member's user ID at your identity provider. When OpenRouter has set your organization's SSO connection to copy a SCIM attribute (for Entra, the object ID), it is that value, recorded when your SCIM directory provisions the member. Otherwise it is the user ID your identity provider sends when the member signs in through that connection (for Okta, `id` = `user.id`; for other identity providers, contact support), recorded after that sign-in. Set for members your organization's SCIM directory provisioned, once OpenRouter syncs them. Null before then, or when this organization's directory did not provision the member. Members can keep their last synced value after the directory is removed.
         :param _builtins.str first_name: First name of the member
         :param _builtins.str id: User ID of the organization member
         :param _builtins.str last_name: Last name of the member
@@ -25277,7 +25512,7 @@ class GetOrganizationMembersDataResult(dict):
     @pulumi.getter(name="externalId")
     def external_id(self) -> _builtins.str:
         """
-        The member's user ID at your identity provider, recorded when they sign in through your organization's SSO connection. Your identity provider must send the user ID attribute that connection reads (for Okta, `id` = `user.id`; for other identity providers, contact support). Set for members your organization's SCIM directory provisioned, once OpenRouter syncs them after that sign-in. Null before then, or when this organization's directory did not provision the member. Members can keep their last synced value after the directory is removed.
+        The member's user ID at your identity provider. When OpenRouter has set your organization's SSO connection to copy a SCIM attribute (for Entra, the object ID), it is that value, recorded when your SCIM directory provisions the member. Otherwise it is the user ID your identity provider sends when the member signs in through that connection (for Okta, `id` = `user.id`; for other identity providers, contact support), recorded after that sign-in. Set for members your organization's SCIM directory provisioned, once OpenRouter syncs them. Null before then, or when this organization's directory did not provision the member. Members can keep their last synced value after the directory is removed.
         """
         return pulumi.get(self, "external_id")
 
