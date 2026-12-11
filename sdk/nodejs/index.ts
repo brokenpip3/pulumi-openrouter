@@ -60,6 +60,11 @@ export const getGuardrailPolicyBudget: typeof import("./getGuardrailPolicyBudget
 export const getGuardrailPolicyBudgetOutput: typeof import("./getGuardrailPolicyBudget").getGuardrailPolicyBudgetOutput = null as any;
 utilities.lazyLoad(exports, ["getGuardrailPolicyBudget","getGuardrailPolicyBudgetOutput"], () => require("./getGuardrailPolicyBudget"));
 
+export { GetGuardrailPolicyCapacityArgs, GetGuardrailPolicyCapacityResult, GetGuardrailPolicyCapacityOutputArgs } from "./getGuardrailPolicyCapacity";
+export const getGuardrailPolicyCapacity: typeof import("./getGuardrailPolicyCapacity").getGuardrailPolicyCapacity = null as any;
+export const getGuardrailPolicyCapacityOutput: typeof import("./getGuardrailPolicyCapacity").getGuardrailPolicyCapacityOutput = null as any;
+utilities.lazyLoad(exports, ["getGuardrailPolicyCapacity","getGuardrailPolicyCapacityOutput"], () => require("./getGuardrailPolicyCapacity"));
+
 export { GetGuardrailPolicyModelAvailabilityArgs, GetGuardrailPolicyModelAvailabilityResult, GetGuardrailPolicyModelAvailabilityOutputArgs } from "./getGuardrailPolicyModelAvailability";
 export const getGuardrailPolicyModelAvailability: typeof import("./getGuardrailPolicyModelAvailability").getGuardrailPolicyModelAvailability = null as any;
 export const getGuardrailPolicyModelAvailabilityOutput: typeof import("./getGuardrailPolicyModelAvailability").getGuardrailPolicyModelAvailabilityOutput = null as any;
@@ -225,6 +230,11 @@ export type GuardrailPolicyBudget = import("./guardrailPolicyBudget").GuardrailP
 export const GuardrailPolicyBudget: typeof import("./guardrailPolicyBudget").GuardrailPolicyBudget = null as any;
 utilities.lazyLoad(exports, ["GuardrailPolicyBudget"], () => require("./guardrailPolicyBudget"));
 
+export { GuardrailPolicyCapacityArgs, GuardrailPolicyCapacityState } from "./guardrailPolicyCapacity";
+export type GuardrailPolicyCapacity = import("./guardrailPolicyCapacity").GuardrailPolicyCapacity;
+export const GuardrailPolicyCapacity: typeof import("./guardrailPolicyCapacity").GuardrailPolicyCapacity = null as any;
+utilities.lazyLoad(exports, ["GuardrailPolicyCapacity"], () => require("./guardrailPolicyCapacity"));
+
 export { GuardrailPolicyMemberAssignmentArgs, GuardrailPolicyMemberAssignmentState } from "./guardrailPolicyMemberAssignment";
 export type GuardrailPolicyMemberAssignment = import("./guardrailPolicyMemberAssignment").GuardrailPolicyMemberAssignment;
 export const GuardrailPolicyMemberAssignment: typeof import("./guardrailPolicyMemberAssignment").GuardrailPolicyMemberAssignment = null as any;
@@ -327,6 +337,8 @@ const _module = {
                 return new GuardrailPolicyApiKeyAssignment(name, <any>undefined, { urn })
             case "openrouter:index/guardrailPolicyBudget:GuardrailPolicyBudget":
                 return new GuardrailPolicyBudget(name, <any>undefined, { urn })
+            case "openrouter:index/guardrailPolicyCapacity:GuardrailPolicyCapacity":
+                return new GuardrailPolicyCapacity(name, <any>undefined, { urn })
             case "openrouter:index/guardrailPolicyMemberAssignment:GuardrailPolicyMemberAssignment":
                 return new GuardrailPolicyMemberAssignment(name, <any>undefined, { urn })
             case "openrouter:index/guardrailPolicyModelAvailability:GuardrailPolicyModelAvailability":
@@ -368,6 +380,7 @@ pulumi.runtime.registerResourceModule("openrouter", "index/guardrailPolicyAccoun
 pulumi.runtime.registerResourceModule("openrouter", "index/guardrailPolicyAccountModeration", _module)
 pulumi.runtime.registerResourceModule("openrouter", "index/guardrailPolicyApiKeyAssignment", _module)
 pulumi.runtime.registerResourceModule("openrouter", "index/guardrailPolicyBudget", _module)
+pulumi.runtime.registerResourceModule("openrouter", "index/guardrailPolicyCapacity", _module)
 pulumi.runtime.registerResourceModule("openrouter", "index/guardrailPolicyMemberAssignment", _module)
 pulumi.runtime.registerResourceModule("openrouter", "index/guardrailPolicyModelAvailability", _module)
 pulumi.runtime.registerResourceModule("openrouter", "index/guardrailPolicyModeration", _module)

@@ -17,6 +17,7 @@ from .get_guardrail import *
 from .get_guardrail_key_assignments import *
 from .get_guardrail_member_assignments import *
 from .get_guardrail_policy_budget import *
+from .get_guardrail_policy_capacity import *
 from .get_guardrail_policy_model_availability import *
 from .get_guardrail_policy_moderation import *
 from .get_guardrail_policy_scim_group_assignment import *
@@ -50,6 +51,7 @@ from .guardrail_policy_account_model_availability import *
 from .guardrail_policy_account_moderation import *
 from .guardrail_policy_api_key_assignment import *
 from .guardrail_policy_budget import *
+from .guardrail_policy_capacity import *
 from .guardrail_policy_member_assignment import *
 from .guardrail_policy_model_availability import *
 from .guardrail_policy_moderation import *
@@ -155,6 +157,14 @@ _utilities.register(
   "fqn": "pulumi_openrouter",
   "classes": {
    "openrouter:index/guardrailPolicyBudget:GuardrailPolicyBudget": "GuardrailPolicyBudget"
+  }
+ },
+ {
+  "pkg": "openrouter",
+  "mod": "index/guardrailPolicyCapacity",
+  "fqn": "pulumi_openrouter",
+  "classes": {
+   "openrouter:index/guardrailPolicyCapacity:GuardrailPolicyCapacity": "GuardrailPolicyCapacity"
   }
  },
  {
