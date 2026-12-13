@@ -54,7 +54,7 @@ namespace Pulumi.Openrouter.Outputs
         /// </summary>
         public readonly double LegalIndex;
         /// <summary>
-        /// Artificial Analysis Multilingual Index score, as a fraction from 0 to 1: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+        /// Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
         /// </summary>
         public readonly double MultilingualIndex;
         /// <summary>
