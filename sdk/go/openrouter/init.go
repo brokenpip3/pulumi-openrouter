@@ -41,6 +41,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &GuardrailPolicyApiKeyAssignment{}
 	case "openrouter:index/guardrailPolicyBudget:GuardrailPolicyBudget":
 		r = &GuardrailPolicyBudget{}
+	case "openrouter:index/guardrailPolicyCapacity:GuardrailPolicyCapacity":
+		r = &GuardrailPolicyCapacity{}
 	case "openrouter:index/guardrailPolicyMemberAssignment:GuardrailPolicyMemberAssignment":
 		r = &GuardrailPolicyMemberAssignment{}
 	case "openrouter:index/guardrailPolicyModelAvailability:GuardrailPolicyModelAvailability":
@@ -146,6 +148,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"openrouter",
 		"index/guardrailPolicyBudget",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"openrouter",
+		"index/guardrailPolicyCapacity",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

@@ -3577,6 +3577,429 @@ func (o GuardrailPolicyBudgetConfigPtrOutput) ResetInterval() pulumi.StringPtrOu
 	}).(pulumi.StringPtrOutput)
 }
 
+type GuardrailPolicyCapacityConfig struct {
+	// Distinct dimensions defining each rate-limit bucket. Must include `member` or `apiKey` and end with `model`.
+	BucketBies []string `pulumi:"bucketBies"`
+	// One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
+	Limits []GuardrailPolicyCapacityConfigLimit `pulumi:"limits"`
+}
+
+// GuardrailPolicyCapacityConfigInput is an input type that accepts GuardrailPolicyCapacityConfigArgs and GuardrailPolicyCapacityConfigOutput values.
+// You can construct a concrete instance of `GuardrailPolicyCapacityConfigInput` via:
+//
+//	GuardrailPolicyCapacityConfigArgs{...}
+type GuardrailPolicyCapacityConfigInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyCapacityConfigOutput() GuardrailPolicyCapacityConfigOutput
+	ToGuardrailPolicyCapacityConfigOutputWithContext(context.Context) GuardrailPolicyCapacityConfigOutput
+}
+
+type GuardrailPolicyCapacityConfigArgs struct {
+	// Distinct dimensions defining each rate-limit bucket. Must include `member` or `apiKey` and end with `model`.
+	BucketBies pulumi.StringArrayInput `pulumi:"bucketBies"`
+	// One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
+	Limits GuardrailPolicyCapacityConfigLimitArrayInput `pulumi:"limits"`
+}
+
+func (GuardrailPolicyCapacityConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyCapacityConfig)(nil)).Elem()
+}
+
+func (i GuardrailPolicyCapacityConfigArgs) ToGuardrailPolicyCapacityConfigOutput() GuardrailPolicyCapacityConfigOutput {
+	return i.ToGuardrailPolicyCapacityConfigOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyCapacityConfigArgs) ToGuardrailPolicyCapacityConfigOutputWithContext(ctx context.Context) GuardrailPolicyCapacityConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyCapacityConfigOutput)
+}
+
+func (i GuardrailPolicyCapacityConfigArgs) ToGuardrailPolicyCapacityConfigPtrOutput() GuardrailPolicyCapacityConfigPtrOutput {
+	return i.ToGuardrailPolicyCapacityConfigPtrOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyCapacityConfigArgs) ToGuardrailPolicyCapacityConfigPtrOutputWithContext(ctx context.Context) GuardrailPolicyCapacityConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyCapacityConfigOutput).ToGuardrailPolicyCapacityConfigPtrOutputWithContext(ctx)
+}
+
+// GuardrailPolicyCapacityConfigPtrInput is an input type that accepts GuardrailPolicyCapacityConfigArgs, GuardrailPolicyCapacityConfigPtr and GuardrailPolicyCapacityConfigPtrOutput values.
+// You can construct a concrete instance of `GuardrailPolicyCapacityConfigPtrInput` via:
+//
+//	        GuardrailPolicyCapacityConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type GuardrailPolicyCapacityConfigPtrInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyCapacityConfigPtrOutput() GuardrailPolicyCapacityConfigPtrOutput
+	ToGuardrailPolicyCapacityConfigPtrOutputWithContext(context.Context) GuardrailPolicyCapacityConfigPtrOutput
+}
+
+type guardrailPolicyCapacityConfigPtrType GuardrailPolicyCapacityConfigArgs
+
+func GuardrailPolicyCapacityConfigPtr(v *GuardrailPolicyCapacityConfigArgs) GuardrailPolicyCapacityConfigPtrInput {
+	return (*guardrailPolicyCapacityConfigPtrType)(v)
+}
+
+func (*guardrailPolicyCapacityConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyCapacityConfig)(nil)).Elem()
+}
+
+func (i *guardrailPolicyCapacityConfigPtrType) ToGuardrailPolicyCapacityConfigPtrOutput() GuardrailPolicyCapacityConfigPtrOutput {
+	return i.ToGuardrailPolicyCapacityConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *guardrailPolicyCapacityConfigPtrType) ToGuardrailPolicyCapacityConfigPtrOutputWithContext(ctx context.Context) GuardrailPolicyCapacityConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyCapacityConfigPtrOutput)
+}
+
+type GuardrailPolicyCapacityConfigOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyCapacityConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyCapacityConfig)(nil)).Elem()
+}
+
+func (o GuardrailPolicyCapacityConfigOutput) ToGuardrailPolicyCapacityConfigOutput() GuardrailPolicyCapacityConfigOutput {
+	return o
+}
+
+func (o GuardrailPolicyCapacityConfigOutput) ToGuardrailPolicyCapacityConfigOutputWithContext(ctx context.Context) GuardrailPolicyCapacityConfigOutput {
+	return o
+}
+
+func (o GuardrailPolicyCapacityConfigOutput) ToGuardrailPolicyCapacityConfigPtrOutput() GuardrailPolicyCapacityConfigPtrOutput {
+	return o.ToGuardrailPolicyCapacityConfigPtrOutputWithContext(context.Background())
+}
+
+func (o GuardrailPolicyCapacityConfigOutput) ToGuardrailPolicyCapacityConfigPtrOutputWithContext(ctx context.Context) GuardrailPolicyCapacityConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GuardrailPolicyCapacityConfig) *GuardrailPolicyCapacityConfig {
+		return &v
+	}).(GuardrailPolicyCapacityConfigPtrOutput)
+}
+
+// Distinct dimensions defining each rate-limit bucket. Must include `member` or `apiKey` and end with `model`.
+func (o GuardrailPolicyCapacityConfigOutput) BucketBies() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyCapacityConfig) []string { return v.BucketBies }).(pulumi.StringArrayOutput)
+}
+
+// One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
+func (o GuardrailPolicyCapacityConfigOutput) Limits() GuardrailPolicyCapacityConfigLimitArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyCapacityConfig) []GuardrailPolicyCapacityConfigLimit { return v.Limits }).(GuardrailPolicyCapacityConfigLimitArrayOutput)
+}
+
+type GuardrailPolicyCapacityConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyCapacityConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyCapacityConfig)(nil)).Elem()
+}
+
+func (o GuardrailPolicyCapacityConfigPtrOutput) ToGuardrailPolicyCapacityConfigPtrOutput() GuardrailPolicyCapacityConfigPtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyCapacityConfigPtrOutput) ToGuardrailPolicyCapacityConfigPtrOutputWithContext(ctx context.Context) GuardrailPolicyCapacityConfigPtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyCapacityConfigPtrOutput) Elem() GuardrailPolicyCapacityConfigOutput {
+	return o.ApplyT(func(v *GuardrailPolicyCapacityConfig) GuardrailPolicyCapacityConfig {
+		if v != nil {
+			return *v
+		}
+		var ret GuardrailPolicyCapacityConfig
+		return ret
+	}).(GuardrailPolicyCapacityConfigOutput)
+}
+
+// Distinct dimensions defining each rate-limit bucket. Must include `member` or `apiKey` and end with `model`.
+func (o GuardrailPolicyCapacityConfigPtrOutput) BucketBies() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyCapacityConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.BucketBies
+	}).(pulumi.StringArrayOutput)
+}
+
+// One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
+func (o GuardrailPolicyCapacityConfigPtrOutput) Limits() GuardrailPolicyCapacityConfigLimitArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyCapacityConfig) []GuardrailPolicyCapacityConfigLimit {
+		if v == nil {
+			return nil
+		}
+		return v.Limits
+	}).(GuardrailPolicyCapacityConfigLimitArrayOutput)
+}
+
+type GuardrailPolicyCapacityConfigLimit struct {
+	// Bucket capacity and per-minute refill rate. Not Null
+	Limit *int `pulumi:"limit"`
+	// Either `"all"` to cover every model or a non-empty list of exact model slugs. Not Null
+	Models *GuardrailPolicyCapacityConfigLimitModels `pulumi:"models"`
+	// Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`). Not Null; must be one of ["tokens", "requests"]
+	Unit *string `pulumi:"unit"`
+}
+
+// GuardrailPolicyCapacityConfigLimitInput is an input type that accepts GuardrailPolicyCapacityConfigLimitArgs and GuardrailPolicyCapacityConfigLimitOutput values.
+// You can construct a concrete instance of `GuardrailPolicyCapacityConfigLimitInput` via:
+//
+//	GuardrailPolicyCapacityConfigLimitArgs{...}
+type GuardrailPolicyCapacityConfigLimitInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyCapacityConfigLimitOutput() GuardrailPolicyCapacityConfigLimitOutput
+	ToGuardrailPolicyCapacityConfigLimitOutputWithContext(context.Context) GuardrailPolicyCapacityConfigLimitOutput
+}
+
+type GuardrailPolicyCapacityConfigLimitArgs struct {
+	// Bucket capacity and per-minute refill rate. Not Null
+	Limit pulumi.IntPtrInput `pulumi:"limit"`
+	// Either `"all"` to cover every model or a non-empty list of exact model slugs. Not Null
+	Models GuardrailPolicyCapacityConfigLimitModelsPtrInput `pulumi:"models"`
+	// Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`). Not Null; must be one of ["tokens", "requests"]
+	Unit pulumi.StringPtrInput `pulumi:"unit"`
+}
+
+func (GuardrailPolicyCapacityConfigLimitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyCapacityConfigLimit)(nil)).Elem()
+}
+
+func (i GuardrailPolicyCapacityConfigLimitArgs) ToGuardrailPolicyCapacityConfigLimitOutput() GuardrailPolicyCapacityConfigLimitOutput {
+	return i.ToGuardrailPolicyCapacityConfigLimitOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyCapacityConfigLimitArgs) ToGuardrailPolicyCapacityConfigLimitOutputWithContext(ctx context.Context) GuardrailPolicyCapacityConfigLimitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyCapacityConfigLimitOutput)
+}
+
+// GuardrailPolicyCapacityConfigLimitArrayInput is an input type that accepts GuardrailPolicyCapacityConfigLimitArray and GuardrailPolicyCapacityConfigLimitArrayOutput values.
+// You can construct a concrete instance of `GuardrailPolicyCapacityConfigLimitArrayInput` via:
+//
+//	GuardrailPolicyCapacityConfigLimitArray{ GuardrailPolicyCapacityConfigLimitArgs{...} }
+type GuardrailPolicyCapacityConfigLimitArrayInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyCapacityConfigLimitArrayOutput() GuardrailPolicyCapacityConfigLimitArrayOutput
+	ToGuardrailPolicyCapacityConfigLimitArrayOutputWithContext(context.Context) GuardrailPolicyCapacityConfigLimitArrayOutput
+}
+
+type GuardrailPolicyCapacityConfigLimitArray []GuardrailPolicyCapacityConfigLimitInput
+
+func (GuardrailPolicyCapacityConfigLimitArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GuardrailPolicyCapacityConfigLimit)(nil)).Elem()
+}
+
+func (i GuardrailPolicyCapacityConfigLimitArray) ToGuardrailPolicyCapacityConfigLimitArrayOutput() GuardrailPolicyCapacityConfigLimitArrayOutput {
+	return i.ToGuardrailPolicyCapacityConfigLimitArrayOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyCapacityConfigLimitArray) ToGuardrailPolicyCapacityConfigLimitArrayOutputWithContext(ctx context.Context) GuardrailPolicyCapacityConfigLimitArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyCapacityConfigLimitArrayOutput)
+}
+
+type GuardrailPolicyCapacityConfigLimitOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyCapacityConfigLimitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyCapacityConfigLimit)(nil)).Elem()
+}
+
+func (o GuardrailPolicyCapacityConfigLimitOutput) ToGuardrailPolicyCapacityConfigLimitOutput() GuardrailPolicyCapacityConfigLimitOutput {
+	return o
+}
+
+func (o GuardrailPolicyCapacityConfigLimitOutput) ToGuardrailPolicyCapacityConfigLimitOutputWithContext(ctx context.Context) GuardrailPolicyCapacityConfigLimitOutput {
+	return o
+}
+
+// Bucket capacity and per-minute refill rate. Not Null
+func (o GuardrailPolicyCapacityConfigLimitOutput) Limit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyCapacityConfigLimit) *int { return v.Limit }).(pulumi.IntPtrOutput)
+}
+
+// Either `"all"` to cover every model or a non-empty list of exact model slugs. Not Null
+func (o GuardrailPolicyCapacityConfigLimitOutput) Models() GuardrailPolicyCapacityConfigLimitModelsPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyCapacityConfigLimit) *GuardrailPolicyCapacityConfigLimitModels { return v.Models }).(GuardrailPolicyCapacityConfigLimitModelsPtrOutput)
+}
+
+// Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`). Not Null; must be one of ["tokens", "requests"]
+func (o GuardrailPolicyCapacityConfigLimitOutput) Unit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyCapacityConfigLimit) *string { return v.Unit }).(pulumi.StringPtrOutput)
+}
+
+type GuardrailPolicyCapacityConfigLimitArrayOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyCapacityConfigLimitArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GuardrailPolicyCapacityConfigLimit)(nil)).Elem()
+}
+
+func (o GuardrailPolicyCapacityConfigLimitArrayOutput) ToGuardrailPolicyCapacityConfigLimitArrayOutput() GuardrailPolicyCapacityConfigLimitArrayOutput {
+	return o
+}
+
+func (o GuardrailPolicyCapacityConfigLimitArrayOutput) ToGuardrailPolicyCapacityConfigLimitArrayOutputWithContext(ctx context.Context) GuardrailPolicyCapacityConfigLimitArrayOutput {
+	return o
+}
+
+func (o GuardrailPolicyCapacityConfigLimitArrayOutput) Index(i pulumi.IntInput) GuardrailPolicyCapacityConfigLimitOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GuardrailPolicyCapacityConfigLimit {
+		return vs[0].([]GuardrailPolicyCapacityConfigLimit)[vs[1].(int)]
+	}).(GuardrailPolicyCapacityConfigLimitOutput)
+}
+
+type GuardrailPolicyCapacityConfigLimitModels struct {
+	ArrayOfStrs []string `pulumi:"arrayOfStrs"`
+	// Apply this limit to every model. must be "all"
+	ModelsEnum *string `pulumi:"modelsEnum"`
+}
+
+// GuardrailPolicyCapacityConfigLimitModelsInput is an input type that accepts GuardrailPolicyCapacityConfigLimitModelsArgs and GuardrailPolicyCapacityConfigLimitModelsOutput values.
+// You can construct a concrete instance of `GuardrailPolicyCapacityConfigLimitModelsInput` via:
+//
+//	GuardrailPolicyCapacityConfigLimitModelsArgs{...}
+type GuardrailPolicyCapacityConfigLimitModelsInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyCapacityConfigLimitModelsOutput() GuardrailPolicyCapacityConfigLimitModelsOutput
+	ToGuardrailPolicyCapacityConfigLimitModelsOutputWithContext(context.Context) GuardrailPolicyCapacityConfigLimitModelsOutput
+}
+
+type GuardrailPolicyCapacityConfigLimitModelsArgs struct {
+	ArrayOfStrs pulumi.StringArrayInput `pulumi:"arrayOfStrs"`
+	// Apply this limit to every model. must be "all"
+	ModelsEnum pulumi.StringPtrInput `pulumi:"modelsEnum"`
+}
+
+func (GuardrailPolicyCapacityConfigLimitModelsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyCapacityConfigLimitModels)(nil)).Elem()
+}
+
+func (i GuardrailPolicyCapacityConfigLimitModelsArgs) ToGuardrailPolicyCapacityConfigLimitModelsOutput() GuardrailPolicyCapacityConfigLimitModelsOutput {
+	return i.ToGuardrailPolicyCapacityConfigLimitModelsOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyCapacityConfigLimitModelsArgs) ToGuardrailPolicyCapacityConfigLimitModelsOutputWithContext(ctx context.Context) GuardrailPolicyCapacityConfigLimitModelsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyCapacityConfigLimitModelsOutput)
+}
+
+func (i GuardrailPolicyCapacityConfigLimitModelsArgs) ToGuardrailPolicyCapacityConfigLimitModelsPtrOutput() GuardrailPolicyCapacityConfigLimitModelsPtrOutput {
+	return i.ToGuardrailPolicyCapacityConfigLimitModelsPtrOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyCapacityConfigLimitModelsArgs) ToGuardrailPolicyCapacityConfigLimitModelsPtrOutputWithContext(ctx context.Context) GuardrailPolicyCapacityConfigLimitModelsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyCapacityConfigLimitModelsOutput).ToGuardrailPolicyCapacityConfigLimitModelsPtrOutputWithContext(ctx)
+}
+
+// GuardrailPolicyCapacityConfigLimitModelsPtrInput is an input type that accepts GuardrailPolicyCapacityConfigLimitModelsArgs, GuardrailPolicyCapacityConfigLimitModelsPtr and GuardrailPolicyCapacityConfigLimitModelsPtrOutput values.
+// You can construct a concrete instance of `GuardrailPolicyCapacityConfigLimitModelsPtrInput` via:
+//
+//	        GuardrailPolicyCapacityConfigLimitModelsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GuardrailPolicyCapacityConfigLimitModelsPtrInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyCapacityConfigLimitModelsPtrOutput() GuardrailPolicyCapacityConfigLimitModelsPtrOutput
+	ToGuardrailPolicyCapacityConfigLimitModelsPtrOutputWithContext(context.Context) GuardrailPolicyCapacityConfigLimitModelsPtrOutput
+}
+
+type guardrailPolicyCapacityConfigLimitModelsPtrType GuardrailPolicyCapacityConfigLimitModelsArgs
+
+func GuardrailPolicyCapacityConfigLimitModelsPtr(v *GuardrailPolicyCapacityConfigLimitModelsArgs) GuardrailPolicyCapacityConfigLimitModelsPtrInput {
+	return (*guardrailPolicyCapacityConfigLimitModelsPtrType)(v)
+}
+
+func (*guardrailPolicyCapacityConfigLimitModelsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyCapacityConfigLimitModels)(nil)).Elem()
+}
+
+func (i *guardrailPolicyCapacityConfigLimitModelsPtrType) ToGuardrailPolicyCapacityConfigLimitModelsPtrOutput() GuardrailPolicyCapacityConfigLimitModelsPtrOutput {
+	return i.ToGuardrailPolicyCapacityConfigLimitModelsPtrOutputWithContext(context.Background())
+}
+
+func (i *guardrailPolicyCapacityConfigLimitModelsPtrType) ToGuardrailPolicyCapacityConfigLimitModelsPtrOutputWithContext(ctx context.Context) GuardrailPolicyCapacityConfigLimitModelsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyCapacityConfigLimitModelsPtrOutput)
+}
+
+type GuardrailPolicyCapacityConfigLimitModelsOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyCapacityConfigLimitModelsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyCapacityConfigLimitModels)(nil)).Elem()
+}
+
+func (o GuardrailPolicyCapacityConfigLimitModelsOutput) ToGuardrailPolicyCapacityConfigLimitModelsOutput() GuardrailPolicyCapacityConfigLimitModelsOutput {
+	return o
+}
+
+func (o GuardrailPolicyCapacityConfigLimitModelsOutput) ToGuardrailPolicyCapacityConfigLimitModelsOutputWithContext(ctx context.Context) GuardrailPolicyCapacityConfigLimitModelsOutput {
+	return o
+}
+
+func (o GuardrailPolicyCapacityConfigLimitModelsOutput) ToGuardrailPolicyCapacityConfigLimitModelsPtrOutput() GuardrailPolicyCapacityConfigLimitModelsPtrOutput {
+	return o.ToGuardrailPolicyCapacityConfigLimitModelsPtrOutputWithContext(context.Background())
+}
+
+func (o GuardrailPolicyCapacityConfigLimitModelsOutput) ToGuardrailPolicyCapacityConfigLimitModelsPtrOutputWithContext(ctx context.Context) GuardrailPolicyCapacityConfigLimitModelsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GuardrailPolicyCapacityConfigLimitModels) *GuardrailPolicyCapacityConfigLimitModels {
+		return &v
+	}).(GuardrailPolicyCapacityConfigLimitModelsPtrOutput)
+}
+
+func (o GuardrailPolicyCapacityConfigLimitModelsOutput) ArrayOfStrs() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyCapacityConfigLimitModels) []string { return v.ArrayOfStrs }).(pulumi.StringArrayOutput)
+}
+
+// Apply this limit to every model. must be "all"
+func (o GuardrailPolicyCapacityConfigLimitModelsOutput) ModelsEnum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyCapacityConfigLimitModels) *string { return v.ModelsEnum }).(pulumi.StringPtrOutput)
+}
+
+type GuardrailPolicyCapacityConfigLimitModelsPtrOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyCapacityConfigLimitModelsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyCapacityConfigLimitModels)(nil)).Elem()
+}
+
+func (o GuardrailPolicyCapacityConfigLimitModelsPtrOutput) ToGuardrailPolicyCapacityConfigLimitModelsPtrOutput() GuardrailPolicyCapacityConfigLimitModelsPtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyCapacityConfigLimitModelsPtrOutput) ToGuardrailPolicyCapacityConfigLimitModelsPtrOutputWithContext(ctx context.Context) GuardrailPolicyCapacityConfigLimitModelsPtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyCapacityConfigLimitModelsPtrOutput) Elem() GuardrailPolicyCapacityConfigLimitModelsOutput {
+	return o.ApplyT(func(v *GuardrailPolicyCapacityConfigLimitModels) GuardrailPolicyCapacityConfigLimitModels {
+		if v != nil {
+			return *v
+		}
+		var ret GuardrailPolicyCapacityConfigLimitModels
+		return ret
+	}).(GuardrailPolicyCapacityConfigLimitModelsOutput)
+}
+
+func (o GuardrailPolicyCapacityConfigLimitModelsPtrOutput) ArrayOfStrs() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyCapacityConfigLimitModels) []string {
+		if v == nil {
+			return nil
+		}
+		return v.ArrayOfStrs
+	}).(pulumi.StringArrayOutput)
+}
+
+// Apply this limit to every model. must be "all"
+func (o GuardrailPolicyCapacityConfigLimitModelsPtrOutput) ModelsEnum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyCapacityConfigLimitModels) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ModelsEnum
+	}).(pulumi.StringPtrOutput)
+}
+
 type GuardrailPolicyModelAvailabilityConfig struct {
 	AllowProvisionalProviders      *bool    `pulumi:"allowProvisionalProviders"`
 	AllowSafetyRetentionGoogle     *bool    `pulumi:"allowSafetyRetentionGoogle"`
@@ -29130,6 +29553,242 @@ func (o GetGuardrailPolicyBudgetConfigOutput) ResetInterval() pulumi.StringOutpu
 	return o.ApplyT(func(v GetGuardrailPolicyBudgetConfig) string { return v.ResetInterval }).(pulumi.StringOutput)
 }
 
+type GetGuardrailPolicyCapacityConfig struct {
+	// Distinct dimensions defining each rate-limit bucket. Must include `member` or `apiKey` and end with `model`.
+	BucketBies []string `pulumi:"bucketBies"`
+	// One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
+	Limits []GetGuardrailPolicyCapacityConfigLimit `pulumi:"limits"`
+}
+
+// GetGuardrailPolicyCapacityConfigInput is an input type that accepts GetGuardrailPolicyCapacityConfigArgs and GetGuardrailPolicyCapacityConfigOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyCapacityConfigInput` via:
+//
+//	GetGuardrailPolicyCapacityConfigArgs{...}
+type GetGuardrailPolicyCapacityConfigInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyCapacityConfigOutput() GetGuardrailPolicyCapacityConfigOutput
+	ToGetGuardrailPolicyCapacityConfigOutputWithContext(context.Context) GetGuardrailPolicyCapacityConfigOutput
+}
+
+type GetGuardrailPolicyCapacityConfigArgs struct {
+	// Distinct dimensions defining each rate-limit bucket. Must include `member` or `apiKey` and end with `model`.
+	BucketBies pulumi.StringArrayInput `pulumi:"bucketBies"`
+	// One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
+	Limits GetGuardrailPolicyCapacityConfigLimitArrayInput `pulumi:"limits"`
+}
+
+func (GetGuardrailPolicyCapacityConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyCapacityConfig)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyCapacityConfigArgs) ToGetGuardrailPolicyCapacityConfigOutput() GetGuardrailPolicyCapacityConfigOutput {
+	return i.ToGetGuardrailPolicyCapacityConfigOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyCapacityConfigArgs) ToGetGuardrailPolicyCapacityConfigOutputWithContext(ctx context.Context) GetGuardrailPolicyCapacityConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyCapacityConfigOutput)
+}
+
+type GetGuardrailPolicyCapacityConfigOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyCapacityConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyCapacityConfig)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyCapacityConfigOutput) ToGetGuardrailPolicyCapacityConfigOutput() GetGuardrailPolicyCapacityConfigOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyCapacityConfigOutput) ToGetGuardrailPolicyCapacityConfigOutputWithContext(ctx context.Context) GetGuardrailPolicyCapacityConfigOutput {
+	return o
+}
+
+// Distinct dimensions defining each rate-limit bucket. Must include `member` or `apiKey` and end with `model`.
+func (o GetGuardrailPolicyCapacityConfigOutput) BucketBies() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyCapacityConfig) []string { return v.BucketBies }).(pulumi.StringArrayOutput)
+}
+
+// One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
+func (o GetGuardrailPolicyCapacityConfigOutput) Limits() GetGuardrailPolicyCapacityConfigLimitArrayOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyCapacityConfig) []GetGuardrailPolicyCapacityConfigLimit { return v.Limits }).(GetGuardrailPolicyCapacityConfigLimitArrayOutput)
+}
+
+type GetGuardrailPolicyCapacityConfigLimit struct {
+	// Bucket capacity and per-minute refill rate.
+	Limit int `pulumi:"limit"`
+	// Either `"all"` to cover every model or a non-empty list of exact model slugs.
+	Models GetGuardrailPolicyCapacityConfigLimitModels `pulumi:"models"`
+	// Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).
+	Unit string `pulumi:"unit"`
+}
+
+// GetGuardrailPolicyCapacityConfigLimitInput is an input type that accepts GetGuardrailPolicyCapacityConfigLimitArgs and GetGuardrailPolicyCapacityConfigLimitOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyCapacityConfigLimitInput` via:
+//
+//	GetGuardrailPolicyCapacityConfigLimitArgs{...}
+type GetGuardrailPolicyCapacityConfigLimitInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyCapacityConfigLimitOutput() GetGuardrailPolicyCapacityConfigLimitOutput
+	ToGetGuardrailPolicyCapacityConfigLimitOutputWithContext(context.Context) GetGuardrailPolicyCapacityConfigLimitOutput
+}
+
+type GetGuardrailPolicyCapacityConfigLimitArgs struct {
+	// Bucket capacity and per-minute refill rate.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// Either `"all"` to cover every model or a non-empty list of exact model slugs.
+	Models GetGuardrailPolicyCapacityConfigLimitModelsInput `pulumi:"models"`
+	// Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).
+	Unit pulumi.StringInput `pulumi:"unit"`
+}
+
+func (GetGuardrailPolicyCapacityConfigLimitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyCapacityConfigLimit)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyCapacityConfigLimitArgs) ToGetGuardrailPolicyCapacityConfigLimitOutput() GetGuardrailPolicyCapacityConfigLimitOutput {
+	return i.ToGetGuardrailPolicyCapacityConfigLimitOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyCapacityConfigLimitArgs) ToGetGuardrailPolicyCapacityConfigLimitOutputWithContext(ctx context.Context) GetGuardrailPolicyCapacityConfigLimitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyCapacityConfigLimitOutput)
+}
+
+// GetGuardrailPolicyCapacityConfigLimitArrayInput is an input type that accepts GetGuardrailPolicyCapacityConfigLimitArray and GetGuardrailPolicyCapacityConfigLimitArrayOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyCapacityConfigLimitArrayInput` via:
+//
+//	GetGuardrailPolicyCapacityConfigLimitArray{ GetGuardrailPolicyCapacityConfigLimitArgs{...} }
+type GetGuardrailPolicyCapacityConfigLimitArrayInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyCapacityConfigLimitArrayOutput() GetGuardrailPolicyCapacityConfigLimitArrayOutput
+	ToGetGuardrailPolicyCapacityConfigLimitArrayOutputWithContext(context.Context) GetGuardrailPolicyCapacityConfigLimitArrayOutput
+}
+
+type GetGuardrailPolicyCapacityConfigLimitArray []GetGuardrailPolicyCapacityConfigLimitInput
+
+func (GetGuardrailPolicyCapacityConfigLimitArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGuardrailPolicyCapacityConfigLimit)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyCapacityConfigLimitArray) ToGetGuardrailPolicyCapacityConfigLimitArrayOutput() GetGuardrailPolicyCapacityConfigLimitArrayOutput {
+	return i.ToGetGuardrailPolicyCapacityConfigLimitArrayOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyCapacityConfigLimitArray) ToGetGuardrailPolicyCapacityConfigLimitArrayOutputWithContext(ctx context.Context) GetGuardrailPolicyCapacityConfigLimitArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyCapacityConfigLimitArrayOutput)
+}
+
+type GetGuardrailPolicyCapacityConfigLimitOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyCapacityConfigLimitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyCapacityConfigLimit)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyCapacityConfigLimitOutput) ToGetGuardrailPolicyCapacityConfigLimitOutput() GetGuardrailPolicyCapacityConfigLimitOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyCapacityConfigLimitOutput) ToGetGuardrailPolicyCapacityConfigLimitOutputWithContext(ctx context.Context) GetGuardrailPolicyCapacityConfigLimitOutput {
+	return o
+}
+
+// Bucket capacity and per-minute refill rate.
+func (o GetGuardrailPolicyCapacityConfigLimitOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyCapacityConfigLimit) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// Either `"all"` to cover every model or a non-empty list of exact model slugs.
+func (o GetGuardrailPolicyCapacityConfigLimitOutput) Models() GetGuardrailPolicyCapacityConfigLimitModelsOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyCapacityConfigLimit) GetGuardrailPolicyCapacityConfigLimitModels {
+		return v.Models
+	}).(GetGuardrailPolicyCapacityConfigLimitModelsOutput)
+}
+
+// Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).
+func (o GetGuardrailPolicyCapacityConfigLimitOutput) Unit() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyCapacityConfigLimit) string { return v.Unit }).(pulumi.StringOutput)
+}
+
+type GetGuardrailPolicyCapacityConfigLimitArrayOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyCapacityConfigLimitArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGuardrailPolicyCapacityConfigLimit)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyCapacityConfigLimitArrayOutput) ToGetGuardrailPolicyCapacityConfigLimitArrayOutput() GetGuardrailPolicyCapacityConfigLimitArrayOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyCapacityConfigLimitArrayOutput) ToGetGuardrailPolicyCapacityConfigLimitArrayOutputWithContext(ctx context.Context) GetGuardrailPolicyCapacityConfigLimitArrayOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyCapacityConfigLimitArrayOutput) Index(i pulumi.IntInput) GetGuardrailPolicyCapacityConfigLimitOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetGuardrailPolicyCapacityConfigLimit {
+		return vs[0].([]GetGuardrailPolicyCapacityConfigLimit)[vs[1].(int)]
+	}).(GetGuardrailPolicyCapacityConfigLimitOutput)
+}
+
+type GetGuardrailPolicyCapacityConfigLimitModels struct {
+	ArrayOfStrs []string `pulumi:"arrayOfStrs"`
+	// Apply this limit to every model.
+	ModelsEnum string `pulumi:"modelsEnum"`
+}
+
+// GetGuardrailPolicyCapacityConfigLimitModelsInput is an input type that accepts GetGuardrailPolicyCapacityConfigLimitModelsArgs and GetGuardrailPolicyCapacityConfigLimitModelsOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyCapacityConfigLimitModelsInput` via:
+//
+//	GetGuardrailPolicyCapacityConfigLimitModelsArgs{...}
+type GetGuardrailPolicyCapacityConfigLimitModelsInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyCapacityConfigLimitModelsOutput() GetGuardrailPolicyCapacityConfigLimitModelsOutput
+	ToGetGuardrailPolicyCapacityConfigLimitModelsOutputWithContext(context.Context) GetGuardrailPolicyCapacityConfigLimitModelsOutput
+}
+
+type GetGuardrailPolicyCapacityConfigLimitModelsArgs struct {
+	ArrayOfStrs pulumi.StringArrayInput `pulumi:"arrayOfStrs"`
+	// Apply this limit to every model.
+	ModelsEnum pulumi.StringInput `pulumi:"modelsEnum"`
+}
+
+func (GetGuardrailPolicyCapacityConfigLimitModelsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyCapacityConfigLimitModels)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyCapacityConfigLimitModelsArgs) ToGetGuardrailPolicyCapacityConfigLimitModelsOutput() GetGuardrailPolicyCapacityConfigLimitModelsOutput {
+	return i.ToGetGuardrailPolicyCapacityConfigLimitModelsOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyCapacityConfigLimitModelsArgs) ToGetGuardrailPolicyCapacityConfigLimitModelsOutputWithContext(ctx context.Context) GetGuardrailPolicyCapacityConfigLimitModelsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyCapacityConfigLimitModelsOutput)
+}
+
+type GetGuardrailPolicyCapacityConfigLimitModelsOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyCapacityConfigLimitModelsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyCapacityConfigLimitModels)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyCapacityConfigLimitModelsOutput) ToGetGuardrailPolicyCapacityConfigLimitModelsOutput() GetGuardrailPolicyCapacityConfigLimitModelsOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyCapacityConfigLimitModelsOutput) ToGetGuardrailPolicyCapacityConfigLimitModelsOutputWithContext(ctx context.Context) GetGuardrailPolicyCapacityConfigLimitModelsOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyCapacityConfigLimitModelsOutput) ArrayOfStrs() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyCapacityConfigLimitModels) []string { return v.ArrayOfStrs }).(pulumi.StringArrayOutput)
+}
+
+// Apply this limit to every model.
+func (o GetGuardrailPolicyCapacityConfigLimitModelsOutput) ModelsEnum() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyCapacityConfigLimitModels) string { return v.ModelsEnum }).(pulumi.StringOutput)
+}
+
 type GetGuardrailPolicyModelAvailabilityConfig struct {
 	AllowProvisionalProviders      bool     `pulumi:"allowProvisionalProviders"`
 	AllowSafetyRetentionGoogle     bool     `pulumi:"allowSafetyRetentionGoogle"`
@@ -31908,7 +32567,7 @@ type GetModelDataBenchmarksArtificialAnalysis struct {
 	IntelligenceIndex float64 `pulumi:"intelligenceIndex"`
 	// Artificial Analysis Legal Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
 	LegalIndex float64 `pulumi:"legalIndex"`
-	// Artificial Analysis Multilingual Index score, as a fraction from 0 to 1: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+	// Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
 	MultilingualIndex float64 `pulumi:"multilingualIndex"`
 	// Artificial Analysis Openness Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
 	OpennessIndex float64 `pulumi:"opennessIndex"`
@@ -31952,7 +32611,7 @@ type GetModelDataBenchmarksArtificialAnalysisArgs struct {
 	IntelligenceIndex pulumi.Float64Input `pulumi:"intelligenceIndex"`
 	// Artificial Analysis Legal Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
 	LegalIndex pulumi.Float64Input `pulumi:"legalIndex"`
-	// Artificial Analysis Multilingual Index score, as a fraction from 0 to 1: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+	// Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
 	MultilingualIndex pulumi.Float64Input `pulumi:"multilingualIndex"`
 	// Artificial Analysis Openness Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
 	OpennessIndex pulumi.Float64Input `pulumi:"opennessIndex"`
@@ -32040,7 +32699,7 @@ func (o GetModelDataBenchmarksArtificialAnalysisOutput) LegalIndex() pulumi.Floa
 	return o.ApplyT(func(v GetModelDataBenchmarksArtificialAnalysis) float64 { return v.LegalIndex }).(pulumi.Float64Output)
 }
 
-// Artificial Analysis Multilingual Index score, as a fraction from 0 to 1: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+// Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
 func (o GetModelDataBenchmarksArtificialAnalysisOutput) MultilingualIndex() pulumi.Float64Output {
 	return o.ApplyT(func(v GetModelDataBenchmarksArtificialAnalysis) float64 { return v.MultilingualIndex }).(pulumi.Float64Output)
 }
@@ -33430,7 +34089,7 @@ type GetModelsDataBenchmarksArtificialAnalysis struct {
 	IntelligenceIndex float64 `pulumi:"intelligenceIndex"`
 	// Artificial Analysis Legal Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
 	LegalIndex float64 `pulumi:"legalIndex"`
-	// Artificial Analysis Multilingual Index score, as a fraction from 0 to 1: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+	// Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
 	MultilingualIndex float64 `pulumi:"multilingualIndex"`
 	// Artificial Analysis Openness Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
 	OpennessIndex float64 `pulumi:"opennessIndex"`
@@ -33474,7 +34133,7 @@ type GetModelsDataBenchmarksArtificialAnalysisArgs struct {
 	IntelligenceIndex pulumi.Float64Input `pulumi:"intelligenceIndex"`
 	// Artificial Analysis Legal Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
 	LegalIndex pulumi.Float64Input `pulumi:"legalIndex"`
-	// Artificial Analysis Multilingual Index score, as a fraction from 0 to 1: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+	// Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
 	MultilingualIndex pulumi.Float64Input `pulumi:"multilingualIndex"`
 	// Artificial Analysis Openness Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
 	OpennessIndex pulumi.Float64Input `pulumi:"opennessIndex"`
@@ -33562,7 +34221,7 @@ func (o GetModelsDataBenchmarksArtificialAnalysisOutput) LegalIndex() pulumi.Flo
 	return o.ApplyT(func(v GetModelsDataBenchmarksArtificialAnalysis) float64 { return v.LegalIndex }).(pulumi.Float64Output)
 }
 
-// Artificial Analysis Multilingual Index score, as a fraction from 0 to 1: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+// Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
 func (o GetModelsDataBenchmarksArtificialAnalysisOutput) MultilingualIndex() pulumi.Float64Output {
 	return o.ApplyT(func(v GetModelsDataBenchmarksArtificialAnalysis) float64 { return v.MultilingualIndex }).(pulumi.Float64Output)
 }
@@ -54652,7 +55311,7 @@ func (o GetObservabilityDestinationsDataWebhookFilterRulesGroupRuleValueOutput) 
 type GetOrganizationMembersData struct {
 	// Email address of the member
 	Email string `pulumi:"email"`
-	// The member's user ID at your identity provider, recorded when they sign in through your organization's SSO connection. Your identity provider must send the user ID attribute that connection reads (for Okta, `id` = `user.id`; for other identity providers, contact support). Set for members your organization's SCIM directory provisioned, once OpenRouter syncs them after that sign-in. Null before then, or when this organization's directory did not provision the member. Members can keep their last synced value after the directory is removed.
+	// The member's user ID at your identity provider. When OpenRouter has set your organization's SSO connection to copy a SCIM attribute (for Entra, the object ID), it is that value, recorded when your SCIM directory provisions the member. Otherwise it is the user ID your identity provider sends when the member signs in through that connection (for Okta, `id` = `user.id`; for other identity providers, contact support), recorded after that sign-in. Set for members your organization's SCIM directory provisioned, once OpenRouter syncs them. Null before then, or when this organization's directory did not provision the member. Members can keep their last synced value after the directory is removed.
 	ExternalId string `pulumi:"externalId"`
 	// First name of the member
 	FirstName string `pulumi:"firstName"`
@@ -54678,7 +55337,7 @@ type GetOrganizationMembersDataInput interface {
 type GetOrganizationMembersDataArgs struct {
 	// Email address of the member
 	Email pulumi.StringInput `pulumi:"email"`
-	// The member's user ID at your identity provider, recorded when they sign in through your organization's SSO connection. Your identity provider must send the user ID attribute that connection reads (for Okta, `id` = `user.id`; for other identity providers, contact support). Set for members your organization's SCIM directory provisioned, once OpenRouter syncs them after that sign-in. Null before then, or when this organization's directory did not provision the member. Members can keep their last synced value after the directory is removed.
+	// The member's user ID at your identity provider. When OpenRouter has set your organization's SSO connection to copy a SCIM attribute (for Entra, the object ID), it is that value, recorded when your SCIM directory provisions the member. Otherwise it is the user ID your identity provider sends when the member signs in through that connection (for Okta, `id` = `user.id`; for other identity providers, contact support), recorded after that sign-in. Set for members your organization's SCIM directory provisioned, once OpenRouter syncs them. Null before then, or when this organization's directory did not provision the member. Members can keep their last synced value after the directory is removed.
 	ExternalId pulumi.StringInput `pulumi:"externalId"`
 	// First name of the member
 	FirstName pulumi.StringInput `pulumi:"firstName"`
@@ -54746,7 +55405,7 @@ func (o GetOrganizationMembersDataOutput) Email() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOrganizationMembersData) string { return v.Email }).(pulumi.StringOutput)
 }
 
-// The member's user ID at your identity provider, recorded when they sign in through your organization's SSO connection. Your identity provider must send the user ID attribute that connection reads (for Okta, `id` = `user.id`; for other identity providers, contact support). Set for members your organization's SCIM directory provisioned, once OpenRouter syncs them after that sign-in. Null before then, or when this organization's directory did not provision the member. Members can keep their last synced value after the directory is removed.
+// The member's user ID at your identity provider. When OpenRouter has set your organization's SSO connection to copy a SCIM attribute (for Entra, the object ID), it is that value, recorded when your SCIM directory provisions the member. Otherwise it is the user ID your identity provider sends when the member signs in through that connection (for Okta, `id` = `user.id`; for other identity providers, contact support), recorded after that sign-in. Set for members your organization's SCIM directory provisioned, once OpenRouter syncs them. Null before then, or when this organization's directory did not provision the member. Members can keep their last synced value after the directory is removed.
 func (o GetOrganizationMembersDataOutput) ExternalId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOrganizationMembersData) string { return v.ExternalId }).(pulumi.StringOutput)
 }
@@ -56822,6 +57481,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountModerationConfigContentFilterBuiltinArrayInput)(nil)).Elem(), GuardrailPolicyAccountModerationConfigContentFilterBuiltinArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyBudgetConfigInput)(nil)).Elem(), GuardrailPolicyBudgetConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyBudgetConfigPtrInput)(nil)).Elem(), GuardrailPolicyBudgetConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyCapacityConfigInput)(nil)).Elem(), GuardrailPolicyCapacityConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyCapacityConfigPtrInput)(nil)).Elem(), GuardrailPolicyCapacityConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyCapacityConfigLimitInput)(nil)).Elem(), GuardrailPolicyCapacityConfigLimitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyCapacityConfigLimitArrayInput)(nil)).Elem(), GuardrailPolicyCapacityConfigLimitArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyCapacityConfigLimitModelsInput)(nil)).Elem(), GuardrailPolicyCapacityConfigLimitModelsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyCapacityConfigLimitModelsPtrInput)(nil)).Elem(), GuardrailPolicyCapacityConfigLimitModelsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModelAvailabilityConfigInput)(nil)).Elem(), GuardrailPolicyModelAvailabilityConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModelAvailabilityConfigPtrInput)(nil)).Elem(), GuardrailPolicyModelAvailabilityConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModerationConfigInput)(nil)).Elem(), GuardrailPolicyModerationConfigArgs{})
@@ -57102,6 +57767,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailMemberAssignmentsDataInput)(nil)).Elem(), GetGuardrailMemberAssignmentsDataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailMemberAssignmentsDataArrayInput)(nil)).Elem(), GetGuardrailMemberAssignmentsDataArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyBudgetConfigInput)(nil)).Elem(), GetGuardrailPolicyBudgetConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyCapacityConfigInput)(nil)).Elem(), GetGuardrailPolicyCapacityConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyCapacityConfigLimitInput)(nil)).Elem(), GetGuardrailPolicyCapacityConfigLimitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyCapacityConfigLimitArrayInput)(nil)).Elem(), GetGuardrailPolicyCapacityConfigLimitArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyCapacityConfigLimitModelsInput)(nil)).Elem(), GetGuardrailPolicyCapacityConfigLimitModelsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyModelAvailabilityConfigInput)(nil)).Elem(), GetGuardrailPolicyModelAvailabilityConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyModerationConfigInput)(nil)).Elem(), GetGuardrailPolicyModerationConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorInput)(nil)).Elem(), GetGuardrailPolicyModerationConfigArmorArgs{})
@@ -57508,6 +58177,12 @@ func init() {
 	pulumi.RegisterOutputType(GuardrailPolicyAccountModerationConfigContentFilterBuiltinArrayOutput{})
 	pulumi.RegisterOutputType(GuardrailPolicyBudgetConfigOutput{})
 	pulumi.RegisterOutputType(GuardrailPolicyBudgetConfigPtrOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyCapacityConfigOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyCapacityConfigPtrOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyCapacityConfigLimitOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyCapacityConfigLimitArrayOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyCapacityConfigLimitModelsOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyCapacityConfigLimitModelsPtrOutput{})
 	pulumi.RegisterOutputType(GuardrailPolicyModelAvailabilityConfigOutput{})
 	pulumi.RegisterOutputType(GuardrailPolicyModelAvailabilityConfigPtrOutput{})
 	pulumi.RegisterOutputType(GuardrailPolicyModerationConfigOutput{})
@@ -57788,6 +58463,10 @@ func init() {
 	pulumi.RegisterOutputType(GetGuardrailMemberAssignmentsDataOutput{})
 	pulumi.RegisterOutputType(GetGuardrailMemberAssignmentsDataArrayOutput{})
 	pulumi.RegisterOutputType(GetGuardrailPolicyBudgetConfigOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyCapacityConfigOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyCapacityConfigLimitOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyCapacityConfigLimitArrayOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyCapacityConfigLimitModelsOutput{})
 	pulumi.RegisterOutputType(GetGuardrailPolicyModelAvailabilityConfigOutput{})
 	pulumi.RegisterOutputType(GetGuardrailPolicyModerationConfigOutput{})
 	pulumi.RegisterOutputType(GetGuardrailPolicyModerationConfigArmorOutput{})

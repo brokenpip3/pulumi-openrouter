@@ -292,6 +292,40 @@ export interface GuardrailPolicyBudgetConfig {
     resetInterval?: pulumi.Input<string | undefined>;
 }
 
+export interface GuardrailPolicyCapacityConfig {
+    /**
+     * Distinct dimensions defining each rate-limit bucket. Must include `member` or `apiKey` and end with `model`.
+     */
+    bucketBies: pulumi.Input<pulumi.Input<string>[]>;
+    /**
+     * One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
+     */
+    limits: pulumi.Input<pulumi.Input<inputs.GuardrailPolicyCapacityConfigLimit>[]>;
+}
+
+export interface GuardrailPolicyCapacityConfigLimit {
+    /**
+     * Bucket capacity and per-minute refill rate. Not Null
+     */
+    limit?: pulumi.Input<number | undefined>;
+    /**
+     * Either `"all"` to cover every model or a non-empty list of exact model slugs. Not Null
+     */
+    models?: pulumi.Input<inputs.GuardrailPolicyCapacityConfigLimitModels | undefined>;
+    /**
+     * Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`). Not Null; must be one of ["tokens", "requests"]
+     */
+    unit?: pulumi.Input<string | undefined>;
+}
+
+export interface GuardrailPolicyCapacityConfigLimitModels {
+    arrayOfStrs?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Apply this limit to every model. must be "all"
+     */
+    modelsEnum?: pulumi.Input<string | undefined>;
+}
+
 export interface GuardrailPolicyModelAvailabilityConfig {
     allowProvisionalProviders?: pulumi.Input<boolean | undefined>;
     allowSafetyRetentionGoogle?: pulumi.Input<boolean | undefined>;
