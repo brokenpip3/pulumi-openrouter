@@ -182,6 +182,50 @@
                     }
                 }
             },
+            "openrouter_guardrail_policy_capacity": {
+                "current": "openrouter:index/guardrailPolicyCapacity:GuardrailPolicyCapacity",
+                "fields": {
+                    "api_key_hashes": {
+                        "maxItemsOne": false
+                    },
+                    "config": {
+                        "fields": {
+                            "bucket_by": {
+                                "maxItemsOne": false
+                            },
+                            "limits": {
+                                "maxItemsOne": false,
+                                "elem": {
+                                    "fields": {
+                                        "models": {
+                                            "fields": {
+                                                "array_of_str": {
+                                                    "maxItemsOne": false
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "member_ids": {
+                        "maxItemsOne": false
+                    },
+                    "opted_out_api_key_hashes": {
+                        "maxItemsOne": false
+                    },
+                    "opted_out_member_ids": {
+                        "maxItemsOne": false
+                    },
+                    "overridden_api_key_hashes": {
+                        "maxItemsOne": false
+                    },
+                    "overridden_member_ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "openrouter_guardrail_policy_member_assignment": {
                 "current": "openrouter:index/guardrailPolicyMemberAssignment:GuardrailPolicyMemberAssignment"
             },
@@ -915,6 +959,50 @@
                 "fields": {
                     "api_key_hashes": {
                         "maxItemsOne": false
+                    },
+                    "member_ids": {
+                        "maxItemsOne": false
+                    },
+                    "opted_out_api_key_hashes": {
+                        "maxItemsOne": false
+                    },
+                    "opted_out_member_ids": {
+                        "maxItemsOne": false
+                    },
+                    "overridden_api_key_hashes": {
+                        "maxItemsOne": false
+                    },
+                    "overridden_member_ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "openrouter_guardrail_policy_capacity": {
+                "current": "openrouter:index/getGuardrailPolicyCapacity:getGuardrailPolicyCapacity",
+                "fields": {
+                    "api_key_hashes": {
+                        "maxItemsOne": false
+                    },
+                    "config": {
+                        "fields": {
+                            "bucket_by": {
+                                "maxItemsOne": false
+                            },
+                            "limits": {
+                                "maxItemsOne": false,
+                                "elem": {
+                                    "fields": {
+                                        "models": {
+                                            "fields": {
+                                                "array_of_str": {
+                                                    "maxItemsOne": false
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     },
                     "member_ids": {
                         "maxItemsOne": false
@@ -2196,6 +2284,7 @@
             "openrouter_guardrail_policy_account_moderation": {},
             "openrouter_guardrail_policy_api_key_assignment": {},
             "openrouter_guardrail_policy_budget": {},
+            "openrouter_guardrail_policy_capacity": {},
             "openrouter_guardrail_policy_member_assignment": {},
             "openrouter_guardrail_policy_model_availability": {},
             "openrouter_guardrail_policy_moderation": {},
