@@ -848,6 +848,40 @@
             },
             "openrouter_workspace_member": {
                 "current": "openrouter:index/workspaceMember:WorkspaceMember"
+            },
+            "openrouter_workspace_routing_config": {
+                "current": "openrouter:index/workspaceRoutingConfig:WorkspaceRoutingConfig",
+                "fields": {
+                    "default": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "split": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "models": {
+                        "elem": {
+                            "fields": {
+                                "entries": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "split": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "problems": {
+                        "maxItemsOne": false
+                    }
+                }
             }
         },
         "datasources": {
@@ -2247,6 +2281,78 @@
                     }
                 }
             },
+            "openrouter_workspace_routing_config": {
+                "current": "openrouter:index/getWorkspaceRoutingConfig:getWorkspaceRoutingConfig",
+                "fields": {
+                    "default": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "split": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "models": {
+                        "elem": {
+                            "fields": {
+                                "entries": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "split": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "problems": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "openrouter_workspace_routing_configs": {
+                "current": "openrouter:index/getWorkspaceRoutingConfigs:getWorkspaceRoutingConfigs",
+                "fields": {
+                    "data": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "default": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "split": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "models": {
+                                    "elem": {
+                                        "fields": {
+                                            "entries": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "split": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
             "openrouter_workspaces": {
                 "current": "openrouter:index/getWorkspaces:getWorkspaces",
                 "fields": {
@@ -2297,7 +2403,8 @@
             "openrouter_workspace": {},
             "openrouter_workspace_budget": {},
             "openrouter_workspace_default_guardrail": {},
-            "openrouter_workspace_member": {}
+            "openrouter_workspace_member": {},
+            "openrouter_workspace_routing_config": {}
         }
     }
 }
