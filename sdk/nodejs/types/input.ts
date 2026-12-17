@@ -37,6 +37,10 @@ export interface GuardrailContentFilter {
      */
     label?: pulumi.Input<string | undefined>;
     /**
+     * Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
      * A regex pattern to match against request content. Not Null
      */
     pattern?: pulumi.Input<string | undefined>;
@@ -255,6 +259,7 @@ export interface GuardrailPolicyAccountModerationConfigContentFilter {
      */
     action?: pulumi.Input<string | undefined>;
     label?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Not Null
      */
@@ -503,6 +508,7 @@ export interface GuardrailPolicyModerationConfigContentFilter {
      */
     action?: pulumi.Input<string | undefined>;
     label?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Not Null
      */
@@ -1800,7 +1806,7 @@ export interface ObservabilityDestinationS3 {
 export interface ObservabilityDestinationS3Config {
     accessKeyId?: pulumi.Input<string | undefined>;
     /**
-     * IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys. Default: "accessKeys"
+     * IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys.
      */
     authMode?: pulumi.Input<string | undefined>;
     bucketName?: pulumi.Input<string | undefined>;
@@ -2338,7 +2344,7 @@ export interface PrivateEndpointSettingsPromptCaching {
      */
     cacheControl?: pulumi.Input<boolean | undefined>;
     /**
-     * Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key; this does not control upstream retention.
+     * Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
      */
     promptCacheKey?: pulumi.Input<boolean | undefined>;
 }
@@ -2387,6 +2393,10 @@ export interface WorkspaceDefaultGuardrailContentFilter {
      */
     label?: pulumi.Input<string | undefined>;
     /**
+     * Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
      * A regex pattern to match against request content. Not Null
      */
     pattern?: pulumi.Input<string | undefined>;
@@ -2411,4 +2421,99 @@ export interface WorkspaceDefaultGuardrailContentFilterBuiltin {
      * The builtin filter identifier. Not Null; must be one of ["email", "phone", "ssn", "credit-card", "ip-address", "secrets", "person-name", "address", "regex-prompt-injection"]
      */
     slug?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceRoutingConfigDefault {
+    /**
+     * Provider slug for a single route.
+     */
+    provider?: pulumi.Input<string | undefined>;
+    /**
+     * Traffic split members in order.
+     */
+    splits?: pulumi.Input<pulumi.Input<inputs.WorkspaceRoutingConfigDefaultSplit>[] | undefined>;
+    /**
+     * Route type for a single route: `public`, `byok`, or `onprem`.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceRoutingConfigDefaultSplit {
+    /**
+     * Provider slug.
+     */
+    provider: pulumi.Input<string>;
+    /**
+     * Percentage of traffic to send to this member. Use an integer from 1 to 99.
+     */
+    share: pulumi.Input<number>;
+    /**
+     * Route type: `public`, `byok`, or `onprem`.
+     */
+    type: pulumi.Input<string>;
+}
+
+export interface WorkspaceRoutingConfigModels {
+    /**
+     * Ordered provider list for the model.
+     */
+    entries: pulumi.Input<pulumi.Input<inputs.WorkspaceRoutingConfigModelsEntry>[]>;
+}
+
+export interface WorkspaceRoutingConfigModelsEntry {
+    /**
+     * Provider slug for a single route.
+     */
+    provider?: pulumi.Input<string | undefined>;
+    /**
+     * Traffic split members in order.
+     */
+    splits?: pulumi.Input<pulumi.Input<inputs.WorkspaceRoutingConfigModelsEntrySplit>[] | undefined>;
+    /**
+     * Route type for a single route: `public`, `byok`, or `onprem`.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceRoutingConfigModelsEntrySplit {
+    /**
+     * Provider slug.
+     */
+    provider: pulumi.Input<string>;
+    /**
+     * Percentage of traffic to send to this member. Use an integer from 1 to 99.
+     */
+    share: pulumi.Input<number>;
+    /**
+     * Route type: `public`, `byok`, or `onprem`.
+     */
+    type: pulumi.Input<string>;
+}
+
+export interface WorkspaceRoutingConfigProblem {
+    code: pulumi.Input<string>;
+    entry: pulumi.Input<inputs.WorkspaceRoutingConfigProblemEntry>;
+    list: pulumi.Input<inputs.WorkspaceRoutingConfigProblemList>;
+    model: pulumi.Input<string>;
+}
+
+export interface WorkspaceRoutingConfigProblemEntry {
+    provider: pulumi.Input<string>;
+    type: pulumi.Input<string>;
+}
+
+export interface WorkspaceRoutingConfigProblemList {
+    key: pulumi.Input<string>;
+    level: pulumi.Input<string>;
+}
+
+export interface WorkspaceRoutingConfigRequestOverrides {
+    /**
+     * Action for a routing field that has no rule in `fields`. Use `ignore` or `reject`.
+     */
+    defaultAction: pulumi.Input<string>;
+    /**
+     * Action for each named routing field. Use `allow`, `ignore`, or `reject`. Use an empty map to apply `defaultAction` to every field.
+     */
+    fields: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
 }

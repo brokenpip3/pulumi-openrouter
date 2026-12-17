@@ -15,6 +15,7 @@ namespace Pulumi.Openrouter.Outputs
     {
         public readonly string Action;
         public readonly string Label;
+        public readonly string Name;
         public readonly string Pattern;
 
         [OutputConstructor]
@@ -23,10 +24,13 @@ namespace Pulumi.Openrouter.Outputs
 
             string label,
 
+            string name,
+
             string pattern)
         {
             Action = action;
             Label = label;
+            Name = name;
             Pattern = pattern;
         }
     }

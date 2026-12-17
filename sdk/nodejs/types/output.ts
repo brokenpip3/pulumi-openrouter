@@ -240,6 +240,10 @@ export interface GetGuardrailContentFilter {
      */
     label: string;
     /**
+     * Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+     */
+    name: string;
+    /**
      * A regex pattern to match against request content
      */
     pattern: string;
@@ -527,6 +531,7 @@ export interface GetGuardrailPolicyModerationConfigArmorClassifierContextAutoMod
 export interface GetGuardrailPolicyModerationConfigContentFilter {
     action: string;
     label: string;
+    name: string;
     pattern: string;
 }
 
@@ -693,6 +698,10 @@ export interface GetGuardrailsDataContentFilter {
      * Optional label used in redaction placeholders or error messages
      */
     label: string;
+    /**
+     * Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+     */
+    name: string;
     /**
      * A regex pattern to match against request content
      */
@@ -1013,7 +1022,7 @@ export interface GetModelDataPricing {
      */
     internalReasoning: string;
     /**
-     * Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+     * Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without minPromptTokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
      */
     overrides: outputs.GetModelDataPricingOverride[];
     /**
@@ -1407,7 +1416,7 @@ export interface GetModelsDataPricing {
      */
     internalReasoning: string;
     /**
-     * Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+     * Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without minPromptTokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
      */
     overrides: outputs.GetModelsDataPricingOverride[];
     /**
@@ -5065,7 +5074,7 @@ export interface GetPrivateEndpointSettingsPromptCaching {
      */
     cacheControl: boolean;
     /**
-     * Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key; this does not control upstream retention.
+     * Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
      */
     promptCacheKey: boolean;
 }
@@ -5219,6 +5228,120 @@ export interface GetWorkspaceMembersData {
     workspaceId: string;
 }
 
+export interface GetWorkspaceRoutingConfigDefault {
+    provider: string;
+    splits: outputs.GetWorkspaceRoutingConfigDefaultSplit[];
+    type: string;
+}
+
+export interface GetWorkspaceRoutingConfigDefaultSplit {
+    provider: string;
+    share: number;
+    type: string;
+}
+
+export interface GetWorkspaceRoutingConfigModels {
+    entries: outputs.GetWorkspaceRoutingConfigModelsEntry[];
+}
+
+export interface GetWorkspaceRoutingConfigModelsEntry {
+    provider: string;
+    splits: outputs.GetWorkspaceRoutingConfigModelsEntrySplit[];
+    type: string;
+}
+
+export interface GetWorkspaceRoutingConfigModelsEntrySplit {
+    provider: string;
+    share: number;
+    type: string;
+}
+
+export interface GetWorkspaceRoutingConfigProblem {
+    code: string;
+    entry: outputs.GetWorkspaceRoutingConfigProblemEntry;
+    list: outputs.GetWorkspaceRoutingConfigProblemList;
+    model: string;
+}
+
+export interface GetWorkspaceRoutingConfigProblemEntry {
+    provider: string;
+    type: string;
+}
+
+export interface GetWorkspaceRoutingConfigProblemList {
+    key: string;
+    level: string;
+}
+
+export interface GetWorkspaceRoutingConfigRequestOverrides {
+    defaultAction: string;
+    fields: {[key: string]: string};
+}
+
+export interface GetWorkspaceRoutingConfigsData {
+    /**
+     * Time when the API created the configuration (RFC 3339).
+     */
+    createdAt: string;
+    /**
+     * OpenRouter uses this ordered list when the model has no list of its own.
+     */
+    defaults: outputs.GetWorkspaceRoutingConfigsDataDefault[];
+    /**
+     * Routing configuration ID.
+     */
+    id: string;
+    /**
+     * Lists by model permaslug, the model's permanent API identifier. Each model has an `entries` list. The data source returns an empty map when the workspace has no model lists.
+     */
+    models: {[key: string]: outputs.GetWorkspaceRoutingConfigsDataModels};
+    /**
+     * Rules for routing options that clients send with a request, such as `provider.order`.
+     */
+    requestOverrides: outputs.GetWorkspaceRoutingConfigsDataRequestOverrides;
+    /**
+     * Time of the last update (RFC 3339).
+     */
+    updatedAt: string;
+    /**
+     * Workspace UUID.
+     */
+    workspaceId: string;
+}
+
+export interface GetWorkspaceRoutingConfigsDataDefault {
+    provider: string;
+    splits: outputs.GetWorkspaceRoutingConfigsDataDefaultSplit[];
+    type: string;
+}
+
+export interface GetWorkspaceRoutingConfigsDataDefaultSplit {
+    provider: string;
+    share: number;
+    type: string;
+}
+
+export interface GetWorkspaceRoutingConfigsDataModels {
+    entries: outputs.GetWorkspaceRoutingConfigsDataModelsEntry[];
+}
+
+export interface GetWorkspaceRoutingConfigsDataModelsEntry {
+    provider: string;
+    splits: outputs.GetWorkspaceRoutingConfigsDataModelsEntrySplit[];
+    type: string;
+}
+
+export interface GetWorkspaceRoutingConfigsDataModelsEntrySplit {
+    provider: string;
+    share: number;
+    type: string;
+}
+
+export interface GetWorkspaceRoutingConfigsDataRequestOverrides {
+    defaultAction: string;
+    fields: {[key: string]: string};
+}
+
 export interface GetWorkspacesData {
     /**
      * ISO 8601 timestamp of when the workspace was created
@@ -5307,6 +5430,10 @@ export interface GuardrailContentFilter {
      * Optional label used in redaction placeholders or error messages
      */
     label: string;
+    /**
+     * Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+     */
+    name: string;
     /**
      * A regex pattern to match against request content. Not Null
      */
@@ -5526,6 +5653,7 @@ export interface GuardrailPolicyAccountModerationConfigContentFilter {
      */
     action: string;
     label: string;
+    name: string;
     /**
      * Not Null
      */
@@ -5774,6 +5902,7 @@ export interface GuardrailPolicyModerationConfigContentFilter {
      */
     action: string;
     label: string;
+    name: string;
     /**
      * Not Null
      */
@@ -7071,7 +7200,7 @@ export interface ObservabilityDestinationS3 {
 export interface ObservabilityDestinationS3Config {
     accessKeyId: string;
     /**
-     * IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys. Default: "accessKeys"
+     * IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys.
      */
     authMode: string;
     bucketName: string;
@@ -7609,7 +7738,7 @@ export interface PrivateEndpointSettingsPromptCaching {
      */
     cacheControl: boolean;
     /**
-     * Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key; this does not control upstream retention.
+     * Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
      */
     promptCacheKey: boolean;
 }
@@ -7658,6 +7787,10 @@ export interface WorkspaceDefaultGuardrailContentFilter {
      */
     label: string;
     /**
+     * Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+     */
+    name: string;
+    /**
      * A regex pattern to match against request content. Not Null
      */
     pattern: string;
@@ -7682,5 +7815,100 @@ export interface WorkspaceDefaultGuardrailContentFilterBuiltin {
      * The builtin filter identifier. Not Null; must be one of ["email", "phone", "ssn", "credit-card", "ip-address", "secrets", "person-name", "address", "regex-prompt-injection"]
      */
     slug: string;
+}
+
+export interface WorkspaceRoutingConfigDefault {
+    /**
+     * Provider slug for a single route.
+     */
+    provider?: string;
+    /**
+     * Traffic split members in order.
+     */
+    splits?: outputs.WorkspaceRoutingConfigDefaultSplit[];
+    /**
+     * Route type for a single route: `public`, `byok`, or `onprem`.
+     */
+    type?: string;
+}
+
+export interface WorkspaceRoutingConfigDefaultSplit {
+    /**
+     * Provider slug.
+     */
+    provider: string;
+    /**
+     * Percentage of traffic to send to this member. Use an integer from 1 to 99.
+     */
+    share: number;
+    /**
+     * Route type: `public`, `byok`, or `onprem`.
+     */
+    type: string;
+}
+
+export interface WorkspaceRoutingConfigModels {
+    /**
+     * Ordered provider list for the model.
+     */
+    entries: outputs.WorkspaceRoutingConfigModelsEntry[];
+}
+
+export interface WorkspaceRoutingConfigModelsEntry {
+    /**
+     * Provider slug for a single route.
+     */
+    provider?: string;
+    /**
+     * Traffic split members in order.
+     */
+    splits?: outputs.WorkspaceRoutingConfigModelsEntrySplit[];
+    /**
+     * Route type for a single route: `public`, `byok`, or `onprem`.
+     */
+    type?: string;
+}
+
+export interface WorkspaceRoutingConfigModelsEntrySplit {
+    /**
+     * Provider slug.
+     */
+    provider: string;
+    /**
+     * Percentage of traffic to send to this member. Use an integer from 1 to 99.
+     */
+    share: number;
+    /**
+     * Route type: `public`, `byok`, or `onprem`.
+     */
+    type: string;
+}
+
+export interface WorkspaceRoutingConfigProblem {
+    code: string;
+    entry: outputs.WorkspaceRoutingConfigProblemEntry;
+    list: outputs.WorkspaceRoutingConfigProblemList;
+    model: string;
+}
+
+export interface WorkspaceRoutingConfigProblemEntry {
+    provider: string;
+    type: string;
+}
+
+export interface WorkspaceRoutingConfigProblemList {
+    key: string;
+    level: string;
+}
+
+export interface WorkspaceRoutingConfigRequestOverrides {
+    /**
+     * Action for a routing field that has no rule in `fields`. Use `ignore` or `reject`.
+     */
+    defaultAction: string;
+    /**
+     * Action for each named routing field. Use `allow`, `ignore`, or `reject`. Use an empty map to apply `defaultAction` to every field.
+     */
+    fields: {[key: string]: string};
 }
 

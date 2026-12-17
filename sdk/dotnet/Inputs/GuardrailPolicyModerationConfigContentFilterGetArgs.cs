@@ -21,6 +21,9 @@ namespace Pulumi.Openrouter.Inputs
         [Input("label")]
         public Input<string>? Label { get; set; }
 
+        [Input("name")]
+        public Input<string>? Name { get; set; }
+
         /// <summary>
         /// Not Null
         /// </summary>

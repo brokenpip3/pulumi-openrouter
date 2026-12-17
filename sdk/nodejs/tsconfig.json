@@ -57,6 +57,8 @@
         "getWorkspaceBudget.ts",
         "getWorkspaceBudgets.ts",
         "getWorkspaceMembers.ts",
+        "getWorkspaceRoutingConfig.ts",
+        "getWorkspaceRoutingConfigs.ts",
         "getWorkspaces.ts",
         "guardrail.ts",
         "guardrailKeyAssignment.ts",
@@ -85,6 +87,7 @@
         "workspace.ts",
         "workspaceBudget.ts",
         "workspaceDefaultGuardrail.ts",
-        "workspaceMember.ts"
+        "workspaceMember.ts",
+        "workspaceRoutingConfig.ts"
     ]
 }
