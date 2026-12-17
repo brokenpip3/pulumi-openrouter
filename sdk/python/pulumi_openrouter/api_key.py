@@ -209,6 +209,7 @@ class _ApiKeyState:
                  limit_remaining: pulumi.Input[Optional[_builtins.float]] = None,
                  limit_reset: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 propagation_seconds: pulumi.Input[Optional[_builtins.float]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input['ApiKeyTagArgs']]]] = None,
                  updated_at: pulumi.Input[Optional[_builtins.str]] = None,
                  usage: pulumi.Input[Optional[_builtins.float]] = None,
@@ -238,6 +239,7 @@ class _ApiKeyState:
         :param pulumi.Input[_builtins.float] limit_remaining: Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `include_byok_in_limit` is true.
         :param pulumi.Input[_builtins.str] limit_reset: New limit reset type for the API key (daily, weekly, monthly, or null for no reset). Resets happen automatically at midnight UTC, and weeks are Monday through Sunday. must be one of ["daily", "weekly", "monthly"]
         :param pulumi.Input[_builtins.str] name: New name for the API key
+        :param pulumi.Input[_builtins.float] propagation_seconds: Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
         :param pulumi.Input[Sequence[pulumi.Input['ApiKeyTagArgs']]] tags: Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
         :param pulumi.Input[_builtins.str] updated_at: ISO 8601 timestamp of when the API key was last updated
         :param pulumi.Input[_builtins.float] usage: Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byok_usage`, but a BYOK platform fee, where charged, is credit spend and is included here.
@@ -284,6 +286,8 @@ class _ApiKeyState:
             pulumi.set(__self__, "limit_reset", limit_reset)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if propagation_seconds is not None:
+            pulumi.set(__self__, "propagation_seconds", propagation_seconds)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
         if updated_at is not None:
@@ -528,6 +532,18 @@ class _ApiKeyState:
         pulumi.set(self, "name", value)
 
     @_builtins.property
+    @pulumi.getter(name="propagationSeconds")
+    def propagation_seconds(self) -> pulumi.Input[Optional[_builtins.float]]:
+        """
+        Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
+        """
+        return pulumi.get(self, "propagation_seconds")
+
+    @propagation_seconds.setter
+    def propagation_seconds(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "propagation_seconds", value)
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ApiKeyTagArgs']]]]:
         """
@@ -709,6 +725,7 @@ class ApiKey(pulumi.CustomResource):
             __props__.__dict__["label"] = None
             __props__.__dict__["last_used_at"] = None
             __props__.__dict__["limit_remaining"] = None
+            __props__.__dict__["propagation_seconds"] = None
             __props__.__dict__["updated_at"] = None
             __props__.__dict__["usage"] = None
             __props__.__dict__["usage_daily"] = None
@@ -745,6 +762,7 @@ class ApiKey(pulumi.CustomResource):
             limit_remaining: pulumi.Input[Optional[_builtins.float]] = None,
             limit_reset: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            propagation_seconds: pulumi.Input[Optional[_builtins.float]] = None,
             tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ApiKeyTagArgs', 'ApiKeyTagArgsDict', 'outputs.ApiKeyTag']]]]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
             usage: pulumi.Input[Optional[_builtins.float]] = None,
@@ -778,6 +796,7 @@ class ApiKey(pulumi.CustomResource):
         :param pulumi.Input[_builtins.float] limit_remaining: Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `include_byok_in_limit` is true.
         :param pulumi.Input[_builtins.str] limit_reset: New limit reset type for the API key (daily, weekly, monthly, or null for no reset). Resets happen automatically at midnight UTC, and weeks are Monday through Sunday. must be one of ["daily", "weekly", "monthly"]
         :param pulumi.Input[_builtins.str] name: New name for the API key
+        :param pulumi.Input[_builtins.float] propagation_seconds: Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ApiKeyTagArgs', 'ApiKeyTagArgsDict', 'outputs.ApiKeyTag']]]] tags: Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
         :param pulumi.Input[_builtins.str] updated_at: ISO 8601 timestamp of when the API key was last updated
         :param pulumi.Input[_builtins.float] usage: Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byok_usage`, but a BYOK platform fee, where charged, is credit spend and is included here.
@@ -809,6 +828,7 @@ class ApiKey(pulumi.CustomResource):
         __props__.__dict__["limit_remaining"] = limit_remaining
         __props__.__dict__["limit_reset"] = limit_reset
         __props__.__dict__["name"] = name
+        __props__.__dict__["propagation_seconds"] = propagation_seconds
         __props__.__dict__["tags"] = tags
         __props__.__dict__["updated_at"] = updated_at
         __props__.__dict__["usage"] = usage
@@ -840,6 +860,7 @@ class ApiKey(pulumi.CustomResource):
             limit_remaining: pulumi.Input[Optional[_builtins.float]] = None,
             limit_reset: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            propagation_seconds: pulumi.Input[Optional[_builtins.float]] = None,
             tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ApiKeyTagArgs', 'ApiKeyTagArgsDict', 'outputs.ApiKeyTag']]]]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
             usage: pulumi.Input[Optional[_builtins.float]] = None,
@@ -867,6 +888,7 @@ class ApiKey(pulumi.CustomResource):
         __props__["limitRemaining"] = limit_remaining
         __props__["limitReset"] = limit_reset
         __props__["name"] = name
+        __props__["propagationSeconds"] = propagation_seconds
         __props__["tags"] = tags
         __props__["updatedAt"] = updated_at
         __props__["usage"] = usage
@@ -1027,6 +1049,14 @@ class ApiKey(pulumi.CustomResource):
         New name for the API key
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="propagationSeconds")
+    def propagation_seconds(self) -> pulumi.Output[_builtins.float]:
+        """
+        Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
+        """
+        return pulumi.get(self, "propagation_seconds")
 
     @_builtins.property
     @pulumi.getter

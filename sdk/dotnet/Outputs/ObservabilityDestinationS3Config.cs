@@ -15,7 +15,7 @@ namespace Pulumi.Openrouter.Outputs
     {
         public readonly string? AccessKeyId;
         /// <summary>
-        /// IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys. Default: "AccessKeys"
+        /// IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys.
         /// </summary>
         public readonly string? AuthMode;
         public readonly string? BucketName;

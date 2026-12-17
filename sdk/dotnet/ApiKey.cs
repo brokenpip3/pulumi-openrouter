@@ -127,6 +127,12 @@ namespace Pulumi.Openrouter
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
+        /// Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
+        /// </summary>
+        [Output("propagationSeconds")]
+        public Output<double> PropagationSeconds { get; private set; } = null!;
+
+        /// <summary>
         /// Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
         /// </summary>
         [Output("tags")]
@@ -416,6 +422,12 @@ namespace Pulumi.Openrouter
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
+
+        /// <summary>
+        /// Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
+        /// </summary>
+        [Input("propagationSeconds")]
+        public Input<double>? PropagationSeconds { get; set; }
 
         [Input("tags")]
         private InputList<Inputs.ApiKeyTagGetArgs>? _tags;

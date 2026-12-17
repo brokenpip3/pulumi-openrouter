@@ -185,6 +185,16 @@ export const getWorkspaceMembers: typeof import("./getWorkspaceMembers").getWork
 export const getWorkspaceMembersOutput: typeof import("./getWorkspaceMembers").getWorkspaceMembersOutput = null as any;
 utilities.lazyLoad(exports, ["getWorkspaceMembers","getWorkspaceMembersOutput"], () => require("./getWorkspaceMembers"));
 
+export { GetWorkspaceRoutingConfigArgs, GetWorkspaceRoutingConfigResult, GetWorkspaceRoutingConfigOutputArgs } from "./getWorkspaceRoutingConfig";
+export const getWorkspaceRoutingConfig: typeof import("./getWorkspaceRoutingConfig").getWorkspaceRoutingConfig = null as any;
+export const getWorkspaceRoutingConfigOutput: typeof import("./getWorkspaceRoutingConfig").getWorkspaceRoutingConfigOutput = null as any;
+utilities.lazyLoad(exports, ["getWorkspaceRoutingConfig","getWorkspaceRoutingConfigOutput"], () => require("./getWorkspaceRoutingConfig"));
+
+export { GetWorkspaceRoutingConfigsResult } from "./getWorkspaceRoutingConfigs";
+export const getWorkspaceRoutingConfigs: typeof import("./getWorkspaceRoutingConfigs").getWorkspaceRoutingConfigs = null as any;
+export const getWorkspaceRoutingConfigsOutput: typeof import("./getWorkspaceRoutingConfigs").getWorkspaceRoutingConfigsOutput = null as any;
+utilities.lazyLoad(exports, ["getWorkspaceRoutingConfigs","getWorkspaceRoutingConfigsOutput"], () => require("./getWorkspaceRoutingConfigs"));
+
 export { GetWorkspacesResult } from "./getWorkspaces";
 export const getWorkspaces: typeof import("./getWorkspaces").getWorkspaces = null as any;
 export const getWorkspacesOutput: typeof import("./getWorkspaces").getWorkspacesOutput = null as any;
@@ -303,6 +313,11 @@ export type WorkspaceMember = import("./workspaceMember").WorkspaceMember;
 export const WorkspaceMember: typeof import("./workspaceMember").WorkspaceMember = null as any;
 utilities.lazyLoad(exports, ["WorkspaceMember"], () => require("./workspaceMember"));
 
+export { WorkspaceRoutingConfigArgs, WorkspaceRoutingConfigState } from "./workspaceRoutingConfig";
+export type WorkspaceRoutingConfig = import("./workspaceRoutingConfig").WorkspaceRoutingConfig;
+export const WorkspaceRoutingConfig: typeof import("./workspaceRoutingConfig").WorkspaceRoutingConfig = null as any;
+utilities.lazyLoad(exports, ["WorkspaceRoutingConfig"], () => require("./workspaceRoutingConfig"));
+
 
 // Export sub-modules:
 import * as config from "./config";
@@ -365,6 +380,8 @@ const _module = {
                 return new WorkspaceDefaultGuardrail(name, <any>undefined, { urn })
             case "openrouter:index/workspaceMember:WorkspaceMember":
                 return new WorkspaceMember(name, <any>undefined, { urn })
+            case "openrouter:index/workspaceRoutingConfig:WorkspaceRoutingConfig":
+                return new WorkspaceRoutingConfig(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
@@ -394,6 +411,7 @@ pulumi.runtime.registerResourceModule("openrouter", "index/workspace", _module)
 pulumi.runtime.registerResourceModule("openrouter", "index/workspaceBudget", _module)
 pulumi.runtime.registerResourceModule("openrouter", "index/workspaceDefaultGuardrail", _module)
 pulumi.runtime.registerResourceModule("openrouter", "index/workspaceMember", _module)
+pulumi.runtime.registerResourceModule("openrouter", "index/workspaceRoutingConfig", _module)
 pulumi.runtime.registerResourcePackage("openrouter", {
     version: utilities.getVersion(),
     constructProvider: (name: string, type: string, urn: string): pulumi.ProviderResource => {

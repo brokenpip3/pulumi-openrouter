@@ -263,6 +263,8 @@ type GuardrailContentFilter struct {
 	IsEnforced *bool `pulumi:"isEnforced"`
 	// Optional label used in redaction placeholders or error messages
 	Label *string `pulumi:"label"`
+	// Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+	Name *string `pulumi:"name"`
 	// A regex pattern to match against request content. Not Null
 	Pattern *string `pulumi:"pattern"`
 }
@@ -285,6 +287,8 @@ type GuardrailContentFilterArgs struct {
 	IsEnforced pulumi.BoolPtrInput `pulumi:"isEnforced"`
 	// Optional label used in redaction placeholders or error messages
 	Label pulumi.StringPtrInput `pulumi:"label"`
+	// Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+	Name pulumi.StringPtrInput `pulumi:"name"`
 	// A regex pattern to match against request content. Not Null
 	Pattern pulumi.StringPtrInput `pulumi:"pattern"`
 }
@@ -353,6 +357,11 @@ func (o GuardrailContentFilterOutput) IsEnforced() pulumi.BoolPtrOutput {
 // Optional label used in redaction placeholders or error messages
 func (o GuardrailContentFilterOutput) Label() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GuardrailContentFilter) *string { return v.Label }).(pulumi.StringPtrOutput)
+}
+
+// Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+func (o GuardrailContentFilterOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailContentFilter) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
 // A regex pattern to match against request content. Not Null
@@ -3173,6 +3182,7 @@ type GuardrailPolicyAccountModerationConfigContentFilter struct {
 	// Not Null; must be one of ["redact", "block", "flag"]
 	Action *string `pulumi:"action"`
 	Label  *string `pulumi:"label"`
+	Name   *string `pulumi:"name"`
 	// Not Null
 	Pattern *string `pulumi:"pattern"`
 }
@@ -3192,6 +3202,7 @@ type GuardrailPolicyAccountModerationConfigContentFilterArgs struct {
 	// Not Null; must be one of ["redact", "block", "flag"]
 	Action pulumi.StringPtrInput `pulumi:"action"`
 	Label  pulumi.StringPtrInput `pulumi:"label"`
+	Name   pulumi.StringPtrInput `pulumi:"name"`
 	// Not Null
 	Pattern pulumi.StringPtrInput `pulumi:"pattern"`
 }
@@ -3254,6 +3265,10 @@ func (o GuardrailPolicyAccountModerationConfigContentFilterOutput) Action() pulu
 
 func (o GuardrailPolicyAccountModerationConfigContentFilterOutput) Label() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigContentFilter) *string { return v.Label }).(pulumi.StringPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigContentFilterOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigContentFilter) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
 // Not Null
@@ -6478,6 +6493,7 @@ type GuardrailPolicyModerationConfigContentFilter struct {
 	// Not Null; must be one of ["redact", "block", "flag"]
 	Action *string `pulumi:"action"`
 	Label  *string `pulumi:"label"`
+	Name   *string `pulumi:"name"`
 	// Not Null
 	Pattern *string `pulumi:"pattern"`
 }
@@ -6497,6 +6513,7 @@ type GuardrailPolicyModerationConfigContentFilterArgs struct {
 	// Not Null; must be one of ["redact", "block", "flag"]
 	Action pulumi.StringPtrInput `pulumi:"action"`
 	Label  pulumi.StringPtrInput `pulumi:"label"`
+	Name   pulumi.StringPtrInput `pulumi:"name"`
 	// Not Null
 	Pattern pulumi.StringPtrInput `pulumi:"pattern"`
 }
@@ -6559,6 +6576,10 @@ func (o GuardrailPolicyModerationConfigContentFilterOutput) Action() pulumi.Stri
 
 func (o GuardrailPolicyModerationConfigContentFilterOutput) Label() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GuardrailPolicyModerationConfigContentFilter) *string { return v.Label }).(pulumi.StringPtrOutput)
+}
+
+func (o GuardrailPolicyModerationConfigContentFilterOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigContentFilter) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
 // Not Null
@@ -21038,7 +21059,7 @@ func (o ObservabilityDestinationS3PtrOutput) WorkspaceId() pulumi.StringPtrOutpu
 
 type ObservabilityDestinationS3Config struct {
 	AccessKeyId *string `pulumi:"accessKeyId"`
-	// IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys. Default: "accessKeys"
+	// IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys.
 	AuthMode   *string `pulumi:"authMode"`
 	BucketName *string `pulumi:"bucketName"`
 	// Only for S3-compatible services like Cloudflare R2 (https://account-id.r2.cloudflarestorage.com) or MinIO. Leave blank for standard AWS S3.
@@ -21073,7 +21094,7 @@ type ObservabilityDestinationS3ConfigInput interface {
 
 type ObservabilityDestinationS3ConfigArgs struct {
 	AccessKeyId pulumi.StringPtrInput `pulumi:"accessKeyId"`
-	// IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys. Default: "accessKeys"
+	// IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys.
 	AuthMode   pulumi.StringPtrInput `pulumi:"authMode"`
 	BucketName pulumi.StringPtrInput `pulumi:"bucketName"`
 	// Only for S3-compatible services like Cloudflare R2 (https://account-id.r2.cloudflarestorage.com) or MinIO. Leave blank for standard AWS S3.
@@ -21176,7 +21197,7 @@ func (o ObservabilityDestinationS3ConfigOutput) AccessKeyId() pulumi.StringPtrOu
 	return o.ApplyT(func(v ObservabilityDestinationS3Config) *string { return v.AccessKeyId }).(pulumi.StringPtrOutput)
 }
 
-// IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys. Default: "accessKeys"
+// IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys.
 func (o ObservabilityDestinationS3ConfigOutput) AuthMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ObservabilityDestinationS3Config) *string { return v.AuthMode }).(pulumi.StringPtrOutput)
 }
@@ -21265,7 +21286,7 @@ func (o ObservabilityDestinationS3ConfigPtrOutput) AccessKeyId() pulumi.StringPt
 	}).(pulumi.StringPtrOutput)
 }
 
-// IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys. Default: "accessKeys"
+// IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys.
 func (o ObservabilityDestinationS3ConfigPtrOutput) AuthMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ObservabilityDestinationS3Config) *string {
 		if v == nil {
@@ -27367,7 +27388,7 @@ func (o PrivateEndpointSettingsInputsPtrOutput) ImageUrls() pulumi.BoolPtrOutput
 type PrivateEndpointSettingsPromptCaching struct {
 	// Forward top-level, message, and tool cacheControl markers. Defaults on after endpoint validation accepts these fields; otherwise off. Set false to opt out, or true to declare support explicitly.
 	CacheControl *bool `pulumi:"cacheControl"`
-	// Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key; this does not control upstream retention.
+	// Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
 	PromptCacheKey *bool `pulumi:"promptCacheKey"`
 }
 
@@ -27385,7 +27406,7 @@ type PrivateEndpointSettingsPromptCachingInput interface {
 type PrivateEndpointSettingsPromptCachingArgs struct {
 	// Forward top-level, message, and tool cacheControl markers. Defaults on after endpoint validation accepts these fields; otherwise off. Set false to opt out, or true to declare support explicitly.
 	CacheControl pulumi.BoolPtrInput `pulumi:"cacheControl"`
-	// Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key; this does not control upstream retention.
+	// Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
 	PromptCacheKey pulumi.BoolPtrInput `pulumi:"promptCacheKey"`
 }
 
@@ -27471,7 +27492,7 @@ func (o PrivateEndpointSettingsPromptCachingOutput) CacheControl() pulumi.BoolPt
 	return o.ApplyT(func(v PrivateEndpointSettingsPromptCaching) *bool { return v.CacheControl }).(pulumi.BoolPtrOutput)
 }
 
-// Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key; this does not control upstream retention.
+// Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
 func (o PrivateEndpointSettingsPromptCachingOutput) PromptCacheKey() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v PrivateEndpointSettingsPromptCaching) *bool { return v.PromptCacheKey }).(pulumi.BoolPtrOutput)
 }
@@ -27510,7 +27531,7 @@ func (o PrivateEndpointSettingsPromptCachingPtrOutput) CacheControl() pulumi.Boo
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key; this does not control upstream retention.
+// Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
 func (o PrivateEndpointSettingsPromptCachingPtrOutput) PromptCacheKey() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *PrivateEndpointSettingsPromptCaching) *bool {
 		if v == nil {
@@ -27877,6 +27898,8 @@ type WorkspaceDefaultGuardrailContentFilter struct {
 	IsEnforced *bool `pulumi:"isEnforced"`
 	// Optional label used in redaction placeholders or error messages
 	Label *string `pulumi:"label"`
+	// Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+	Name *string `pulumi:"name"`
 	// A regex pattern to match against request content. Not Null
 	Pattern *string `pulumi:"pattern"`
 }
@@ -27899,6 +27922,8 @@ type WorkspaceDefaultGuardrailContentFilterArgs struct {
 	IsEnforced pulumi.BoolPtrInput `pulumi:"isEnforced"`
 	// Optional label used in redaction placeholders or error messages
 	Label pulumi.StringPtrInput `pulumi:"label"`
+	// Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+	Name pulumi.StringPtrInput `pulumi:"name"`
 	// A regex pattern to match against request content. Not Null
 	Pattern pulumi.StringPtrInput `pulumi:"pattern"`
 }
@@ -27967,6 +27992,11 @@ func (o WorkspaceDefaultGuardrailContentFilterOutput) IsEnforced() pulumi.BoolPt
 // Optional label used in redaction placeholders or error messages
 func (o WorkspaceDefaultGuardrailContentFilterOutput) Label() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v WorkspaceDefaultGuardrailContentFilter) *string { return v.Label }).(pulumi.StringPtrOutput)
+}
+
+// Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+func (o WorkspaceDefaultGuardrailContentFilterOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkspaceDefaultGuardrailContentFilter) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
 // A regex pattern to match against request content. Not Null
@@ -28122,6 +28152,941 @@ func (o WorkspaceDefaultGuardrailContentFilterBuiltinArrayOutput) Index(i pulumi
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WorkspaceDefaultGuardrailContentFilterBuiltin {
 		return vs[0].([]WorkspaceDefaultGuardrailContentFilterBuiltin)[vs[1].(int)]
 	}).(WorkspaceDefaultGuardrailContentFilterBuiltinOutput)
+}
+
+type WorkspaceRoutingConfigDefault struct {
+	// Provider slug for a single route.
+	Provider *string `pulumi:"provider"`
+	// Traffic split members in order.
+	Splits []WorkspaceRoutingConfigDefaultSplit `pulumi:"splits"`
+	// Route type for a single route: `public`, `byok`, or `onprem`.
+	Type *string `pulumi:"type"`
+}
+
+// WorkspaceRoutingConfigDefaultInput is an input type that accepts WorkspaceRoutingConfigDefaultArgs and WorkspaceRoutingConfigDefaultOutput values.
+// You can construct a concrete instance of `WorkspaceRoutingConfigDefaultInput` via:
+//
+//	WorkspaceRoutingConfigDefaultArgs{...}
+type WorkspaceRoutingConfigDefaultInput interface {
+	pulumi.Input
+
+	ToWorkspaceRoutingConfigDefaultOutput() WorkspaceRoutingConfigDefaultOutput
+	ToWorkspaceRoutingConfigDefaultOutputWithContext(context.Context) WorkspaceRoutingConfigDefaultOutput
+}
+
+type WorkspaceRoutingConfigDefaultArgs struct {
+	// Provider slug for a single route.
+	Provider pulumi.StringPtrInput `pulumi:"provider"`
+	// Traffic split members in order.
+	Splits WorkspaceRoutingConfigDefaultSplitArrayInput `pulumi:"splits"`
+	// Route type for a single route: `public`, `byok`, or `onprem`.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (WorkspaceRoutingConfigDefaultArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigDefault)(nil)).Elem()
+}
+
+func (i WorkspaceRoutingConfigDefaultArgs) ToWorkspaceRoutingConfigDefaultOutput() WorkspaceRoutingConfigDefaultOutput {
+	return i.ToWorkspaceRoutingConfigDefaultOutputWithContext(context.Background())
+}
+
+func (i WorkspaceRoutingConfigDefaultArgs) ToWorkspaceRoutingConfigDefaultOutputWithContext(ctx context.Context) WorkspaceRoutingConfigDefaultOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigDefaultOutput)
+}
+
+// WorkspaceRoutingConfigDefaultArrayInput is an input type that accepts WorkspaceRoutingConfigDefaultArray and WorkspaceRoutingConfigDefaultArrayOutput values.
+// You can construct a concrete instance of `WorkspaceRoutingConfigDefaultArrayInput` via:
+//
+//	WorkspaceRoutingConfigDefaultArray{ WorkspaceRoutingConfigDefaultArgs{...} }
+type WorkspaceRoutingConfigDefaultArrayInput interface {
+	pulumi.Input
+
+	ToWorkspaceRoutingConfigDefaultArrayOutput() WorkspaceRoutingConfigDefaultArrayOutput
+	ToWorkspaceRoutingConfigDefaultArrayOutputWithContext(context.Context) WorkspaceRoutingConfigDefaultArrayOutput
+}
+
+type WorkspaceRoutingConfigDefaultArray []WorkspaceRoutingConfigDefaultInput
+
+func (WorkspaceRoutingConfigDefaultArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkspaceRoutingConfigDefault)(nil)).Elem()
+}
+
+func (i WorkspaceRoutingConfigDefaultArray) ToWorkspaceRoutingConfigDefaultArrayOutput() WorkspaceRoutingConfigDefaultArrayOutput {
+	return i.ToWorkspaceRoutingConfigDefaultArrayOutputWithContext(context.Background())
+}
+
+func (i WorkspaceRoutingConfigDefaultArray) ToWorkspaceRoutingConfigDefaultArrayOutputWithContext(ctx context.Context) WorkspaceRoutingConfigDefaultArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigDefaultArrayOutput)
+}
+
+type WorkspaceRoutingConfigDefaultOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceRoutingConfigDefaultOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigDefault)(nil)).Elem()
+}
+
+func (o WorkspaceRoutingConfigDefaultOutput) ToWorkspaceRoutingConfigDefaultOutput() WorkspaceRoutingConfigDefaultOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigDefaultOutput) ToWorkspaceRoutingConfigDefaultOutputWithContext(ctx context.Context) WorkspaceRoutingConfigDefaultOutput {
+	return o
+}
+
+// Provider slug for a single route.
+func (o WorkspaceRoutingConfigDefaultOutput) Provider() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigDefault) *string { return v.Provider }).(pulumi.StringPtrOutput)
+}
+
+// Traffic split members in order.
+func (o WorkspaceRoutingConfigDefaultOutput) Splits() WorkspaceRoutingConfigDefaultSplitArrayOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigDefault) []WorkspaceRoutingConfigDefaultSplit { return v.Splits }).(WorkspaceRoutingConfigDefaultSplitArrayOutput)
+}
+
+// Route type for a single route: `public`, `byok`, or `onprem`.
+func (o WorkspaceRoutingConfigDefaultOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigDefault) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type WorkspaceRoutingConfigDefaultArrayOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceRoutingConfigDefaultArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkspaceRoutingConfigDefault)(nil)).Elem()
+}
+
+func (o WorkspaceRoutingConfigDefaultArrayOutput) ToWorkspaceRoutingConfigDefaultArrayOutput() WorkspaceRoutingConfigDefaultArrayOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigDefaultArrayOutput) ToWorkspaceRoutingConfigDefaultArrayOutputWithContext(ctx context.Context) WorkspaceRoutingConfigDefaultArrayOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigDefaultArrayOutput) Index(i pulumi.IntInput) WorkspaceRoutingConfigDefaultOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WorkspaceRoutingConfigDefault {
+		return vs[0].([]WorkspaceRoutingConfigDefault)[vs[1].(int)]
+	}).(WorkspaceRoutingConfigDefaultOutput)
+}
+
+type WorkspaceRoutingConfigDefaultSplit struct {
+	// Provider slug.
+	Provider string `pulumi:"provider"`
+	// Percentage of traffic to send to this member. Use an integer from 1 to 99.
+	Share int `pulumi:"share"`
+	// Route type: `public`, `byok`, or `onprem`.
+	Type string `pulumi:"type"`
+}
+
+// WorkspaceRoutingConfigDefaultSplitInput is an input type that accepts WorkspaceRoutingConfigDefaultSplitArgs and WorkspaceRoutingConfigDefaultSplitOutput values.
+// You can construct a concrete instance of `WorkspaceRoutingConfigDefaultSplitInput` via:
+//
+//	WorkspaceRoutingConfigDefaultSplitArgs{...}
+type WorkspaceRoutingConfigDefaultSplitInput interface {
+	pulumi.Input
+
+	ToWorkspaceRoutingConfigDefaultSplitOutput() WorkspaceRoutingConfigDefaultSplitOutput
+	ToWorkspaceRoutingConfigDefaultSplitOutputWithContext(context.Context) WorkspaceRoutingConfigDefaultSplitOutput
+}
+
+type WorkspaceRoutingConfigDefaultSplitArgs struct {
+	// Provider slug.
+	Provider pulumi.StringInput `pulumi:"provider"`
+	// Percentage of traffic to send to this member. Use an integer from 1 to 99.
+	Share pulumi.IntInput `pulumi:"share"`
+	// Route type: `public`, `byok`, or `onprem`.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (WorkspaceRoutingConfigDefaultSplitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigDefaultSplit)(nil)).Elem()
+}
+
+func (i WorkspaceRoutingConfigDefaultSplitArgs) ToWorkspaceRoutingConfigDefaultSplitOutput() WorkspaceRoutingConfigDefaultSplitOutput {
+	return i.ToWorkspaceRoutingConfigDefaultSplitOutputWithContext(context.Background())
+}
+
+func (i WorkspaceRoutingConfigDefaultSplitArgs) ToWorkspaceRoutingConfigDefaultSplitOutputWithContext(ctx context.Context) WorkspaceRoutingConfigDefaultSplitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigDefaultSplitOutput)
+}
+
+// WorkspaceRoutingConfigDefaultSplitArrayInput is an input type that accepts WorkspaceRoutingConfigDefaultSplitArray and WorkspaceRoutingConfigDefaultSplitArrayOutput values.
+// You can construct a concrete instance of `WorkspaceRoutingConfigDefaultSplitArrayInput` via:
+//
+//	WorkspaceRoutingConfigDefaultSplitArray{ WorkspaceRoutingConfigDefaultSplitArgs{...} }
+type WorkspaceRoutingConfigDefaultSplitArrayInput interface {
+	pulumi.Input
+
+	ToWorkspaceRoutingConfigDefaultSplitArrayOutput() WorkspaceRoutingConfigDefaultSplitArrayOutput
+	ToWorkspaceRoutingConfigDefaultSplitArrayOutputWithContext(context.Context) WorkspaceRoutingConfigDefaultSplitArrayOutput
+}
+
+type WorkspaceRoutingConfigDefaultSplitArray []WorkspaceRoutingConfigDefaultSplitInput
+
+func (WorkspaceRoutingConfigDefaultSplitArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkspaceRoutingConfigDefaultSplit)(nil)).Elem()
+}
+
+func (i WorkspaceRoutingConfigDefaultSplitArray) ToWorkspaceRoutingConfigDefaultSplitArrayOutput() WorkspaceRoutingConfigDefaultSplitArrayOutput {
+	return i.ToWorkspaceRoutingConfigDefaultSplitArrayOutputWithContext(context.Background())
+}
+
+func (i WorkspaceRoutingConfigDefaultSplitArray) ToWorkspaceRoutingConfigDefaultSplitArrayOutputWithContext(ctx context.Context) WorkspaceRoutingConfigDefaultSplitArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigDefaultSplitArrayOutput)
+}
+
+type WorkspaceRoutingConfigDefaultSplitOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceRoutingConfigDefaultSplitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigDefaultSplit)(nil)).Elem()
+}
+
+func (o WorkspaceRoutingConfigDefaultSplitOutput) ToWorkspaceRoutingConfigDefaultSplitOutput() WorkspaceRoutingConfigDefaultSplitOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigDefaultSplitOutput) ToWorkspaceRoutingConfigDefaultSplitOutputWithContext(ctx context.Context) WorkspaceRoutingConfigDefaultSplitOutput {
+	return o
+}
+
+// Provider slug.
+func (o WorkspaceRoutingConfigDefaultSplitOutput) Provider() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigDefaultSplit) string { return v.Provider }).(pulumi.StringOutput)
+}
+
+// Percentage of traffic to send to this member. Use an integer from 1 to 99.
+func (o WorkspaceRoutingConfigDefaultSplitOutput) Share() pulumi.IntOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigDefaultSplit) int { return v.Share }).(pulumi.IntOutput)
+}
+
+// Route type: `public`, `byok`, or `onprem`.
+func (o WorkspaceRoutingConfigDefaultSplitOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigDefaultSplit) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type WorkspaceRoutingConfigDefaultSplitArrayOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceRoutingConfigDefaultSplitArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkspaceRoutingConfigDefaultSplit)(nil)).Elem()
+}
+
+func (o WorkspaceRoutingConfigDefaultSplitArrayOutput) ToWorkspaceRoutingConfigDefaultSplitArrayOutput() WorkspaceRoutingConfigDefaultSplitArrayOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigDefaultSplitArrayOutput) ToWorkspaceRoutingConfigDefaultSplitArrayOutputWithContext(ctx context.Context) WorkspaceRoutingConfigDefaultSplitArrayOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigDefaultSplitArrayOutput) Index(i pulumi.IntInput) WorkspaceRoutingConfigDefaultSplitOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WorkspaceRoutingConfigDefaultSplit {
+		return vs[0].([]WorkspaceRoutingConfigDefaultSplit)[vs[1].(int)]
+	}).(WorkspaceRoutingConfigDefaultSplitOutput)
+}
+
+type WorkspaceRoutingConfigModels struct {
+	// Ordered provider list for the model.
+	Entries []WorkspaceRoutingConfigModelsEntry `pulumi:"entries"`
+}
+
+// WorkspaceRoutingConfigModelsInput is an input type that accepts WorkspaceRoutingConfigModelsArgs and WorkspaceRoutingConfigModelsOutput values.
+// You can construct a concrete instance of `WorkspaceRoutingConfigModelsInput` via:
+//
+//	WorkspaceRoutingConfigModelsArgs{...}
+type WorkspaceRoutingConfigModelsInput interface {
+	pulumi.Input
+
+	ToWorkspaceRoutingConfigModelsOutput() WorkspaceRoutingConfigModelsOutput
+	ToWorkspaceRoutingConfigModelsOutputWithContext(context.Context) WorkspaceRoutingConfigModelsOutput
+}
+
+type WorkspaceRoutingConfigModelsArgs struct {
+	// Ordered provider list for the model.
+	Entries WorkspaceRoutingConfigModelsEntryArrayInput `pulumi:"entries"`
+}
+
+func (WorkspaceRoutingConfigModelsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigModels)(nil)).Elem()
+}
+
+func (i WorkspaceRoutingConfigModelsArgs) ToWorkspaceRoutingConfigModelsOutput() WorkspaceRoutingConfigModelsOutput {
+	return i.ToWorkspaceRoutingConfigModelsOutputWithContext(context.Background())
+}
+
+func (i WorkspaceRoutingConfigModelsArgs) ToWorkspaceRoutingConfigModelsOutputWithContext(ctx context.Context) WorkspaceRoutingConfigModelsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigModelsOutput)
+}
+
+// WorkspaceRoutingConfigModelsMapInput is an input type that accepts WorkspaceRoutingConfigModelsMap and WorkspaceRoutingConfigModelsMapOutput values.
+// You can construct a concrete instance of `WorkspaceRoutingConfigModelsMapInput` via:
+//
+//	WorkspaceRoutingConfigModelsMap{ "key": WorkspaceRoutingConfigModelsArgs{...} }
+type WorkspaceRoutingConfigModelsMapInput interface {
+	pulumi.Input
+
+	ToWorkspaceRoutingConfigModelsMapOutput() WorkspaceRoutingConfigModelsMapOutput
+	ToWorkspaceRoutingConfigModelsMapOutputWithContext(context.Context) WorkspaceRoutingConfigModelsMapOutput
+}
+
+type WorkspaceRoutingConfigModelsMap map[string]WorkspaceRoutingConfigModelsInput
+
+func (WorkspaceRoutingConfigModelsMap) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]WorkspaceRoutingConfigModels)(nil)).Elem()
+}
+
+func (i WorkspaceRoutingConfigModelsMap) ToWorkspaceRoutingConfigModelsMapOutput() WorkspaceRoutingConfigModelsMapOutput {
+	return i.ToWorkspaceRoutingConfigModelsMapOutputWithContext(context.Background())
+}
+
+func (i WorkspaceRoutingConfigModelsMap) ToWorkspaceRoutingConfigModelsMapOutputWithContext(ctx context.Context) WorkspaceRoutingConfigModelsMapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigModelsMapOutput)
+}
+
+type WorkspaceRoutingConfigModelsOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceRoutingConfigModelsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigModels)(nil)).Elem()
+}
+
+func (o WorkspaceRoutingConfigModelsOutput) ToWorkspaceRoutingConfigModelsOutput() WorkspaceRoutingConfigModelsOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigModelsOutput) ToWorkspaceRoutingConfigModelsOutputWithContext(ctx context.Context) WorkspaceRoutingConfigModelsOutput {
+	return o
+}
+
+// Ordered provider list for the model.
+func (o WorkspaceRoutingConfigModelsOutput) Entries() WorkspaceRoutingConfigModelsEntryArrayOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigModels) []WorkspaceRoutingConfigModelsEntry { return v.Entries }).(WorkspaceRoutingConfigModelsEntryArrayOutput)
+}
+
+type WorkspaceRoutingConfigModelsMapOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceRoutingConfigModelsMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]WorkspaceRoutingConfigModels)(nil)).Elem()
+}
+
+func (o WorkspaceRoutingConfigModelsMapOutput) ToWorkspaceRoutingConfigModelsMapOutput() WorkspaceRoutingConfigModelsMapOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigModelsMapOutput) ToWorkspaceRoutingConfigModelsMapOutputWithContext(ctx context.Context) WorkspaceRoutingConfigModelsMapOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigModelsMapOutput) MapIndex(k pulumi.StringInput) WorkspaceRoutingConfigModelsOutput {
+	return pulumi.All(o, k).ApplyT(func(vs []interface{}) WorkspaceRoutingConfigModels {
+		return vs[0].(map[string]WorkspaceRoutingConfigModels)[vs[1].(string)]
+	}).(WorkspaceRoutingConfigModelsOutput)
+}
+
+type WorkspaceRoutingConfigModelsEntry struct {
+	// Provider slug for a single route.
+	Provider *string `pulumi:"provider"`
+	// Traffic split members in order.
+	Splits []WorkspaceRoutingConfigModelsEntrySplit `pulumi:"splits"`
+	// Route type for a single route: `public`, `byok`, or `onprem`.
+	Type *string `pulumi:"type"`
+}
+
+// WorkspaceRoutingConfigModelsEntryInput is an input type that accepts WorkspaceRoutingConfigModelsEntryArgs and WorkspaceRoutingConfigModelsEntryOutput values.
+// You can construct a concrete instance of `WorkspaceRoutingConfigModelsEntryInput` via:
+//
+//	WorkspaceRoutingConfigModelsEntryArgs{...}
+type WorkspaceRoutingConfigModelsEntryInput interface {
+	pulumi.Input
+
+	ToWorkspaceRoutingConfigModelsEntryOutput() WorkspaceRoutingConfigModelsEntryOutput
+	ToWorkspaceRoutingConfigModelsEntryOutputWithContext(context.Context) WorkspaceRoutingConfigModelsEntryOutput
+}
+
+type WorkspaceRoutingConfigModelsEntryArgs struct {
+	// Provider slug for a single route.
+	Provider pulumi.StringPtrInput `pulumi:"provider"`
+	// Traffic split members in order.
+	Splits WorkspaceRoutingConfigModelsEntrySplitArrayInput `pulumi:"splits"`
+	// Route type for a single route: `public`, `byok`, or `onprem`.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (WorkspaceRoutingConfigModelsEntryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigModelsEntry)(nil)).Elem()
+}
+
+func (i WorkspaceRoutingConfigModelsEntryArgs) ToWorkspaceRoutingConfigModelsEntryOutput() WorkspaceRoutingConfigModelsEntryOutput {
+	return i.ToWorkspaceRoutingConfigModelsEntryOutputWithContext(context.Background())
+}
+
+func (i WorkspaceRoutingConfigModelsEntryArgs) ToWorkspaceRoutingConfigModelsEntryOutputWithContext(ctx context.Context) WorkspaceRoutingConfigModelsEntryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigModelsEntryOutput)
+}
+
+// WorkspaceRoutingConfigModelsEntryArrayInput is an input type that accepts WorkspaceRoutingConfigModelsEntryArray and WorkspaceRoutingConfigModelsEntryArrayOutput values.
+// You can construct a concrete instance of `WorkspaceRoutingConfigModelsEntryArrayInput` via:
+//
+//	WorkspaceRoutingConfigModelsEntryArray{ WorkspaceRoutingConfigModelsEntryArgs{...} }
+type WorkspaceRoutingConfigModelsEntryArrayInput interface {
+	pulumi.Input
+
+	ToWorkspaceRoutingConfigModelsEntryArrayOutput() WorkspaceRoutingConfigModelsEntryArrayOutput
+	ToWorkspaceRoutingConfigModelsEntryArrayOutputWithContext(context.Context) WorkspaceRoutingConfigModelsEntryArrayOutput
+}
+
+type WorkspaceRoutingConfigModelsEntryArray []WorkspaceRoutingConfigModelsEntryInput
+
+func (WorkspaceRoutingConfigModelsEntryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkspaceRoutingConfigModelsEntry)(nil)).Elem()
+}
+
+func (i WorkspaceRoutingConfigModelsEntryArray) ToWorkspaceRoutingConfigModelsEntryArrayOutput() WorkspaceRoutingConfigModelsEntryArrayOutput {
+	return i.ToWorkspaceRoutingConfigModelsEntryArrayOutputWithContext(context.Background())
+}
+
+func (i WorkspaceRoutingConfigModelsEntryArray) ToWorkspaceRoutingConfigModelsEntryArrayOutputWithContext(ctx context.Context) WorkspaceRoutingConfigModelsEntryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigModelsEntryArrayOutput)
+}
+
+type WorkspaceRoutingConfigModelsEntryOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceRoutingConfigModelsEntryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigModelsEntry)(nil)).Elem()
+}
+
+func (o WorkspaceRoutingConfigModelsEntryOutput) ToWorkspaceRoutingConfigModelsEntryOutput() WorkspaceRoutingConfigModelsEntryOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigModelsEntryOutput) ToWorkspaceRoutingConfigModelsEntryOutputWithContext(ctx context.Context) WorkspaceRoutingConfigModelsEntryOutput {
+	return o
+}
+
+// Provider slug for a single route.
+func (o WorkspaceRoutingConfigModelsEntryOutput) Provider() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigModelsEntry) *string { return v.Provider }).(pulumi.StringPtrOutput)
+}
+
+// Traffic split members in order.
+func (o WorkspaceRoutingConfigModelsEntryOutput) Splits() WorkspaceRoutingConfigModelsEntrySplitArrayOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigModelsEntry) []WorkspaceRoutingConfigModelsEntrySplit { return v.Splits }).(WorkspaceRoutingConfigModelsEntrySplitArrayOutput)
+}
+
+// Route type for a single route: `public`, `byok`, or `onprem`.
+func (o WorkspaceRoutingConfigModelsEntryOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigModelsEntry) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type WorkspaceRoutingConfigModelsEntryArrayOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceRoutingConfigModelsEntryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkspaceRoutingConfigModelsEntry)(nil)).Elem()
+}
+
+func (o WorkspaceRoutingConfigModelsEntryArrayOutput) ToWorkspaceRoutingConfigModelsEntryArrayOutput() WorkspaceRoutingConfigModelsEntryArrayOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigModelsEntryArrayOutput) ToWorkspaceRoutingConfigModelsEntryArrayOutputWithContext(ctx context.Context) WorkspaceRoutingConfigModelsEntryArrayOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigModelsEntryArrayOutput) Index(i pulumi.IntInput) WorkspaceRoutingConfigModelsEntryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WorkspaceRoutingConfigModelsEntry {
+		return vs[0].([]WorkspaceRoutingConfigModelsEntry)[vs[1].(int)]
+	}).(WorkspaceRoutingConfigModelsEntryOutput)
+}
+
+type WorkspaceRoutingConfigModelsEntrySplit struct {
+	// Provider slug.
+	Provider string `pulumi:"provider"`
+	// Percentage of traffic to send to this member. Use an integer from 1 to 99.
+	Share int `pulumi:"share"`
+	// Route type: `public`, `byok`, or `onprem`.
+	Type string `pulumi:"type"`
+}
+
+// WorkspaceRoutingConfigModelsEntrySplitInput is an input type that accepts WorkspaceRoutingConfigModelsEntrySplitArgs and WorkspaceRoutingConfigModelsEntrySplitOutput values.
+// You can construct a concrete instance of `WorkspaceRoutingConfigModelsEntrySplitInput` via:
+//
+//	WorkspaceRoutingConfigModelsEntrySplitArgs{...}
+type WorkspaceRoutingConfigModelsEntrySplitInput interface {
+	pulumi.Input
+
+	ToWorkspaceRoutingConfigModelsEntrySplitOutput() WorkspaceRoutingConfigModelsEntrySplitOutput
+	ToWorkspaceRoutingConfigModelsEntrySplitOutputWithContext(context.Context) WorkspaceRoutingConfigModelsEntrySplitOutput
+}
+
+type WorkspaceRoutingConfigModelsEntrySplitArgs struct {
+	// Provider slug.
+	Provider pulumi.StringInput `pulumi:"provider"`
+	// Percentage of traffic to send to this member. Use an integer from 1 to 99.
+	Share pulumi.IntInput `pulumi:"share"`
+	// Route type: `public`, `byok`, or `onprem`.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (WorkspaceRoutingConfigModelsEntrySplitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigModelsEntrySplit)(nil)).Elem()
+}
+
+func (i WorkspaceRoutingConfigModelsEntrySplitArgs) ToWorkspaceRoutingConfigModelsEntrySplitOutput() WorkspaceRoutingConfigModelsEntrySplitOutput {
+	return i.ToWorkspaceRoutingConfigModelsEntrySplitOutputWithContext(context.Background())
+}
+
+func (i WorkspaceRoutingConfigModelsEntrySplitArgs) ToWorkspaceRoutingConfigModelsEntrySplitOutputWithContext(ctx context.Context) WorkspaceRoutingConfigModelsEntrySplitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigModelsEntrySplitOutput)
+}
+
+// WorkspaceRoutingConfigModelsEntrySplitArrayInput is an input type that accepts WorkspaceRoutingConfigModelsEntrySplitArray and WorkspaceRoutingConfigModelsEntrySplitArrayOutput values.
+// You can construct a concrete instance of `WorkspaceRoutingConfigModelsEntrySplitArrayInput` via:
+//
+//	WorkspaceRoutingConfigModelsEntrySplitArray{ WorkspaceRoutingConfigModelsEntrySplitArgs{...} }
+type WorkspaceRoutingConfigModelsEntrySplitArrayInput interface {
+	pulumi.Input
+
+	ToWorkspaceRoutingConfigModelsEntrySplitArrayOutput() WorkspaceRoutingConfigModelsEntrySplitArrayOutput
+	ToWorkspaceRoutingConfigModelsEntrySplitArrayOutputWithContext(context.Context) WorkspaceRoutingConfigModelsEntrySplitArrayOutput
+}
+
+type WorkspaceRoutingConfigModelsEntrySplitArray []WorkspaceRoutingConfigModelsEntrySplitInput
+
+func (WorkspaceRoutingConfigModelsEntrySplitArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkspaceRoutingConfigModelsEntrySplit)(nil)).Elem()
+}
+
+func (i WorkspaceRoutingConfigModelsEntrySplitArray) ToWorkspaceRoutingConfigModelsEntrySplitArrayOutput() WorkspaceRoutingConfigModelsEntrySplitArrayOutput {
+	return i.ToWorkspaceRoutingConfigModelsEntrySplitArrayOutputWithContext(context.Background())
+}
+
+func (i WorkspaceRoutingConfigModelsEntrySplitArray) ToWorkspaceRoutingConfigModelsEntrySplitArrayOutputWithContext(ctx context.Context) WorkspaceRoutingConfigModelsEntrySplitArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigModelsEntrySplitArrayOutput)
+}
+
+type WorkspaceRoutingConfigModelsEntrySplitOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceRoutingConfigModelsEntrySplitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigModelsEntrySplit)(nil)).Elem()
+}
+
+func (o WorkspaceRoutingConfigModelsEntrySplitOutput) ToWorkspaceRoutingConfigModelsEntrySplitOutput() WorkspaceRoutingConfigModelsEntrySplitOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigModelsEntrySplitOutput) ToWorkspaceRoutingConfigModelsEntrySplitOutputWithContext(ctx context.Context) WorkspaceRoutingConfigModelsEntrySplitOutput {
+	return o
+}
+
+// Provider slug.
+func (o WorkspaceRoutingConfigModelsEntrySplitOutput) Provider() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigModelsEntrySplit) string { return v.Provider }).(pulumi.StringOutput)
+}
+
+// Percentage of traffic to send to this member. Use an integer from 1 to 99.
+func (o WorkspaceRoutingConfigModelsEntrySplitOutput) Share() pulumi.IntOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigModelsEntrySplit) int { return v.Share }).(pulumi.IntOutput)
+}
+
+// Route type: `public`, `byok`, or `onprem`.
+func (o WorkspaceRoutingConfigModelsEntrySplitOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigModelsEntrySplit) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type WorkspaceRoutingConfigModelsEntrySplitArrayOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceRoutingConfigModelsEntrySplitArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkspaceRoutingConfigModelsEntrySplit)(nil)).Elem()
+}
+
+func (o WorkspaceRoutingConfigModelsEntrySplitArrayOutput) ToWorkspaceRoutingConfigModelsEntrySplitArrayOutput() WorkspaceRoutingConfigModelsEntrySplitArrayOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigModelsEntrySplitArrayOutput) ToWorkspaceRoutingConfigModelsEntrySplitArrayOutputWithContext(ctx context.Context) WorkspaceRoutingConfigModelsEntrySplitArrayOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigModelsEntrySplitArrayOutput) Index(i pulumi.IntInput) WorkspaceRoutingConfigModelsEntrySplitOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WorkspaceRoutingConfigModelsEntrySplit {
+		return vs[0].([]WorkspaceRoutingConfigModelsEntrySplit)[vs[1].(int)]
+	}).(WorkspaceRoutingConfigModelsEntrySplitOutput)
+}
+
+type WorkspaceRoutingConfigProblem struct {
+	Code  string                             `pulumi:"code"`
+	Entry WorkspaceRoutingConfigProblemEntry `pulumi:"entry"`
+	List  WorkspaceRoutingConfigProblemList  `pulumi:"list"`
+	Model string                             `pulumi:"model"`
+}
+
+// WorkspaceRoutingConfigProblemInput is an input type that accepts WorkspaceRoutingConfigProblemArgs and WorkspaceRoutingConfigProblemOutput values.
+// You can construct a concrete instance of `WorkspaceRoutingConfigProblemInput` via:
+//
+//	WorkspaceRoutingConfigProblemArgs{...}
+type WorkspaceRoutingConfigProblemInput interface {
+	pulumi.Input
+
+	ToWorkspaceRoutingConfigProblemOutput() WorkspaceRoutingConfigProblemOutput
+	ToWorkspaceRoutingConfigProblemOutputWithContext(context.Context) WorkspaceRoutingConfigProblemOutput
+}
+
+type WorkspaceRoutingConfigProblemArgs struct {
+	Code  pulumi.StringInput                      `pulumi:"code"`
+	Entry WorkspaceRoutingConfigProblemEntryInput `pulumi:"entry"`
+	List  WorkspaceRoutingConfigProblemListInput  `pulumi:"list"`
+	Model pulumi.StringInput                      `pulumi:"model"`
+}
+
+func (WorkspaceRoutingConfigProblemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigProblem)(nil)).Elem()
+}
+
+func (i WorkspaceRoutingConfigProblemArgs) ToWorkspaceRoutingConfigProblemOutput() WorkspaceRoutingConfigProblemOutput {
+	return i.ToWorkspaceRoutingConfigProblemOutputWithContext(context.Background())
+}
+
+func (i WorkspaceRoutingConfigProblemArgs) ToWorkspaceRoutingConfigProblemOutputWithContext(ctx context.Context) WorkspaceRoutingConfigProblemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigProblemOutput)
+}
+
+// WorkspaceRoutingConfigProblemArrayInput is an input type that accepts WorkspaceRoutingConfigProblemArray and WorkspaceRoutingConfigProblemArrayOutput values.
+// You can construct a concrete instance of `WorkspaceRoutingConfigProblemArrayInput` via:
+//
+//	WorkspaceRoutingConfigProblemArray{ WorkspaceRoutingConfigProblemArgs{...} }
+type WorkspaceRoutingConfigProblemArrayInput interface {
+	pulumi.Input
+
+	ToWorkspaceRoutingConfigProblemArrayOutput() WorkspaceRoutingConfigProblemArrayOutput
+	ToWorkspaceRoutingConfigProblemArrayOutputWithContext(context.Context) WorkspaceRoutingConfigProblemArrayOutput
+}
+
+type WorkspaceRoutingConfigProblemArray []WorkspaceRoutingConfigProblemInput
+
+func (WorkspaceRoutingConfigProblemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkspaceRoutingConfigProblem)(nil)).Elem()
+}
+
+func (i WorkspaceRoutingConfigProblemArray) ToWorkspaceRoutingConfigProblemArrayOutput() WorkspaceRoutingConfigProblemArrayOutput {
+	return i.ToWorkspaceRoutingConfigProblemArrayOutputWithContext(context.Background())
+}
+
+func (i WorkspaceRoutingConfigProblemArray) ToWorkspaceRoutingConfigProblemArrayOutputWithContext(ctx context.Context) WorkspaceRoutingConfigProblemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigProblemArrayOutput)
+}
+
+type WorkspaceRoutingConfigProblemOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceRoutingConfigProblemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigProblem)(nil)).Elem()
+}
+
+func (o WorkspaceRoutingConfigProblemOutput) ToWorkspaceRoutingConfigProblemOutput() WorkspaceRoutingConfigProblemOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigProblemOutput) ToWorkspaceRoutingConfigProblemOutputWithContext(ctx context.Context) WorkspaceRoutingConfigProblemOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigProblemOutput) Code() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigProblem) string { return v.Code }).(pulumi.StringOutput)
+}
+
+func (o WorkspaceRoutingConfigProblemOutput) Entry() WorkspaceRoutingConfigProblemEntryOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigProblem) WorkspaceRoutingConfigProblemEntry { return v.Entry }).(WorkspaceRoutingConfigProblemEntryOutput)
+}
+
+func (o WorkspaceRoutingConfigProblemOutput) List() WorkspaceRoutingConfigProblemListOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigProblem) WorkspaceRoutingConfigProblemList { return v.List }).(WorkspaceRoutingConfigProblemListOutput)
+}
+
+func (o WorkspaceRoutingConfigProblemOutput) Model() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigProblem) string { return v.Model }).(pulumi.StringOutput)
+}
+
+type WorkspaceRoutingConfigProblemArrayOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceRoutingConfigProblemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkspaceRoutingConfigProblem)(nil)).Elem()
+}
+
+func (o WorkspaceRoutingConfigProblemArrayOutput) ToWorkspaceRoutingConfigProblemArrayOutput() WorkspaceRoutingConfigProblemArrayOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigProblemArrayOutput) ToWorkspaceRoutingConfigProblemArrayOutputWithContext(ctx context.Context) WorkspaceRoutingConfigProblemArrayOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigProblemArrayOutput) Index(i pulumi.IntInput) WorkspaceRoutingConfigProblemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WorkspaceRoutingConfigProblem {
+		return vs[0].([]WorkspaceRoutingConfigProblem)[vs[1].(int)]
+	}).(WorkspaceRoutingConfigProblemOutput)
+}
+
+type WorkspaceRoutingConfigProblemEntry struct {
+	Provider string `pulumi:"provider"`
+	Type     string `pulumi:"type"`
+}
+
+// WorkspaceRoutingConfigProblemEntryInput is an input type that accepts WorkspaceRoutingConfigProblemEntryArgs and WorkspaceRoutingConfigProblemEntryOutput values.
+// You can construct a concrete instance of `WorkspaceRoutingConfigProblemEntryInput` via:
+//
+//	WorkspaceRoutingConfigProblemEntryArgs{...}
+type WorkspaceRoutingConfigProblemEntryInput interface {
+	pulumi.Input
+
+	ToWorkspaceRoutingConfigProblemEntryOutput() WorkspaceRoutingConfigProblemEntryOutput
+	ToWorkspaceRoutingConfigProblemEntryOutputWithContext(context.Context) WorkspaceRoutingConfigProblemEntryOutput
+}
+
+type WorkspaceRoutingConfigProblemEntryArgs struct {
+	Provider pulumi.StringInput `pulumi:"provider"`
+	Type     pulumi.StringInput `pulumi:"type"`
+}
+
+func (WorkspaceRoutingConfigProblemEntryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigProblemEntry)(nil)).Elem()
+}
+
+func (i WorkspaceRoutingConfigProblemEntryArgs) ToWorkspaceRoutingConfigProblemEntryOutput() WorkspaceRoutingConfigProblemEntryOutput {
+	return i.ToWorkspaceRoutingConfigProblemEntryOutputWithContext(context.Background())
+}
+
+func (i WorkspaceRoutingConfigProblemEntryArgs) ToWorkspaceRoutingConfigProblemEntryOutputWithContext(ctx context.Context) WorkspaceRoutingConfigProblemEntryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigProblemEntryOutput)
+}
+
+type WorkspaceRoutingConfigProblemEntryOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceRoutingConfigProblemEntryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigProblemEntry)(nil)).Elem()
+}
+
+func (o WorkspaceRoutingConfigProblemEntryOutput) ToWorkspaceRoutingConfigProblemEntryOutput() WorkspaceRoutingConfigProblemEntryOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigProblemEntryOutput) ToWorkspaceRoutingConfigProblemEntryOutputWithContext(ctx context.Context) WorkspaceRoutingConfigProblemEntryOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigProblemEntryOutput) Provider() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigProblemEntry) string { return v.Provider }).(pulumi.StringOutput)
+}
+
+func (o WorkspaceRoutingConfigProblemEntryOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigProblemEntry) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type WorkspaceRoutingConfigProblemList struct {
+	Key   string `pulumi:"key"`
+	Level string `pulumi:"level"`
+}
+
+// WorkspaceRoutingConfigProblemListInput is an input type that accepts WorkspaceRoutingConfigProblemListArgs and WorkspaceRoutingConfigProblemListOutput values.
+// You can construct a concrete instance of `WorkspaceRoutingConfigProblemListInput` via:
+//
+//	WorkspaceRoutingConfigProblemListArgs{...}
+type WorkspaceRoutingConfigProblemListInput interface {
+	pulumi.Input
+
+	ToWorkspaceRoutingConfigProblemListOutput() WorkspaceRoutingConfigProblemListOutput
+	ToWorkspaceRoutingConfigProblemListOutputWithContext(context.Context) WorkspaceRoutingConfigProblemListOutput
+}
+
+type WorkspaceRoutingConfigProblemListArgs struct {
+	Key   pulumi.StringInput `pulumi:"key"`
+	Level pulumi.StringInput `pulumi:"level"`
+}
+
+func (WorkspaceRoutingConfigProblemListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigProblemList)(nil)).Elem()
+}
+
+func (i WorkspaceRoutingConfigProblemListArgs) ToWorkspaceRoutingConfigProblemListOutput() WorkspaceRoutingConfigProblemListOutput {
+	return i.ToWorkspaceRoutingConfigProblemListOutputWithContext(context.Background())
+}
+
+func (i WorkspaceRoutingConfigProblemListArgs) ToWorkspaceRoutingConfigProblemListOutputWithContext(ctx context.Context) WorkspaceRoutingConfigProblemListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigProblemListOutput)
+}
+
+type WorkspaceRoutingConfigProblemListOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceRoutingConfigProblemListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigProblemList)(nil)).Elem()
+}
+
+func (o WorkspaceRoutingConfigProblemListOutput) ToWorkspaceRoutingConfigProblemListOutput() WorkspaceRoutingConfigProblemListOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigProblemListOutput) ToWorkspaceRoutingConfigProblemListOutputWithContext(ctx context.Context) WorkspaceRoutingConfigProblemListOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigProblemListOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigProblemList) string { return v.Key }).(pulumi.StringOutput)
+}
+
+func (o WorkspaceRoutingConfigProblemListOutput) Level() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigProblemList) string { return v.Level }).(pulumi.StringOutput)
+}
+
+type WorkspaceRoutingConfigRequestOverrides struct {
+	// Action for a routing field that has no rule in `fields`. Use `ignore` or `reject`.
+	DefaultAction string `pulumi:"defaultAction"`
+	// Action for each named routing field. Use `allow`, `ignore`, or `reject`. Use an empty map to apply `defaultAction` to every field.
+	Fields map[string]string `pulumi:"fields"`
+}
+
+// WorkspaceRoutingConfigRequestOverridesInput is an input type that accepts WorkspaceRoutingConfigRequestOverridesArgs and WorkspaceRoutingConfigRequestOverridesOutput values.
+// You can construct a concrete instance of `WorkspaceRoutingConfigRequestOverridesInput` via:
+//
+//	WorkspaceRoutingConfigRequestOverridesArgs{...}
+type WorkspaceRoutingConfigRequestOverridesInput interface {
+	pulumi.Input
+
+	ToWorkspaceRoutingConfigRequestOverridesOutput() WorkspaceRoutingConfigRequestOverridesOutput
+	ToWorkspaceRoutingConfigRequestOverridesOutputWithContext(context.Context) WorkspaceRoutingConfigRequestOverridesOutput
+}
+
+type WorkspaceRoutingConfigRequestOverridesArgs struct {
+	// Action for a routing field that has no rule in `fields`. Use `ignore` or `reject`.
+	DefaultAction pulumi.StringInput `pulumi:"defaultAction"`
+	// Action for each named routing field. Use `allow`, `ignore`, or `reject`. Use an empty map to apply `defaultAction` to every field.
+	Fields pulumi.StringMapInput `pulumi:"fields"`
+}
+
+func (WorkspaceRoutingConfigRequestOverridesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigRequestOverrides)(nil)).Elem()
+}
+
+func (i WorkspaceRoutingConfigRequestOverridesArgs) ToWorkspaceRoutingConfigRequestOverridesOutput() WorkspaceRoutingConfigRequestOverridesOutput {
+	return i.ToWorkspaceRoutingConfigRequestOverridesOutputWithContext(context.Background())
+}
+
+func (i WorkspaceRoutingConfigRequestOverridesArgs) ToWorkspaceRoutingConfigRequestOverridesOutputWithContext(ctx context.Context) WorkspaceRoutingConfigRequestOverridesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigRequestOverridesOutput)
+}
+
+func (i WorkspaceRoutingConfigRequestOverridesArgs) ToWorkspaceRoutingConfigRequestOverridesPtrOutput() WorkspaceRoutingConfigRequestOverridesPtrOutput {
+	return i.ToWorkspaceRoutingConfigRequestOverridesPtrOutputWithContext(context.Background())
+}
+
+func (i WorkspaceRoutingConfigRequestOverridesArgs) ToWorkspaceRoutingConfigRequestOverridesPtrOutputWithContext(ctx context.Context) WorkspaceRoutingConfigRequestOverridesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigRequestOverridesOutput).ToWorkspaceRoutingConfigRequestOverridesPtrOutputWithContext(ctx)
+}
+
+// WorkspaceRoutingConfigRequestOverridesPtrInput is an input type that accepts WorkspaceRoutingConfigRequestOverridesArgs, WorkspaceRoutingConfigRequestOverridesPtr and WorkspaceRoutingConfigRequestOverridesPtrOutput values.
+// You can construct a concrete instance of `WorkspaceRoutingConfigRequestOverridesPtrInput` via:
+//
+//	        WorkspaceRoutingConfigRequestOverridesArgs{...}
+//
+//	or:
+//
+//	        nil
+type WorkspaceRoutingConfigRequestOverridesPtrInput interface {
+	pulumi.Input
+
+	ToWorkspaceRoutingConfigRequestOverridesPtrOutput() WorkspaceRoutingConfigRequestOverridesPtrOutput
+	ToWorkspaceRoutingConfigRequestOverridesPtrOutputWithContext(context.Context) WorkspaceRoutingConfigRequestOverridesPtrOutput
+}
+
+type workspaceRoutingConfigRequestOverridesPtrType WorkspaceRoutingConfigRequestOverridesArgs
+
+func WorkspaceRoutingConfigRequestOverridesPtr(v *WorkspaceRoutingConfigRequestOverridesArgs) WorkspaceRoutingConfigRequestOverridesPtrInput {
+	return (*workspaceRoutingConfigRequestOverridesPtrType)(v)
+}
+
+func (*workspaceRoutingConfigRequestOverridesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkspaceRoutingConfigRequestOverrides)(nil)).Elem()
+}
+
+func (i *workspaceRoutingConfigRequestOverridesPtrType) ToWorkspaceRoutingConfigRequestOverridesPtrOutput() WorkspaceRoutingConfigRequestOverridesPtrOutput {
+	return i.ToWorkspaceRoutingConfigRequestOverridesPtrOutputWithContext(context.Background())
+}
+
+func (i *workspaceRoutingConfigRequestOverridesPtrType) ToWorkspaceRoutingConfigRequestOverridesPtrOutputWithContext(ctx context.Context) WorkspaceRoutingConfigRequestOverridesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigRequestOverridesPtrOutput)
+}
+
+type WorkspaceRoutingConfigRequestOverridesOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceRoutingConfigRequestOverridesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigRequestOverrides)(nil)).Elem()
+}
+
+func (o WorkspaceRoutingConfigRequestOverridesOutput) ToWorkspaceRoutingConfigRequestOverridesOutput() WorkspaceRoutingConfigRequestOverridesOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigRequestOverridesOutput) ToWorkspaceRoutingConfigRequestOverridesOutputWithContext(ctx context.Context) WorkspaceRoutingConfigRequestOverridesOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigRequestOverridesOutput) ToWorkspaceRoutingConfigRequestOverridesPtrOutput() WorkspaceRoutingConfigRequestOverridesPtrOutput {
+	return o.ToWorkspaceRoutingConfigRequestOverridesPtrOutputWithContext(context.Background())
+}
+
+func (o WorkspaceRoutingConfigRequestOverridesOutput) ToWorkspaceRoutingConfigRequestOverridesPtrOutputWithContext(ctx context.Context) WorkspaceRoutingConfigRequestOverridesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkspaceRoutingConfigRequestOverrides) *WorkspaceRoutingConfigRequestOverrides {
+		return &v
+	}).(WorkspaceRoutingConfigRequestOverridesPtrOutput)
+}
+
+// Action for a routing field that has no rule in `fields`. Use `ignore` or `reject`.
+func (o WorkspaceRoutingConfigRequestOverridesOutput) DefaultAction() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigRequestOverrides) string { return v.DefaultAction }).(pulumi.StringOutput)
+}
+
+// Action for each named routing field. Use `allow`, `ignore`, or `reject`. Use an empty map to apply `defaultAction` to every field.
+func (o WorkspaceRoutingConfigRequestOverridesOutput) Fields() pulumi.StringMapOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigRequestOverrides) map[string]string { return v.Fields }).(pulumi.StringMapOutput)
+}
+
+type WorkspaceRoutingConfigRequestOverridesPtrOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceRoutingConfigRequestOverridesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkspaceRoutingConfigRequestOverrides)(nil)).Elem()
+}
+
+func (o WorkspaceRoutingConfigRequestOverridesPtrOutput) ToWorkspaceRoutingConfigRequestOverridesPtrOutput() WorkspaceRoutingConfigRequestOverridesPtrOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigRequestOverridesPtrOutput) ToWorkspaceRoutingConfigRequestOverridesPtrOutputWithContext(ctx context.Context) WorkspaceRoutingConfigRequestOverridesPtrOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigRequestOverridesPtrOutput) Elem() WorkspaceRoutingConfigRequestOverridesOutput {
+	return o.ApplyT(func(v *WorkspaceRoutingConfigRequestOverrides) WorkspaceRoutingConfigRequestOverrides {
+		if v != nil {
+			return *v
+		}
+		var ret WorkspaceRoutingConfigRequestOverrides
+		return ret
+	}).(WorkspaceRoutingConfigRequestOverridesOutput)
+}
+
+// Action for a routing field that has no rule in `fields`. Use `ignore` or `reject`.
+func (o WorkspaceRoutingConfigRequestOverridesPtrOutput) DefaultAction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WorkspaceRoutingConfigRequestOverrides) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.DefaultAction
+	}).(pulumi.StringPtrOutput)
+}
+
+// Action for each named routing field. Use `allow`, `ignore`, or `reject`. Use an empty map to apply `defaultAction` to every field.
+func (o WorkspaceRoutingConfigRequestOverridesPtrOutput) Fields() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *WorkspaceRoutingConfigRequestOverrides) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.Fields
+	}).(pulumi.StringMapOutput)
 }
 
 type GetApiKeyTag struct {
@@ -28949,6 +29914,8 @@ type GetGuardrailContentFilter struct {
 	IsEnforced bool `pulumi:"isEnforced"`
 	// Optional label used in redaction placeholders or error messages
 	Label string `pulumi:"label"`
+	// Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+	Name string `pulumi:"name"`
 	// A regex pattern to match against request content
 	Pattern string `pulumi:"pattern"`
 }
@@ -28971,6 +29938,8 @@ type GetGuardrailContentFilterArgs struct {
 	IsEnforced pulumi.BoolInput `pulumi:"isEnforced"`
 	// Optional label used in redaction placeholders or error messages
 	Label pulumi.StringInput `pulumi:"label"`
+	// Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+	Name pulumi.StringInput `pulumi:"name"`
 	// A regex pattern to match against request content
 	Pattern pulumi.StringInput `pulumi:"pattern"`
 }
@@ -29039,6 +30008,11 @@ func (o GetGuardrailContentFilterOutput) IsEnforced() pulumi.BoolOutput {
 // Optional label used in redaction placeholders or error messages
 func (o GetGuardrailContentFilterOutput) Label() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGuardrailContentFilter) string { return v.Label }).(pulumi.StringOutput)
+}
+
+// Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+func (o GetGuardrailContentFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailContentFilter) string { return v.Name }).(pulumi.StringOutput)
 }
 
 // A regex pattern to match against request content
@@ -31031,6 +32005,7 @@ func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny
 type GetGuardrailPolicyModerationConfigContentFilter struct {
 	Action  string `pulumi:"action"`
 	Label   string `pulumi:"label"`
+	Name    string `pulumi:"name"`
 	Pattern string `pulumi:"pattern"`
 }
 
@@ -31048,6 +32023,7 @@ type GetGuardrailPolicyModerationConfigContentFilterInput interface {
 type GetGuardrailPolicyModerationConfigContentFilterArgs struct {
 	Action  pulumi.StringInput `pulumi:"action"`
 	Label   pulumi.StringInput `pulumi:"label"`
+	Name    pulumi.StringInput `pulumi:"name"`
 	Pattern pulumi.StringInput `pulumi:"pattern"`
 }
 
@@ -31108,6 +32084,10 @@ func (o GetGuardrailPolicyModerationConfigContentFilterOutput) Action() pulumi.S
 
 func (o GetGuardrailPolicyModerationConfigContentFilterOutput) Label() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigContentFilter) string { return v.Label }).(pulumi.StringOutput)
+}
+
+func (o GetGuardrailPolicyModerationConfigContentFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigContentFilter) string { return v.Name }).(pulumi.StringOutput)
 }
 
 func (o GetGuardrailPolicyModerationConfigContentFilterOutput) Pattern() pulumi.StringOutput {
@@ -31850,6 +32830,8 @@ type GetGuardrailsDataContentFilter struct {
 	IsEnforced bool `pulumi:"isEnforced"`
 	// Optional label used in redaction placeholders or error messages
 	Label string `pulumi:"label"`
+	// Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+	Name string `pulumi:"name"`
 	// A regex pattern to match against request content
 	Pattern string `pulumi:"pattern"`
 }
@@ -31872,6 +32854,8 @@ type GetGuardrailsDataContentFilterArgs struct {
 	IsEnforced pulumi.BoolInput `pulumi:"isEnforced"`
 	// Optional label used in redaction placeholders or error messages
 	Label pulumi.StringInput `pulumi:"label"`
+	// Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+	Name pulumi.StringInput `pulumi:"name"`
 	// A regex pattern to match against request content
 	Pattern pulumi.StringInput `pulumi:"pattern"`
 }
@@ -31940,6 +32924,11 @@ func (o GetGuardrailsDataContentFilterOutput) IsEnforced() pulumi.BoolOutput {
 // Optional label used in redaction placeholders or error messages
 func (o GetGuardrailsDataContentFilterOutput) Label() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGuardrailsDataContentFilter) string { return v.Label }).(pulumi.StringOutput)
+}
+
+// Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+func (o GetGuardrailsDataContentFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailsDataContentFilter) string { return v.Name }).(pulumi.StringOutput)
 }
 
 // A regex pattern to match against request content
@@ -33064,7 +34053,7 @@ type GetModelDataPricing struct {
 	InputCacheWrite1h string `pulumi:"inputCacheWrite1h"`
 	// Price in USD per internal reasoning token
 	InternalReasoning string `pulumi:"internalReasoning"`
-	// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+	// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without minPromptTokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
 	Overrides []GetModelDataPricingOverride `pulumi:"overrides"`
 	// Price in USD per token for prompt (input) processing
 	Prompt string `pulumi:"prompt"`
@@ -33110,7 +34099,7 @@ type GetModelDataPricingArgs struct {
 	InputCacheWrite1h pulumi.StringInput `pulumi:"inputCacheWrite1h"`
 	// Price in USD per internal reasoning token
 	InternalReasoning pulumi.StringInput `pulumi:"internalReasoning"`
-	// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+	// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without minPromptTokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
 	Overrides GetModelDataPricingOverrideArrayInput `pulumi:"overrides"`
 	// Price in USD per token for prompt (input) processing
 	Prompt pulumi.StringInput `pulumi:"prompt"`
@@ -33206,7 +34195,7 @@ func (o GetModelDataPricingOutput) InternalReasoning() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelDataPricing) string { return v.InternalReasoning }).(pulumi.StringOutput)
 }
 
-// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without minPromptTokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
 func (o GetModelDataPricingOutput) Overrides() GetModelDataPricingOverrideArrayOutput {
 	return o.ApplyT(func(v GetModelDataPricing) []GetModelDataPricingOverride { return v.Overrides }).(GetModelDataPricingOverrideArrayOutput)
 }
@@ -34586,7 +35575,7 @@ type GetModelsDataPricing struct {
 	InputCacheWrite1h string `pulumi:"inputCacheWrite1h"`
 	// Price in USD per internal reasoning token
 	InternalReasoning string `pulumi:"internalReasoning"`
-	// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+	// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without minPromptTokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
 	Overrides []GetModelsDataPricingOverride `pulumi:"overrides"`
 	// Price in USD per token for prompt (input) processing
 	Prompt string `pulumi:"prompt"`
@@ -34632,7 +35621,7 @@ type GetModelsDataPricingArgs struct {
 	InputCacheWrite1h pulumi.StringInput `pulumi:"inputCacheWrite1h"`
 	// Price in USD per internal reasoning token
 	InternalReasoning pulumi.StringInput `pulumi:"internalReasoning"`
-	// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+	// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without minPromptTokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
 	Overrides GetModelsDataPricingOverrideArrayInput `pulumi:"overrides"`
 	// Price in USD per token for prompt (input) processing
 	Prompt pulumi.StringInput `pulumi:"prompt"`
@@ -34728,7 +35717,7 @@ func (o GetModelsDataPricingOutput) InternalReasoning() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelsDataPricing) string { return v.InternalReasoning }).(pulumi.StringOutput)
 }
 
-// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without minPromptTokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
 func (o GetModelsDataPricingOutput) Overrides() GetModelsDataPricingOverrideArrayOutput {
 	return o.ApplyT(func(v GetModelsDataPricing) []GetModelsDataPricingOverride { return v.Overrides }).(GetModelsDataPricingOverrideArrayOutput)
 }
@@ -56171,7 +57160,7 @@ func (o GetPrivateEndpointSettingsInputsOutput) ImageUrls() pulumi.BoolOutput {
 type GetPrivateEndpointSettingsPromptCaching struct {
 	// Forward top-level, message, and tool cacheControl markers. Defaults on after endpoint validation accepts these fields; otherwise off. Set false to opt out, or true to declare support explicitly.
 	CacheControl bool `pulumi:"cacheControl"`
-	// Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key; this does not control upstream retention.
+	// Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
 	PromptCacheKey bool `pulumi:"promptCacheKey"`
 }
 
@@ -56189,7 +57178,7 @@ type GetPrivateEndpointSettingsPromptCachingInput interface {
 type GetPrivateEndpointSettingsPromptCachingArgs struct {
 	// Forward top-level, message, and tool cacheControl markers. Defaults on after endpoint validation accepts these fields; otherwise off. Set false to opt out, or true to declare support explicitly.
 	CacheControl pulumi.BoolInput `pulumi:"cacheControl"`
-	// Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key; this does not control upstream retention.
+	// Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
 	PromptCacheKey pulumi.BoolInput `pulumi:"promptCacheKey"`
 }
 
@@ -56224,7 +57213,7 @@ func (o GetPrivateEndpointSettingsPromptCachingOutput) CacheControl() pulumi.Boo
 	return o.ApplyT(func(v GetPrivateEndpointSettingsPromptCaching) bool { return v.CacheControl }).(pulumi.BoolOutput)
 }
 
-// Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key; this does not control upstream retention.
+// Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
 func (o GetPrivateEndpointSettingsPromptCachingOutput) PromptCacheKey() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetPrivateEndpointSettingsPromptCaching) bool { return v.PromptCacheKey }).(pulumi.BoolOutput)
 }
@@ -57188,6 +58177,1537 @@ func (o GetWorkspaceMembersDataArrayOutput) Index(i pulumi.IntInput) GetWorkspac
 	}).(GetWorkspaceMembersDataOutput)
 }
 
+type GetWorkspaceRoutingConfigDefault struct {
+	Provider string                                  `pulumi:"provider"`
+	Splits   []GetWorkspaceRoutingConfigDefaultSplit `pulumi:"splits"`
+	Type     string                                  `pulumi:"type"`
+}
+
+// GetWorkspaceRoutingConfigDefaultInput is an input type that accepts GetWorkspaceRoutingConfigDefaultArgs and GetWorkspaceRoutingConfigDefaultOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigDefaultInput` via:
+//
+//	GetWorkspaceRoutingConfigDefaultArgs{...}
+type GetWorkspaceRoutingConfigDefaultInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigDefaultOutput() GetWorkspaceRoutingConfigDefaultOutput
+	ToGetWorkspaceRoutingConfigDefaultOutputWithContext(context.Context) GetWorkspaceRoutingConfigDefaultOutput
+}
+
+type GetWorkspaceRoutingConfigDefaultArgs struct {
+	Provider pulumi.StringInput                              `pulumi:"provider"`
+	Splits   GetWorkspaceRoutingConfigDefaultSplitArrayInput `pulumi:"splits"`
+	Type     pulumi.StringInput                              `pulumi:"type"`
+}
+
+func (GetWorkspaceRoutingConfigDefaultArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigDefault)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigDefaultArgs) ToGetWorkspaceRoutingConfigDefaultOutput() GetWorkspaceRoutingConfigDefaultOutput {
+	return i.ToGetWorkspaceRoutingConfigDefaultOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigDefaultArgs) ToGetWorkspaceRoutingConfigDefaultOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigDefaultOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigDefaultOutput)
+}
+
+// GetWorkspaceRoutingConfigDefaultArrayInput is an input type that accepts GetWorkspaceRoutingConfigDefaultArray and GetWorkspaceRoutingConfigDefaultArrayOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigDefaultArrayInput` via:
+//
+//	GetWorkspaceRoutingConfigDefaultArray{ GetWorkspaceRoutingConfigDefaultArgs{...} }
+type GetWorkspaceRoutingConfigDefaultArrayInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigDefaultArrayOutput() GetWorkspaceRoutingConfigDefaultArrayOutput
+	ToGetWorkspaceRoutingConfigDefaultArrayOutputWithContext(context.Context) GetWorkspaceRoutingConfigDefaultArrayOutput
+}
+
+type GetWorkspaceRoutingConfigDefaultArray []GetWorkspaceRoutingConfigDefaultInput
+
+func (GetWorkspaceRoutingConfigDefaultArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigDefault)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigDefaultArray) ToGetWorkspaceRoutingConfigDefaultArrayOutput() GetWorkspaceRoutingConfigDefaultArrayOutput {
+	return i.ToGetWorkspaceRoutingConfigDefaultArrayOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigDefaultArray) ToGetWorkspaceRoutingConfigDefaultArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigDefaultArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigDefaultArrayOutput)
+}
+
+type GetWorkspaceRoutingConfigDefaultOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigDefaultOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigDefault)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigDefaultOutput) ToGetWorkspaceRoutingConfigDefaultOutput() GetWorkspaceRoutingConfigDefaultOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigDefaultOutput) ToGetWorkspaceRoutingConfigDefaultOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigDefaultOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigDefaultOutput) Provider() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigDefault) string { return v.Provider }).(pulumi.StringOutput)
+}
+
+func (o GetWorkspaceRoutingConfigDefaultOutput) Splits() GetWorkspaceRoutingConfigDefaultSplitArrayOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigDefault) []GetWorkspaceRoutingConfigDefaultSplit { return v.Splits }).(GetWorkspaceRoutingConfigDefaultSplitArrayOutput)
+}
+
+func (o GetWorkspaceRoutingConfigDefaultOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigDefault) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetWorkspaceRoutingConfigDefaultArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigDefaultArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigDefault)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigDefaultArrayOutput) ToGetWorkspaceRoutingConfigDefaultArrayOutput() GetWorkspaceRoutingConfigDefaultArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigDefaultArrayOutput) ToGetWorkspaceRoutingConfigDefaultArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigDefaultArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigDefaultArrayOutput) Index(i pulumi.IntInput) GetWorkspaceRoutingConfigDefaultOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWorkspaceRoutingConfigDefault {
+		return vs[0].([]GetWorkspaceRoutingConfigDefault)[vs[1].(int)]
+	}).(GetWorkspaceRoutingConfigDefaultOutput)
+}
+
+type GetWorkspaceRoutingConfigDefaultSplit struct {
+	Provider string `pulumi:"provider"`
+	Share    int    `pulumi:"share"`
+	Type     string `pulumi:"type"`
+}
+
+// GetWorkspaceRoutingConfigDefaultSplitInput is an input type that accepts GetWorkspaceRoutingConfigDefaultSplitArgs and GetWorkspaceRoutingConfigDefaultSplitOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigDefaultSplitInput` via:
+//
+//	GetWorkspaceRoutingConfigDefaultSplitArgs{...}
+type GetWorkspaceRoutingConfigDefaultSplitInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigDefaultSplitOutput() GetWorkspaceRoutingConfigDefaultSplitOutput
+	ToGetWorkspaceRoutingConfigDefaultSplitOutputWithContext(context.Context) GetWorkspaceRoutingConfigDefaultSplitOutput
+}
+
+type GetWorkspaceRoutingConfigDefaultSplitArgs struct {
+	Provider pulumi.StringInput `pulumi:"provider"`
+	Share    pulumi.IntInput    `pulumi:"share"`
+	Type     pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetWorkspaceRoutingConfigDefaultSplitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigDefaultSplit)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigDefaultSplitArgs) ToGetWorkspaceRoutingConfigDefaultSplitOutput() GetWorkspaceRoutingConfigDefaultSplitOutput {
+	return i.ToGetWorkspaceRoutingConfigDefaultSplitOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigDefaultSplitArgs) ToGetWorkspaceRoutingConfigDefaultSplitOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigDefaultSplitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigDefaultSplitOutput)
+}
+
+// GetWorkspaceRoutingConfigDefaultSplitArrayInput is an input type that accepts GetWorkspaceRoutingConfigDefaultSplitArray and GetWorkspaceRoutingConfigDefaultSplitArrayOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigDefaultSplitArrayInput` via:
+//
+//	GetWorkspaceRoutingConfigDefaultSplitArray{ GetWorkspaceRoutingConfigDefaultSplitArgs{...} }
+type GetWorkspaceRoutingConfigDefaultSplitArrayInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigDefaultSplitArrayOutput() GetWorkspaceRoutingConfigDefaultSplitArrayOutput
+	ToGetWorkspaceRoutingConfigDefaultSplitArrayOutputWithContext(context.Context) GetWorkspaceRoutingConfigDefaultSplitArrayOutput
+}
+
+type GetWorkspaceRoutingConfigDefaultSplitArray []GetWorkspaceRoutingConfigDefaultSplitInput
+
+func (GetWorkspaceRoutingConfigDefaultSplitArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigDefaultSplit)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigDefaultSplitArray) ToGetWorkspaceRoutingConfigDefaultSplitArrayOutput() GetWorkspaceRoutingConfigDefaultSplitArrayOutput {
+	return i.ToGetWorkspaceRoutingConfigDefaultSplitArrayOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigDefaultSplitArray) ToGetWorkspaceRoutingConfigDefaultSplitArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigDefaultSplitArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigDefaultSplitArrayOutput)
+}
+
+type GetWorkspaceRoutingConfigDefaultSplitOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigDefaultSplitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigDefaultSplit)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigDefaultSplitOutput) ToGetWorkspaceRoutingConfigDefaultSplitOutput() GetWorkspaceRoutingConfigDefaultSplitOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigDefaultSplitOutput) ToGetWorkspaceRoutingConfigDefaultSplitOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigDefaultSplitOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigDefaultSplitOutput) Provider() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigDefaultSplit) string { return v.Provider }).(pulumi.StringOutput)
+}
+
+func (o GetWorkspaceRoutingConfigDefaultSplitOutput) Share() pulumi.IntOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigDefaultSplit) int { return v.Share }).(pulumi.IntOutput)
+}
+
+func (o GetWorkspaceRoutingConfigDefaultSplitOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigDefaultSplit) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetWorkspaceRoutingConfigDefaultSplitArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigDefaultSplitArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigDefaultSplit)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigDefaultSplitArrayOutput) ToGetWorkspaceRoutingConfigDefaultSplitArrayOutput() GetWorkspaceRoutingConfigDefaultSplitArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigDefaultSplitArrayOutput) ToGetWorkspaceRoutingConfigDefaultSplitArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigDefaultSplitArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigDefaultSplitArrayOutput) Index(i pulumi.IntInput) GetWorkspaceRoutingConfigDefaultSplitOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWorkspaceRoutingConfigDefaultSplit {
+		return vs[0].([]GetWorkspaceRoutingConfigDefaultSplit)[vs[1].(int)]
+	}).(GetWorkspaceRoutingConfigDefaultSplitOutput)
+}
+
+type GetWorkspaceRoutingConfigModels struct {
+	Entries []GetWorkspaceRoutingConfigModelsEntry `pulumi:"entries"`
+}
+
+// GetWorkspaceRoutingConfigModelsInput is an input type that accepts GetWorkspaceRoutingConfigModelsArgs and GetWorkspaceRoutingConfigModelsOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigModelsInput` via:
+//
+//	GetWorkspaceRoutingConfigModelsArgs{...}
+type GetWorkspaceRoutingConfigModelsInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigModelsOutput() GetWorkspaceRoutingConfigModelsOutput
+	ToGetWorkspaceRoutingConfigModelsOutputWithContext(context.Context) GetWorkspaceRoutingConfigModelsOutput
+}
+
+type GetWorkspaceRoutingConfigModelsArgs struct {
+	Entries GetWorkspaceRoutingConfigModelsEntryArrayInput `pulumi:"entries"`
+}
+
+func (GetWorkspaceRoutingConfigModelsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigModels)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigModelsArgs) ToGetWorkspaceRoutingConfigModelsOutput() GetWorkspaceRoutingConfigModelsOutput {
+	return i.ToGetWorkspaceRoutingConfigModelsOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigModelsArgs) ToGetWorkspaceRoutingConfigModelsOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigModelsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigModelsOutput)
+}
+
+// GetWorkspaceRoutingConfigModelsMapInput is an input type that accepts GetWorkspaceRoutingConfigModelsMap and GetWorkspaceRoutingConfigModelsMapOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigModelsMapInput` via:
+//
+//	GetWorkspaceRoutingConfigModelsMap{ "key": GetWorkspaceRoutingConfigModelsArgs{...} }
+type GetWorkspaceRoutingConfigModelsMapInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigModelsMapOutput() GetWorkspaceRoutingConfigModelsMapOutput
+	ToGetWorkspaceRoutingConfigModelsMapOutputWithContext(context.Context) GetWorkspaceRoutingConfigModelsMapOutput
+}
+
+type GetWorkspaceRoutingConfigModelsMap map[string]GetWorkspaceRoutingConfigModelsInput
+
+func (GetWorkspaceRoutingConfigModelsMap) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]GetWorkspaceRoutingConfigModels)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigModelsMap) ToGetWorkspaceRoutingConfigModelsMapOutput() GetWorkspaceRoutingConfigModelsMapOutput {
+	return i.ToGetWorkspaceRoutingConfigModelsMapOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigModelsMap) ToGetWorkspaceRoutingConfigModelsMapOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigModelsMapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigModelsMapOutput)
+}
+
+type GetWorkspaceRoutingConfigModelsOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigModelsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigModels)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigModelsOutput) ToGetWorkspaceRoutingConfigModelsOutput() GetWorkspaceRoutingConfigModelsOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigModelsOutput) ToGetWorkspaceRoutingConfigModelsOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigModelsOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigModelsOutput) Entries() GetWorkspaceRoutingConfigModelsEntryArrayOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigModels) []GetWorkspaceRoutingConfigModelsEntry { return v.Entries }).(GetWorkspaceRoutingConfigModelsEntryArrayOutput)
+}
+
+type GetWorkspaceRoutingConfigModelsMapOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigModelsMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]GetWorkspaceRoutingConfigModels)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigModelsMapOutput) ToGetWorkspaceRoutingConfigModelsMapOutput() GetWorkspaceRoutingConfigModelsMapOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigModelsMapOutput) ToGetWorkspaceRoutingConfigModelsMapOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigModelsMapOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigModelsMapOutput) MapIndex(k pulumi.StringInput) GetWorkspaceRoutingConfigModelsOutput {
+	return pulumi.All(o, k).ApplyT(func(vs []interface{}) GetWorkspaceRoutingConfigModels {
+		return vs[0].(map[string]GetWorkspaceRoutingConfigModels)[vs[1].(string)]
+	}).(GetWorkspaceRoutingConfigModelsOutput)
+}
+
+type GetWorkspaceRoutingConfigModelsEntry struct {
+	Provider string                                      `pulumi:"provider"`
+	Splits   []GetWorkspaceRoutingConfigModelsEntrySplit `pulumi:"splits"`
+	Type     string                                      `pulumi:"type"`
+}
+
+// GetWorkspaceRoutingConfigModelsEntryInput is an input type that accepts GetWorkspaceRoutingConfigModelsEntryArgs and GetWorkspaceRoutingConfigModelsEntryOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigModelsEntryInput` via:
+//
+//	GetWorkspaceRoutingConfigModelsEntryArgs{...}
+type GetWorkspaceRoutingConfigModelsEntryInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigModelsEntryOutput() GetWorkspaceRoutingConfigModelsEntryOutput
+	ToGetWorkspaceRoutingConfigModelsEntryOutputWithContext(context.Context) GetWorkspaceRoutingConfigModelsEntryOutput
+}
+
+type GetWorkspaceRoutingConfigModelsEntryArgs struct {
+	Provider pulumi.StringInput                                  `pulumi:"provider"`
+	Splits   GetWorkspaceRoutingConfigModelsEntrySplitArrayInput `pulumi:"splits"`
+	Type     pulumi.StringInput                                  `pulumi:"type"`
+}
+
+func (GetWorkspaceRoutingConfigModelsEntryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigModelsEntry)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigModelsEntryArgs) ToGetWorkspaceRoutingConfigModelsEntryOutput() GetWorkspaceRoutingConfigModelsEntryOutput {
+	return i.ToGetWorkspaceRoutingConfigModelsEntryOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigModelsEntryArgs) ToGetWorkspaceRoutingConfigModelsEntryOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigModelsEntryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigModelsEntryOutput)
+}
+
+// GetWorkspaceRoutingConfigModelsEntryArrayInput is an input type that accepts GetWorkspaceRoutingConfigModelsEntryArray and GetWorkspaceRoutingConfigModelsEntryArrayOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigModelsEntryArrayInput` via:
+//
+//	GetWorkspaceRoutingConfigModelsEntryArray{ GetWorkspaceRoutingConfigModelsEntryArgs{...} }
+type GetWorkspaceRoutingConfigModelsEntryArrayInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigModelsEntryArrayOutput() GetWorkspaceRoutingConfigModelsEntryArrayOutput
+	ToGetWorkspaceRoutingConfigModelsEntryArrayOutputWithContext(context.Context) GetWorkspaceRoutingConfigModelsEntryArrayOutput
+}
+
+type GetWorkspaceRoutingConfigModelsEntryArray []GetWorkspaceRoutingConfigModelsEntryInput
+
+func (GetWorkspaceRoutingConfigModelsEntryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigModelsEntry)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigModelsEntryArray) ToGetWorkspaceRoutingConfigModelsEntryArrayOutput() GetWorkspaceRoutingConfigModelsEntryArrayOutput {
+	return i.ToGetWorkspaceRoutingConfigModelsEntryArrayOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigModelsEntryArray) ToGetWorkspaceRoutingConfigModelsEntryArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigModelsEntryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigModelsEntryArrayOutput)
+}
+
+type GetWorkspaceRoutingConfigModelsEntryOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigModelsEntryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigModelsEntry)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigModelsEntryOutput) ToGetWorkspaceRoutingConfigModelsEntryOutput() GetWorkspaceRoutingConfigModelsEntryOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigModelsEntryOutput) ToGetWorkspaceRoutingConfigModelsEntryOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigModelsEntryOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigModelsEntryOutput) Provider() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigModelsEntry) string { return v.Provider }).(pulumi.StringOutput)
+}
+
+func (o GetWorkspaceRoutingConfigModelsEntryOutput) Splits() GetWorkspaceRoutingConfigModelsEntrySplitArrayOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigModelsEntry) []GetWorkspaceRoutingConfigModelsEntrySplit {
+		return v.Splits
+	}).(GetWorkspaceRoutingConfigModelsEntrySplitArrayOutput)
+}
+
+func (o GetWorkspaceRoutingConfigModelsEntryOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigModelsEntry) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetWorkspaceRoutingConfigModelsEntryArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigModelsEntryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigModelsEntry)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigModelsEntryArrayOutput) ToGetWorkspaceRoutingConfigModelsEntryArrayOutput() GetWorkspaceRoutingConfigModelsEntryArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigModelsEntryArrayOutput) ToGetWorkspaceRoutingConfigModelsEntryArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigModelsEntryArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigModelsEntryArrayOutput) Index(i pulumi.IntInput) GetWorkspaceRoutingConfigModelsEntryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWorkspaceRoutingConfigModelsEntry {
+		return vs[0].([]GetWorkspaceRoutingConfigModelsEntry)[vs[1].(int)]
+	}).(GetWorkspaceRoutingConfigModelsEntryOutput)
+}
+
+type GetWorkspaceRoutingConfigModelsEntrySplit struct {
+	Provider string `pulumi:"provider"`
+	Share    int    `pulumi:"share"`
+	Type     string `pulumi:"type"`
+}
+
+// GetWorkspaceRoutingConfigModelsEntrySplitInput is an input type that accepts GetWorkspaceRoutingConfigModelsEntrySplitArgs and GetWorkspaceRoutingConfigModelsEntrySplitOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigModelsEntrySplitInput` via:
+//
+//	GetWorkspaceRoutingConfigModelsEntrySplitArgs{...}
+type GetWorkspaceRoutingConfigModelsEntrySplitInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigModelsEntrySplitOutput() GetWorkspaceRoutingConfigModelsEntrySplitOutput
+	ToGetWorkspaceRoutingConfigModelsEntrySplitOutputWithContext(context.Context) GetWorkspaceRoutingConfigModelsEntrySplitOutput
+}
+
+type GetWorkspaceRoutingConfigModelsEntrySplitArgs struct {
+	Provider pulumi.StringInput `pulumi:"provider"`
+	Share    pulumi.IntInput    `pulumi:"share"`
+	Type     pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetWorkspaceRoutingConfigModelsEntrySplitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigModelsEntrySplit)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigModelsEntrySplitArgs) ToGetWorkspaceRoutingConfigModelsEntrySplitOutput() GetWorkspaceRoutingConfigModelsEntrySplitOutput {
+	return i.ToGetWorkspaceRoutingConfigModelsEntrySplitOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigModelsEntrySplitArgs) ToGetWorkspaceRoutingConfigModelsEntrySplitOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigModelsEntrySplitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigModelsEntrySplitOutput)
+}
+
+// GetWorkspaceRoutingConfigModelsEntrySplitArrayInput is an input type that accepts GetWorkspaceRoutingConfigModelsEntrySplitArray and GetWorkspaceRoutingConfigModelsEntrySplitArrayOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigModelsEntrySplitArrayInput` via:
+//
+//	GetWorkspaceRoutingConfigModelsEntrySplitArray{ GetWorkspaceRoutingConfigModelsEntrySplitArgs{...} }
+type GetWorkspaceRoutingConfigModelsEntrySplitArrayInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigModelsEntrySplitArrayOutput() GetWorkspaceRoutingConfigModelsEntrySplitArrayOutput
+	ToGetWorkspaceRoutingConfigModelsEntrySplitArrayOutputWithContext(context.Context) GetWorkspaceRoutingConfigModelsEntrySplitArrayOutput
+}
+
+type GetWorkspaceRoutingConfigModelsEntrySplitArray []GetWorkspaceRoutingConfigModelsEntrySplitInput
+
+func (GetWorkspaceRoutingConfigModelsEntrySplitArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigModelsEntrySplit)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigModelsEntrySplitArray) ToGetWorkspaceRoutingConfigModelsEntrySplitArrayOutput() GetWorkspaceRoutingConfigModelsEntrySplitArrayOutput {
+	return i.ToGetWorkspaceRoutingConfigModelsEntrySplitArrayOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigModelsEntrySplitArray) ToGetWorkspaceRoutingConfigModelsEntrySplitArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigModelsEntrySplitArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigModelsEntrySplitArrayOutput)
+}
+
+type GetWorkspaceRoutingConfigModelsEntrySplitOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigModelsEntrySplitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigModelsEntrySplit)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigModelsEntrySplitOutput) ToGetWorkspaceRoutingConfigModelsEntrySplitOutput() GetWorkspaceRoutingConfigModelsEntrySplitOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigModelsEntrySplitOutput) ToGetWorkspaceRoutingConfigModelsEntrySplitOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigModelsEntrySplitOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigModelsEntrySplitOutput) Provider() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigModelsEntrySplit) string { return v.Provider }).(pulumi.StringOutput)
+}
+
+func (o GetWorkspaceRoutingConfigModelsEntrySplitOutput) Share() pulumi.IntOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigModelsEntrySplit) int { return v.Share }).(pulumi.IntOutput)
+}
+
+func (o GetWorkspaceRoutingConfigModelsEntrySplitOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigModelsEntrySplit) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetWorkspaceRoutingConfigModelsEntrySplitArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigModelsEntrySplitArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigModelsEntrySplit)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigModelsEntrySplitArrayOutput) ToGetWorkspaceRoutingConfigModelsEntrySplitArrayOutput() GetWorkspaceRoutingConfigModelsEntrySplitArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigModelsEntrySplitArrayOutput) ToGetWorkspaceRoutingConfigModelsEntrySplitArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigModelsEntrySplitArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigModelsEntrySplitArrayOutput) Index(i pulumi.IntInput) GetWorkspaceRoutingConfigModelsEntrySplitOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWorkspaceRoutingConfigModelsEntrySplit {
+		return vs[0].([]GetWorkspaceRoutingConfigModelsEntrySplit)[vs[1].(int)]
+	}).(GetWorkspaceRoutingConfigModelsEntrySplitOutput)
+}
+
+type GetWorkspaceRoutingConfigProblem struct {
+	Code  string                                `pulumi:"code"`
+	Entry GetWorkspaceRoutingConfigProblemEntry `pulumi:"entry"`
+	List  GetWorkspaceRoutingConfigProblemList  `pulumi:"list"`
+	Model string                                `pulumi:"model"`
+}
+
+// GetWorkspaceRoutingConfigProblemInput is an input type that accepts GetWorkspaceRoutingConfigProblemArgs and GetWorkspaceRoutingConfigProblemOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigProblemInput` via:
+//
+//	GetWorkspaceRoutingConfigProblemArgs{...}
+type GetWorkspaceRoutingConfigProblemInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigProblemOutput() GetWorkspaceRoutingConfigProblemOutput
+	ToGetWorkspaceRoutingConfigProblemOutputWithContext(context.Context) GetWorkspaceRoutingConfigProblemOutput
+}
+
+type GetWorkspaceRoutingConfigProblemArgs struct {
+	Code  pulumi.StringInput                         `pulumi:"code"`
+	Entry GetWorkspaceRoutingConfigProblemEntryInput `pulumi:"entry"`
+	List  GetWorkspaceRoutingConfigProblemListInput  `pulumi:"list"`
+	Model pulumi.StringInput                         `pulumi:"model"`
+}
+
+func (GetWorkspaceRoutingConfigProblemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigProblem)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigProblemArgs) ToGetWorkspaceRoutingConfigProblemOutput() GetWorkspaceRoutingConfigProblemOutput {
+	return i.ToGetWorkspaceRoutingConfigProblemOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigProblemArgs) ToGetWorkspaceRoutingConfigProblemOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigProblemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigProblemOutput)
+}
+
+// GetWorkspaceRoutingConfigProblemArrayInput is an input type that accepts GetWorkspaceRoutingConfigProblemArray and GetWorkspaceRoutingConfigProblemArrayOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigProblemArrayInput` via:
+//
+//	GetWorkspaceRoutingConfigProblemArray{ GetWorkspaceRoutingConfigProblemArgs{...} }
+type GetWorkspaceRoutingConfigProblemArrayInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigProblemArrayOutput() GetWorkspaceRoutingConfigProblemArrayOutput
+	ToGetWorkspaceRoutingConfigProblemArrayOutputWithContext(context.Context) GetWorkspaceRoutingConfigProblemArrayOutput
+}
+
+type GetWorkspaceRoutingConfigProblemArray []GetWorkspaceRoutingConfigProblemInput
+
+func (GetWorkspaceRoutingConfigProblemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigProblem)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigProblemArray) ToGetWorkspaceRoutingConfigProblemArrayOutput() GetWorkspaceRoutingConfigProblemArrayOutput {
+	return i.ToGetWorkspaceRoutingConfigProblemArrayOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigProblemArray) ToGetWorkspaceRoutingConfigProblemArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigProblemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigProblemArrayOutput)
+}
+
+type GetWorkspaceRoutingConfigProblemOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigProblemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigProblem)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigProblemOutput) ToGetWorkspaceRoutingConfigProblemOutput() GetWorkspaceRoutingConfigProblemOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigProblemOutput) ToGetWorkspaceRoutingConfigProblemOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigProblemOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigProblemOutput) Code() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigProblem) string { return v.Code }).(pulumi.StringOutput)
+}
+
+func (o GetWorkspaceRoutingConfigProblemOutput) Entry() GetWorkspaceRoutingConfigProblemEntryOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigProblem) GetWorkspaceRoutingConfigProblemEntry { return v.Entry }).(GetWorkspaceRoutingConfigProblemEntryOutput)
+}
+
+func (o GetWorkspaceRoutingConfigProblemOutput) List() GetWorkspaceRoutingConfigProblemListOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigProblem) GetWorkspaceRoutingConfigProblemList { return v.List }).(GetWorkspaceRoutingConfigProblemListOutput)
+}
+
+func (o GetWorkspaceRoutingConfigProblemOutput) Model() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigProblem) string { return v.Model }).(pulumi.StringOutput)
+}
+
+type GetWorkspaceRoutingConfigProblemArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigProblemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigProblem)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigProblemArrayOutput) ToGetWorkspaceRoutingConfigProblemArrayOutput() GetWorkspaceRoutingConfigProblemArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigProblemArrayOutput) ToGetWorkspaceRoutingConfigProblemArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigProblemArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigProblemArrayOutput) Index(i pulumi.IntInput) GetWorkspaceRoutingConfigProblemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWorkspaceRoutingConfigProblem {
+		return vs[0].([]GetWorkspaceRoutingConfigProblem)[vs[1].(int)]
+	}).(GetWorkspaceRoutingConfigProblemOutput)
+}
+
+type GetWorkspaceRoutingConfigProblemEntry struct {
+	Provider string `pulumi:"provider"`
+	Type     string `pulumi:"type"`
+}
+
+// GetWorkspaceRoutingConfigProblemEntryInput is an input type that accepts GetWorkspaceRoutingConfigProblemEntryArgs and GetWorkspaceRoutingConfigProblemEntryOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigProblemEntryInput` via:
+//
+//	GetWorkspaceRoutingConfigProblemEntryArgs{...}
+type GetWorkspaceRoutingConfigProblemEntryInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigProblemEntryOutput() GetWorkspaceRoutingConfigProblemEntryOutput
+	ToGetWorkspaceRoutingConfigProblemEntryOutputWithContext(context.Context) GetWorkspaceRoutingConfigProblemEntryOutput
+}
+
+type GetWorkspaceRoutingConfigProblemEntryArgs struct {
+	Provider pulumi.StringInput `pulumi:"provider"`
+	Type     pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetWorkspaceRoutingConfigProblemEntryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigProblemEntry)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigProblemEntryArgs) ToGetWorkspaceRoutingConfigProblemEntryOutput() GetWorkspaceRoutingConfigProblemEntryOutput {
+	return i.ToGetWorkspaceRoutingConfigProblemEntryOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigProblemEntryArgs) ToGetWorkspaceRoutingConfigProblemEntryOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigProblemEntryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigProblemEntryOutput)
+}
+
+type GetWorkspaceRoutingConfigProblemEntryOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigProblemEntryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigProblemEntry)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigProblemEntryOutput) ToGetWorkspaceRoutingConfigProblemEntryOutput() GetWorkspaceRoutingConfigProblemEntryOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigProblemEntryOutput) ToGetWorkspaceRoutingConfigProblemEntryOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigProblemEntryOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigProblemEntryOutput) Provider() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigProblemEntry) string { return v.Provider }).(pulumi.StringOutput)
+}
+
+func (o GetWorkspaceRoutingConfigProblemEntryOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigProblemEntry) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetWorkspaceRoutingConfigProblemList struct {
+	Key   string `pulumi:"key"`
+	Level string `pulumi:"level"`
+}
+
+// GetWorkspaceRoutingConfigProblemListInput is an input type that accepts GetWorkspaceRoutingConfigProblemListArgs and GetWorkspaceRoutingConfigProblemListOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigProblemListInput` via:
+//
+//	GetWorkspaceRoutingConfigProblemListArgs{...}
+type GetWorkspaceRoutingConfigProblemListInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigProblemListOutput() GetWorkspaceRoutingConfigProblemListOutput
+	ToGetWorkspaceRoutingConfigProblemListOutputWithContext(context.Context) GetWorkspaceRoutingConfigProblemListOutput
+}
+
+type GetWorkspaceRoutingConfigProblemListArgs struct {
+	Key   pulumi.StringInput `pulumi:"key"`
+	Level pulumi.StringInput `pulumi:"level"`
+}
+
+func (GetWorkspaceRoutingConfigProblemListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigProblemList)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigProblemListArgs) ToGetWorkspaceRoutingConfigProblemListOutput() GetWorkspaceRoutingConfigProblemListOutput {
+	return i.ToGetWorkspaceRoutingConfigProblemListOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigProblemListArgs) ToGetWorkspaceRoutingConfigProblemListOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigProblemListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigProblemListOutput)
+}
+
+type GetWorkspaceRoutingConfigProblemListOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigProblemListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigProblemList)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigProblemListOutput) ToGetWorkspaceRoutingConfigProblemListOutput() GetWorkspaceRoutingConfigProblemListOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigProblemListOutput) ToGetWorkspaceRoutingConfigProblemListOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigProblemListOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigProblemListOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigProblemList) string { return v.Key }).(pulumi.StringOutput)
+}
+
+func (o GetWorkspaceRoutingConfigProblemListOutput) Level() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigProblemList) string { return v.Level }).(pulumi.StringOutput)
+}
+
+type GetWorkspaceRoutingConfigRequestOverrides struct {
+	DefaultAction string            `pulumi:"defaultAction"`
+	Fields        map[string]string `pulumi:"fields"`
+}
+
+// GetWorkspaceRoutingConfigRequestOverridesInput is an input type that accepts GetWorkspaceRoutingConfigRequestOverridesArgs and GetWorkspaceRoutingConfigRequestOverridesOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigRequestOverridesInput` via:
+//
+//	GetWorkspaceRoutingConfigRequestOverridesArgs{...}
+type GetWorkspaceRoutingConfigRequestOverridesInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigRequestOverridesOutput() GetWorkspaceRoutingConfigRequestOverridesOutput
+	ToGetWorkspaceRoutingConfigRequestOverridesOutputWithContext(context.Context) GetWorkspaceRoutingConfigRequestOverridesOutput
+}
+
+type GetWorkspaceRoutingConfigRequestOverridesArgs struct {
+	DefaultAction pulumi.StringInput    `pulumi:"defaultAction"`
+	Fields        pulumi.StringMapInput `pulumi:"fields"`
+}
+
+func (GetWorkspaceRoutingConfigRequestOverridesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigRequestOverrides)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigRequestOverridesArgs) ToGetWorkspaceRoutingConfigRequestOverridesOutput() GetWorkspaceRoutingConfigRequestOverridesOutput {
+	return i.ToGetWorkspaceRoutingConfigRequestOverridesOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigRequestOverridesArgs) ToGetWorkspaceRoutingConfigRequestOverridesOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigRequestOverridesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigRequestOverridesOutput)
+}
+
+type GetWorkspaceRoutingConfigRequestOverridesOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigRequestOverridesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigRequestOverrides)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigRequestOverridesOutput) ToGetWorkspaceRoutingConfigRequestOverridesOutput() GetWorkspaceRoutingConfigRequestOverridesOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigRequestOverridesOutput) ToGetWorkspaceRoutingConfigRequestOverridesOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigRequestOverridesOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigRequestOverridesOutput) DefaultAction() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigRequestOverrides) string { return v.DefaultAction }).(pulumi.StringOutput)
+}
+
+func (o GetWorkspaceRoutingConfigRequestOverridesOutput) Fields() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigRequestOverrides) map[string]string { return v.Fields }).(pulumi.StringMapOutput)
+}
+
+type GetWorkspaceRoutingConfigsData struct {
+	// Time when the API created the configuration (RFC 3339).
+	CreatedAt string `pulumi:"createdAt"`
+	// OpenRouter uses this ordered list when the model has no list of its own.
+	Defaults []GetWorkspaceRoutingConfigsDataDefault `pulumi:"defaults"`
+	// Routing configuration ID.
+	Id string `pulumi:"id"`
+	// Lists by model permaslug, the model's permanent API identifier. Each model has an `entries` list. The data source returns an empty map when the workspace has no model lists.
+	Models map[string]GetWorkspaceRoutingConfigsDataModels `pulumi:"models"`
+	// Rules for routing options that clients send with a request, such as `provider.order`.
+	RequestOverrides GetWorkspaceRoutingConfigsDataRequestOverrides `pulumi:"requestOverrides"`
+	// Time of the last update (RFC 3339).
+	UpdatedAt string `pulumi:"updatedAt"`
+	// Workspace UUID.
+	WorkspaceId string `pulumi:"workspaceId"`
+}
+
+// GetWorkspaceRoutingConfigsDataInput is an input type that accepts GetWorkspaceRoutingConfigsDataArgs and GetWorkspaceRoutingConfigsDataOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigsDataInput` via:
+//
+//	GetWorkspaceRoutingConfigsDataArgs{...}
+type GetWorkspaceRoutingConfigsDataInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigsDataOutput() GetWorkspaceRoutingConfigsDataOutput
+	ToGetWorkspaceRoutingConfigsDataOutputWithContext(context.Context) GetWorkspaceRoutingConfigsDataOutput
+}
+
+type GetWorkspaceRoutingConfigsDataArgs struct {
+	// Time when the API created the configuration (RFC 3339).
+	CreatedAt pulumi.StringInput `pulumi:"createdAt"`
+	// OpenRouter uses this ordered list when the model has no list of its own.
+	Defaults GetWorkspaceRoutingConfigsDataDefaultArrayInput `pulumi:"defaults"`
+	// Routing configuration ID.
+	Id pulumi.StringInput `pulumi:"id"`
+	// Lists by model permaslug, the model's permanent API identifier. Each model has an `entries` list. The data source returns an empty map when the workspace has no model lists.
+	Models GetWorkspaceRoutingConfigsDataModelsMapInput `pulumi:"models"`
+	// Rules for routing options that clients send with a request, such as `provider.order`.
+	RequestOverrides GetWorkspaceRoutingConfigsDataRequestOverridesInput `pulumi:"requestOverrides"`
+	// Time of the last update (RFC 3339).
+	UpdatedAt pulumi.StringInput `pulumi:"updatedAt"`
+	// Workspace UUID.
+	WorkspaceId pulumi.StringInput `pulumi:"workspaceId"`
+}
+
+func (GetWorkspaceRoutingConfigsDataArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigsData)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigsDataArgs) ToGetWorkspaceRoutingConfigsDataOutput() GetWorkspaceRoutingConfigsDataOutput {
+	return i.ToGetWorkspaceRoutingConfigsDataOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigsDataArgs) ToGetWorkspaceRoutingConfigsDataOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigsDataOutput)
+}
+
+// GetWorkspaceRoutingConfigsDataArrayInput is an input type that accepts GetWorkspaceRoutingConfigsDataArray and GetWorkspaceRoutingConfigsDataArrayOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigsDataArrayInput` via:
+//
+//	GetWorkspaceRoutingConfigsDataArray{ GetWorkspaceRoutingConfigsDataArgs{...} }
+type GetWorkspaceRoutingConfigsDataArrayInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigsDataArrayOutput() GetWorkspaceRoutingConfigsDataArrayOutput
+	ToGetWorkspaceRoutingConfigsDataArrayOutputWithContext(context.Context) GetWorkspaceRoutingConfigsDataArrayOutput
+}
+
+type GetWorkspaceRoutingConfigsDataArray []GetWorkspaceRoutingConfigsDataInput
+
+func (GetWorkspaceRoutingConfigsDataArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigsData)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigsDataArray) ToGetWorkspaceRoutingConfigsDataArrayOutput() GetWorkspaceRoutingConfigsDataArrayOutput {
+	return i.ToGetWorkspaceRoutingConfigsDataArrayOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigsDataArray) ToGetWorkspaceRoutingConfigsDataArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigsDataArrayOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigsDataOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigsData)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigsDataOutput) ToGetWorkspaceRoutingConfigsDataOutput() GetWorkspaceRoutingConfigsDataOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataOutput) ToGetWorkspaceRoutingConfigsDataOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataOutput {
+	return o
+}
+
+// Time when the API created the configuration (RFC 3339).
+func (o GetWorkspaceRoutingConfigsDataOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsData) string { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+// OpenRouter uses this ordered list when the model has no list of its own.
+func (o GetWorkspaceRoutingConfigsDataOutput) Defaults() GetWorkspaceRoutingConfigsDataDefaultArrayOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsData) []GetWorkspaceRoutingConfigsDataDefault { return v.Defaults }).(GetWorkspaceRoutingConfigsDataDefaultArrayOutput)
+}
+
+// Routing configuration ID.
+func (o GetWorkspaceRoutingConfigsDataOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsData) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Lists by model permaslug, the model's permanent API identifier. Each model has an `entries` list. The data source returns an empty map when the workspace has no model lists.
+func (o GetWorkspaceRoutingConfigsDataOutput) Models() GetWorkspaceRoutingConfigsDataModelsMapOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsData) map[string]GetWorkspaceRoutingConfigsDataModels {
+		return v.Models
+	}).(GetWorkspaceRoutingConfigsDataModelsMapOutput)
+}
+
+// Rules for routing options that clients send with a request, such as `provider.order`.
+func (o GetWorkspaceRoutingConfigsDataOutput) RequestOverrides() GetWorkspaceRoutingConfigsDataRequestOverridesOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsData) GetWorkspaceRoutingConfigsDataRequestOverrides {
+		return v.RequestOverrides
+	}).(GetWorkspaceRoutingConfigsDataRequestOverridesOutput)
+}
+
+// Time of the last update (RFC 3339).
+func (o GetWorkspaceRoutingConfigsDataOutput) UpdatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsData) string { return v.UpdatedAt }).(pulumi.StringOutput)
+}
+
+// Workspace UUID.
+func (o GetWorkspaceRoutingConfigsDataOutput) WorkspaceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsData) string { return v.WorkspaceId }).(pulumi.StringOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigsDataArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigsData)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigsDataArrayOutput) ToGetWorkspaceRoutingConfigsDataArrayOutput() GetWorkspaceRoutingConfigsDataArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataArrayOutput) ToGetWorkspaceRoutingConfigsDataArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataArrayOutput) Index(i pulumi.IntInput) GetWorkspaceRoutingConfigsDataOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWorkspaceRoutingConfigsData {
+		return vs[0].([]GetWorkspaceRoutingConfigsData)[vs[1].(int)]
+	}).(GetWorkspaceRoutingConfigsDataOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataDefault struct {
+	Provider string                                       `pulumi:"provider"`
+	Splits   []GetWorkspaceRoutingConfigsDataDefaultSplit `pulumi:"splits"`
+	Type     string                                       `pulumi:"type"`
+}
+
+// GetWorkspaceRoutingConfigsDataDefaultInput is an input type that accepts GetWorkspaceRoutingConfigsDataDefaultArgs and GetWorkspaceRoutingConfigsDataDefaultOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigsDataDefaultInput` via:
+//
+//	GetWorkspaceRoutingConfigsDataDefaultArgs{...}
+type GetWorkspaceRoutingConfigsDataDefaultInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigsDataDefaultOutput() GetWorkspaceRoutingConfigsDataDefaultOutput
+	ToGetWorkspaceRoutingConfigsDataDefaultOutputWithContext(context.Context) GetWorkspaceRoutingConfigsDataDefaultOutput
+}
+
+type GetWorkspaceRoutingConfigsDataDefaultArgs struct {
+	Provider pulumi.StringInput                                   `pulumi:"provider"`
+	Splits   GetWorkspaceRoutingConfigsDataDefaultSplitArrayInput `pulumi:"splits"`
+	Type     pulumi.StringInput                                   `pulumi:"type"`
+}
+
+func (GetWorkspaceRoutingConfigsDataDefaultArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigsDataDefault)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigsDataDefaultArgs) ToGetWorkspaceRoutingConfigsDataDefaultOutput() GetWorkspaceRoutingConfigsDataDefaultOutput {
+	return i.ToGetWorkspaceRoutingConfigsDataDefaultOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigsDataDefaultArgs) ToGetWorkspaceRoutingConfigsDataDefaultOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataDefaultOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigsDataDefaultOutput)
+}
+
+// GetWorkspaceRoutingConfigsDataDefaultArrayInput is an input type that accepts GetWorkspaceRoutingConfigsDataDefaultArray and GetWorkspaceRoutingConfigsDataDefaultArrayOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigsDataDefaultArrayInput` via:
+//
+//	GetWorkspaceRoutingConfigsDataDefaultArray{ GetWorkspaceRoutingConfigsDataDefaultArgs{...} }
+type GetWorkspaceRoutingConfigsDataDefaultArrayInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigsDataDefaultArrayOutput() GetWorkspaceRoutingConfigsDataDefaultArrayOutput
+	ToGetWorkspaceRoutingConfigsDataDefaultArrayOutputWithContext(context.Context) GetWorkspaceRoutingConfigsDataDefaultArrayOutput
+}
+
+type GetWorkspaceRoutingConfigsDataDefaultArray []GetWorkspaceRoutingConfigsDataDefaultInput
+
+func (GetWorkspaceRoutingConfigsDataDefaultArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigsDataDefault)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigsDataDefaultArray) ToGetWorkspaceRoutingConfigsDataDefaultArrayOutput() GetWorkspaceRoutingConfigsDataDefaultArrayOutput {
+	return i.ToGetWorkspaceRoutingConfigsDataDefaultArrayOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigsDataDefaultArray) ToGetWorkspaceRoutingConfigsDataDefaultArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataDefaultArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigsDataDefaultArrayOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataDefaultOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigsDataDefaultOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigsDataDefault)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigsDataDefaultOutput) ToGetWorkspaceRoutingConfigsDataDefaultOutput() GetWorkspaceRoutingConfigsDataDefaultOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataDefaultOutput) ToGetWorkspaceRoutingConfigsDataDefaultOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataDefaultOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataDefaultOutput) Provider() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsDataDefault) string { return v.Provider }).(pulumi.StringOutput)
+}
+
+func (o GetWorkspaceRoutingConfigsDataDefaultOutput) Splits() GetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsDataDefault) []GetWorkspaceRoutingConfigsDataDefaultSplit {
+		return v.Splits
+	}).(GetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput)
+}
+
+func (o GetWorkspaceRoutingConfigsDataDefaultOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsDataDefault) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataDefaultArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigsDataDefaultArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigsDataDefault)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigsDataDefaultArrayOutput) ToGetWorkspaceRoutingConfigsDataDefaultArrayOutput() GetWorkspaceRoutingConfigsDataDefaultArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataDefaultArrayOutput) ToGetWorkspaceRoutingConfigsDataDefaultArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataDefaultArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataDefaultArrayOutput) Index(i pulumi.IntInput) GetWorkspaceRoutingConfigsDataDefaultOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWorkspaceRoutingConfigsDataDefault {
+		return vs[0].([]GetWorkspaceRoutingConfigsDataDefault)[vs[1].(int)]
+	}).(GetWorkspaceRoutingConfigsDataDefaultOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataDefaultSplit struct {
+	Provider string `pulumi:"provider"`
+	Share    int    `pulumi:"share"`
+	Type     string `pulumi:"type"`
+}
+
+// GetWorkspaceRoutingConfigsDataDefaultSplitInput is an input type that accepts GetWorkspaceRoutingConfigsDataDefaultSplitArgs and GetWorkspaceRoutingConfigsDataDefaultSplitOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigsDataDefaultSplitInput` via:
+//
+//	GetWorkspaceRoutingConfigsDataDefaultSplitArgs{...}
+type GetWorkspaceRoutingConfigsDataDefaultSplitInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigsDataDefaultSplitOutput() GetWorkspaceRoutingConfigsDataDefaultSplitOutput
+	ToGetWorkspaceRoutingConfigsDataDefaultSplitOutputWithContext(context.Context) GetWorkspaceRoutingConfigsDataDefaultSplitOutput
+}
+
+type GetWorkspaceRoutingConfigsDataDefaultSplitArgs struct {
+	Provider pulumi.StringInput `pulumi:"provider"`
+	Share    pulumi.IntInput    `pulumi:"share"`
+	Type     pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetWorkspaceRoutingConfigsDataDefaultSplitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigsDataDefaultSplit)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigsDataDefaultSplitArgs) ToGetWorkspaceRoutingConfigsDataDefaultSplitOutput() GetWorkspaceRoutingConfigsDataDefaultSplitOutput {
+	return i.ToGetWorkspaceRoutingConfigsDataDefaultSplitOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigsDataDefaultSplitArgs) ToGetWorkspaceRoutingConfigsDataDefaultSplitOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataDefaultSplitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigsDataDefaultSplitOutput)
+}
+
+// GetWorkspaceRoutingConfigsDataDefaultSplitArrayInput is an input type that accepts GetWorkspaceRoutingConfigsDataDefaultSplitArray and GetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigsDataDefaultSplitArrayInput` via:
+//
+//	GetWorkspaceRoutingConfigsDataDefaultSplitArray{ GetWorkspaceRoutingConfigsDataDefaultSplitArgs{...} }
+type GetWorkspaceRoutingConfigsDataDefaultSplitArrayInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput() GetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput
+	ToGetWorkspaceRoutingConfigsDataDefaultSplitArrayOutputWithContext(context.Context) GetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput
+}
+
+type GetWorkspaceRoutingConfigsDataDefaultSplitArray []GetWorkspaceRoutingConfigsDataDefaultSplitInput
+
+func (GetWorkspaceRoutingConfigsDataDefaultSplitArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigsDataDefaultSplit)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigsDataDefaultSplitArray) ToGetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput() GetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput {
+	return i.ToGetWorkspaceRoutingConfigsDataDefaultSplitArrayOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigsDataDefaultSplitArray) ToGetWorkspaceRoutingConfigsDataDefaultSplitArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataDefaultSplitOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigsDataDefaultSplitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigsDataDefaultSplit)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigsDataDefaultSplitOutput) ToGetWorkspaceRoutingConfigsDataDefaultSplitOutput() GetWorkspaceRoutingConfigsDataDefaultSplitOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataDefaultSplitOutput) ToGetWorkspaceRoutingConfigsDataDefaultSplitOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataDefaultSplitOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataDefaultSplitOutput) Provider() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsDataDefaultSplit) string { return v.Provider }).(pulumi.StringOutput)
+}
+
+func (o GetWorkspaceRoutingConfigsDataDefaultSplitOutput) Share() pulumi.IntOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsDataDefaultSplit) int { return v.Share }).(pulumi.IntOutput)
+}
+
+func (o GetWorkspaceRoutingConfigsDataDefaultSplitOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsDataDefaultSplit) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigsDataDefaultSplit)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput) ToGetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput() GetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput) ToGetWorkspaceRoutingConfigsDataDefaultSplitArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput) Index(i pulumi.IntInput) GetWorkspaceRoutingConfigsDataDefaultSplitOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWorkspaceRoutingConfigsDataDefaultSplit {
+		return vs[0].([]GetWorkspaceRoutingConfigsDataDefaultSplit)[vs[1].(int)]
+	}).(GetWorkspaceRoutingConfigsDataDefaultSplitOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataModels struct {
+	Entries []GetWorkspaceRoutingConfigsDataModelsEntry `pulumi:"entries"`
+}
+
+// GetWorkspaceRoutingConfigsDataModelsInput is an input type that accepts GetWorkspaceRoutingConfigsDataModelsArgs and GetWorkspaceRoutingConfigsDataModelsOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigsDataModelsInput` via:
+//
+//	GetWorkspaceRoutingConfigsDataModelsArgs{...}
+type GetWorkspaceRoutingConfigsDataModelsInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigsDataModelsOutput() GetWorkspaceRoutingConfigsDataModelsOutput
+	ToGetWorkspaceRoutingConfigsDataModelsOutputWithContext(context.Context) GetWorkspaceRoutingConfigsDataModelsOutput
+}
+
+type GetWorkspaceRoutingConfigsDataModelsArgs struct {
+	Entries GetWorkspaceRoutingConfigsDataModelsEntryArrayInput `pulumi:"entries"`
+}
+
+func (GetWorkspaceRoutingConfigsDataModelsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigsDataModels)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigsDataModelsArgs) ToGetWorkspaceRoutingConfigsDataModelsOutput() GetWorkspaceRoutingConfigsDataModelsOutput {
+	return i.ToGetWorkspaceRoutingConfigsDataModelsOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigsDataModelsArgs) ToGetWorkspaceRoutingConfigsDataModelsOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataModelsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigsDataModelsOutput)
+}
+
+// GetWorkspaceRoutingConfigsDataModelsMapInput is an input type that accepts GetWorkspaceRoutingConfigsDataModelsMap and GetWorkspaceRoutingConfigsDataModelsMapOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigsDataModelsMapInput` via:
+//
+//	GetWorkspaceRoutingConfigsDataModelsMap{ "key": GetWorkspaceRoutingConfigsDataModelsArgs{...} }
+type GetWorkspaceRoutingConfigsDataModelsMapInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigsDataModelsMapOutput() GetWorkspaceRoutingConfigsDataModelsMapOutput
+	ToGetWorkspaceRoutingConfigsDataModelsMapOutputWithContext(context.Context) GetWorkspaceRoutingConfigsDataModelsMapOutput
+}
+
+type GetWorkspaceRoutingConfigsDataModelsMap map[string]GetWorkspaceRoutingConfigsDataModelsInput
+
+func (GetWorkspaceRoutingConfigsDataModelsMap) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]GetWorkspaceRoutingConfigsDataModels)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigsDataModelsMap) ToGetWorkspaceRoutingConfigsDataModelsMapOutput() GetWorkspaceRoutingConfigsDataModelsMapOutput {
+	return i.ToGetWorkspaceRoutingConfigsDataModelsMapOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigsDataModelsMap) ToGetWorkspaceRoutingConfigsDataModelsMapOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataModelsMapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigsDataModelsMapOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataModelsOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigsDataModelsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigsDataModels)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsOutput) ToGetWorkspaceRoutingConfigsDataModelsOutput() GetWorkspaceRoutingConfigsDataModelsOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsOutput) ToGetWorkspaceRoutingConfigsDataModelsOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataModelsOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsOutput) Entries() GetWorkspaceRoutingConfigsDataModelsEntryArrayOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsDataModels) []GetWorkspaceRoutingConfigsDataModelsEntry {
+		return v.Entries
+	}).(GetWorkspaceRoutingConfigsDataModelsEntryArrayOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataModelsMapOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigsDataModelsMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]GetWorkspaceRoutingConfigsDataModels)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsMapOutput) ToGetWorkspaceRoutingConfigsDataModelsMapOutput() GetWorkspaceRoutingConfigsDataModelsMapOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsMapOutput) ToGetWorkspaceRoutingConfigsDataModelsMapOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataModelsMapOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsMapOutput) MapIndex(k pulumi.StringInput) GetWorkspaceRoutingConfigsDataModelsOutput {
+	return pulumi.All(o, k).ApplyT(func(vs []interface{}) GetWorkspaceRoutingConfigsDataModels {
+		return vs[0].(map[string]GetWorkspaceRoutingConfigsDataModels)[vs[1].(string)]
+	}).(GetWorkspaceRoutingConfigsDataModelsOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataModelsEntry struct {
+	Provider string                                           `pulumi:"provider"`
+	Splits   []GetWorkspaceRoutingConfigsDataModelsEntrySplit `pulumi:"splits"`
+	Type     string                                           `pulumi:"type"`
+}
+
+// GetWorkspaceRoutingConfigsDataModelsEntryInput is an input type that accepts GetWorkspaceRoutingConfigsDataModelsEntryArgs and GetWorkspaceRoutingConfigsDataModelsEntryOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigsDataModelsEntryInput` via:
+//
+//	GetWorkspaceRoutingConfigsDataModelsEntryArgs{...}
+type GetWorkspaceRoutingConfigsDataModelsEntryInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigsDataModelsEntryOutput() GetWorkspaceRoutingConfigsDataModelsEntryOutput
+	ToGetWorkspaceRoutingConfigsDataModelsEntryOutputWithContext(context.Context) GetWorkspaceRoutingConfigsDataModelsEntryOutput
+}
+
+type GetWorkspaceRoutingConfigsDataModelsEntryArgs struct {
+	Provider pulumi.StringInput                                       `pulumi:"provider"`
+	Splits   GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayInput `pulumi:"splits"`
+	Type     pulumi.StringInput                                       `pulumi:"type"`
+}
+
+func (GetWorkspaceRoutingConfigsDataModelsEntryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigsDataModelsEntry)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigsDataModelsEntryArgs) ToGetWorkspaceRoutingConfigsDataModelsEntryOutput() GetWorkspaceRoutingConfigsDataModelsEntryOutput {
+	return i.ToGetWorkspaceRoutingConfigsDataModelsEntryOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigsDataModelsEntryArgs) ToGetWorkspaceRoutingConfigsDataModelsEntryOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataModelsEntryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigsDataModelsEntryOutput)
+}
+
+// GetWorkspaceRoutingConfigsDataModelsEntryArrayInput is an input type that accepts GetWorkspaceRoutingConfigsDataModelsEntryArray and GetWorkspaceRoutingConfigsDataModelsEntryArrayOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigsDataModelsEntryArrayInput` via:
+//
+//	GetWorkspaceRoutingConfigsDataModelsEntryArray{ GetWorkspaceRoutingConfigsDataModelsEntryArgs{...} }
+type GetWorkspaceRoutingConfigsDataModelsEntryArrayInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigsDataModelsEntryArrayOutput() GetWorkspaceRoutingConfigsDataModelsEntryArrayOutput
+	ToGetWorkspaceRoutingConfigsDataModelsEntryArrayOutputWithContext(context.Context) GetWorkspaceRoutingConfigsDataModelsEntryArrayOutput
+}
+
+type GetWorkspaceRoutingConfigsDataModelsEntryArray []GetWorkspaceRoutingConfigsDataModelsEntryInput
+
+func (GetWorkspaceRoutingConfigsDataModelsEntryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigsDataModelsEntry)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigsDataModelsEntryArray) ToGetWorkspaceRoutingConfigsDataModelsEntryArrayOutput() GetWorkspaceRoutingConfigsDataModelsEntryArrayOutput {
+	return i.ToGetWorkspaceRoutingConfigsDataModelsEntryArrayOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigsDataModelsEntryArray) ToGetWorkspaceRoutingConfigsDataModelsEntryArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataModelsEntryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigsDataModelsEntryArrayOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataModelsEntryOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigsDataModelsEntryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigsDataModelsEntry)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsEntryOutput) ToGetWorkspaceRoutingConfigsDataModelsEntryOutput() GetWorkspaceRoutingConfigsDataModelsEntryOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsEntryOutput) ToGetWorkspaceRoutingConfigsDataModelsEntryOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataModelsEntryOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsEntryOutput) Provider() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsDataModelsEntry) string { return v.Provider }).(pulumi.StringOutput)
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsEntryOutput) Splits() GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsDataModelsEntry) []GetWorkspaceRoutingConfigsDataModelsEntrySplit {
+		return v.Splits
+	}).(GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput)
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsEntryOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsDataModelsEntry) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataModelsEntryArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigsDataModelsEntryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigsDataModelsEntry)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsEntryArrayOutput) ToGetWorkspaceRoutingConfigsDataModelsEntryArrayOutput() GetWorkspaceRoutingConfigsDataModelsEntryArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsEntryArrayOutput) ToGetWorkspaceRoutingConfigsDataModelsEntryArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataModelsEntryArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsEntryArrayOutput) Index(i pulumi.IntInput) GetWorkspaceRoutingConfigsDataModelsEntryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWorkspaceRoutingConfigsDataModelsEntry {
+		return vs[0].([]GetWorkspaceRoutingConfigsDataModelsEntry)[vs[1].(int)]
+	}).(GetWorkspaceRoutingConfigsDataModelsEntryOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataModelsEntrySplit struct {
+	Provider string `pulumi:"provider"`
+	Share    int    `pulumi:"share"`
+	Type     string `pulumi:"type"`
+}
+
+// GetWorkspaceRoutingConfigsDataModelsEntrySplitInput is an input type that accepts GetWorkspaceRoutingConfigsDataModelsEntrySplitArgs and GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigsDataModelsEntrySplitInput` via:
+//
+//	GetWorkspaceRoutingConfigsDataModelsEntrySplitArgs{...}
+type GetWorkspaceRoutingConfigsDataModelsEntrySplitInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigsDataModelsEntrySplitOutput() GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput
+	ToGetWorkspaceRoutingConfigsDataModelsEntrySplitOutputWithContext(context.Context) GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput
+}
+
+type GetWorkspaceRoutingConfigsDataModelsEntrySplitArgs struct {
+	Provider pulumi.StringInput `pulumi:"provider"`
+	Share    pulumi.IntInput    `pulumi:"share"`
+	Type     pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetWorkspaceRoutingConfigsDataModelsEntrySplitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigsDataModelsEntrySplit)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigsDataModelsEntrySplitArgs) ToGetWorkspaceRoutingConfigsDataModelsEntrySplitOutput() GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput {
+	return i.ToGetWorkspaceRoutingConfigsDataModelsEntrySplitOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigsDataModelsEntrySplitArgs) ToGetWorkspaceRoutingConfigsDataModelsEntrySplitOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput)
+}
+
+// GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayInput is an input type that accepts GetWorkspaceRoutingConfigsDataModelsEntrySplitArray and GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayInput` via:
+//
+//	GetWorkspaceRoutingConfigsDataModelsEntrySplitArray{ GetWorkspaceRoutingConfigsDataModelsEntrySplitArgs{...} }
+type GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput() GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput
+	ToGetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutputWithContext(context.Context) GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput
+}
+
+type GetWorkspaceRoutingConfigsDataModelsEntrySplitArray []GetWorkspaceRoutingConfigsDataModelsEntrySplitInput
+
+func (GetWorkspaceRoutingConfigsDataModelsEntrySplitArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigsDataModelsEntrySplit)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigsDataModelsEntrySplitArray) ToGetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput() GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput {
+	return i.ToGetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigsDataModelsEntrySplitArray) ToGetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigsDataModelsEntrySplit)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput) ToGetWorkspaceRoutingConfigsDataModelsEntrySplitOutput() GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput) ToGetWorkspaceRoutingConfigsDataModelsEntrySplitOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput) Provider() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsDataModelsEntrySplit) string { return v.Provider }).(pulumi.StringOutput)
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput) Share() pulumi.IntOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsDataModelsEntrySplit) int { return v.Share }).(pulumi.IntOutput)
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsDataModelsEntrySplit) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigsDataModelsEntrySplit)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput) ToGetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput() GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput) ToGetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput) Index(i pulumi.IntInput) GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWorkspaceRoutingConfigsDataModelsEntrySplit {
+		return vs[0].([]GetWorkspaceRoutingConfigsDataModelsEntrySplit)[vs[1].(int)]
+	}).(GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataRequestOverrides struct {
+	DefaultAction string            `pulumi:"defaultAction"`
+	Fields        map[string]string `pulumi:"fields"`
+}
+
+// GetWorkspaceRoutingConfigsDataRequestOverridesInput is an input type that accepts GetWorkspaceRoutingConfigsDataRequestOverridesArgs and GetWorkspaceRoutingConfigsDataRequestOverridesOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigsDataRequestOverridesInput` via:
+//
+//	GetWorkspaceRoutingConfigsDataRequestOverridesArgs{...}
+type GetWorkspaceRoutingConfigsDataRequestOverridesInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigsDataRequestOverridesOutput() GetWorkspaceRoutingConfigsDataRequestOverridesOutput
+	ToGetWorkspaceRoutingConfigsDataRequestOverridesOutputWithContext(context.Context) GetWorkspaceRoutingConfigsDataRequestOverridesOutput
+}
+
+type GetWorkspaceRoutingConfigsDataRequestOverridesArgs struct {
+	DefaultAction pulumi.StringInput    `pulumi:"defaultAction"`
+	Fields        pulumi.StringMapInput `pulumi:"fields"`
+}
+
+func (GetWorkspaceRoutingConfigsDataRequestOverridesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigsDataRequestOverrides)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigsDataRequestOverridesArgs) ToGetWorkspaceRoutingConfigsDataRequestOverridesOutput() GetWorkspaceRoutingConfigsDataRequestOverridesOutput {
+	return i.ToGetWorkspaceRoutingConfigsDataRequestOverridesOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigsDataRequestOverridesArgs) ToGetWorkspaceRoutingConfigsDataRequestOverridesOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataRequestOverridesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigsDataRequestOverridesOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataRequestOverridesOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigsDataRequestOverridesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigsDataRequestOverrides)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigsDataRequestOverridesOutput) ToGetWorkspaceRoutingConfigsDataRequestOverridesOutput() GetWorkspaceRoutingConfigsDataRequestOverridesOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataRequestOverridesOutput) ToGetWorkspaceRoutingConfigsDataRequestOverridesOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataRequestOverridesOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataRequestOverridesOutput) DefaultAction() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsDataRequestOverrides) string { return v.DefaultAction }).(pulumi.StringOutput)
+}
+
+func (o GetWorkspaceRoutingConfigsDataRequestOverridesOutput) Fields() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsDataRequestOverrides) map[string]string { return v.Fields }).(pulumi.StringMapOutput)
+}
+
 type GetWorkspacesData struct {
 	// ISO 8601 timestamp of when the workspace was created
 	CreatedAt string `pulumi:"createdAt"`
@@ -57749,6 +60269,22 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceDefaultGuardrailContentFilterArrayInput)(nil)).Elem(), WorkspaceDefaultGuardrailContentFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceDefaultGuardrailContentFilterBuiltinInput)(nil)).Elem(), WorkspaceDefaultGuardrailContentFilterBuiltinArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceDefaultGuardrailContentFilterBuiltinArrayInput)(nil)).Elem(), WorkspaceDefaultGuardrailContentFilterBuiltinArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceRoutingConfigDefaultInput)(nil)).Elem(), WorkspaceRoutingConfigDefaultArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceRoutingConfigDefaultArrayInput)(nil)).Elem(), WorkspaceRoutingConfigDefaultArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceRoutingConfigDefaultSplitInput)(nil)).Elem(), WorkspaceRoutingConfigDefaultSplitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceRoutingConfigDefaultSplitArrayInput)(nil)).Elem(), WorkspaceRoutingConfigDefaultSplitArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceRoutingConfigModelsInput)(nil)).Elem(), WorkspaceRoutingConfigModelsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceRoutingConfigModelsMapInput)(nil)).Elem(), WorkspaceRoutingConfigModelsMap{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceRoutingConfigModelsEntryInput)(nil)).Elem(), WorkspaceRoutingConfigModelsEntryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceRoutingConfigModelsEntryArrayInput)(nil)).Elem(), WorkspaceRoutingConfigModelsEntryArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceRoutingConfigModelsEntrySplitInput)(nil)).Elem(), WorkspaceRoutingConfigModelsEntrySplitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceRoutingConfigModelsEntrySplitArrayInput)(nil)).Elem(), WorkspaceRoutingConfigModelsEntrySplitArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceRoutingConfigProblemInput)(nil)).Elem(), WorkspaceRoutingConfigProblemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceRoutingConfigProblemArrayInput)(nil)).Elem(), WorkspaceRoutingConfigProblemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceRoutingConfigProblemEntryInput)(nil)).Elem(), WorkspaceRoutingConfigProblemEntryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceRoutingConfigProblemListInput)(nil)).Elem(), WorkspaceRoutingConfigProblemListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceRoutingConfigRequestOverridesInput)(nil)).Elem(), WorkspaceRoutingConfigRequestOverridesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceRoutingConfigRequestOverridesPtrInput)(nil)).Elem(), WorkspaceRoutingConfigRequestOverridesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetApiKeyTagInput)(nil)).Elem(), GetApiKeyTagArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetApiKeyTagArrayInput)(nil)).Elem(), GetApiKeyTagArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetApiKeysDataInput)(nil)).Elem(), GetApiKeysDataArgs{})
@@ -58133,6 +60669,34 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceBudgetsDataArrayInput)(nil)).Elem(), GetWorkspaceBudgetsDataArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceMembersDataInput)(nil)).Elem(), GetWorkspaceMembersDataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceMembersDataArrayInput)(nil)).Elem(), GetWorkspaceMembersDataArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigDefaultInput)(nil)).Elem(), GetWorkspaceRoutingConfigDefaultArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigDefaultArrayInput)(nil)).Elem(), GetWorkspaceRoutingConfigDefaultArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigDefaultSplitInput)(nil)).Elem(), GetWorkspaceRoutingConfigDefaultSplitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigDefaultSplitArrayInput)(nil)).Elem(), GetWorkspaceRoutingConfigDefaultSplitArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigModelsInput)(nil)).Elem(), GetWorkspaceRoutingConfigModelsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigModelsMapInput)(nil)).Elem(), GetWorkspaceRoutingConfigModelsMap{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigModelsEntryInput)(nil)).Elem(), GetWorkspaceRoutingConfigModelsEntryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigModelsEntryArrayInput)(nil)).Elem(), GetWorkspaceRoutingConfigModelsEntryArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigModelsEntrySplitInput)(nil)).Elem(), GetWorkspaceRoutingConfigModelsEntrySplitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigModelsEntrySplitArrayInput)(nil)).Elem(), GetWorkspaceRoutingConfigModelsEntrySplitArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigProblemInput)(nil)).Elem(), GetWorkspaceRoutingConfigProblemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigProblemArrayInput)(nil)).Elem(), GetWorkspaceRoutingConfigProblemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigProblemEntryInput)(nil)).Elem(), GetWorkspaceRoutingConfigProblemEntryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigProblemListInput)(nil)).Elem(), GetWorkspaceRoutingConfigProblemListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigRequestOverridesInput)(nil)).Elem(), GetWorkspaceRoutingConfigRequestOverridesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigsDataInput)(nil)).Elem(), GetWorkspaceRoutingConfigsDataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigsDataArrayInput)(nil)).Elem(), GetWorkspaceRoutingConfigsDataArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigsDataDefaultInput)(nil)).Elem(), GetWorkspaceRoutingConfigsDataDefaultArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigsDataDefaultArrayInput)(nil)).Elem(), GetWorkspaceRoutingConfigsDataDefaultArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigsDataDefaultSplitInput)(nil)).Elem(), GetWorkspaceRoutingConfigsDataDefaultSplitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigsDataDefaultSplitArrayInput)(nil)).Elem(), GetWorkspaceRoutingConfigsDataDefaultSplitArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigsDataModelsInput)(nil)).Elem(), GetWorkspaceRoutingConfigsDataModelsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigsDataModelsMapInput)(nil)).Elem(), GetWorkspaceRoutingConfigsDataModelsMap{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigsDataModelsEntryInput)(nil)).Elem(), GetWorkspaceRoutingConfigsDataModelsEntryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigsDataModelsEntryArrayInput)(nil)).Elem(), GetWorkspaceRoutingConfigsDataModelsEntryArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigsDataModelsEntrySplitInput)(nil)).Elem(), GetWorkspaceRoutingConfigsDataModelsEntrySplitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayInput)(nil)).Elem(), GetWorkspaceRoutingConfigsDataModelsEntrySplitArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigsDataRequestOverridesInput)(nil)).Elem(), GetWorkspaceRoutingConfigsDataRequestOverridesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspacesDataInput)(nil)).Elem(), GetWorkspacesDataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspacesDataArrayInput)(nil)).Elem(), GetWorkspacesDataArray{})
 	pulumi.RegisterOutputType(ApiKeyExternalOutput{})
@@ -58445,6 +61009,22 @@ func init() {
 	pulumi.RegisterOutputType(WorkspaceDefaultGuardrailContentFilterArrayOutput{})
 	pulumi.RegisterOutputType(WorkspaceDefaultGuardrailContentFilterBuiltinOutput{})
 	pulumi.RegisterOutputType(WorkspaceDefaultGuardrailContentFilterBuiltinArrayOutput{})
+	pulumi.RegisterOutputType(WorkspaceRoutingConfigDefaultOutput{})
+	pulumi.RegisterOutputType(WorkspaceRoutingConfigDefaultArrayOutput{})
+	pulumi.RegisterOutputType(WorkspaceRoutingConfigDefaultSplitOutput{})
+	pulumi.RegisterOutputType(WorkspaceRoutingConfigDefaultSplitArrayOutput{})
+	pulumi.RegisterOutputType(WorkspaceRoutingConfigModelsOutput{})
+	pulumi.RegisterOutputType(WorkspaceRoutingConfigModelsMapOutput{})
+	pulumi.RegisterOutputType(WorkspaceRoutingConfigModelsEntryOutput{})
+	pulumi.RegisterOutputType(WorkspaceRoutingConfigModelsEntryArrayOutput{})
+	pulumi.RegisterOutputType(WorkspaceRoutingConfigModelsEntrySplitOutput{})
+	pulumi.RegisterOutputType(WorkspaceRoutingConfigModelsEntrySplitArrayOutput{})
+	pulumi.RegisterOutputType(WorkspaceRoutingConfigProblemOutput{})
+	pulumi.RegisterOutputType(WorkspaceRoutingConfigProblemArrayOutput{})
+	pulumi.RegisterOutputType(WorkspaceRoutingConfigProblemEntryOutput{})
+	pulumi.RegisterOutputType(WorkspaceRoutingConfigProblemListOutput{})
+	pulumi.RegisterOutputType(WorkspaceRoutingConfigRequestOverridesOutput{})
+	pulumi.RegisterOutputType(WorkspaceRoutingConfigRequestOverridesPtrOutput{})
 	pulumi.RegisterOutputType(GetApiKeyTagOutput{})
 	pulumi.RegisterOutputType(GetApiKeyTagArrayOutput{})
 	pulumi.RegisterOutputType(GetApiKeysDataOutput{})
@@ -58829,6 +61409,34 @@ func init() {
 	pulumi.RegisterOutputType(GetWorkspaceBudgetsDataArrayOutput{})
 	pulumi.RegisterOutputType(GetWorkspaceMembersDataOutput{})
 	pulumi.RegisterOutputType(GetWorkspaceMembersDataArrayOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigDefaultOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigDefaultArrayOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigDefaultSplitOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigDefaultSplitArrayOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigModelsOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigModelsMapOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigModelsEntryOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigModelsEntryArrayOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigModelsEntrySplitOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigModelsEntrySplitArrayOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigProblemOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigProblemArrayOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigProblemEntryOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigProblemListOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigRequestOverridesOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigsDataOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigsDataArrayOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigsDataDefaultOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigsDataDefaultArrayOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigsDataDefaultSplitOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigsDataModelsOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigsDataModelsMapOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigsDataModelsEntryOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigsDataModelsEntryArrayOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigsDataRequestOverridesOutput{})
 	pulumi.RegisterOutputType(GetWorkspacesDataOutput{})
 	pulumi.RegisterOutputType(GetWorkspacesDataArrayOutput{})
 }

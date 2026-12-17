@@ -52,6 +52,8 @@ type ApiKey struct {
 	LimitReset pulumi.StringOutput `pulumi:"limitReset"`
 	// New name for the API key
 	Name pulumi.StringOutput `pulumi:"name"`
+	// Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
+	PropagationSeconds pulumi.Float64Output `pulumi:"propagationSeconds"`
 	// Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
 	Tags ApiKeyTagArrayOutput `pulumi:"tags"`
 	// ISO 8601 timestamp of when the API key was last updated
@@ -140,6 +142,8 @@ type apiKeyState struct {
 	LimitReset *string `pulumi:"limitReset"`
 	// New name for the API key
 	Name *string `pulumi:"name"`
+	// Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
+	PropagationSeconds *float64 `pulumi:"propagationSeconds"`
 	// Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
 	Tags []ApiKeyTag `pulumi:"tags"`
 	// ISO 8601 timestamp of when the API key was last updated
@@ -195,6 +199,8 @@ type ApiKeyState struct {
 	LimitReset pulumi.StringPtrInput
 	// New name for the API key
 	Name pulumi.StringPtrInput
+	// Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
+	PropagationSeconds pulumi.Float64PtrInput
 	// Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
 	Tags ApiKeyTagArrayInput
 	// ISO 8601 timestamp of when the API key was last updated
@@ -448,6 +454,11 @@ func (o ApiKeyOutput) LimitReset() pulumi.StringOutput {
 // New name for the API key
 func (o ApiKeyOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApiKey) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
+}
+
+// Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
+func (o ApiKeyOutput) PropagationSeconds() pulumi.Float64Output {
+	return o.ApplyT(func(v *ApiKey) pulumi.Float64Output { return v.PropagationSeconds }).(pulumi.Float64Output)
 }
 
 // Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
