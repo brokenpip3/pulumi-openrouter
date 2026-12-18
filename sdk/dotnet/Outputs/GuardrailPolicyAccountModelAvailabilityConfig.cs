@@ -24,12 +24,16 @@ namespace Pulumi.Openrouter.Outputs
         public readonly bool? EnableFreeModelTraining;
         public readonly bool? EnablePaidModelTraining;
         public readonly bool? EnforceFirstPartyHarnessModels;
+        public readonly bool? EnforceVerifiedZdr;
         public readonly bool? EnforceZdr;
         public readonly bool? EnforceZdrAnthropic;
         public readonly bool? EnforceZdrGoogle;
         public readonly bool? EnforceZdrOpenai;
         public readonly bool? EnforceZdrOther;
         public readonly bool? EnforceZdrXai;
+        /// <summary>
+        /// Model identifiers to exclude from routing (slug or CanonicalSlug accepted). `["all"]` blocks every model wherever this policy applies; `All` must be the only entry.
+        /// </summary>
         public readonly ImmutableArray<string> IgnoredModels;
         public readonly ImmutableArray<string> IgnoredProviders;
         public readonly ImmutableArray<string> PlatformBannedAuthors;
@@ -60,6 +64,8 @@ namespace Pulumi.Openrouter.Outputs
             bool? enablePaidModelTraining,
 
             bool? enforceFirstPartyHarnessModels,
+
+            bool? enforceVerifiedZdr,
 
             bool? enforceZdr,
 
@@ -96,6 +102,7 @@ namespace Pulumi.Openrouter.Outputs
             EnableFreeModelTraining = enableFreeModelTraining;
             EnablePaidModelTraining = enablePaidModelTraining;
             EnforceFirstPartyHarnessModels = enforceFirstPartyHarnessModels;
+            EnforceVerifiedZdr = enforceVerifiedZdr;
             EnforceZdr = enforceZdr;
             EnforceZdrAnthropic = enforceZdrAnthropic;
             EnforceZdrGoogle = enforceZdrGoogle;

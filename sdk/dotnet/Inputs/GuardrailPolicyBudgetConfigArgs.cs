@@ -19,7 +19,7 @@ namespace Pulumi.Openrouter.Inputs
         public Input<bool> IncludeByokInBudgets { get; set; } = null!;
 
         /// <summary>
-        /// Spending limit in USD. Must be provided together with `ResetInterval`: a request that sets only one of the two is rejected with a 400.
+        /// Spending limit in USD
         /// </summary>
         [Input("limitUsd")]
         public Input<double>? LimitUsd { get; set; }

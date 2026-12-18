@@ -63,6 +63,7 @@ namespace Pulumi.Openrouter
         public readonly bool EnableFreeModelTraining;
         public readonly bool EnablePaidModelTraining;
         public readonly bool EnforceFirstPartyHarnessModels;
+        public readonly bool EnforceVerifiedZdr;
         public readonly bool EnforceZdr;
         public readonly bool EnforceZdrAnthropic;
         public readonly bool EnforceZdrGoogle;
@@ -111,6 +112,8 @@ namespace Pulumi.Openrouter
 
             bool enforceFirstPartyHarnessModels,
 
+            bool enforceVerifiedZdr,
+
             bool enforceZdr,
 
             bool enforceZdrAnthropic,
@@ -156,6 +159,7 @@ namespace Pulumi.Openrouter
             EnableFreeModelTraining = enableFreeModelTraining;
             EnablePaidModelTraining = enablePaidModelTraining;
             EnforceFirstPartyHarnessModels = enforceFirstPartyHarnessModels;
+            EnforceVerifiedZdr = enforceVerifiedZdr;
             EnforceZdr = enforceZdr;
             EnforceZdrAnthropic = enforceZdrAnthropic;
             EnforceZdrGoogle = enforceZdrGoogle;

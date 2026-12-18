@@ -18,6 +18,7 @@ namespace Pulumi.Openrouter.Outputs
         /// </summary>
         public readonly string? Action;
         public readonly string? Label;
+        public readonly string? Name;
         /// <summary>
         /// Not Null
         /// </summary>
@@ -29,10 +30,13 @@ namespace Pulumi.Openrouter.Outputs
 
             string? label,
 
+            string? name,
+
             string? pattern)
         {
             Action = action;
             Label = label;
+            Name = name;
             Pattern = pattern;
         }
     }

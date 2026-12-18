@@ -119,6 +119,10 @@
                     "type": "string",
                     "description": "Optional label used in redaction placeholders or error messages\n"
                 },
+                "name": {
+                    "type": "string",
+                    "description": "Optional name for this pattern, reported in guardrail events as \u003cspan pulumi-lang-nodejs=\"`customPatternsDetected`\" pulumi-lang-dotnet=\"`CustomPatternsDetected`\" pulumi-lang-go=\"`customPatternsDetected`\" pulumi-lang-python=\"`custom_patterns_detected`\" pulumi-lang-yaml=\"`customPatternsDetected`\" pulumi-lang-java=\"`customPatternsDetected`\" pulumi-lang-hcl=\"`custom_patterns_detected`\"\u003e`customPatternsDetected`\u003c/span\u003e so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.\n"
+                },
                 "pattern": {
                     "type": "string",
                     "description": "A regex pattern to match against request content. Not Null\n"
@@ -131,6 +135,7 @@
                         "action",
                         "isEnforced",
                         "label",
+                        "name",
                         "pattern"
                     ]
                 }
@@ -176,7 +181,7 @@
                 },
                 "limitUsd": {
                     "type": "number",
-                    "description": "Spending limit in USD. Must be provided together with \u003cspan pulumi-lang-nodejs=\"`resetInterval`\" pulumi-lang-dotnet=\"`ResetInterval`\" pulumi-lang-go=\"`resetInterval`\" pulumi-lang-python=\"`reset_interval`\" pulumi-lang-yaml=\"`resetInterval`\" pulumi-lang-java=\"`resetInterval`\" pulumi-lang-hcl=\"`reset_interval`\"\u003e`resetInterval`\u003c/span\u003e: a request that sets only one of the two is rejected with a 400.\n"
+                    "description": "Spending limit in USD\n"
                 },
                 "resetInterval": {
                     "type": "string",
@@ -232,6 +237,9 @@
                 "enforceFirstPartyHarnessModels": {
                     "type": "boolean"
                 },
+                "enforceVerifiedZdr": {
+                    "type": "boolean"
+                },
                 "enforceZdr": {
                     "type": "boolean"
                 },
@@ -254,7 +262,8 @@
                     "type": "array",
                     "items": {
                         "type": "string"
-                    }
+                    },
+                    "description": "Model identifiers to exclude from routing (slug or\u003cspan pulumi-lang-nodejs=\" canonicalSlug \" pulumi-lang-dotnet=\" CanonicalSlug \" pulumi-lang-go=\" canonicalSlug \" pulumi-lang-python=\" canonical_slug \" pulumi-lang-yaml=\" canonicalSlug \" pulumi-lang-java=\" canonicalSlug \" pulumi-lang-hcl=\" canonical_slug \"\u003e canonicalSlug \u003c/span\u003eaccepted). `[\"all\"]` blocks every model wherever this policy applies; \u003cspan pulumi-lang-nodejs=\"`all`\" pulumi-lang-dotnet=\"`All`\" pulumi-lang-go=\"`all`\" pulumi-lang-python=\"`all`\" pulumi-lang-yaml=\"`all`\" pulumi-lang-java=\"`all`\" pulumi-lang-hcl=\"`all`\"\u003e`all`\u003c/span\u003e must be the only entry.\n"
                 },
                 "ignoredProviders": {
                     "type": "array",
@@ -299,6 +308,7 @@
                         "enableFreeModelTraining",
                         "enablePaidModelTraining",
                         "enforceFirstPartyHarnessModels",
+                        "enforceVerifiedZdr",
                         "enforceZdr",
                         "enforceZdrAnthropic",
                         "enforceZdrGoogle",
@@ -644,6 +654,9 @@
                 "label": {
                     "type": "string"
                 },
+                "name": {
+                    "type": "string"
+                },
                 "pattern": {
                     "type": "string",
                     "description": "Not Null\n"
@@ -655,6 +668,7 @@
                     "requiredOutputs": [
                         "action",
                         "label",
+                        "name",
                         "pattern"
                     ]
                 }
@@ -698,7 +712,7 @@
                 },
                 "limitUsd": {
                     "type": "number",
-                    "description": "Spending limit in USD. Must be provided together with \u003cspan pulumi-lang-nodejs=\"`resetInterval`\" pulumi-lang-dotnet=\"`ResetInterval`\" pulumi-lang-go=\"`resetInterval`\" pulumi-lang-python=\"`reset_interval`\" pulumi-lang-yaml=\"`resetInterval`\" pulumi-lang-java=\"`resetInterval`\" pulumi-lang-hcl=\"`reset_interval`\"\u003e`resetInterval`\u003c/span\u003e: a request that sets only one of the two is rejected with a 400.\n"
+                    "description": "Spending limit in USD\n"
                 },
                 "resetInterval": {
                     "type": "string",
@@ -818,6 +832,9 @@
                 "enforceFirstPartyHarnessModels": {
                     "type": "boolean"
                 },
+                "enforceVerifiedZdr": {
+                    "type": "boolean"
+                },
                 "enforceZdr": {
                     "type": "boolean"
                 },
@@ -840,7 +857,8 @@
                     "type": "array",
                     "items": {
                         "type": "string"
-                    }
+                    },
+                    "description": "Model identifiers to exclude from routing (slug or\u003cspan pulumi-lang-nodejs=\" canonicalSlug \" pulumi-lang-dotnet=\" CanonicalSlug \" pulumi-lang-go=\" canonicalSlug \" pulumi-lang-python=\" canonical_slug \" pulumi-lang-yaml=\" canonicalSlug \" pulumi-lang-java=\" canonicalSlug \" pulumi-lang-hcl=\" canonical_slug \"\u003e canonicalSlug \u003c/span\u003eaccepted). `[\"all\"]` blocks every model wherever this policy applies; \u003cspan pulumi-lang-nodejs=\"`all`\" pulumi-lang-dotnet=\"`All`\" pulumi-lang-go=\"`all`\" pulumi-lang-python=\"`all`\" pulumi-lang-yaml=\"`all`\" pulumi-lang-java=\"`all`\" pulumi-lang-hcl=\"`all`\"\u003e`all`\u003c/span\u003e must be the only entry.\n"
                 },
                 "ignoredProviders": {
                     "type": "array",
@@ -885,6 +903,7 @@
                         "enableFreeModelTraining",
                         "enablePaidModelTraining",
                         "enforceFirstPartyHarnessModels",
+                        "enforceVerifiedZdr",
                         "enforceZdr",
                         "enforceZdrAnthropic",
                         "enforceZdrGoogle",
@@ -1230,6 +1249,9 @@
                 "label": {
                     "type": "string"
                 },
+                "name": {
+                    "type": "string"
+                },
                 "pattern": {
                     "type": "string",
                     "description": "Not Null\n"
@@ -1241,6 +1263,7 @@
                     "requiredOutputs": [
                         "action",
                         "label",
+                        "name",
                         "pattern"
                     ]
                 }
@@ -4051,7 +4074,7 @@
                 },
                 "authMode": {
                     "type": "string",
-                    "description": "IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys. Default: \u003cspan pulumi-lang-nodejs=\"\"accessKeys\"\" pulumi-lang-dotnet=\"\"AccessKeys\"\" pulumi-lang-go=\"\"accessKeys\"\" pulumi-lang-python=\"\"access_keys\"\" pulumi-lang-yaml=\"\"accessKeys\"\" pulumi-lang-java=\"\"accessKeys\"\" pulumi-lang-hcl=\"\"access_keys\"\"\u003e\"accessKeys\"\u003c/span\u003e\n"
+                    "description": "IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys.\n"
                 },
                 "bucketName": {
                     "type": "string"
@@ -4073,7 +4096,7 @@
                 },
                 "pathTemplate": {
                     "type": "string",
-                    "description": "Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}\n"
+                    "description": "Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}\n"
                 },
                 "prefix": {
                     "type": "string"
@@ -5073,6 +5096,35 @@
                 }
             }
         },
+        "openrouter:index/OrganizationSettingsApiKeyTagPolicy:OrganizationSettingsApiKeyTagPolicy": {
+            "properties": {
+                "isAdminDefinedKeysOnly": {
+                    "type": "boolean",
+                    "description": "When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys. Not Null\n"
+                },
+                "isTagsRequiredOnNewKeys": {
+                    "type": "boolean",
+                    "description": "When true, every new API key must carry at least one tag, plus each key in \u003cspan pulumi-lang-nodejs=\"`requiredTagKeys`\" pulumi-lang-dotnet=\"`RequiredTagKeys`\" pulumi-lang-go=\"`requiredTagKeys`\" pulumi-lang-python=\"`required_tag_keys`\" pulumi-lang-yaml=\"`requiredTagKeys`\" pulumi-lang-java=\"`requiredTagKeys`\" pulumi-lang-hcl=\"`required_tag_keys`\"\u003e`requiredTagKeys`\u003c/span\u003e. Not Null\n"
+                },
+                "requiredTagKeys": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while \u003cspan pulumi-lang-nodejs=\"`isTagsRequiredOnNewKeys`\" pulumi-lang-dotnet=\"`IsTagsRequiredOnNewKeys`\" pulumi-lang-go=\"`isTagsRequiredOnNewKeys`\" pulumi-lang-python=\"`is_tags_required_on_new_keys`\" pulumi-lang-yaml=\"`isTagsRequiredOnNewKeys`\" pulumi-lang-java=\"`isTagsRequiredOnNewKeys`\" pulumi-lang-hcl=\"`is_tags_required_on_new_keys`\"\u003e`isTagsRequiredOnNewKeys`\u003c/span\u003e is true. At most 5, including the organization's own required keys. Not Null\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "isAdminDefinedKeysOnly",
+                        "isTagsRequiredOnNewKeys",
+                        "requiredTagKeys"
+                    ]
+                }
+            }
+        },
         "openrouter:index/PrivateEndpointActivate:PrivateEndpointActivate": {
             "properties": {
                 "workspaceId": {
@@ -5241,7 +5293,7 @@
                 },
                 "promptCacheKey": {
                     "type": "boolean",
-                    "description": "Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key; this does not control upstream retention.\n"
+                    "description": "Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.\n"
                 }
             },
             "type": "object",
@@ -5306,6 +5358,43 @@
                 }
             }
         },
+        "openrouter:index/WorkspaceApiKeyTagPolicy:WorkspaceApiKeyTagPolicy": {
+            "properties": {
+                "effectiveRequiredTagKeys": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.\n"
+                },
+                "isAdminDefinedKeysOnly": {
+                    "type": "boolean",
+                    "description": "When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.\n"
+                },
+                "isTagsRequiredOnNewKeys": {
+                    "type": "boolean",
+                    "description": "When true, every new API key must carry at least one tag, plus each key in \u003cspan pulumi-lang-nodejs=\"`requiredTagKeys`\" pulumi-lang-dotnet=\"`RequiredTagKeys`\" pulumi-lang-go=\"`requiredTagKeys`\" pulumi-lang-python=\"`required_tag_keys`\" pulumi-lang-yaml=\"`requiredTagKeys`\" pulumi-lang-java=\"`requiredTagKeys`\" pulumi-lang-hcl=\"`required_tag_keys`\"\u003e`requiredTagKeys`\u003c/span\u003e.\n"
+                },
+                "requiredTagKeys": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while \u003cspan pulumi-lang-nodejs=\"`isTagsRequiredOnNewKeys`\" pulumi-lang-dotnet=\"`IsTagsRequiredOnNewKeys`\" pulumi-lang-go=\"`isTagsRequiredOnNewKeys`\" pulumi-lang-python=\"`is_tags_required_on_new_keys`\" pulumi-lang-yaml=\"`isTagsRequiredOnNewKeys`\" pulumi-lang-java=\"`isTagsRequiredOnNewKeys`\" pulumi-lang-hcl=\"`is_tags_required_on_new_keys`\"\u003e`isTagsRequiredOnNewKeys`\u003c/span\u003e is true. At most 5, including the organization's own required keys.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "effectiveRequiredTagKeys",
+                        "isAdminDefinedKeysOnly",
+                        "isTagsRequiredOnNewKeys",
+                        "requiredTagKeys"
+                    ]
+                }
+            }
+        },
         "openrouter:index/WorkspaceDefaultGuardrailContentFilter:WorkspaceDefaultGuardrailContentFilter": {
             "properties": {
                 "action": {
@@ -5320,6 +5409,10 @@
                     "type": "string",
                     "description": "Optional label used in redaction placeholders or error messages\n"
                 },
+                "name": {
+                    "type": "string",
+                    "description": "Optional name for this pattern, reported in guardrail events as \u003cspan pulumi-lang-nodejs=\"`customPatternsDetected`\" pulumi-lang-dotnet=\"`CustomPatternsDetected`\" pulumi-lang-go=\"`customPatternsDetected`\" pulumi-lang-python=\"`custom_patterns_detected`\" pulumi-lang-yaml=\"`customPatternsDetected`\" pulumi-lang-java=\"`customPatternsDetected`\" pulumi-lang-hcl=\"`custom_patterns_detected`\"\u003e`customPatternsDetected`\u003c/span\u003e so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.\n"
+                },
                 "pattern": {
                     "type": "string",
                     "description": "A regex pattern to match against request content. Not Null\n"
@@ -5332,6 +5425,7 @@
                         "action",
                         "isEnforced",
                         "label",
+                        "name",
                         "pattern"
                     ]
                 }
@@ -5368,6 +5462,178 @@
                     ]
                 }
             }
+        },
+        "openrouter:index/WorkspaceRoutingConfigDefault:WorkspaceRoutingConfigDefault": {
+            "properties": {
+                "provider": {
+                    "type": "string",
+                    "description": "Provider slug for a single route.\n"
+                },
+                "splits": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/openrouter:index/WorkspaceRoutingConfigDefaultSplit:WorkspaceRoutingConfigDefaultSplit"
+                    },
+                    "description": "Traffic split members in order.\n"
+                },
+                "type": {
+                    "type": "string",
+                    "description": "Route type for a single route: \u003cspan pulumi-lang-nodejs=\"`public`\" pulumi-lang-dotnet=\"`Public`\" pulumi-lang-go=\"`public`\" pulumi-lang-python=\"`public`\" pulumi-lang-yaml=\"`public`\" pulumi-lang-java=\"`public`\" pulumi-lang-hcl=\"`public`\"\u003e`public`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`byok`\" pulumi-lang-dotnet=\"`Byok`\" pulumi-lang-go=\"`byok`\" pulumi-lang-python=\"`byok`\" pulumi-lang-yaml=\"`byok`\" pulumi-lang-java=\"`byok`\" pulumi-lang-hcl=\"`byok`\"\u003e`byok`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`onprem`\" pulumi-lang-dotnet=\"`Onprem`\" pulumi-lang-go=\"`onprem`\" pulumi-lang-python=\"`onprem`\" pulumi-lang-yaml=\"`onprem`\" pulumi-lang-java=\"`onprem`\" pulumi-lang-hcl=\"`onprem`\"\u003e`onprem`\u003c/span\u003e.\n"
+                }
+            },
+            "type": "object"
+        },
+        "openrouter:index/WorkspaceRoutingConfigDefaultSplit:WorkspaceRoutingConfigDefaultSplit": {
+            "properties": {
+                "provider": {
+                    "type": "string",
+                    "description": "Provider slug.\n"
+                },
+                "share": {
+                    "type": "integer",
+                    "description": "Percentage of traffic to send to this member. Use an integer from 1 to 99.\n"
+                },
+                "type": {
+                    "type": "string",
+                    "description": "Route type: \u003cspan pulumi-lang-nodejs=\"`public`\" pulumi-lang-dotnet=\"`Public`\" pulumi-lang-go=\"`public`\" pulumi-lang-python=\"`public`\" pulumi-lang-yaml=\"`public`\" pulumi-lang-java=\"`public`\" pulumi-lang-hcl=\"`public`\"\u003e`public`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`byok`\" pulumi-lang-dotnet=\"`Byok`\" pulumi-lang-go=\"`byok`\" pulumi-lang-python=\"`byok`\" pulumi-lang-yaml=\"`byok`\" pulumi-lang-java=\"`byok`\" pulumi-lang-hcl=\"`byok`\"\u003e`byok`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`onprem`\" pulumi-lang-dotnet=\"`Onprem`\" pulumi-lang-go=\"`onprem`\" pulumi-lang-python=\"`onprem`\" pulumi-lang-yaml=\"`onprem`\" pulumi-lang-java=\"`onprem`\" pulumi-lang-hcl=\"`onprem`\"\u003e`onprem`\u003c/span\u003e.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "provider",
+                "share",
+                "type"
+            ]
+        },
+        "openrouter:index/WorkspaceRoutingConfigModels:WorkspaceRoutingConfigModels": {
+            "properties": {
+                "entries": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/openrouter:index/WorkspaceRoutingConfigModelsEntry:WorkspaceRoutingConfigModelsEntry"
+                    },
+                    "description": "Ordered provider list for the model.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "entries"
+            ]
+        },
+        "openrouter:index/WorkspaceRoutingConfigModelsEntry:WorkspaceRoutingConfigModelsEntry": {
+            "properties": {
+                "provider": {
+                    "type": "string",
+                    "description": "Provider slug for a single route.\n"
+                },
+                "splits": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/openrouter:index/WorkspaceRoutingConfigModelsEntrySplit:WorkspaceRoutingConfigModelsEntrySplit"
+                    },
+                    "description": "Traffic split members in order.\n"
+                },
+                "type": {
+                    "type": "string",
+                    "description": "Route type for a single route: \u003cspan pulumi-lang-nodejs=\"`public`\" pulumi-lang-dotnet=\"`Public`\" pulumi-lang-go=\"`public`\" pulumi-lang-python=\"`public`\" pulumi-lang-yaml=\"`public`\" pulumi-lang-java=\"`public`\" pulumi-lang-hcl=\"`public`\"\u003e`public`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`byok`\" pulumi-lang-dotnet=\"`Byok`\" pulumi-lang-go=\"`byok`\" pulumi-lang-python=\"`byok`\" pulumi-lang-yaml=\"`byok`\" pulumi-lang-java=\"`byok`\" pulumi-lang-hcl=\"`byok`\"\u003e`byok`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`onprem`\" pulumi-lang-dotnet=\"`Onprem`\" pulumi-lang-go=\"`onprem`\" pulumi-lang-python=\"`onprem`\" pulumi-lang-yaml=\"`onprem`\" pulumi-lang-java=\"`onprem`\" pulumi-lang-hcl=\"`onprem`\"\u003e`onprem`\u003c/span\u003e.\n"
+                }
+            },
+            "type": "object"
+        },
+        "openrouter:index/WorkspaceRoutingConfigModelsEntrySplit:WorkspaceRoutingConfigModelsEntrySplit": {
+            "properties": {
+                "provider": {
+                    "type": "string",
+                    "description": "Provider slug.\n"
+                },
+                "share": {
+                    "type": "integer",
+                    "description": "Percentage of traffic to send to this member. Use an integer from 1 to 99.\n"
+                },
+                "type": {
+                    "type": "string",
+                    "description": "Route type: \u003cspan pulumi-lang-nodejs=\"`public`\" pulumi-lang-dotnet=\"`Public`\" pulumi-lang-go=\"`public`\" pulumi-lang-python=\"`public`\" pulumi-lang-yaml=\"`public`\" pulumi-lang-java=\"`public`\" pulumi-lang-hcl=\"`public`\"\u003e`public`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`byok`\" pulumi-lang-dotnet=\"`Byok`\" pulumi-lang-go=\"`byok`\" pulumi-lang-python=\"`byok`\" pulumi-lang-yaml=\"`byok`\" pulumi-lang-java=\"`byok`\" pulumi-lang-hcl=\"`byok`\"\u003e`byok`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`onprem`\" pulumi-lang-dotnet=\"`Onprem`\" pulumi-lang-go=\"`onprem`\" pulumi-lang-python=\"`onprem`\" pulumi-lang-yaml=\"`onprem`\" pulumi-lang-java=\"`onprem`\" pulumi-lang-hcl=\"`onprem`\"\u003e`onprem`\u003c/span\u003e.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "provider",
+                "share",
+                "type"
+            ]
+        },
+        "openrouter:index/WorkspaceRoutingConfigProblem:WorkspaceRoutingConfigProblem": {
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "entry": {
+                    "$ref": "#/types/openrouter:index/WorkspaceRoutingConfigProblemEntry:WorkspaceRoutingConfigProblemEntry"
+                },
+                "list": {
+                    "$ref": "#/types/openrouter:index/WorkspaceRoutingConfigProblemList:WorkspaceRoutingConfigProblemList"
+                },
+                "model": {
+                    "type": "string"
+                }
+            },
+            "type": "object",
+            "required": [
+                "code",
+                "entry",
+                "list",
+                "model"
+            ]
+        },
+        "openrouter:index/WorkspaceRoutingConfigProblemEntry:WorkspaceRoutingConfigProblemEntry": {
+            "properties": {
+                "provider": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                }
+            },
+            "type": "object",
+            "required": [
+                "provider",
+                "type"
+            ]
+        },
+        "openrouter:index/WorkspaceRoutingConfigProblemList:WorkspaceRoutingConfigProblemList": {
+            "properties": {
+                "key": {
+                    "type": "string"
+                },
+                "level": {
+                    "type": "string"
+                }
+            },
+            "type": "object",
+            "required": [
+                "key",
+                "level"
+            ]
+        },
+        "openrouter:index/WorkspaceRoutingConfigRequestOverrides:WorkspaceRoutingConfigRequestOverrides": {
+            "properties": {
+                "defaultAction": {
+                    "type": "string",
+                    "description": "Action for a routing field that has no rule in \u003cspan pulumi-lang-nodejs=\"`fields`\" pulumi-lang-dotnet=\"`Fields`\" pulumi-lang-go=\"`fields`\" pulumi-lang-python=\"`fields`\" pulumi-lang-yaml=\"`fields`\" pulumi-lang-java=\"`fields`\" pulumi-lang-hcl=\"`fields`\"\u003e`fields`\u003c/span\u003e. Use \u003cspan pulumi-lang-nodejs=\"`ignore`\" pulumi-lang-dotnet=\"`Ignore`\" pulumi-lang-go=\"`ignore`\" pulumi-lang-python=\"`ignore`\" pulumi-lang-yaml=\"`ignore`\" pulumi-lang-java=\"`ignore`\" pulumi-lang-hcl=\"`ignore`\"\u003e`ignore`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`reject`\" pulumi-lang-dotnet=\"`Reject`\" pulumi-lang-go=\"`reject`\" pulumi-lang-python=\"`reject`\" pulumi-lang-yaml=\"`reject`\" pulumi-lang-java=\"`reject`\" pulumi-lang-hcl=\"`reject`\"\u003e`reject`\u003c/span\u003e.\n"
+                },
+                "fields": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Action for each named routing field. Use \u003cspan pulumi-lang-nodejs=\"`allow`\" pulumi-lang-dotnet=\"`Allow`\" pulumi-lang-go=\"`allow`\" pulumi-lang-python=\"`allow`\" pulumi-lang-yaml=\"`allow`\" pulumi-lang-java=\"`allow`\" pulumi-lang-hcl=\"`allow`\"\u003e`allow`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`ignore`\" pulumi-lang-dotnet=\"`Ignore`\" pulumi-lang-go=\"`ignore`\" pulumi-lang-python=\"`ignore`\" pulumi-lang-yaml=\"`ignore`\" pulumi-lang-java=\"`ignore`\" pulumi-lang-hcl=\"`ignore`\"\u003e`ignore`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`reject`\" pulumi-lang-dotnet=\"`Reject`\" pulumi-lang-go=\"`reject`\" pulumi-lang-python=\"`reject`\" pulumi-lang-yaml=\"`reject`\" pulumi-lang-java=\"`reject`\" pulumi-lang-hcl=\"`reject`\"\u003e`reject`\u003c/span\u003e. Use an empty map to apply \u003cspan pulumi-lang-nodejs=\"`defaultAction`\" pulumi-lang-dotnet=\"`DefaultAction`\" pulumi-lang-go=\"`defaultAction`\" pulumi-lang-python=\"`default_action`\" pulumi-lang-yaml=\"`defaultAction`\" pulumi-lang-java=\"`defaultAction`\" pulumi-lang-hcl=\"`default_action`\"\u003e`defaultAction`\u003c/span\u003e to every field.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "defaultAction",
+                "fields"
+            ]
         },
         "openrouter:index/getApiKeyTag:getApiKeyTag": {
             "properties": {
@@ -5656,6 +5922,14 @@
         },
         "openrouter:index/getCreditsData:getCreditsData": {
             "properties": {
+                "grantCredits": {
+                    "type": "number",
+                    "description": "Total credits across active (unexpired, non-exhausted) credit pool grants; omitted when the account has none. Grants may expire or carry model, provider, or author restrictions.\n"
+                },
+                "grantUsage": {
+                    "type": "number",
+                    "description": "Total credits used across active (unexpired, non-exhausted) credit pool grants, including pending reservations; omitted when the account has none.\n"
+                },
                 "totalCredits": {
                     "type": "number",
                     "description": "Total credits purchased\n"
@@ -5667,6 +5941,8 @@
             },
             "type": "object",
             "required": [
+                "grantCredits",
+                "grantUsage",
                 "totalCredits",
                 "totalUsage"
             ],
@@ -5690,6 +5966,10 @@
                     "type": "string",
                     "description": "Optional label used in redaction placeholders or error messages\n"
                 },
+                "name": {
+                    "type": "string",
+                    "description": "Optional name for this pattern, reported in guardrail events as \u003cspan pulumi-lang-nodejs=\"`customPatternsDetected`\" pulumi-lang-dotnet=\"`CustomPatternsDetected`\" pulumi-lang-go=\"`customPatternsDetected`\" pulumi-lang-python=\"`custom_patterns_detected`\" pulumi-lang-yaml=\"`customPatternsDetected`\" pulumi-lang-java=\"`customPatternsDetected`\" pulumi-lang-hcl=\"`custom_patterns_detected`\"\u003e`customPatternsDetected`\u003c/span\u003e so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.\n"
+                },
                 "pattern": {
                     "type": "string",
                     "description": "A regex pattern to match against request content\n"
@@ -5700,6 +5980,7 @@
                 "action",
                 "isEnforced",
                 "label",
+                "name",
                 "pattern"
             ],
             "language": {
@@ -5837,7 +6118,7 @@
                 },
                 "limitUsd": {
                     "type": "number",
-                    "description": "Spending limit in USD. Must be provided together with \u003cspan pulumi-lang-nodejs=\"`resetInterval`\" pulumi-lang-dotnet=\"`ResetInterval`\" pulumi-lang-go=\"`resetInterval`\" pulumi-lang-python=\"`reset_interval`\" pulumi-lang-yaml=\"`resetInterval`\" pulumi-lang-java=\"`resetInterval`\" pulumi-lang-hcl=\"`reset_interval`\"\u003e`resetInterval`\u003c/span\u003e: a request that sets only one of the two is rejected with a 400.\n"
+                    "description": "Spending limit in USD\n"
                 },
                 "resetInterval": {
                     "type": "string",
@@ -5979,6 +6260,9 @@
                 "enforceFirstPartyHarnessModels": {
                     "type": "boolean"
                 },
+                "enforceVerifiedZdr": {
+                    "type": "boolean"
+                },
                 "enforceZdr": {
                     "type": "boolean"
                 },
@@ -6001,7 +6285,8 @@
                     "type": "array",
                     "items": {
                         "type": "string"
-                    }
+                    },
+                    "description": "Model identifiers to exclude from routing (slug or\u003cspan pulumi-lang-nodejs=\" canonicalSlug \" pulumi-lang-dotnet=\" CanonicalSlug \" pulumi-lang-go=\" canonicalSlug \" pulumi-lang-python=\" canonical_slug \" pulumi-lang-yaml=\" canonicalSlug \" pulumi-lang-java=\" canonicalSlug \" pulumi-lang-hcl=\" canonical_slug \"\u003e canonicalSlug \u003c/span\u003eaccepted). `[\"all\"]` blocks every model wherever this policy applies; \u003cspan pulumi-lang-nodejs=\"`all`\" pulumi-lang-dotnet=\"`All`\" pulumi-lang-go=\"`all`\" pulumi-lang-python=\"`all`\" pulumi-lang-yaml=\"`all`\" pulumi-lang-java=\"`all`\" pulumi-lang-hcl=\"`all`\"\u003e`all`\u003c/span\u003e must be the only entry.\n"
                 },
                 "ignoredProviders": {
                     "type": "array",
@@ -6044,6 +6329,7 @@
                 "enableFreeModelTraining",
                 "enablePaidModelTraining",
                 "enforceFirstPartyHarnessModels",
+                "enforceVerifiedZdr",
                 "enforceZdr",
                 "enforceZdrAnthropic",
                 "enforceZdrGoogle",
@@ -6430,6 +6716,9 @@
                 "label": {
                     "type": "string"
                 },
+                "name": {
+                    "type": "string"
+                },
                 "pattern": {
                     "type": "string"
                 }
@@ -6438,6 +6727,7 @@
             "required": [
                 "action",
                 "label",
+                "name",
                 "pattern"
             ],
             "language": {
@@ -6612,6 +6902,10 @@
                     "type": "boolean",
                     "description": "Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.\n"
                 },
+                "enforceVerifiedZdr": {
+                    "type": "boolean",
+                    "description": "Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.\n"
+                },
                 "enforceZdr": {
                     "type": "boolean",
                     "description": "Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and\u003cspan pulumi-lang-nodejs=\" enforceZdrOther \" pulumi-lang-dotnet=\" EnforceZdrOther \" pulumi-lang-go=\" enforceZdrOther \" pulumi-lang-python=\" enforce_zdr_other \" pulumi-lang-yaml=\" enforceZdrOther \" pulumi-lang-java=\" enforceZdrOther \" pulumi-lang-hcl=\" enforce_zdr_other \"\u003e enforceZdrOther \u003c/span\u003einstead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.\n",
@@ -6646,7 +6940,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "Array of model\u003cspan pulumi-lang-nodejs=\" canonicalSlugs \" pulumi-lang-dotnet=\" CanonicalSlugs \" pulumi-lang-go=\" canonicalSlugs \" pulumi-lang-python=\" canonical_slugs \" pulumi-lang-yaml=\" canonicalSlugs \" pulumi-lang-java=\" canonicalSlugs \" pulumi-lang-hcl=\" canonical_slugs \"\u003e canonicalSlugs \u003c/span\u003eto exclude from routing\n"
+                    "description": "Array of model\u003cspan pulumi-lang-nodejs=\" canonicalSlugs \" pulumi-lang-dotnet=\" CanonicalSlugs \" pulumi-lang-go=\" canonicalSlugs \" pulumi-lang-python=\" canonical_slugs \" pulumi-lang-yaml=\" canonicalSlugs \" pulumi-lang-java=\" canonicalSlugs \" pulumi-lang-hcl=\" canonical_slugs \"\u003e canonicalSlugs \u003c/span\u003eto exclude from routing. `[\"all\"]` blocks every model.\n"
                 },
                 "ignoredProviders": {
                     "type": "array",
@@ -6697,6 +6991,7 @@
                 "enableFreeModelTraining",
                 "enablePaidModelTraining",
                 "enforceFirstPartyHarnessModels",
+                "enforceVerifiedZdr",
                 "enforceZdr",
                 "enforceZdrAnthropic",
                 "enforceZdrGoogle",
@@ -6733,6 +7028,10 @@
                     "type": "string",
                     "description": "Optional label used in redaction placeholders or error messages\n"
                 },
+                "name": {
+                    "type": "string",
+                    "description": "Optional name for this pattern, reported in guardrail events as \u003cspan pulumi-lang-nodejs=\"`customPatternsDetected`\" pulumi-lang-dotnet=\"`CustomPatternsDetected`\" pulumi-lang-go=\"`customPatternsDetected`\" pulumi-lang-python=\"`custom_patterns_detected`\" pulumi-lang-yaml=\"`customPatternsDetected`\" pulumi-lang-java=\"`customPatternsDetected`\" pulumi-lang-hcl=\"`custom_patterns_detected`\"\u003e`customPatternsDetected`\u003c/span\u003e so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.\n"
+                },
                 "pattern": {
                     "type": "string",
                     "description": "A regex pattern to match against request content\n"
@@ -6743,6 +7042,7 @@
                 "action",
                 "isEnforced",
                 "label",
+                "name",
                 "pattern"
             ],
             "language": {
@@ -6858,7 +7158,7 @@
                 },
                 "pricing": {
                     "$ref": "#/types/openrouter:index/getModelDataPricing:getModelDataPricing",
-                    "description": "Pricing information for the model\n"
+                    "description": "Pricing information for the model. A prompt and completion of \"-1\" mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.\n"
                 },
                 "reasoning": {
                     "$ref": "#/types/openrouter:index/getModelDataReasoning:getModelDataReasoning",
@@ -7011,6 +7311,10 @@
                     "description": "Deprecated: Artificial Analysis has retired its Agentic Index and no longer publishes it. Always null.\n",
                     "deprecationMessage": "This will be removed in a future release, please migrate away from it as soon as possible"
                 },
+                "codingAgentIndex": {
+                    "type": "number",
+                    "description": "Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.\n"
+                },
                 "codingIndex": {
                     "type": "number",
                     "description": "Deprecated: Artificial Analysis has retired its Coding Index and no longer publishes it. Always null.\n",
@@ -7064,6 +7368,7 @@
             "type": "object",
             "required": [
                 "agenticIndex",
+                "codingAgentIndex",
                 "codingIndex",
                 "cyberIndex",
                 "decisionIndex",
@@ -7250,7 +7555,7 @@
                     "items": {
                         "$ref": "#/types/openrouter:index/getModelDataPricingOverride:getModelDataPricingOverride"
                     },
-                    "description": "Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.\n"
+                    "description": "Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without\u003cspan pulumi-lang-nodejs=\" minPromptTokens \" pulumi-lang-dotnet=\" MinPromptTokens \" pulumi-lang-go=\" minPromptTokens \" pulumi-lang-python=\" min_prompt_tokens \" pulumi-lang-yaml=\" minPromptTokens \" pulumi-lang-java=\" minPromptTokens \" pulumi-lang-hcl=\" min_prompt_tokens \"\u003e minPromptTokens \u003c/span\u003eapply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.\n"
                 },
                 "prompt": {
                     "type": "string",
@@ -7373,6 +7678,10 @@
                     "type": "boolean",
                     "description": "When true, reasoning cannot be disabled and effort \"none\" is rejected.\n"
                 },
+                "persistent": {
+                    "type": "boolean",
+                    "description": "Present and \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e when the model supports Persistent reasoning in Codex. This is a separate mode, not a `reasoning.effort` value.\n"
+                },
                 "supportedEfforts": {
                     "type": "array",
                     "items": {
@@ -7390,6 +7699,7 @@
                 "defaultEffort",
                 "defaultEnabled",
                 "mandatory",
+                "persistent",
                 "supportedEfforts",
                 "supportsMaxTokens"
             ],
@@ -7501,7 +7811,7 @@
                 },
                 "pricing": {
                     "$ref": "#/types/openrouter:index/getModelsDataPricing:getModelsDataPricing",
-                    "description": "Pricing information for the model\n"
+                    "description": "Pricing information for the model. A prompt and completion of \"-1\" mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.\n"
                 },
                 "reasoning": {
                     "$ref": "#/types/openrouter:index/getModelsDataReasoning:getModelsDataReasoning",
@@ -7654,6 +7964,10 @@
                     "description": "Deprecated: Artificial Analysis has retired its Agentic Index and no longer publishes it. Always null.\n",
                     "deprecationMessage": "This will be removed in a future release, please migrate away from it as soon as possible"
                 },
+                "codingAgentIndex": {
+                    "type": "number",
+                    "description": "Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.\n"
+                },
                 "codingIndex": {
                     "type": "number",
                     "description": "Deprecated: Artificial Analysis has retired its Coding Index and no longer publishes it. Always null.\n",
@@ -7707,6 +8021,7 @@
             "type": "object",
             "required": [
                 "agenticIndex",
+                "codingAgentIndex",
                 "codingIndex",
                 "cyberIndex",
                 "decisionIndex",
@@ -7893,7 +8208,7 @@
                     "items": {
                         "$ref": "#/types/openrouter:index/getModelsDataPricingOverride:getModelsDataPricingOverride"
                     },
-                    "description": "Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.\n"
+                    "description": "Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without\u003cspan pulumi-lang-nodejs=\" minPromptTokens \" pulumi-lang-dotnet=\" MinPromptTokens \" pulumi-lang-go=\" minPromptTokens \" pulumi-lang-python=\" min_prompt_tokens \" pulumi-lang-yaml=\" minPromptTokens \" pulumi-lang-java=\" minPromptTokens \" pulumi-lang-hcl=\" min_prompt_tokens \"\u003e minPromptTokens \u003c/span\u003eapply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.\n"
                 },
                 "prompt": {
                     "type": "string",
@@ -8016,6 +8331,10 @@
                     "type": "boolean",
                     "description": "When true, reasoning cannot be disabled and effort \"none\" is rejected.\n"
                 },
+                "persistent": {
+                    "type": "boolean",
+                    "description": "Present and \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e when the model supports Persistent reasoning in Codex. This is a separate mode, not a `reasoning.effort` value.\n"
+                },
                 "supportedEfforts": {
                     "type": "array",
                     "items": {
@@ -8033,6 +8352,7 @@
                 "defaultEffort",
                 "defaultEnabled",
                 "mandatory",
+                "persistent",
                 "supportedEfforts",
                 "supportsMaxTokens"
             ],
@@ -10873,7 +11193,7 @@
                 },
                 "pathTemplate": {
                     "type": "string",
-                    "description": "Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}\n"
+                    "description": "Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}\n"
                 },
                 "prefix": {
                     "type": "string"
@@ -14769,7 +15089,7 @@
                 },
                 "pathTemplate": {
                     "type": "string",
-                    "description": "Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}\n"
+                    "description": "Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}\n"
                 },
                 "prefix": {
                     "type": "string"
@@ -15840,6 +16160,36 @@
                 }
             }
         },
+        "openrouter:index/getOrganizationSettingsApiKeyTagPolicy:getOrganizationSettingsApiKeyTagPolicy": {
+            "properties": {
+                "isAdminDefinedKeysOnly": {
+                    "type": "boolean",
+                    "description": "When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.\n"
+                },
+                "isTagsRequiredOnNewKeys": {
+                    "type": "boolean",
+                    "description": "When true, every new API key must carry at least one tag, plus each key in \u003cspan pulumi-lang-nodejs=\"`requiredTagKeys`\" pulumi-lang-dotnet=\"`RequiredTagKeys`\" pulumi-lang-go=\"`requiredTagKeys`\" pulumi-lang-python=\"`required_tag_keys`\" pulumi-lang-yaml=\"`requiredTagKeys`\" pulumi-lang-java=\"`requiredTagKeys`\" pulumi-lang-hcl=\"`required_tag_keys`\"\u003e`requiredTagKeys`\u003c/span\u003e.\n"
+                },
+                "requiredTagKeys": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while \u003cspan pulumi-lang-nodejs=\"`isTagsRequiredOnNewKeys`\" pulumi-lang-dotnet=\"`IsTagsRequiredOnNewKeys`\" pulumi-lang-go=\"`isTagsRequiredOnNewKeys`\" pulumi-lang-python=\"`is_tags_required_on_new_keys`\" pulumi-lang-yaml=\"`isTagsRequiredOnNewKeys`\" pulumi-lang-java=\"`isTagsRequiredOnNewKeys`\" pulumi-lang-hcl=\"`is_tags_required_on_new_keys`\"\u003e`isTagsRequiredOnNewKeys`\u003c/span\u003e is true. At most 5, including the organization's own required keys.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "isAdminDefinedKeysOnly",
+                "isTagsRequiredOnNewKeys",
+                "requiredTagKeys"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
         "openrouter:index/getPresetData:getPresetData": {
             "properties": {
                 "createdAt": {
@@ -16166,7 +16516,7 @@
                 },
                 "promptCacheKey": {
                     "type": "boolean",
-                    "description": "Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key; this does not control upstream retention.\n"
+                    "description": "Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.\n"
                 }
             },
             "type": "object",
@@ -16296,7 +16646,8 @@
                     "type": "string"
                 },
                 "role": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "Workspace role granted to members of the SCIM group. \u003cspan pulumi-lang-nodejs=\"`viewer`\" pulumi-lang-dotnet=\"`Viewer`\" pulumi-lang-go=\"`viewer`\" pulumi-lang-python=\"`viewer`\" pulumi-lang-yaml=\"`viewer`\" pulumi-lang-java=\"`viewer`\" pulumi-lang-hcl=\"`viewer`\"\u003e`viewer`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`restrictedViewer`\" pulumi-lang-dotnet=\"`RestrictedViewer`\" pulumi-lang-go=\"`restrictedViewer`\" pulumi-lang-python=\"`restricted_viewer`\" pulumi-lang-yaml=\"`restrictedViewer`\" pulumi-lang-java=\"`restrictedViewer`\" pulumi-lang-hcl=\"`restricted_viewer`\"\u003e`restrictedViewer`\u003c/span\u003e are coming soon and not yet available (\u003cspan pulumi-lang-nodejs=\"`viewer`\" pulumi-lang-dotnet=\"`Viewer`\" pulumi-lang-go=\"`viewer`\" pulumi-lang-python=\"`viewer`\" pulumi-lang-yaml=\"`viewer`\" pulumi-lang-java=\"`viewer`\" pulumi-lang-hcl=\"`viewer`\"\u003e`viewer`\u003c/span\u003e is read-only for the whole workspace; \u003cspan pulumi-lang-nodejs=\"`restrictedViewer`\" pulumi-lang-dotnet=\"`RestrictedViewer`\" pulumi-lang-go=\"`restrictedViewer`\" pulumi-lang-python=\"`restricted_viewer`\" pulumi-lang-yaml=\"`restrictedViewer`\" pulumi-lang-java=\"`restrictedViewer`\" pulumi-lang-hcl=\"`restricted_viewer`\"\u003e`restrictedViewer`\u003c/span\u003e is read-only for the member’s own activity).\n"
                 },
                 "scimGroupId": {
                     "type": "string"
@@ -16403,6 +16754,44 @@
                 }
             }
         },
+        "openrouter:index/getWorkspaceApiKeyTagPolicy:getWorkspaceApiKeyTagPolicy": {
+            "properties": {
+                "effectiveRequiredTagKeys": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.\n"
+                },
+                "isAdminDefinedKeysOnly": {
+                    "type": "boolean",
+                    "description": "When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.\n"
+                },
+                "isTagsRequiredOnNewKeys": {
+                    "type": "boolean",
+                    "description": "When true, every new API key must carry at least one tag, plus each key in \u003cspan pulumi-lang-nodejs=\"`requiredTagKeys`\" pulumi-lang-dotnet=\"`RequiredTagKeys`\" pulumi-lang-go=\"`requiredTagKeys`\" pulumi-lang-python=\"`required_tag_keys`\" pulumi-lang-yaml=\"`requiredTagKeys`\" pulumi-lang-java=\"`requiredTagKeys`\" pulumi-lang-hcl=\"`required_tag_keys`\"\u003e`requiredTagKeys`\u003c/span\u003e.\n"
+                },
+                "requiredTagKeys": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while \u003cspan pulumi-lang-nodejs=\"`isTagsRequiredOnNewKeys`\" pulumi-lang-dotnet=\"`IsTagsRequiredOnNewKeys`\" pulumi-lang-go=\"`isTagsRequiredOnNewKeys`\" pulumi-lang-python=\"`is_tags_required_on_new_keys`\" pulumi-lang-yaml=\"`isTagsRequiredOnNewKeys`\" pulumi-lang-java=\"`isTagsRequiredOnNewKeys`\" pulumi-lang-hcl=\"`is_tags_required_on_new_keys`\"\u003e`isTagsRequiredOnNewKeys`\u003c/span\u003e is true. At most 5, including the organization's own required keys.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "effectiveRequiredTagKeys",
+                "isAdminDefinedKeysOnly",
+                "isTagsRequiredOnNewKeys",
+                "requiredTagKeys"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
         "openrouter:index/getWorkspaceBudgetsData:getWorkspaceBudgetsData": {
             "properties": {
                 "createdAt": {
@@ -16482,8 +16871,421 @@
                 }
             }
         },
+        "openrouter:index/getWorkspaceRoutingConfigDefault:getWorkspaceRoutingConfigDefault": {
+            "properties": {
+                "provider": {
+                    "type": "string"
+                },
+                "splits": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/openrouter:index/getWorkspaceRoutingConfigDefaultSplit:getWorkspaceRoutingConfigDefaultSplit"
+                    }
+                },
+                "type": {
+                    "type": "string"
+                }
+            },
+            "type": "object",
+            "required": [
+                "provider",
+                "splits",
+                "type"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "openrouter:index/getWorkspaceRoutingConfigDefaultSplit:getWorkspaceRoutingConfigDefaultSplit": {
+            "properties": {
+                "provider": {
+                    "type": "string"
+                },
+                "share": {
+                    "type": "integer"
+                },
+                "type": {
+                    "type": "string"
+                }
+            },
+            "type": "object",
+            "required": [
+                "provider",
+                "share",
+                "type"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "openrouter:index/getWorkspaceRoutingConfigModels:getWorkspaceRoutingConfigModels": {
+            "properties": {
+                "entries": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/openrouter:index/getWorkspaceRoutingConfigModelsEntry:getWorkspaceRoutingConfigModelsEntry"
+                    }
+                }
+            },
+            "type": "object",
+            "required": [
+                "entries"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "openrouter:index/getWorkspaceRoutingConfigModelsEntry:getWorkspaceRoutingConfigModelsEntry": {
+            "properties": {
+                "provider": {
+                    "type": "string"
+                },
+                "splits": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/openrouter:index/getWorkspaceRoutingConfigModelsEntrySplit:getWorkspaceRoutingConfigModelsEntrySplit"
+                    }
+                },
+                "type": {
+                    "type": "string"
+                }
+            },
+            "type": "object",
+            "required": [
+                "provider",
+                "splits",
+                "type"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "openrouter:index/getWorkspaceRoutingConfigModelsEntrySplit:getWorkspaceRoutingConfigModelsEntrySplit": {
+            "properties": {
+                "provider": {
+                    "type": "string"
+                },
+                "share": {
+                    "type": "integer"
+                },
+                "type": {
+                    "type": "string"
+                }
+            },
+            "type": "object",
+            "required": [
+                "provider",
+                "share",
+                "type"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "openrouter:index/getWorkspaceRoutingConfigProblem:getWorkspaceRoutingConfigProblem": {
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "entry": {
+                    "$ref": "#/types/openrouter:index/getWorkspaceRoutingConfigProblemEntry:getWorkspaceRoutingConfigProblemEntry"
+                },
+                "list": {
+                    "$ref": "#/types/openrouter:index/getWorkspaceRoutingConfigProblemList:getWorkspaceRoutingConfigProblemList"
+                },
+                "model": {
+                    "type": "string"
+                }
+            },
+            "type": "object",
+            "required": [
+                "code",
+                "entry",
+                "list",
+                "model"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "openrouter:index/getWorkspaceRoutingConfigProblemEntry:getWorkspaceRoutingConfigProblemEntry": {
+            "properties": {
+                "provider": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                }
+            },
+            "type": "object",
+            "required": [
+                "provider",
+                "type"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "openrouter:index/getWorkspaceRoutingConfigProblemList:getWorkspaceRoutingConfigProblemList": {
+            "properties": {
+                "key": {
+                    "type": "string"
+                },
+                "level": {
+                    "type": "string"
+                }
+            },
+            "type": "object",
+            "required": [
+                "key",
+                "level"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "openrouter:index/getWorkspaceRoutingConfigRequestOverrides:getWorkspaceRoutingConfigRequestOverrides": {
+            "properties": {
+                "defaultAction": {
+                    "type": "string"
+                },
+                "fields": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    }
+                }
+            },
+            "type": "object",
+            "required": [
+                "defaultAction",
+                "fields"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "openrouter:index/getWorkspaceRoutingConfigsData:getWorkspaceRoutingConfigsData": {
+            "properties": {
+                "createdAt": {
+                    "type": "string",
+                    "description": "Time when the API created the configuration (RFC 3339).\n"
+                },
+                "defaults": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/openrouter:index/getWorkspaceRoutingConfigsDataDefault:getWorkspaceRoutingConfigsDataDefault"
+                    },
+                    "description": "OpenRouter uses this ordered list when the model has no list of its own.\n"
+                },
+                "id": {
+                    "type": "string",
+                    "description": "Routing configuration ID.\n"
+                },
+                "models": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "$ref": "#/types/openrouter:index/getWorkspaceRoutingConfigsDataModels:getWorkspaceRoutingConfigsDataModels"
+                    },
+                    "description": "Lists by model permaslug, the model's permanent API identifier. Each model has an \u003cspan pulumi-lang-nodejs=\"`entries`\" pulumi-lang-dotnet=\"`Entries`\" pulumi-lang-go=\"`entries`\" pulumi-lang-python=\"`entries`\" pulumi-lang-yaml=\"`entries`\" pulumi-lang-java=\"`entries`\" pulumi-lang-hcl=\"`entries`\"\u003e`entries`\u003c/span\u003e list. The data source returns an empty map when the workspace has no model lists.\n"
+                },
+                "requestOverrides": {
+                    "$ref": "#/types/openrouter:index/getWorkspaceRoutingConfigsDataRequestOverrides:getWorkspaceRoutingConfigsDataRequestOverrides",
+                    "description": "Rules for routing options that clients send with a request, such as `provider.order`.\n"
+                },
+                "updatedAt": {
+                    "type": "string",
+                    "description": "Time of the last update (RFC 3339).\n"
+                },
+                "workspaceId": {
+                    "type": "string",
+                    "description": "Workspace UUID.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "createdAt",
+                "defaults",
+                "id",
+                "models",
+                "requestOverrides",
+                "updatedAt",
+                "workspaceId"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "openrouter:index/getWorkspaceRoutingConfigsDataDefault:getWorkspaceRoutingConfigsDataDefault": {
+            "properties": {
+                "provider": {
+                    "type": "string"
+                },
+                "splits": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/openrouter:index/getWorkspaceRoutingConfigsDataDefaultSplit:getWorkspaceRoutingConfigsDataDefaultSplit"
+                    }
+                },
+                "type": {
+                    "type": "string"
+                }
+            },
+            "type": "object",
+            "required": [
+                "provider",
+                "splits",
+                "type"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "openrouter:index/getWorkspaceRoutingConfigsDataDefaultSplit:getWorkspaceRoutingConfigsDataDefaultSplit": {
+            "properties": {
+                "provider": {
+                    "type": "string"
+                },
+                "share": {
+                    "type": "integer"
+                },
+                "type": {
+                    "type": "string"
+                }
+            },
+            "type": "object",
+            "required": [
+                "provider",
+                "share",
+                "type"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "openrouter:index/getWorkspaceRoutingConfigsDataModels:getWorkspaceRoutingConfigsDataModels": {
+            "properties": {
+                "entries": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/openrouter:index/getWorkspaceRoutingConfigsDataModelsEntry:getWorkspaceRoutingConfigsDataModelsEntry"
+                    }
+                }
+            },
+            "type": "object",
+            "required": [
+                "entries"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "openrouter:index/getWorkspaceRoutingConfigsDataModelsEntry:getWorkspaceRoutingConfigsDataModelsEntry": {
+            "properties": {
+                "provider": {
+                    "type": "string"
+                },
+                "splits": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/openrouter:index/getWorkspaceRoutingConfigsDataModelsEntrySplit:getWorkspaceRoutingConfigsDataModelsEntrySplit"
+                    }
+                },
+                "type": {
+                    "type": "string"
+                }
+            },
+            "type": "object",
+            "required": [
+                "provider",
+                "splits",
+                "type"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "openrouter:index/getWorkspaceRoutingConfigsDataModelsEntrySplit:getWorkspaceRoutingConfigsDataModelsEntrySplit": {
+            "properties": {
+                "provider": {
+                    "type": "string"
+                },
+                "share": {
+                    "type": "integer"
+                },
+                "type": {
+                    "type": "string"
+                }
+            },
+            "type": "object",
+            "required": [
+                "provider",
+                "share",
+                "type"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "openrouter:index/getWorkspaceRoutingConfigsDataRequestOverrides:getWorkspaceRoutingConfigsDataRequestOverrides": {
+            "properties": {
+                "defaultAction": {
+                    "type": "string"
+                },
+                "fields": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    }
+                }
+            },
+            "type": "object",
+            "required": [
+                "defaultAction",
+                "fields"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
         "openrouter:index/getWorkspacesData:getWorkspacesData": {
             "properties": {
+                "apiKeyTagPolicy": {
+                    "$ref": "#/types/openrouter:index/getWorkspacesDataApiKeyTagPolicy:getWorkspacesDataApiKeyTagPolicy",
+                    "description": "This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.\n"
+                },
                 "createdAt": {
                     "type": "string",
                     "description": "ISO 8601 timestamp of when the workspace was created\n"
@@ -16565,6 +17367,7 @@
             },
             "type": "object",
             "required": [
+                "apiKeyTagPolicy",
                 "createdAt",
                 "createdBy",
                 "defaultGuardrailId",
@@ -16583,6 +17386,44 @@
                 "name",
                 "slug",
                 "updatedAt"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "openrouter:index/getWorkspacesDataApiKeyTagPolicy:getWorkspacesDataApiKeyTagPolicy": {
+            "properties": {
+                "effectiveRequiredTagKeys": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.\n"
+                },
+                "isAdminDefinedKeysOnly": {
+                    "type": "boolean",
+                    "description": "When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.\n"
+                },
+                "isTagsRequiredOnNewKeys": {
+                    "type": "boolean",
+                    "description": "When true, every new API key must carry at least one tag, plus each key in \u003cspan pulumi-lang-nodejs=\"`requiredTagKeys`\" pulumi-lang-dotnet=\"`RequiredTagKeys`\" pulumi-lang-go=\"`requiredTagKeys`\" pulumi-lang-python=\"`required_tag_keys`\" pulumi-lang-yaml=\"`requiredTagKeys`\" pulumi-lang-java=\"`requiredTagKeys`\" pulumi-lang-hcl=\"`required_tag_keys`\"\u003e`requiredTagKeys`\u003c/span\u003e.\n"
+                },
+                "requiredTagKeys": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while \u003cspan pulumi-lang-nodejs=\"`isTagsRequiredOnNewKeys`\" pulumi-lang-dotnet=\"`IsTagsRequiredOnNewKeys`\" pulumi-lang-go=\"`isTagsRequiredOnNewKeys`\" pulumi-lang-python=\"`is_tags_required_on_new_keys`\" pulumi-lang-yaml=\"`isTagsRequiredOnNewKeys`\" pulumi-lang-java=\"`isTagsRequiredOnNewKeys`\" pulumi-lang-hcl=\"`is_tags_required_on_new_keys`\"\u003e`isTagsRequiredOnNewKeys`\u003c/span\u003e is true. At most 5, including the organization's own required keys.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "effectiveRequiredTagKeys",
+                "isAdminDefinedKeysOnly",
+                "isTagsRequiredOnNewKeys",
+                "requiredTagKeys"
             ],
             "language": {
                 "nodejs": {
@@ -16711,7 +17552,7 @@
                 },
                 "limit": {
                     "type": "number",
-                    "description": "New spending limit for the API key in USD"
+                    "description": "New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000."
                 },
                 "limitRemaining": {
                     "type": "number",
@@ -16724,6 +17565,10 @@
                 "name": {
                     "type": "string",
                     "description": "New name for the API key"
+                },
+                "propagationSeconds": {
+                    "type": "number",
+                    "description": "Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation."
                 },
                 "tags": {
                     "type": "array",
@@ -16776,6 +17621,7 @@
                 "limitRemaining",
                 "limitReset",
                 "name",
+                "propagationSeconds",
                 "tags",
                 "updatedAt",
                 "usage",
@@ -16807,7 +17653,7 @@
                 },
                 "limit": {
                     "type": "number",
-                    "description": "New spending limit for the API key in USD"
+                    "description": "New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000."
                 },
                 "limitReset": {
                     "type": "string",
@@ -16895,7 +17741,7 @@
                     },
                     "limit": {
                         "type": "number",
-                        "description": "New spending limit for the API key in USD"
+                        "description": "New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000."
                     },
                     "limitRemaining": {
                         "type": "number",
@@ -16908,6 +17754,10 @@
                     "name": {
                         "type": "string",
                         "description": "New name for the API key"
+                    },
+                    "propagationSeconds": {
+                        "type": "number",
+                        "description": "Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation."
                     },
                     "tags": {
                         "type": "array",
@@ -17023,7 +17873,7 @@
                 },
                 "providerSlug": {
                     "type": "string",
-                    "description": "The upstream provider this credential authenticates against, as a lowercase slug (e.g. \u003cspan pulumi-lang-nodejs=\"`openai`\" pulumi-lang-dotnet=\"`Openai`\" pulumi-lang-go=\"`openai`\" pulumi-lang-python=\"`openai`\" pulumi-lang-yaml=\"`openai`\" pulumi-lang-java=\"`openai`\" pulumi-lang-hcl=\"`openai`\"\u003e`openai`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`anthropic`\" pulumi-lang-dotnet=\"`Anthropic`\" pulumi-lang-go=\"`anthropic`\" pulumi-lang-python=\"`anthropic`\" pulumi-lang-yaml=\"`anthropic`\" pulumi-lang-java=\"`anthropic`\" pulumi-lang-hcl=\"`anthropic`\"\u003e`anthropic`\u003c/span\u003e, `amazon-bedrock`). must be one of [\"ai21\", \"aion-labs\", \"akashml\", \"alibaba\", \"amazon-bedrock\", \"amazon-bedrock/claude-on-aws\", \"amazon-nova\", \"ambient\", \"antdigital\", \"anthropic\", \"anthropic/2\", \"anyscale\", \"arcee-ai\", \"assemblyai\", \"atlas-cloud\", \"avian\", \"azure\", \"baidu\", \"baseten\", \"black-forest-labs\", \"byteplus\", \"celeris\", \"cerebras\", \"chutes\", \"cirrascale\", \"clarifai\", \"claude-on-aws\", \"cloudflare\", \"cohere\", \"confidential-ai\", \"coreweave\", \"cosine\", \"crusoe\", \"darkbloom\", \"databricks\", \"decart\", \"deepgram\", \"deepinfra\", \"deepseek\", \"dekallm\", \"digitalocean\", \"doubleword\", \"elevenlabs\", \"fal\", \"featherless\", \"fireworks\", \"fish-audio\", \"friendli\", \"gmicloud\", \"google-ai-studio\", \"google-vertex\", \"groq\", \"heygen\", \"hyperbolic\", \"inception\", \"inceptron\", \"inferact-vllm\", \"inference-net\", \"infermatic\", \"inflection\", \"io-net\", \"ionstream\", \"krea\", \"kt\", \"langchain\", \"liquid\", \"makora\", \"mancer\", \"mara\", \"meta\", \"minimax\", \"mistral\", \"modal\", \"modelrun\", \"modular\", \"moonshotai\", \"morph\", \"near-ai\", \"nebius\", \"nex-agi\", \"nextbit\", \"novita\", \"nscale\", \"nvidia\", \"ollama\", \"open-inference\", \"openai\", \"parallel\", \"parasail\", \"pareto-alpha\", \"pareto-inference\", \"particle-ai\", \"pearl-research\", \"perceptron\", \"perplexity\", \"phala\", \"poolside\", \"primalabs\", \"primeintellect\", \"quiver\", \"recraft\", \"recursive\", \"reka\", \"relace\", \"respan\", \"river\", \"runway\", \"sail-research\", \"sakana\", \"sakana-ai\", \"sambanova\", \"scaledown\", \"seed\", \"siliconflow\", \"sourceful\", \"speechify\", \"stepfun\", \"streamlake\", \"switchpoint\", \"tencent\", \"tenstorrent\", \"thinkingmachines\", \"together\", \"typesafe\", \"unbiased\", \"upstage\", \"venice\", \"voyageai\", \"wafer\", \"wandb\", \"wandb-legacy\", \"xai\", \"xiaomi\", \"z-ai\"]; Requires replacement if changed."
+                    "description": "The upstream provider this credential authenticates against, as a lowercase slug (e.g. \u003cspan pulumi-lang-nodejs=\"`openai`\" pulumi-lang-dotnet=\"`Openai`\" pulumi-lang-go=\"`openai`\" pulumi-lang-python=\"`openai`\" pulumi-lang-yaml=\"`openai`\" pulumi-lang-java=\"`openai`\" pulumi-lang-hcl=\"`openai`\"\u003e`openai`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`anthropic`\" pulumi-lang-dotnet=\"`Anthropic`\" pulumi-lang-go=\"`anthropic`\" pulumi-lang-python=\"`anthropic`\" pulumi-lang-yaml=\"`anthropic`\" pulumi-lang-java=\"`anthropic`\" pulumi-lang-hcl=\"`anthropic`\"\u003e`anthropic`\u003c/span\u003e, `amazon-bedrock`). must be one of [\"ai21\", \"aion-labs\", \"akashml\", \"alibaba\", \"amazon-bedrock\", \"amazon-bedrock/claude-on-aws\", \"amazon-nova\", \"ambient\", \"antdigital\", \"anthropic\", \"anthropic/2\", \"anyscale\", \"arcee-ai\", \"assemblyai\", \"atlas-cloud\", \"avian\", \"azure\", \"baidu\", \"baseten\", \"black-forest-labs\", \"byteplus\", \"celeris\", \"cerebras\", \"chutes\", \"cirrascale\", \"clarifai\", \"claude-on-aws\", \"cloudflare\", \"cohere\", \"confidential-ai\", \"coreweave\", \"cosine\", \"crusoe\", \"darkbloom\", \"databricks\", \"decart\", \"deepgram\", \"deepinfra\", \"deepseek\", \"dekallm\", \"digitalocean\", \"doubleword\", \"elevenlabs\", \"fal\", \"featherless\", \"fireworks\", \"fish-audio\", \"friendli\", \"gmicloud\", \"google-ai-studio\", \"google-vertex\", \"groq\", \"heygen\", \"hyperbolic\", \"inception\", \"inceptron\", \"inferact-vllm\", \"inference-net\", \"infermatic\", \"inflection\", \"inworld\", \"io-net\", \"ionstream\", \"juice\", \"krea\", \"kt\", \"langchain\", \"liquid\", \"makora\", \"mancer\", \"mara\", \"meta\", \"minimax\", \"mistral\", \"modal\", \"modelrun\", \"modular\", \"moonshotai\", \"morph\", \"near-ai\", \"nebius\", \"nex-agi\", \"nextbit\", \"novita\", \"nscale\", \"nvidia\", \"ollama\", \"open-inference\", \"openai\", \"ornn\", \"parallel\", \"parasail\", \"pareto-alpha\", \"pareto-inference\", \"particle-ai\", \"pearl-research\", \"perceptron\", \"perplexity\", \"phala\", \"poolside\", \"primalabs\", \"primeintellect\", \"quiver\", \"recraft\", \"recursive\", \"reflection\", \"reka\", \"relace\", \"respan\", \"river\", \"runway\", \"sail-research\", \"sakana\", \"sakana-ai\", \"sambanova\", \"scaledown\", \"seed\", \"siliconflow\", \"sourceful\", \"speechify\", \"stepfun\", \"streamlake\", \"subquadratic\", \"switchpoint\", \"tencent\", \"tenstorrent\", \"thinkingmachines\", \"tinfoil\", \"together\", \"typesafe\", \"unbiased\", \"upstage\", \"venice\", \"voyageai\", \"wafer\", \"wandb\", \"wandb-legacy\", \"xai\", \"xiaomi\", \"z-ai\"]; Requires replacement if changed."
                 },
                 "sortOrder": {
                     "type": "integer",
@@ -17122,7 +17972,7 @@
                 },
                 "providerSlug": {
                     "type": "string",
-                    "description": "The upstream provider this credential authenticates against, as a lowercase slug (e.g. \u003cspan pulumi-lang-nodejs=\"`openai`\" pulumi-lang-dotnet=\"`Openai`\" pulumi-lang-go=\"`openai`\" pulumi-lang-python=\"`openai`\" pulumi-lang-yaml=\"`openai`\" pulumi-lang-java=\"`openai`\" pulumi-lang-hcl=\"`openai`\"\u003e`openai`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`anthropic`\" pulumi-lang-dotnet=\"`Anthropic`\" pulumi-lang-go=\"`anthropic`\" pulumi-lang-python=\"`anthropic`\" pulumi-lang-yaml=\"`anthropic`\" pulumi-lang-java=\"`anthropic`\" pulumi-lang-hcl=\"`anthropic`\"\u003e`anthropic`\u003c/span\u003e, `amazon-bedrock`). must be one of [\"ai21\", \"aion-labs\", \"akashml\", \"alibaba\", \"amazon-bedrock\", \"amazon-bedrock/claude-on-aws\", \"amazon-nova\", \"ambient\", \"antdigital\", \"anthropic\", \"anthropic/2\", \"anyscale\", \"arcee-ai\", \"assemblyai\", \"atlas-cloud\", \"avian\", \"azure\", \"baidu\", \"baseten\", \"black-forest-labs\", \"byteplus\", \"celeris\", \"cerebras\", \"chutes\", \"cirrascale\", \"clarifai\", \"claude-on-aws\", \"cloudflare\", \"cohere\", \"confidential-ai\", \"coreweave\", \"cosine\", \"crusoe\", \"darkbloom\", \"databricks\", \"decart\", \"deepgram\", \"deepinfra\", \"deepseek\", \"dekallm\", \"digitalocean\", \"doubleword\", \"elevenlabs\", \"fal\", \"featherless\", \"fireworks\", \"fish-audio\", \"friendli\", \"gmicloud\", \"google-ai-studio\", \"google-vertex\", \"groq\", \"heygen\", \"hyperbolic\", \"inception\", \"inceptron\", \"inferact-vllm\", \"inference-net\", \"infermatic\", \"inflection\", \"io-net\", \"ionstream\", \"krea\", \"kt\", \"langchain\", \"liquid\", \"makora\", \"mancer\", \"mara\", \"meta\", \"minimax\", \"mistral\", \"modal\", \"modelrun\", \"modular\", \"moonshotai\", \"morph\", \"near-ai\", \"nebius\", \"nex-agi\", \"nextbit\", \"novita\", \"nscale\", \"nvidia\", \"ollama\", \"open-inference\", \"openai\", \"parallel\", \"parasail\", \"pareto-alpha\", \"pareto-inference\", \"particle-ai\", \"pearl-research\", \"perceptron\", \"perplexity\", \"phala\", \"poolside\", \"primalabs\", \"primeintellect\", \"quiver\", \"recraft\", \"recursive\", \"reka\", \"relace\", \"respan\", \"river\", \"runway\", \"sail-research\", \"sakana\", \"sakana-ai\", \"sambanova\", \"scaledown\", \"seed\", \"siliconflow\", \"sourceful\", \"speechify\", \"stepfun\", \"streamlake\", \"switchpoint\", \"tencent\", \"tenstorrent\", \"thinkingmachines\", \"together\", \"typesafe\", \"unbiased\", \"upstage\", \"venice\", \"voyageai\", \"wafer\", \"wandb\", \"wandb-legacy\", \"xai\", \"xiaomi\", \"z-ai\"]; Requires replacement if changed."
+                    "description": "The upstream provider this credential authenticates against, as a lowercase slug (e.g. \u003cspan pulumi-lang-nodejs=\"`openai`\" pulumi-lang-dotnet=\"`Openai`\" pulumi-lang-go=\"`openai`\" pulumi-lang-python=\"`openai`\" pulumi-lang-yaml=\"`openai`\" pulumi-lang-java=\"`openai`\" pulumi-lang-hcl=\"`openai`\"\u003e`openai`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`anthropic`\" pulumi-lang-dotnet=\"`Anthropic`\" pulumi-lang-go=\"`anthropic`\" pulumi-lang-python=\"`anthropic`\" pulumi-lang-yaml=\"`anthropic`\" pulumi-lang-java=\"`anthropic`\" pulumi-lang-hcl=\"`anthropic`\"\u003e`anthropic`\u003c/span\u003e, `amazon-bedrock`). must be one of [\"ai21\", \"aion-labs\", \"akashml\", \"alibaba\", \"amazon-bedrock\", \"amazon-bedrock/claude-on-aws\", \"amazon-nova\", \"ambient\", \"antdigital\", \"anthropic\", \"anthropic/2\", \"anyscale\", \"arcee-ai\", \"assemblyai\", \"atlas-cloud\", \"avian\", \"azure\", \"baidu\", \"baseten\", \"black-forest-labs\", \"byteplus\", \"celeris\", \"cerebras\", \"chutes\", \"cirrascale\", \"clarifai\", \"claude-on-aws\", \"cloudflare\", \"cohere\", \"confidential-ai\", \"coreweave\", \"cosine\", \"crusoe\", \"darkbloom\", \"databricks\", \"decart\", \"deepgram\", \"deepinfra\", \"deepseek\", \"dekallm\", \"digitalocean\", \"doubleword\", \"elevenlabs\", \"fal\", \"featherless\", \"fireworks\", \"fish-audio\", \"friendli\", \"gmicloud\", \"google-ai-studio\", \"google-vertex\", \"groq\", \"heygen\", \"hyperbolic\", \"inception\", \"inceptron\", \"inferact-vllm\", \"inference-net\", \"infermatic\", \"inflection\", \"inworld\", \"io-net\", \"ionstream\", \"juice\", \"krea\", \"kt\", \"langchain\", \"liquid\", \"makora\", \"mancer\", \"mara\", \"meta\", \"minimax\", \"mistral\", \"modal\", \"modelrun\", \"modular\", \"moonshotai\", \"morph\", \"near-ai\", \"nebius\", \"nex-agi\", \"nextbit\", \"novita\", \"nscale\", \"nvidia\", \"ollama\", \"open-inference\", \"openai\", \"ornn\", \"parallel\", \"parasail\", \"pareto-alpha\", \"pareto-inference\", \"particle-ai\", \"pearl-research\", \"perceptron\", \"perplexity\", \"phala\", \"poolside\", \"primalabs\", \"primeintellect\", \"quiver\", \"recraft\", \"recursive\", \"reflection\", \"reka\", \"relace\", \"respan\", \"river\", \"runway\", \"sail-research\", \"sakana\", \"sakana-ai\", \"sambanova\", \"scaledown\", \"seed\", \"siliconflow\", \"sourceful\", \"speechify\", \"stepfun\", \"streamlake\", \"subquadratic\", \"switchpoint\", \"tencent\", \"tenstorrent\", \"thinkingmachines\", \"tinfoil\", \"together\", \"typesafe\", \"unbiased\", \"upstage\", \"venice\", \"voyageai\", \"wafer\", \"wandb\", \"wandb-legacy\", \"xai\", \"xiaomi\", \"z-ai\"]; Requires replacement if changed."
                 },
                 "workspaceId": {
                     "type": "string",
@@ -17212,7 +18062,7 @@
                     },
                     "providerSlug": {
                         "type": "string",
-                        "description": "The upstream provider this credential authenticates against, as a lowercase slug (e.g. \u003cspan pulumi-lang-nodejs=\"`openai`\" pulumi-lang-dotnet=\"`Openai`\" pulumi-lang-go=\"`openai`\" pulumi-lang-python=\"`openai`\" pulumi-lang-yaml=\"`openai`\" pulumi-lang-java=\"`openai`\" pulumi-lang-hcl=\"`openai`\"\u003e`openai`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`anthropic`\" pulumi-lang-dotnet=\"`Anthropic`\" pulumi-lang-go=\"`anthropic`\" pulumi-lang-python=\"`anthropic`\" pulumi-lang-yaml=\"`anthropic`\" pulumi-lang-java=\"`anthropic`\" pulumi-lang-hcl=\"`anthropic`\"\u003e`anthropic`\u003c/span\u003e, `amazon-bedrock`). must be one of [\"ai21\", \"aion-labs\", \"akashml\", \"alibaba\", \"amazon-bedrock\", \"amazon-bedrock/claude-on-aws\", \"amazon-nova\", \"ambient\", \"antdigital\", \"anthropic\", \"anthropic/2\", \"anyscale\", \"arcee-ai\", \"assemblyai\", \"atlas-cloud\", \"avian\", \"azure\", \"baidu\", \"baseten\", \"black-forest-labs\", \"byteplus\", \"celeris\", \"cerebras\", \"chutes\", \"cirrascale\", \"clarifai\", \"claude-on-aws\", \"cloudflare\", \"cohere\", \"confidential-ai\", \"coreweave\", \"cosine\", \"crusoe\", \"darkbloom\", \"databricks\", \"decart\", \"deepgram\", \"deepinfra\", \"deepseek\", \"dekallm\", \"digitalocean\", \"doubleword\", \"elevenlabs\", \"fal\", \"featherless\", \"fireworks\", \"fish-audio\", \"friendli\", \"gmicloud\", \"google-ai-studio\", \"google-vertex\", \"groq\", \"heygen\", \"hyperbolic\", \"inception\", \"inceptron\", \"inferact-vllm\", \"inference-net\", \"infermatic\", \"inflection\", \"io-net\", \"ionstream\", \"krea\", \"kt\", \"langchain\", \"liquid\", \"makora\", \"mancer\", \"mara\", \"meta\", \"minimax\", \"mistral\", \"modal\", \"modelrun\", \"modular\", \"moonshotai\", \"morph\", \"near-ai\", \"nebius\", \"nex-agi\", \"nextbit\", \"novita\", \"nscale\", \"nvidia\", \"ollama\", \"open-inference\", \"openai\", \"parallel\", \"parasail\", \"pareto-alpha\", \"pareto-inference\", \"particle-ai\", \"pearl-research\", \"perceptron\", \"perplexity\", \"phala\", \"poolside\", \"primalabs\", \"primeintellect\", \"quiver\", \"recraft\", \"recursive\", \"reka\", \"relace\", \"respan\", \"river\", \"runway\", \"sail-research\", \"sakana\", \"sakana-ai\", \"sambanova\", \"scaledown\", \"seed\", \"siliconflow\", \"sourceful\", \"speechify\", \"stepfun\", \"streamlake\", \"switchpoint\", \"tencent\", \"tenstorrent\", \"thinkingmachines\", \"together\", \"typesafe\", \"unbiased\", \"upstage\", \"venice\", \"voyageai\", \"wafer\", \"wandb\", \"wandb-legacy\", \"xai\", \"xiaomi\", \"z-ai\"]; Requires replacement if changed."
+                        "description": "The upstream provider this credential authenticates against, as a lowercase slug (e.g. \u003cspan pulumi-lang-nodejs=\"`openai`\" pulumi-lang-dotnet=\"`Openai`\" pulumi-lang-go=\"`openai`\" pulumi-lang-python=\"`openai`\" pulumi-lang-yaml=\"`openai`\" pulumi-lang-java=\"`openai`\" pulumi-lang-hcl=\"`openai`\"\u003e`openai`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`anthropic`\" pulumi-lang-dotnet=\"`Anthropic`\" pulumi-lang-go=\"`anthropic`\" pulumi-lang-python=\"`anthropic`\" pulumi-lang-yaml=\"`anthropic`\" pulumi-lang-java=\"`anthropic`\" pulumi-lang-hcl=\"`anthropic`\"\u003e`anthropic`\u003c/span\u003e, `amazon-bedrock`). must be one of [\"ai21\", \"aion-labs\", \"akashml\", \"alibaba\", \"amazon-bedrock\", \"amazon-bedrock/claude-on-aws\", \"amazon-nova\", \"ambient\", \"antdigital\", \"anthropic\", \"anthropic/2\", \"anyscale\", \"arcee-ai\", \"assemblyai\", \"atlas-cloud\", \"avian\", \"azure\", \"baidu\", \"baseten\", \"black-forest-labs\", \"byteplus\", \"celeris\", \"cerebras\", \"chutes\", \"cirrascale\", \"clarifai\", \"claude-on-aws\", \"cloudflare\", \"cohere\", \"confidential-ai\", \"coreweave\", \"cosine\", \"crusoe\", \"darkbloom\", \"databricks\", \"decart\", \"deepgram\", \"deepinfra\", \"deepseek\", \"dekallm\", \"digitalocean\", \"doubleword\", \"elevenlabs\", \"fal\", \"featherless\", \"fireworks\", \"fish-audio\", \"friendli\", \"gmicloud\", \"google-ai-studio\", \"google-vertex\", \"groq\", \"heygen\", \"hyperbolic\", \"inception\", \"inceptron\", \"inferact-vllm\", \"inference-net\", \"infermatic\", \"inflection\", \"inworld\", \"io-net\", \"ionstream\", \"juice\", \"krea\", \"kt\", \"langchain\", \"liquid\", \"makora\", \"mancer\", \"mara\", \"meta\", \"minimax\", \"mistral\", \"modal\", \"modelrun\", \"modular\", \"moonshotai\", \"morph\", \"near-ai\", \"nebius\", \"nex-agi\", \"nextbit\", \"novita\", \"nscale\", \"nvidia\", \"ollama\", \"open-inference\", \"openai\", \"ornn\", \"parallel\", \"parasail\", \"pareto-alpha\", \"pareto-inference\", \"particle-ai\", \"pearl-research\", \"perceptron\", \"perplexity\", \"phala\", \"poolside\", \"primalabs\", \"primeintellect\", \"quiver\", \"recraft\", \"recursive\", \"reflection\", \"reka\", \"relace\", \"respan\", \"river\", \"runway\", \"sail-research\", \"sakana\", \"sakana-ai\", \"sambanova\", \"scaledown\", \"seed\", \"siliconflow\", \"sourceful\", \"speechify\", \"stepfun\", \"streamlake\", \"subquadratic\", \"switchpoint\", \"tencent\", \"tenstorrent\", \"thinkingmachines\", \"tinfoil\", \"together\", \"typesafe\", \"unbiased\", \"upstage\", \"venice\", \"voyageai\", \"wafer\", \"wandb\", \"wandb-legacy\", \"xai\", \"xiaomi\", \"z-ai\"]; Requires replacement if changed."
                     },
                     "sortOrder": {
                         "type": "integer",
@@ -17303,6 +18153,10 @@
                     "type": "boolean",
                     "description": "Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies."
                 },
+                "enforceVerifiedZdr": {
+                    "type": "boolean",
+                    "description": "Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it."
+                },
                 "enforceZdr": {
                     "type": "boolean",
                     "description": "Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and\u003cspan pulumi-lang-nodejs=\" enforceZdrOther \" pulumi-lang-dotnet=\" EnforceZdrOther \" pulumi-lang-go=\" enforceZdrOther \" pulumi-lang-python=\" enforce_zdr_other \" pulumi-lang-yaml=\" enforceZdrOther \" pulumi-lang-java=\" enforceZdrOther \" pulumi-lang-hcl=\" enforce_zdr_other \"\u003e enforceZdrOther \u003c/span\u003einstead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.",
@@ -17333,7 +18187,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "Array of model identifiers to exclude from routing (slug or\u003cspan pulumi-lang-nodejs=\" canonicalSlug \" pulumi-lang-dotnet=\" CanonicalSlug \" pulumi-lang-go=\" canonicalSlug \" pulumi-lang-python=\" canonical_slug \" pulumi-lang-yaml=\" canonicalSlug \" pulumi-lang-java=\" canonicalSlug \" pulumi-lang-hcl=\" canonical_slug \"\u003e canonicalSlug \u003c/span\u003eaccepted)"
+                    "description": "Array of model identifiers to exclude from routing (slug or\u003cspan pulumi-lang-nodejs=\" canonicalSlug \" pulumi-lang-dotnet=\" CanonicalSlug \" pulumi-lang-go=\" canonicalSlug \" pulumi-lang-python=\" canonical_slug \" pulumi-lang-yaml=\" canonicalSlug \" pulumi-lang-java=\" canonicalSlug \" pulumi-lang-hcl=\" canonical_slug \"\u003e canonicalSlug \u003c/span\u003eaccepted). `[\"all\"]` blocks every model; \u003cspan pulumi-lang-nodejs=\"`all`\" pulumi-lang-dotnet=\"`All`\" pulumi-lang-go=\"`all`\" pulumi-lang-python=\"`all`\" pulumi-lang-yaml=\"`all`\" pulumi-lang-java=\"`all`\" pulumi-lang-hcl=\"`all`\"\u003e`all`\u003c/span\u003e must be the only entry."
                 },
                 "ignoredProviders": {
                     "type": "array",
@@ -17383,6 +18237,7 @@
                 "enableFreeModelTraining",
                 "enablePaidModelTraining",
                 "enforceFirstPartyHarnessModels",
+                "enforceVerifiedZdr",
                 "enforceZdr",
                 "enforceZdrAnthropic",
                 "enforceZdrGoogle",
@@ -17470,6 +18325,10 @@
                     "type": "boolean",
                     "description": "Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies."
                 },
+                "enforceVerifiedZdr": {
+                    "type": "boolean",
+                    "description": "Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it."
+                },
                 "enforceZdr": {
                     "type": "boolean",
                     "description": "Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and\u003cspan pulumi-lang-nodejs=\" enforceZdrOther \" pulumi-lang-dotnet=\" EnforceZdrOther \" pulumi-lang-go=\" enforceZdrOther \" pulumi-lang-python=\" enforce_zdr_other \" pulumi-lang-yaml=\" enforceZdrOther \" pulumi-lang-java=\" enforceZdrOther \" pulumi-lang-hcl=\" enforce_zdr_other \"\u003e enforceZdrOther \u003c/span\u003einstead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.",
@@ -17500,7 +18359,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "Array of model identifiers to exclude from routing (slug or\u003cspan pulumi-lang-nodejs=\" canonicalSlug \" pulumi-lang-dotnet=\" CanonicalSlug \" pulumi-lang-go=\" canonicalSlug \" pulumi-lang-python=\" canonical_slug \" pulumi-lang-yaml=\" canonicalSlug \" pulumi-lang-java=\" canonicalSlug \" pulumi-lang-hcl=\" canonical_slug \"\u003e canonicalSlug \u003c/span\u003eaccepted)"
+                    "description": "Array of model identifiers to exclude from routing (slug or\u003cspan pulumi-lang-nodejs=\" canonicalSlug \" pulumi-lang-dotnet=\" CanonicalSlug \" pulumi-lang-go=\" canonicalSlug \" pulumi-lang-python=\" canonical_slug \" pulumi-lang-yaml=\" canonicalSlug \" pulumi-lang-java=\" canonicalSlug \" pulumi-lang-hcl=\" canonical_slug \"\u003e canonicalSlug \u003c/span\u003eaccepted). `[\"all\"]` blocks every model; \u003cspan pulumi-lang-nodejs=\"`all`\" pulumi-lang-dotnet=\"`All`\" pulumi-lang-go=\"`all`\" pulumi-lang-python=\"`all`\" pulumi-lang-yaml=\"`all`\" pulumi-lang-java=\"`all`\" pulumi-lang-hcl=\"`all`\"\u003e`all`\u003c/span\u003e must be the only entry."
                 },
                 "ignoredProviders": {
                     "type": "array",
@@ -17608,6 +18467,10 @@
                         "type": "boolean",
                         "description": "Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies."
                     },
+                    "enforceVerifiedZdr": {
+                        "type": "boolean",
+                        "description": "Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it."
+                    },
                     "enforceZdr": {
                         "type": "boolean",
                         "description": "Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and\u003cspan pulumi-lang-nodejs=\" enforceZdrOther \" pulumi-lang-dotnet=\" EnforceZdrOther \" pulumi-lang-go=\" enforceZdrOther \" pulumi-lang-python=\" enforce_zdr_other \" pulumi-lang-yaml=\" enforceZdrOther \" pulumi-lang-java=\" enforceZdrOther \" pulumi-lang-hcl=\" enforce_zdr_other \"\u003e enforceZdrOther \u003c/span\u003einstead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.",
@@ -17638,7 +18501,7 @@
                         "items": {
                             "type": "string"
                         },
-                        "description": "Array of model identifiers to exclude from routing (slug or\u003cspan pulumi-lang-nodejs=\" canonicalSlug \" pulumi-lang-dotnet=\" CanonicalSlug \" pulumi-lang-go=\" canonicalSlug \" pulumi-lang-python=\" canonical_slug \" pulumi-lang-yaml=\" canonicalSlug \" pulumi-lang-java=\" canonicalSlug \" pulumi-lang-hcl=\" canonical_slug \"\u003e canonicalSlug \u003c/span\u003eaccepted)"
+                        "description": "Array of model identifiers to exclude from routing (slug or\u003cspan pulumi-lang-nodejs=\" canonicalSlug \" pulumi-lang-dotnet=\" CanonicalSlug \" pulumi-lang-go=\" canonicalSlug \" pulumi-lang-python=\" canonical_slug \" pulumi-lang-yaml=\" canonicalSlug \" pulumi-lang-java=\" canonicalSlug \" pulumi-lang-hcl=\" canonical_slug \"\u003e canonicalSlug \u003c/span\u003eaccepted). `[\"all\"]` blocks every model; \u003cspan pulumi-lang-nodejs=\"`all`\" pulumi-lang-dotnet=\"`All`\" pulumi-lang-go=\"`all`\" pulumi-lang-python=\"`all`\" pulumi-lang-yaml=\"`all`\" pulumi-lang-java=\"`all`\" pulumi-lang-hcl=\"`all`\"\u003e`all`\u003c/span\u003e must be the only entry."
                     },
                     "ignoredProviders": {
                         "type": "array",
@@ -19364,7 +20227,7 @@
                     "additionalProperties": {
                         "type": "string"
                     },
-                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nWrite-only credentials for the destination, as JSON-encoded values keyed like \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e. They are merged into \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e in the API request and never stored in Terraform state or plans. Requires Terraform 1.11 or later and \u003cspan pulumi-lang-nodejs=\"`configSecretsWoVersion`\" pulumi-lang-dotnet=\"`ConfigSecretsWoVersion`\" pulumi-lang-go=\"`configSecretsWoVersion`\" pulumi-lang-python=\"`config_secrets_wo_version`\" pulumi-lang-yaml=\"`configSecretsWoVersion`\" pulumi-lang-java=\"`configSecretsWoVersion`\" pulumi-lang-hcl=\"`config_secrets_wo_version`\"\u003e`configSecretsWoVersion`\u003c/span\u003e. A key may appear in \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`configSecretsWo`\" pulumi-lang-dotnet=\"`ConfigSecretsWo`\" pulumi-lang-go=\"`configSecretsWo`\" pulumi-lang-python=\"`config_secrets_wo`\" pulumi-lang-yaml=\"`configSecretsWo`\" pulumi-lang-java=\"`configSecretsWo`\" pulumi-lang-hcl=\"`config_secrets_wo`\"\u003e`configSecretsWo`\u003c/span\u003e, not both, and keys the API returns in plain text (such as \u003cspan pulumi-lang-nodejs=\"`username`\" pulumi-lang-dotnet=\"`Username`\" pulumi-lang-go=\"`username`\" pulumi-lang-python=\"`username`\" pulumi-lang-yaml=\"`username`\" pulumi-lang-java=\"`username`\" pulumi-lang-hcl=\"`username`\"\u003e`username`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`region`\" pulumi-lang-dotnet=\"`Region`\" pulumi-lang-go=\"`region`\" pulumi-lang-python=\"`region`\" pulumi-lang-yaml=\"`region`\" pulumi-lang-java=\"`region`\" pulumi-lang-hcl=\"`region`\"\u003e`region`\u003c/span\u003e) must go in \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e. Each non-empty string in a value must be at least 4 characters long. While this is set, the computed \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e blocks in the response omit credentials, headers, and URLs not declared in \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e. Moving an existing credential to this attribute removes it from the current state only: earlier state versions, state backups and saved plan files still contain it, so rotate the credential when you migrate.",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nWrite-only credentials for the destination, as JSON-encoded values keyed like \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e. They are merged into \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e in the API request and never stored in Terraform state or plans. Requires Terraform 1.11 or later and \u003cspan pulumi-lang-nodejs=\"`configSecretsWoVersion`\" pulumi-lang-dotnet=\"`ConfigSecretsWoVersion`\" pulumi-lang-go=\"`configSecretsWoVersion`\" pulumi-lang-python=\"`config_secrets_wo_version`\" pulumi-lang-yaml=\"`configSecretsWoVersion`\" pulumi-lang-java=\"`configSecretsWoVersion`\" pulumi-lang-hcl=\"`config_secrets_wo_version`\"\u003e`configSecretsWoVersion`\u003c/span\u003e. A key may appear in \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`configSecretsWo`\" pulumi-lang-dotnet=\"`ConfigSecretsWo`\" pulumi-lang-go=\"`configSecretsWo`\" pulumi-lang-python=\"`config_secrets_wo`\" pulumi-lang-yaml=\"`configSecretsWo`\" pulumi-lang-java=\"`configSecretsWo`\" pulumi-lang-hcl=\"`config_secrets_wo`\"\u003e`configSecretsWo`\u003c/span\u003e, not both, and keys the API returns in plain text (such as \u003cspan pulumi-lang-nodejs=\"`username`\" pulumi-lang-dotnet=\"`Username`\" pulumi-lang-go=\"`username`\" pulumi-lang-python=\"`username`\" pulumi-lang-yaml=\"`username`\" pulumi-lang-java=\"`username`\" pulumi-lang-hcl=\"`username`\"\u003e`username`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`region`\" pulumi-lang-dotnet=\"`Region`\" pulumi-lang-go=\"`region`\" pulumi-lang-python=\"`region`\" pulumi-lang-yaml=\"`region`\" pulumi-lang-java=\"`region`\" pulumi-lang-hcl=\"`region`\"\u003e`region`\u003c/span\u003e or `authMode`) must go in \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e. If an existing destination sets `authMode` here, move it into \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e before upgrading: the provider now rejects it at plan time. Each non-empty string in a value must be at least 4 characters long. While this is set, the computed \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e blocks in the response omit credentials, headers, and URLs not declared in \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e. Moving an existing credential to this attribute removes it from the current state only: earlier state versions, state backups and saved plan files still contain it, so rotate the credential when you migrate.",
                     "secret": true
                 },
                 "configSecretsWoVersion": {
@@ -19526,7 +20389,7 @@
                     "additionalProperties": {
                         "type": "string"
                     },
-                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nWrite-only credentials for the destination, as JSON-encoded values keyed like \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e. They are merged into \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e in the API request and never stored in Terraform state or plans. Requires Terraform 1.11 or later and \u003cspan pulumi-lang-nodejs=\"`configSecretsWoVersion`\" pulumi-lang-dotnet=\"`ConfigSecretsWoVersion`\" pulumi-lang-go=\"`configSecretsWoVersion`\" pulumi-lang-python=\"`config_secrets_wo_version`\" pulumi-lang-yaml=\"`configSecretsWoVersion`\" pulumi-lang-java=\"`configSecretsWoVersion`\" pulumi-lang-hcl=\"`config_secrets_wo_version`\"\u003e`configSecretsWoVersion`\u003c/span\u003e. A key may appear in \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`configSecretsWo`\" pulumi-lang-dotnet=\"`ConfigSecretsWo`\" pulumi-lang-go=\"`configSecretsWo`\" pulumi-lang-python=\"`config_secrets_wo`\" pulumi-lang-yaml=\"`configSecretsWo`\" pulumi-lang-java=\"`configSecretsWo`\" pulumi-lang-hcl=\"`config_secrets_wo`\"\u003e`configSecretsWo`\u003c/span\u003e, not both, and keys the API returns in plain text (such as \u003cspan pulumi-lang-nodejs=\"`username`\" pulumi-lang-dotnet=\"`Username`\" pulumi-lang-go=\"`username`\" pulumi-lang-python=\"`username`\" pulumi-lang-yaml=\"`username`\" pulumi-lang-java=\"`username`\" pulumi-lang-hcl=\"`username`\"\u003e`username`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`region`\" pulumi-lang-dotnet=\"`Region`\" pulumi-lang-go=\"`region`\" pulumi-lang-python=\"`region`\" pulumi-lang-yaml=\"`region`\" pulumi-lang-java=\"`region`\" pulumi-lang-hcl=\"`region`\"\u003e`region`\u003c/span\u003e) must go in \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e. Each non-empty string in a value must be at least 4 characters long. While this is set, the computed \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e blocks in the response omit credentials, headers, and URLs not declared in \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e. Moving an existing credential to this attribute removes it from the current state only: earlier state versions, state backups and saved plan files still contain it, so rotate the credential when you migrate.",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nWrite-only credentials for the destination, as JSON-encoded values keyed like \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e. They are merged into \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e in the API request and never stored in Terraform state or plans. Requires Terraform 1.11 or later and \u003cspan pulumi-lang-nodejs=\"`configSecretsWoVersion`\" pulumi-lang-dotnet=\"`ConfigSecretsWoVersion`\" pulumi-lang-go=\"`configSecretsWoVersion`\" pulumi-lang-python=\"`config_secrets_wo_version`\" pulumi-lang-yaml=\"`configSecretsWoVersion`\" pulumi-lang-java=\"`configSecretsWoVersion`\" pulumi-lang-hcl=\"`config_secrets_wo_version`\"\u003e`configSecretsWoVersion`\u003c/span\u003e. A key may appear in \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`configSecretsWo`\" pulumi-lang-dotnet=\"`ConfigSecretsWo`\" pulumi-lang-go=\"`configSecretsWo`\" pulumi-lang-python=\"`config_secrets_wo`\" pulumi-lang-yaml=\"`configSecretsWo`\" pulumi-lang-java=\"`configSecretsWo`\" pulumi-lang-hcl=\"`config_secrets_wo`\"\u003e`configSecretsWo`\u003c/span\u003e, not both, and keys the API returns in plain text (such as \u003cspan pulumi-lang-nodejs=\"`username`\" pulumi-lang-dotnet=\"`Username`\" pulumi-lang-go=\"`username`\" pulumi-lang-python=\"`username`\" pulumi-lang-yaml=\"`username`\" pulumi-lang-java=\"`username`\" pulumi-lang-hcl=\"`username`\"\u003e`username`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`region`\" pulumi-lang-dotnet=\"`Region`\" pulumi-lang-go=\"`region`\" pulumi-lang-python=\"`region`\" pulumi-lang-yaml=\"`region`\" pulumi-lang-java=\"`region`\" pulumi-lang-hcl=\"`region`\"\u003e`region`\u003c/span\u003e or `authMode`) must go in \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e. If an existing destination sets `authMode` here, move it into \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e before upgrading: the provider now rejects it at plan time. Each non-empty string in a value must be at least 4 characters long. While this is set, the computed \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e blocks in the response omit credentials, headers, and URLs not declared in \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e. Moving an existing credential to this attribute removes it from the current state only: earlier state versions, state backups and saved plan files still contain it, so rotate the credential when you migrate.",
                     "secret": true
                 },
                 "configSecretsWoVersion": {
@@ -19620,7 +20483,7 @@
                         "additionalProperties": {
                             "type": "string"
                         },
-                        "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nWrite-only credentials for the destination, as JSON-encoded values keyed like \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e. They are merged into \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e in the API request and never stored in Terraform state or plans. Requires Terraform 1.11 or later and \u003cspan pulumi-lang-nodejs=\"`configSecretsWoVersion`\" pulumi-lang-dotnet=\"`ConfigSecretsWoVersion`\" pulumi-lang-go=\"`configSecretsWoVersion`\" pulumi-lang-python=\"`config_secrets_wo_version`\" pulumi-lang-yaml=\"`configSecretsWoVersion`\" pulumi-lang-java=\"`configSecretsWoVersion`\" pulumi-lang-hcl=\"`config_secrets_wo_version`\"\u003e`configSecretsWoVersion`\u003c/span\u003e. A key may appear in \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`configSecretsWo`\" pulumi-lang-dotnet=\"`ConfigSecretsWo`\" pulumi-lang-go=\"`configSecretsWo`\" pulumi-lang-python=\"`config_secrets_wo`\" pulumi-lang-yaml=\"`configSecretsWo`\" pulumi-lang-java=\"`configSecretsWo`\" pulumi-lang-hcl=\"`config_secrets_wo`\"\u003e`configSecretsWo`\u003c/span\u003e, not both, and keys the API returns in plain text (such as \u003cspan pulumi-lang-nodejs=\"`username`\" pulumi-lang-dotnet=\"`Username`\" pulumi-lang-go=\"`username`\" pulumi-lang-python=\"`username`\" pulumi-lang-yaml=\"`username`\" pulumi-lang-java=\"`username`\" pulumi-lang-hcl=\"`username`\"\u003e`username`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`region`\" pulumi-lang-dotnet=\"`Region`\" pulumi-lang-go=\"`region`\" pulumi-lang-python=\"`region`\" pulumi-lang-yaml=\"`region`\" pulumi-lang-java=\"`region`\" pulumi-lang-hcl=\"`region`\"\u003e`region`\u003c/span\u003e) must go in \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e. Each non-empty string in a value must be at least 4 characters long. While this is set, the computed \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e blocks in the response omit credentials, headers, and URLs not declared in \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e. Moving an existing credential to this attribute removes it from the current state only: earlier state versions, state backups and saved plan files still contain it, so rotate the credential when you migrate.",
+                        "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nWrite-only credentials for the destination, as JSON-encoded values keyed like \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e. They are merged into \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e in the API request and never stored in Terraform state or plans. Requires Terraform 1.11 or later and \u003cspan pulumi-lang-nodejs=\"`configSecretsWoVersion`\" pulumi-lang-dotnet=\"`ConfigSecretsWoVersion`\" pulumi-lang-go=\"`configSecretsWoVersion`\" pulumi-lang-python=\"`config_secrets_wo_version`\" pulumi-lang-yaml=\"`configSecretsWoVersion`\" pulumi-lang-java=\"`configSecretsWoVersion`\" pulumi-lang-hcl=\"`config_secrets_wo_version`\"\u003e`configSecretsWoVersion`\u003c/span\u003e. A key may appear in \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`configSecretsWo`\" pulumi-lang-dotnet=\"`ConfigSecretsWo`\" pulumi-lang-go=\"`configSecretsWo`\" pulumi-lang-python=\"`config_secrets_wo`\" pulumi-lang-yaml=\"`configSecretsWo`\" pulumi-lang-java=\"`configSecretsWo`\" pulumi-lang-hcl=\"`config_secrets_wo`\"\u003e`configSecretsWo`\u003c/span\u003e, not both, and keys the API returns in plain text (such as \u003cspan pulumi-lang-nodejs=\"`username`\" pulumi-lang-dotnet=\"`Username`\" pulumi-lang-go=\"`username`\" pulumi-lang-python=\"`username`\" pulumi-lang-yaml=\"`username`\" pulumi-lang-java=\"`username`\" pulumi-lang-hcl=\"`username`\"\u003e`username`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`region`\" pulumi-lang-dotnet=\"`Region`\" pulumi-lang-go=\"`region`\" pulumi-lang-python=\"`region`\" pulumi-lang-yaml=\"`region`\" pulumi-lang-java=\"`region`\" pulumi-lang-hcl=\"`region`\"\u003e`region`\u003c/span\u003e or `authMode`) must go in \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e. If an existing destination sets `authMode` here, move it into \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e before upgrading: the provider now rejects it at plan time. Each non-empty string in a value must be at least 4 characters long. While this is set, the computed \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e blocks in the response omit credentials, headers, and URLs not declared in \u003cspan pulumi-lang-nodejs=\"`config`\" pulumi-lang-dotnet=\"`Config`\" pulumi-lang-go=\"`config`\" pulumi-lang-python=\"`config`\" pulumi-lang-yaml=\"`config`\" pulumi-lang-java=\"`config`\" pulumi-lang-hcl=\"`config`\"\u003e`config`\u003c/span\u003e. Moving an existing credential to this attribute removes it from the current state only: earlier state versions, state backups and saved plan files still contain it, so rotate the credential when you migrate.",
                         "secret": true
                     },
                     "configSecretsWoVersion": {
@@ -19718,26 +20581,36 @@
         },
         "openrouter:index/organizationSettings:OrganizationSettings": {
             "properties": {
+                "apiKeyTagPolicy": {
+                    "$ref": "#/types/openrouter:index/OrganizationSettingsApiKeyTagPolicy:OrganizationSettingsApiKeyTagPolicy",
+                    "description": "Rules for the tags on every API key in the organization. Each workspace's own rules apply on top. Present only when the management key can view organization settings. Replaced as a whole: send every field. A policy that some workspace could not meet returns 400."
+                },
                 "isFilteredModelCatalogEnabled": {
                     "type": "boolean",
                     "description": "When true, the signed-in dashboard lists only the models the organization can use. `GET /api/v1/models` called with an API key always returns only the models that key can use, whatever this setting says; anonymous requests receive the public catalog."
                 }
             },
             "required": [
+                "apiKeyTagPolicy",
                 "isFilteredModelCatalogEnabled"
             ],
             "inputProperties": {
+                "apiKeyTagPolicy": {
+                    "$ref": "#/types/openrouter:index/OrganizationSettingsApiKeyTagPolicy:OrganizationSettingsApiKeyTagPolicy",
+                    "description": "Rules for the tags on every API key in the organization. Each workspace's own rules apply on top. Present only when the management key can view organization settings. Replaced as a whole: send every field. A policy that some workspace could not meet returns 400."
+                },
                 "isFilteredModelCatalogEnabled": {
                     "type": "boolean",
                     "description": "When true, the signed-in dashboard lists only the models the organization can use. `GET /api/v1/models` called with an API key always returns only the models that key can use, whatever this setting says; anonymous requests receive the public catalog."
                 }
             },
-            "requiredInputs": [
-                "isFilteredModelCatalogEnabled"
-            ],
             "stateInputs": {
                 "description": "Input properties used for looking up and filtering OrganizationSettings resources.\n",
                 "properties": {
+                    "apiKeyTagPolicy": {
+                        "$ref": "#/types/openrouter:index/OrganizationSettingsApiKeyTagPolicy:OrganizationSettingsApiKeyTagPolicy",
+                        "description": "Rules for the tags on every API key in the organization. Each workspace's own rules apply on top. Present only when the management key can view organization settings. Replaced as a whole: send every field. A policy that some workspace could not meet returns 400."
+                    },
                     "isFilteredModelCatalogEnabled": {
                         "type": "boolean",
                         "description": "When true, the signed-in dashboard lists only the models the organization can use. `GET /api/v1/models` called with an API key always returns only the models that key can use, whatever this setting says; anonymous requests receive the public catalog."
@@ -19761,7 +20634,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested parameters stay. The order configured here is the order state keeps, and a repeated name is rejected before a request is sent, so the list holds at most as many entries as there are declarable parameters. \u003cspan pulumi-lang-nodejs=\"`toolChoice`\" pulumi-lang-dotnet=\"`ToolChoice`\" pulumi-lang-go=\"`toolChoice`\" pulumi-lang-python=\"`tool_choice`\" pulumi-lang-yaml=\"`toolChoice`\" pulumi-lang-java=\"`toolChoice`\" pulumi-lang-hcl=\"`tool_choice`\"\u003e`toolChoice`\u003c/span\u003e requires \u003cspan pulumi-lang-nodejs=\"`tools`\" pulumi-lang-dotnet=\"`Tools`\" pulumi-lang-go=\"`tools`\" pulumi-lang-python=\"`tools`\" pulumi-lang-yaml=\"`tools`\" pulumi-lang-java=\"`tools`\" pulumi-lang-hcl=\"`tools`\"\u003e`tools`\u003c/span\u003e to be tested or declared."
+                    "description": "Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested and catalog-inherited parameters stay. The order configured here is the order state keeps, and a repeated name is rejected before a request is sent, so the list holds at most as many entries as there are declarable parameters. \u003cspan pulumi-lang-nodejs=\"`toolChoice`\" pulumi-lang-dotnet=\"`ToolChoice`\" pulumi-lang-go=\"`toolChoice`\" pulumi-lang-python=\"`tool_choice`\" pulumi-lang-yaml=\"`toolChoice`\" pulumi-lang-java=\"`toolChoice`\" pulumi-lang-hcl=\"`tool_choice`\"\u003e`toolChoice`\u003c/span\u003e requires \u003cspan pulumi-lang-nodejs=\"`tools`\" pulumi-lang-dotnet=\"`Tools`\" pulumi-lang-go=\"`tools`\" pulumi-lang-python=\"`tools`\" pulumi-lang-yaml=\"`tools`\" pulumi-lang-java=\"`tools`\" pulumi-lang-hcl=\"`tools`\"\u003e`tools`\u003c/span\u003e to be in this list or already on the endpoint and tested, listed by the catalog, or not declared by you. A catalog listing does not add \u003cspan pulumi-lang-nodejs=\"`tools`\" pulumi-lang-dotnet=\"`Tools`\" pulumi-lang-go=\"`tools`\" pulumi-lang-python=\"`tools`\" pulumi-lang-yaml=\"`tools`\" pulumi-lang-java=\"`tools`\" pulumi-lang-hcl=\"`tools`\"\u003e`tools`\u003c/span\u003e to an endpoint that lacks it."
                 },
                 "declaredRegion": {
                     "type": "string",
@@ -19854,7 +20727,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested parameters stay. The order configured here is the order state keeps, and a repeated name is rejected before a request is sent, so the list holds at most as many entries as there are declarable parameters. \u003cspan pulumi-lang-nodejs=\"`toolChoice`\" pulumi-lang-dotnet=\"`ToolChoice`\" pulumi-lang-go=\"`toolChoice`\" pulumi-lang-python=\"`tool_choice`\" pulumi-lang-yaml=\"`toolChoice`\" pulumi-lang-java=\"`toolChoice`\" pulumi-lang-hcl=\"`tool_choice`\"\u003e`toolChoice`\u003c/span\u003e requires \u003cspan pulumi-lang-nodejs=\"`tools`\" pulumi-lang-dotnet=\"`Tools`\" pulumi-lang-go=\"`tools`\" pulumi-lang-python=\"`tools`\" pulumi-lang-yaml=\"`tools`\" pulumi-lang-java=\"`tools`\" pulumi-lang-hcl=\"`tools`\"\u003e`tools`\u003c/span\u003e to be tested or declared."
+                    "description": "Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested and catalog-inherited parameters stay. The order configured here is the order state keeps, and a repeated name is rejected before a request is sent, so the list holds at most as many entries as there are declarable parameters. \u003cspan pulumi-lang-nodejs=\"`toolChoice`\" pulumi-lang-dotnet=\"`ToolChoice`\" pulumi-lang-go=\"`toolChoice`\" pulumi-lang-python=\"`tool_choice`\" pulumi-lang-yaml=\"`toolChoice`\" pulumi-lang-java=\"`toolChoice`\" pulumi-lang-hcl=\"`tool_choice`\"\u003e`toolChoice`\u003c/span\u003e requires \u003cspan pulumi-lang-nodejs=\"`tools`\" pulumi-lang-dotnet=\"`Tools`\" pulumi-lang-go=\"`tools`\" pulumi-lang-python=\"`tools`\" pulumi-lang-yaml=\"`tools`\" pulumi-lang-java=\"`tools`\" pulumi-lang-hcl=\"`tools`\"\u003e`tools`\u003c/span\u003e to be in this list or already on the endpoint and tested, listed by the catalog, or not declared by you. A catalog listing does not add \u003cspan pulumi-lang-nodejs=\"`tools`\" pulumi-lang-dotnet=\"`Tools`\" pulumi-lang-go=\"`tools`\" pulumi-lang-python=\"`tools`\" pulumi-lang-yaml=\"`tools`\" pulumi-lang-java=\"`tools`\" pulumi-lang-hcl=\"`tools`\"\u003e`tools`\u003c/span\u003e to an endpoint that lacks it."
                 },
                 "declaredRegion": {
                     "type": "string",
@@ -19910,7 +20783,7 @@
                         "items": {
                             "type": "string"
                         },
-                        "description": "Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested parameters stay. The order configured here is the order state keeps, and a repeated name is rejected before a request is sent, so the list holds at most as many entries as there are declarable parameters. \u003cspan pulumi-lang-nodejs=\"`toolChoice`\" pulumi-lang-dotnet=\"`ToolChoice`\" pulumi-lang-go=\"`toolChoice`\" pulumi-lang-python=\"`tool_choice`\" pulumi-lang-yaml=\"`toolChoice`\" pulumi-lang-java=\"`toolChoice`\" pulumi-lang-hcl=\"`tool_choice`\"\u003e`toolChoice`\u003c/span\u003e requires \u003cspan pulumi-lang-nodejs=\"`tools`\" pulumi-lang-dotnet=\"`Tools`\" pulumi-lang-go=\"`tools`\" pulumi-lang-python=\"`tools`\" pulumi-lang-yaml=\"`tools`\" pulumi-lang-java=\"`tools`\" pulumi-lang-hcl=\"`tools`\"\u003e`tools`\u003c/span\u003e to be tested or declared."
+                        "description": "Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested and catalog-inherited parameters stay. The order configured here is the order state keeps, and a repeated name is rejected before a request is sent, so the list holds at most as many entries as there are declarable parameters. \u003cspan pulumi-lang-nodejs=\"`toolChoice`\" pulumi-lang-dotnet=\"`ToolChoice`\" pulumi-lang-go=\"`toolChoice`\" pulumi-lang-python=\"`tool_choice`\" pulumi-lang-yaml=\"`toolChoice`\" pulumi-lang-java=\"`toolChoice`\" pulumi-lang-hcl=\"`tool_choice`\"\u003e`toolChoice`\u003c/span\u003e requires \u003cspan pulumi-lang-nodejs=\"`tools`\" pulumi-lang-dotnet=\"`Tools`\" pulumi-lang-go=\"`tools`\" pulumi-lang-python=\"`tools`\" pulumi-lang-yaml=\"`tools`\" pulumi-lang-java=\"`tools`\" pulumi-lang-hcl=\"`tools`\"\u003e`tools`\u003c/span\u003e to be in this list or already on the endpoint and tested, listed by the catalog, or not declared by you. A catalog listing does not add \u003cspan pulumi-lang-nodejs=\"`tools`\" pulumi-lang-dotnet=\"`Tools`\" pulumi-lang-go=\"`tools`\" pulumi-lang-python=\"`tools`\" pulumi-lang-yaml=\"`tools`\" pulumi-lang-java=\"`tools`\" pulumi-lang-hcl=\"`tools`\"\u003e`tools`\u003c/span\u003e to an endpoint that lacks it."
                     },
                     "declaredRegion": {
                         "type": "string",
@@ -19993,7 +20866,7 @@
                 },
                 "role": {
                     "type": "string",
-                    "description": "must be one of [\"admin\", \"member\"]"
+                    "description": "Workspace role granted to members of the SCIM group. \u003cspan pulumi-lang-nodejs=\"`viewer`\" pulumi-lang-dotnet=\"`Viewer`\" pulumi-lang-go=\"`viewer`\" pulumi-lang-python=\"`viewer`\" pulumi-lang-yaml=\"`viewer`\" pulumi-lang-java=\"`viewer`\" pulumi-lang-hcl=\"`viewer`\"\u003e`viewer`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`restrictedViewer`\" pulumi-lang-dotnet=\"`RestrictedViewer`\" pulumi-lang-go=\"`restrictedViewer`\" pulumi-lang-python=\"`restricted_viewer`\" pulumi-lang-yaml=\"`restrictedViewer`\" pulumi-lang-java=\"`restrictedViewer`\" pulumi-lang-hcl=\"`restricted_viewer`\"\u003e`restrictedViewer`\u003c/span\u003e are coming soon and not yet available (\u003cspan pulumi-lang-nodejs=\"`viewer`\" pulumi-lang-dotnet=\"`Viewer`\" pulumi-lang-go=\"`viewer`\" pulumi-lang-python=\"`viewer`\" pulumi-lang-yaml=\"`viewer`\" pulumi-lang-java=\"`viewer`\" pulumi-lang-hcl=\"`viewer`\"\u003e`viewer`\u003c/span\u003e is read-only for the whole workspace; \u003cspan pulumi-lang-nodejs=\"`restrictedViewer`\" pulumi-lang-dotnet=\"`RestrictedViewer`\" pulumi-lang-go=\"`restrictedViewer`\" pulumi-lang-python=\"`restricted_viewer`\" pulumi-lang-yaml=\"`restrictedViewer`\" pulumi-lang-java=\"`restrictedViewer`\" pulumi-lang-hcl=\"`restricted_viewer`\"\u003e`restrictedViewer`\u003c/span\u003e is read-only for the member’s own activity). must be one of [\"admin\", \"member\", \"viewer\", \u003cspan pulumi-lang-nodejs=\"\"restrictedViewer\"\" pulumi-lang-dotnet=\"\"RestrictedViewer\"\" pulumi-lang-go=\"\"restrictedViewer\"\" pulumi-lang-python=\"\"restricted_viewer\"\" pulumi-lang-yaml=\"\"restrictedViewer\"\" pulumi-lang-java=\"\"restrictedViewer\"\" pulumi-lang-hcl=\"\"restricted_viewer\"\"\u003e\"restrictedViewer\"\u003c/span\u003e]"
                 },
                 "scimGroupId": {
                     "type": "string",
@@ -20026,7 +20899,7 @@
                 },
                 "role": {
                     "type": "string",
-                    "description": "must be one of [\"admin\", \"member\"]"
+                    "description": "Workspace role granted to members of the SCIM group. \u003cspan pulumi-lang-nodejs=\"`viewer`\" pulumi-lang-dotnet=\"`Viewer`\" pulumi-lang-go=\"`viewer`\" pulumi-lang-python=\"`viewer`\" pulumi-lang-yaml=\"`viewer`\" pulumi-lang-java=\"`viewer`\" pulumi-lang-hcl=\"`viewer`\"\u003e`viewer`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`restrictedViewer`\" pulumi-lang-dotnet=\"`RestrictedViewer`\" pulumi-lang-go=\"`restrictedViewer`\" pulumi-lang-python=\"`restricted_viewer`\" pulumi-lang-yaml=\"`restrictedViewer`\" pulumi-lang-java=\"`restrictedViewer`\" pulumi-lang-hcl=\"`restricted_viewer`\"\u003e`restrictedViewer`\u003c/span\u003e are coming soon and not yet available (\u003cspan pulumi-lang-nodejs=\"`viewer`\" pulumi-lang-dotnet=\"`Viewer`\" pulumi-lang-go=\"`viewer`\" pulumi-lang-python=\"`viewer`\" pulumi-lang-yaml=\"`viewer`\" pulumi-lang-java=\"`viewer`\" pulumi-lang-hcl=\"`viewer`\"\u003e`viewer`\u003c/span\u003e is read-only for the whole workspace; \u003cspan pulumi-lang-nodejs=\"`restrictedViewer`\" pulumi-lang-dotnet=\"`RestrictedViewer`\" pulumi-lang-go=\"`restrictedViewer`\" pulumi-lang-python=\"`restricted_viewer`\" pulumi-lang-yaml=\"`restrictedViewer`\" pulumi-lang-java=\"`restrictedViewer`\" pulumi-lang-hcl=\"`restricted_viewer`\"\u003e`restrictedViewer`\u003c/span\u003e is read-only for the member’s own activity). must be one of [\"admin\", \"member\", \"viewer\", \u003cspan pulumi-lang-nodejs=\"\"restrictedViewer\"\" pulumi-lang-dotnet=\"\"RestrictedViewer\"\" pulumi-lang-go=\"\"restrictedViewer\"\" pulumi-lang-python=\"\"restricted_viewer\"\" pulumi-lang-yaml=\"\"restrictedViewer\"\" pulumi-lang-java=\"\"restrictedViewer\"\" pulumi-lang-hcl=\"\"restricted_viewer\"\"\u003e\"restrictedViewer\"\u003c/span\u003e]"
                 },
                 "scimGroupId": {
                     "type": "string",
@@ -20061,7 +20934,7 @@
                     },
                     "role": {
                         "type": "string",
-                        "description": "must be one of [\"admin\", \"member\"]"
+                        "description": "Workspace role granted to members of the SCIM group. \u003cspan pulumi-lang-nodejs=\"`viewer`\" pulumi-lang-dotnet=\"`Viewer`\" pulumi-lang-go=\"`viewer`\" pulumi-lang-python=\"`viewer`\" pulumi-lang-yaml=\"`viewer`\" pulumi-lang-java=\"`viewer`\" pulumi-lang-hcl=\"`viewer`\"\u003e`viewer`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`restrictedViewer`\" pulumi-lang-dotnet=\"`RestrictedViewer`\" pulumi-lang-go=\"`restrictedViewer`\" pulumi-lang-python=\"`restricted_viewer`\" pulumi-lang-yaml=\"`restrictedViewer`\" pulumi-lang-java=\"`restrictedViewer`\" pulumi-lang-hcl=\"`restricted_viewer`\"\u003e`restrictedViewer`\u003c/span\u003e are coming soon and not yet available (\u003cspan pulumi-lang-nodejs=\"`viewer`\" pulumi-lang-dotnet=\"`Viewer`\" pulumi-lang-go=\"`viewer`\" pulumi-lang-python=\"`viewer`\" pulumi-lang-yaml=\"`viewer`\" pulumi-lang-java=\"`viewer`\" pulumi-lang-hcl=\"`viewer`\"\u003e`viewer`\u003c/span\u003e is read-only for the whole workspace; \u003cspan pulumi-lang-nodejs=\"`restrictedViewer`\" pulumi-lang-dotnet=\"`RestrictedViewer`\" pulumi-lang-go=\"`restrictedViewer`\" pulumi-lang-python=\"`restricted_viewer`\" pulumi-lang-yaml=\"`restrictedViewer`\" pulumi-lang-java=\"`restrictedViewer`\" pulumi-lang-hcl=\"`restricted_viewer`\"\u003e`restrictedViewer`\u003c/span\u003e is read-only for the member’s own activity). must be one of [\"admin\", \"member\", \"viewer\", \u003cspan pulumi-lang-nodejs=\"\"restrictedViewer\"\" pulumi-lang-dotnet=\"\"RestrictedViewer\"\" pulumi-lang-go=\"\"restrictedViewer\"\" pulumi-lang-python=\"\"restricted_viewer\"\" pulumi-lang-yaml=\"\"restrictedViewer\"\" pulumi-lang-java=\"\"restrictedViewer\"\" pulumi-lang-hcl=\"\"restricted_viewer\"\"\u003e\"restrictedViewer\"\u003c/span\u003e]"
                     },
                     "scimGroupId": {
                         "type": "string",
@@ -20160,6 +21033,10 @@
         },
         "openrouter:index/workspace:Workspace": {
             "properties": {
+                "apiKeyTagPolicy": {
+                    "$ref": "#/types/openrouter:index/WorkspaceApiKeyTagPolicy:WorkspaceApiKeyTagPolicy",
+                    "description": "This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings."
+                },
                 "confirmDefaultWorkspaceDeletion": {
                     "type": "string",
                     "description": "Required to delete the default workspace. Deleting it permanently disables the account’s unscoped inference API keys (management/provisioning keys are retained) and its budgets, guardrails, classifiers, and broadcast destinations. Ignored for non-default workspaces. must be one of [\"true\", \"false\"]"
@@ -20240,6 +21117,7 @@
                 }
             },
             "required": [
+                "apiKeyTagPolicy",
                 "createdAt",
                 "createdBy",
                 "defaultGuardrailId",
@@ -20324,6 +21202,10 @@
             "stateInputs": {
                 "description": "Input properties used for looking up and filtering Workspace resources.\n",
                 "properties": {
+                    "apiKeyTagPolicy": {
+                        "$ref": "#/types/openrouter:index/WorkspaceApiKeyTagPolicy:WorkspaceApiKeyTagPolicy",
+                        "description": "This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings."
+                    },
                     "confirmDefaultWorkspaceDeletion": {
                         "type": "string",
                         "description": "Required to delete the default workspace. Deleting it permanently disables the account’s unscoped inference API keys (management/provisioning keys are retained) and its budgets, guardrails, classifiers, and broadcast destinations. Ignored for non-default workspaces. must be one of [\"true\", \"false\"]"
@@ -20422,7 +21304,7 @@
                 },
                 "limitUsd": {
                     "type": "number",
-                    "description": "Spending limit in USD. Must be greater than 0."
+                    "description": "Spending limit in USD. Must be at least 0.000001 and less than 1000000."
                 },
                 "resetInterval": {
                     "type": "string",
@@ -20462,7 +21344,7 @@
                 },
                 "limitUsd": {
                     "type": "number",
-                    "description": "Spending limit in USD. Must be greater than 0."
+                    "description": "Spending limit in USD. Must be at least 0.000001 and less than 1000000."
                 },
                 "workspaceRef": {
                     "type": "string",
@@ -20491,7 +21373,7 @@
                     },
                     "limitUsd": {
                         "type": "number",
-                        "description": "Spending limit in USD. Must be greater than 0."
+                        "description": "Spending limit in USD. Must be at least 0.000001 and less than 1000000."
                     },
                     "resetInterval": {
                         "type": "string",
@@ -20590,6 +21472,10 @@
                     "type": "boolean",
                     "description": "Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies."
                 },
+                "enforceVerifiedZdr": {
+                    "type": "boolean",
+                    "description": "Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it."
+                },
                 "enforceZdr": {
                     "type": "boolean",
                     "description": "Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and\u003cspan pulumi-lang-nodejs=\" enforceZdrOther \" pulumi-lang-dotnet=\" EnforceZdrOther \" pulumi-lang-go=\" enforceZdrOther \" pulumi-lang-python=\" enforce_zdr_other \" pulumi-lang-yaml=\" enforceZdrOther \" pulumi-lang-java=\" enforceZdrOther \" pulumi-lang-hcl=\" enforce_zdr_other \"\u003e enforceZdrOther \u003c/span\u003einstead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.",
@@ -20620,7 +21506,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "Array of model identifiers to exclude from routing (slug or\u003cspan pulumi-lang-nodejs=\" canonicalSlug \" pulumi-lang-dotnet=\" CanonicalSlug \" pulumi-lang-go=\" canonicalSlug \" pulumi-lang-python=\" canonical_slug \" pulumi-lang-yaml=\" canonicalSlug \" pulumi-lang-java=\" canonicalSlug \" pulumi-lang-hcl=\" canonical_slug \"\u003e canonicalSlug \u003c/span\u003eaccepted) Omit or set to null to remove the restriction."
+                    "description": "Array of model identifiers to exclude from routing (slug or\u003cspan pulumi-lang-nodejs=\" canonicalSlug \" pulumi-lang-dotnet=\" CanonicalSlug \" pulumi-lang-go=\" canonicalSlug \" pulumi-lang-python=\" canonical_slug \" pulumi-lang-yaml=\" canonicalSlug \" pulumi-lang-java=\" canonicalSlug \" pulumi-lang-hcl=\" canonical_slug \"\u003e canonicalSlug \u003c/span\u003eaccepted). `[\"all\"]` blocks every model; \u003cspan pulumi-lang-nodejs=\"`all`\" pulumi-lang-dotnet=\"`All`\" pulumi-lang-go=\"`all`\" pulumi-lang-python=\"`all`\" pulumi-lang-yaml=\"`all`\" pulumi-lang-java=\"`all`\" pulumi-lang-hcl=\"`all`\"\u003e`all`\u003c/span\u003e must be the only entry. Omit or set to null to remove the restriction."
                 },
                 "ignoredProviders": {
                     "type": "array",
@@ -20665,6 +21551,7 @@
                 "enableFreeModelTraining",
                 "enablePaidModelTraining",
                 "enforceFirstPartyHarnessModels",
+                "enforceVerifiedZdr",
                 "enforceZdr",
                 "enforceZdrAnthropic",
                 "enforceZdrGoogle",
@@ -20750,6 +21637,10 @@
                     "type": "boolean",
                     "description": "Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies."
                 },
+                "enforceVerifiedZdr": {
+                    "type": "boolean",
+                    "description": "Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it."
+                },
                 "enforceZdr": {
                     "type": "boolean",
                     "description": "Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and\u003cspan pulumi-lang-nodejs=\" enforceZdrOther \" pulumi-lang-dotnet=\" EnforceZdrOther \" pulumi-lang-go=\" enforceZdrOther \" pulumi-lang-python=\" enforce_zdr_other \" pulumi-lang-yaml=\" enforceZdrOther \" pulumi-lang-java=\" enforceZdrOther \" pulumi-lang-hcl=\" enforce_zdr_other \"\u003e enforceZdrOther \u003c/span\u003einstead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.",
@@ -20780,7 +21671,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "Array of model identifiers to exclude from routing (slug or\u003cspan pulumi-lang-nodejs=\" canonicalSlug \" pulumi-lang-dotnet=\" CanonicalSlug \" pulumi-lang-go=\" canonicalSlug \" pulumi-lang-python=\" canonical_slug \" pulumi-lang-yaml=\" canonicalSlug \" pulumi-lang-java=\" canonicalSlug \" pulumi-lang-hcl=\" canonical_slug \"\u003e canonicalSlug \u003c/span\u003eaccepted) Omit or set to null to remove the restriction."
+                    "description": "Array of model identifiers to exclude from routing (slug or\u003cspan pulumi-lang-nodejs=\" canonicalSlug \" pulumi-lang-dotnet=\" CanonicalSlug \" pulumi-lang-go=\" canonicalSlug \" pulumi-lang-python=\" canonical_slug \" pulumi-lang-yaml=\" canonicalSlug \" pulumi-lang-java=\" canonicalSlug \" pulumi-lang-hcl=\" canonical_slug \"\u003e canonicalSlug \u003c/span\u003eaccepted). `[\"all\"]` blocks every model; \u003cspan pulumi-lang-nodejs=\"`all`\" pulumi-lang-dotnet=\"`All`\" pulumi-lang-go=\"`all`\" pulumi-lang-python=\"`all`\" pulumi-lang-yaml=\"`all`\" pulumi-lang-java=\"`all`\" pulumi-lang-hcl=\"`all`\"\u003e`all`\u003c/span\u003e must be the only entry. Omit or set to null to remove the restriction."
                 },
                 "ignoredProviders": {
                     "type": "array",
@@ -20887,6 +21778,10 @@
                         "type": "boolean",
                         "description": "Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies."
                     },
+                    "enforceVerifiedZdr": {
+                        "type": "boolean",
+                        "description": "Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it."
+                    },
                     "enforceZdr": {
                         "type": "boolean",
                         "description": "Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and\u003cspan pulumi-lang-nodejs=\" enforceZdrOther \" pulumi-lang-dotnet=\" EnforceZdrOther \" pulumi-lang-go=\" enforceZdrOther \" pulumi-lang-python=\" enforce_zdr_other \" pulumi-lang-yaml=\" enforceZdrOther \" pulumi-lang-java=\" enforceZdrOther \" pulumi-lang-hcl=\" enforce_zdr_other \"\u003e enforceZdrOther \u003c/span\u003einstead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.",
@@ -20917,7 +21812,7 @@
                         "items": {
                             "type": "string"
                         },
-                        "description": "Array of model identifiers to exclude from routing (slug or\u003cspan pulumi-lang-nodejs=\" canonicalSlug \" pulumi-lang-dotnet=\" CanonicalSlug \" pulumi-lang-go=\" canonicalSlug \" pulumi-lang-python=\" canonical_slug \" pulumi-lang-yaml=\" canonicalSlug \" pulumi-lang-java=\" canonicalSlug \" pulumi-lang-hcl=\" canonical_slug \"\u003e canonicalSlug \u003c/span\u003eaccepted) Omit or set to null to remove the restriction."
+                        "description": "Array of model identifiers to exclude from routing (slug or\u003cspan pulumi-lang-nodejs=\" canonicalSlug \" pulumi-lang-dotnet=\" CanonicalSlug \" pulumi-lang-go=\" canonicalSlug \" pulumi-lang-python=\" canonical_slug \" pulumi-lang-yaml=\" canonicalSlug \" pulumi-lang-java=\" canonicalSlug \" pulumi-lang-hcl=\" canonical_slug \"\u003e canonicalSlug \u003c/span\u003eaccepted). `[\"all\"]` blocks every model; \u003cspan pulumi-lang-nodejs=\"`all`\" pulumi-lang-dotnet=\"`All`\" pulumi-lang-go=\"`all`\" pulumi-lang-python=\"`all`\" pulumi-lang-yaml=\"`all`\" pulumi-lang-java=\"`all`\" pulumi-lang-hcl=\"`all`\"\u003e`all`\u003c/span\u003e must be the only entry. Omit or set to null to remove the restriction."
                     },
                     "ignoredProviders": {
                         "type": "array",
@@ -21011,6 +21906,132 @@
                     "workspaceId": {
                         "type": "string",
                         "description": "ID (UUID) of the workspace. Slugs are rejected. Requires replacement if changed."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "openrouter:index/workspaceRoutingConfig:WorkspaceRoutingConfig": {
+            "properties": {
+                "createdAt": {
+                    "type": "string",
+                    "description": "Time when the API created the configuration (RFC 3339)."
+                },
+                "defaults": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/openrouter:index/WorkspaceRoutingConfigDefault:WorkspaceRoutingConfigDefault"
+                    },
+                    "description": "OpenRouter uses this ordered list when the model has no list of its own. Set \u003cspan pulumi-lang-nodejs=\"`provider`\" pulumi-lang-dotnet=\"`Provider`\" pulumi-lang-go=\"`provider`\" pulumi-lang-python=\"`provider`\" pulumi-lang-yaml=\"`provider`\" pulumi-lang-java=\"`provider`\" pulumi-lang-hcl=\"`provider`\"\u003e`provider`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`type`\" pulumi-lang-dotnet=\"`Type`\" pulumi-lang-go=\"`type`\" pulumi-lang-python=\"`type`\" pulumi-lang-yaml=\"`type`\" pulumi-lang-java=\"`type`\" pulumi-lang-hcl=\"`type`\"\u003e`type`\u003c/span\u003e for one route. Set \u003cspan pulumi-lang-nodejs=\"`split`\" pulumi-lang-dotnet=\"`Split`\" pulumi-lang-go=\"`split`\" pulumi-lang-python=\"`split`\" pulumi-lang-yaml=\"`split`\" pulumi-lang-java=\"`split`\" pulumi-lang-hcl=\"`split`\"\u003e`split`\u003c/span\u003e for a traffic split. A split needs at least two members. Their shares must total 100. Each list can contain up to eight routes. Each split member counts as one route."
+                },
+                "models": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "$ref": "#/types/openrouter:index/WorkspaceRoutingConfigModels:WorkspaceRoutingConfigModels"
+                    },
+                    "description": "Lists by model permaslug, the model's permanent API identifier. Each model has an \u003cspan pulumi-lang-nodejs=\"`entries`\" pulumi-lang-dotnet=\"`Entries`\" pulumi-lang-go=\"`entries`\" pulumi-lang-python=\"`entries`\" pulumi-lang-yaml=\"`entries`\" pulumi-lang-java=\"`entries`\" pulumi-lang-hcl=\"`entries`\"\u003e`entries`\u003c/span\u003e list. Use the same entry format and limits as \u003cspan pulumi-lang-nodejs=\"`default`\" pulumi-lang-dotnet=\"`Default`\" pulumi-lang-go=\"`default`\" pulumi-lang-python=\"`default`\" pulumi-lang-yaml=\"`default`\" pulumi-lang-java=\"`default`\" pulumi-lang-hcl=\"`default`\"\u003e`default`\u003c/span\u003e. When \u003cspan pulumi-lang-nodejs=\"`models`\" pulumi-lang-dotnet=\"`Models`\" pulumi-lang-go=\"`models`\" pulumi-lang-python=\"`models`\" pulumi-lang-yaml=\"`models`\" pulumi-lang-java=\"`models`\" pulumi-lang-hcl=\"`models`\"\u003e`models`\u003c/span\u003e changes, Terraform replaces the map."
+                },
+                "problems": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/openrouter:index/WorkspaceRoutingConfigProblem:WorkspaceRoutingConfigProblem"
+                    },
+                    "description": "Warnings about providers or models that OpenRouter cannot route. Each warning identifies a list and provides a warning code. Some warnings also identify a provider or model."
+                },
+                "problemsTruncated": {
+                    "type": "boolean",
+                    "description": "Whether the API omitted additional \u003cspan pulumi-lang-nodejs=\"`modelNotServed`\" pulumi-lang-dotnet=\"`ModelNotServed`\" pulumi-lang-go=\"`modelNotServed`\" pulumi-lang-python=\"`model_not_served`\" pulumi-lang-yaml=\"`modelNotServed`\" pulumi-lang-java=\"`modelNotServed`\" pulumi-lang-hcl=\"`model_not_served`\"\u003e`modelNotServed`\u003c/span\u003e warnings."
+                },
+                "requestOverrides": {
+                    "$ref": "#/types/openrouter:index/WorkspaceRoutingConfigRequestOverrides:WorkspaceRoutingConfigRequestOverrides",
+                    "description": "Rules for routing options that clients send with a request, such as `provider.order`."
+                },
+                "updatedAt": {
+                    "type": "string",
+                    "description": "Time of the last update (RFC 3339)."
+                },
+                "workspaceId": {
+                    "type": "string",
+                    "description": "Workspace UUID in lowercase with hyphens. If you change the UUID, Terraform replaces the resource."
+                }
+            },
+            "required": [
+                "createdAt",
+                "problems",
+                "problemsTruncated",
+                "updatedAt",
+                "workspaceId"
+            ],
+            "inputProperties": {
+                "defaults": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/openrouter:index/WorkspaceRoutingConfigDefault:WorkspaceRoutingConfigDefault"
+                    },
+                    "description": "OpenRouter uses this ordered list when the model has no list of its own. Set \u003cspan pulumi-lang-nodejs=\"`provider`\" pulumi-lang-dotnet=\"`Provider`\" pulumi-lang-go=\"`provider`\" pulumi-lang-python=\"`provider`\" pulumi-lang-yaml=\"`provider`\" pulumi-lang-java=\"`provider`\" pulumi-lang-hcl=\"`provider`\"\u003e`provider`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`type`\" pulumi-lang-dotnet=\"`Type`\" pulumi-lang-go=\"`type`\" pulumi-lang-python=\"`type`\" pulumi-lang-yaml=\"`type`\" pulumi-lang-java=\"`type`\" pulumi-lang-hcl=\"`type`\"\u003e`type`\u003c/span\u003e for one route. Set \u003cspan pulumi-lang-nodejs=\"`split`\" pulumi-lang-dotnet=\"`Split`\" pulumi-lang-go=\"`split`\" pulumi-lang-python=\"`split`\" pulumi-lang-yaml=\"`split`\" pulumi-lang-java=\"`split`\" pulumi-lang-hcl=\"`split`\"\u003e`split`\u003c/span\u003e for a traffic split. A split needs at least two members. Their shares must total 100. Each list can contain up to eight routes. Each split member counts as one route."
+                },
+                "models": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "$ref": "#/types/openrouter:index/WorkspaceRoutingConfigModels:WorkspaceRoutingConfigModels"
+                    },
+                    "description": "Lists by model permaslug, the model's permanent API identifier. Each model has an \u003cspan pulumi-lang-nodejs=\"`entries`\" pulumi-lang-dotnet=\"`Entries`\" pulumi-lang-go=\"`entries`\" pulumi-lang-python=\"`entries`\" pulumi-lang-yaml=\"`entries`\" pulumi-lang-java=\"`entries`\" pulumi-lang-hcl=\"`entries`\"\u003e`entries`\u003c/span\u003e list. Use the same entry format and limits as \u003cspan pulumi-lang-nodejs=\"`default`\" pulumi-lang-dotnet=\"`Default`\" pulumi-lang-go=\"`default`\" pulumi-lang-python=\"`default`\" pulumi-lang-yaml=\"`default`\" pulumi-lang-java=\"`default`\" pulumi-lang-hcl=\"`default`\"\u003e`default`\u003c/span\u003e. When \u003cspan pulumi-lang-nodejs=\"`models`\" pulumi-lang-dotnet=\"`Models`\" pulumi-lang-go=\"`models`\" pulumi-lang-python=\"`models`\" pulumi-lang-yaml=\"`models`\" pulumi-lang-java=\"`models`\" pulumi-lang-hcl=\"`models`\"\u003e`models`\u003c/span\u003e changes, Terraform replaces the map."
+                },
+                "requestOverrides": {
+                    "$ref": "#/types/openrouter:index/WorkspaceRoutingConfigRequestOverrides:WorkspaceRoutingConfigRequestOverrides",
+                    "description": "Rules for routing options that clients send with a request, such as `provider.order`."
+                },
+                "workspaceId": {
+                    "type": "string",
+                    "description": "Workspace UUID in lowercase with hyphens. If you change the UUID, Terraform replaces the resource."
+                }
+            },
+            "requiredInputs": [
+                "workspaceId"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering WorkspaceRoutingConfig resources.\n",
+                "properties": {
+                    "createdAt": {
+                        "type": "string",
+                        "description": "Time when the API created the configuration (RFC 3339)."
+                    },
+                    "defaults": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/openrouter:index/WorkspaceRoutingConfigDefault:WorkspaceRoutingConfigDefault"
+                        },
+                        "description": "OpenRouter uses this ordered list when the model has no list of its own. Set \u003cspan pulumi-lang-nodejs=\"`provider`\" pulumi-lang-dotnet=\"`Provider`\" pulumi-lang-go=\"`provider`\" pulumi-lang-python=\"`provider`\" pulumi-lang-yaml=\"`provider`\" pulumi-lang-java=\"`provider`\" pulumi-lang-hcl=\"`provider`\"\u003e`provider`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`type`\" pulumi-lang-dotnet=\"`Type`\" pulumi-lang-go=\"`type`\" pulumi-lang-python=\"`type`\" pulumi-lang-yaml=\"`type`\" pulumi-lang-java=\"`type`\" pulumi-lang-hcl=\"`type`\"\u003e`type`\u003c/span\u003e for one route. Set \u003cspan pulumi-lang-nodejs=\"`split`\" pulumi-lang-dotnet=\"`Split`\" pulumi-lang-go=\"`split`\" pulumi-lang-python=\"`split`\" pulumi-lang-yaml=\"`split`\" pulumi-lang-java=\"`split`\" pulumi-lang-hcl=\"`split`\"\u003e`split`\u003c/span\u003e for a traffic split. A split needs at least two members. Their shares must total 100. Each list can contain up to eight routes. Each split member counts as one route."
+                    },
+                    "models": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "$ref": "#/types/openrouter:index/WorkspaceRoutingConfigModels:WorkspaceRoutingConfigModels"
+                        },
+                        "description": "Lists by model permaslug, the model's permanent API identifier. Each model has an \u003cspan pulumi-lang-nodejs=\"`entries`\" pulumi-lang-dotnet=\"`Entries`\" pulumi-lang-go=\"`entries`\" pulumi-lang-python=\"`entries`\" pulumi-lang-yaml=\"`entries`\" pulumi-lang-java=\"`entries`\" pulumi-lang-hcl=\"`entries`\"\u003e`entries`\u003c/span\u003e list. Use the same entry format and limits as \u003cspan pulumi-lang-nodejs=\"`default`\" pulumi-lang-dotnet=\"`Default`\" pulumi-lang-go=\"`default`\" pulumi-lang-python=\"`default`\" pulumi-lang-yaml=\"`default`\" pulumi-lang-java=\"`default`\" pulumi-lang-hcl=\"`default`\"\u003e`default`\u003c/span\u003e. When \u003cspan pulumi-lang-nodejs=\"`models`\" pulumi-lang-dotnet=\"`Models`\" pulumi-lang-go=\"`models`\" pulumi-lang-python=\"`models`\" pulumi-lang-yaml=\"`models`\" pulumi-lang-java=\"`models`\" pulumi-lang-hcl=\"`models`\"\u003e`models`\u003c/span\u003e changes, Terraform replaces the map."
+                    },
+                    "problems": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/openrouter:index/WorkspaceRoutingConfigProblem:WorkspaceRoutingConfigProblem"
+                        },
+                        "description": "Warnings about providers or models that OpenRouter cannot route. Each warning identifies a list and provides a warning code. Some warnings also identify a provider or model."
+                    },
+                    "problemsTruncated": {
+                        "type": "boolean",
+                        "description": "Whether the API omitted additional \u003cspan pulumi-lang-nodejs=\"`modelNotServed`\" pulumi-lang-dotnet=\"`ModelNotServed`\" pulumi-lang-go=\"`modelNotServed`\" pulumi-lang-python=\"`model_not_served`\" pulumi-lang-yaml=\"`modelNotServed`\" pulumi-lang-java=\"`modelNotServed`\" pulumi-lang-hcl=\"`model_not_served`\"\u003e`modelNotServed`\u003c/span\u003e warnings."
+                    },
+                    "requestOverrides": {
+                        "$ref": "#/types/openrouter:index/WorkspaceRoutingConfigRequestOverrides:WorkspaceRoutingConfigRequestOverrides",
+                        "description": "Rules for routing options that clients send with a request, such as `provider.order`."
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "description": "Time of the last update (RFC 3339)."
+                    },
+                    "workspaceId": {
+                        "type": "string",
+                        "description": "Workspace UUID in lowercase with hyphens. If you change the UUID, Terraform replaces the resource."
                     }
                 },
                 "type": "object"
@@ -21420,6 +22441,9 @@
                     "enforceFirstPartyHarnessModels": {
                         "type": "boolean"
                     },
+                    "enforceVerifiedZdr": {
+                        "type": "boolean"
+                    },
                     "enforceZdr": {
                         "deprecationMessage": "This will be removed in a future release, please migrate away from it as soon as possible",
                         "type": "boolean"
@@ -21489,6 +22513,7 @@
                     "enableFreeModelTraining",
                     "enablePaidModelTraining",
                     "enforceFirstPartyHarnessModels",
+                    "enforceVerifiedZdr",
                     "enforceZdr",
                     "enforceZdrAnthropic",
                     "enforceZdrGoogle",
@@ -22188,6 +23213,9 @@
                         "type": "number",
                         "deprecationMessage": "This will be removed in a future release, please migrate away from it as soon as possible"
                     },
+                    "maxCodingAgentIndex": {
+                        "type": "number"
+                    },
                     "maxCodingIndex": {
                         "type": "number",
                         "deprecationMessage": "This will be removed in a future release, please migrate away from it as soon as possible"
@@ -22240,6 +23268,9 @@
                     "minAgenticIndex": {
                         "type": "number",
                         "deprecationMessage": "This will be removed in a future release, please migrate away from it as soon as possible"
+                    },
+                    "minCodingAgentIndex": {
+                        "type": "number"
                     },
                     "minCodingIndex": {
                         "type": "number",
@@ -22357,6 +23388,9 @@
                         "deprecationMessage": "This will be removed in a future release, please migrate away from it as soon as possible",
                         "type": "number"
                     },
+                    "maxCodingAgentIndex": {
+                        "type": "number"
+                    },
                     "maxCodingIndex": {
                         "deprecationMessage": "This will be removed in a future release, please migrate away from it as soon as possible",
                         "type": "number"
@@ -22408,6 +23442,9 @@
                     },
                     "minAgenticIndex": {
                         "deprecationMessage": "This will be removed in a future release, please migrate away from it as soon as possible",
+                        "type": "number"
+                    },
+                    "minCodingAgentIndex": {
                         "type": "number"
                     },
                     "minCodingIndex": {
@@ -22706,6 +23743,9 @@
             "outputs": {
                 "description": "A collection of values returned by getOrganizationSettings.\n",
                 "properties": {
+                    "apiKeyTagPolicy": {
+                        "$ref": "#/types/openrouter:index/getOrganizationSettingsApiKeyTagPolicy:getOrganizationSettingsApiKeyTagPolicy"
+                    },
                     "id": {
                         "type": "string"
                     },
@@ -22714,6 +23754,7 @@
                     }
                 },
                 "required": [
+                    "apiKeyTagPolicy",
                     "id",
                     "isFilteredModelCatalogEnabled"
                 ],
@@ -23049,6 +24090,9 @@
             "outputs": {
                 "description": "A collection of values returned by getWorkspace.\n",
                 "properties": {
+                    "apiKeyTagPolicy": {
+                        "$ref": "#/types/openrouter:index/getWorkspaceApiKeyTagPolicy:getWorkspaceApiKeyTagPolicy"
+                    },
                     "createdAt": {
                         "type": "string"
                     },
@@ -23111,6 +24155,7 @@
                     }
                 },
                 "required": [
+                    "apiKeyTagPolicy",
                     "createdAt",
                     "createdBy",
                     "defaultGuardrailId",
@@ -23265,6 +24310,90 @@
                     "datas",
                     "id",
                     "totalCount"
+                ],
+                "type": "object"
+            }
+        },
+        "openrouter:index/getWorkspaceRoutingConfig:getWorkspaceRoutingConfig": {
+            "inputs": {
+                "description": "A collection of arguments for invoking getWorkspaceRoutingConfig.\n",
+                "properties": {
+                    "workspaceId": {
+                        "type": "string"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "workspaceId"
+                ]
+            },
+            "outputs": {
+                "description": "A collection of values returned by getWorkspaceRoutingConfig.\n",
+                "properties": {
+                    "createdAt": {
+                        "type": "string"
+                    },
+                    "defaults": {
+                        "items": {
+                            "$ref": "#/types/openrouter:index/getWorkspaceRoutingConfigDefault:getWorkspaceRoutingConfigDefault"
+                        },
+                        "type": "array"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "models": {
+                        "additionalProperties": {
+                            "$ref": "#/types/openrouter:index/getWorkspaceRoutingConfigModels:getWorkspaceRoutingConfigModels"
+                        },
+                        "type": "object"
+                    },
+                    "problems": {
+                        "items": {
+                            "$ref": "#/types/openrouter:index/getWorkspaceRoutingConfigProblem:getWorkspaceRoutingConfigProblem"
+                        },
+                        "type": "array"
+                    },
+                    "problemsTruncated": {
+                        "type": "boolean"
+                    },
+                    "requestOverrides": {
+                        "$ref": "#/types/openrouter:index/getWorkspaceRoutingConfigRequestOverrides:getWorkspaceRoutingConfigRequestOverrides"
+                    },
+                    "updatedAt": {
+                        "type": "string"
+                    },
+                    "workspaceId": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "createdAt",
+                    "defaults",
+                    "id",
+                    "models",
+                    "problems",
+                    "problemsTruncated",
+                    "requestOverrides",
+                    "updatedAt",
+                    "workspaceId"
+                ],
+                "type": "object"
+            }
+        },
+        "openrouter:index/getWorkspaceRoutingConfigs:getWorkspaceRoutingConfigs": {
+            "outputs": {
+                "description": "A collection of values returned by getWorkspaceRoutingConfigs.\n",
+                "properties": {
+                    "datas": {
+                        "items": {
+                            "$ref": "#/types/openrouter:index/getWorkspaceRoutingConfigsData:getWorkspaceRoutingConfigsData"
+                        },
+                        "type": "array"
+                    }
+                },
+                "required": [
+                    "datas"
                 ],
                 "type": "object"
             }

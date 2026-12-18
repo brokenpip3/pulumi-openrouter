@@ -42,6 +42,8 @@ from .get_workspace import *
 from .get_workspace_budget import *
 from .get_workspace_budgets import *
 from .get_workspace_members import *
+from .get_workspace_routing_config import *
+from .get_workspace_routing_configs import *
 from .get_workspaces import *
 from .guardrail import *
 from .guardrail_key_assignment import *
@@ -66,6 +68,7 @@ from .workspace import *
 from .workspace_budget import *
 from .workspace_default_guardrail import *
 from .workspace_member import *
+from .workspace_routing_config import *
 from ._inputs import *
 from . import outputs
 
@@ -269,6 +272,14 @@ _utilities.register(
   "fqn": "pulumi_openrouter",
   "classes": {
    "openrouter:index/workspaceMember:WorkspaceMember": "WorkspaceMember"
+  }
+ },
+ {
+  "pkg": "openrouter",
+  "mod": "index/workspaceRoutingConfig",
+  "fqn": "pulumi_openrouter",
+  "classes": {
+   "openrouter:index/workspaceRoutingConfig:WorkspaceRoutingConfig": "WorkspaceRoutingConfig"
   }
  }
 ]

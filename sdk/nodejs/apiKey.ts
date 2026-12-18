@@ -106,7 +106,7 @@ export class ApiKey extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly lastUsedAt: pulumi.Output<string>;
     /**
-     * New spending limit for the API key in USD
+     * New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.
      */
     declare public readonly limit: pulumi.Output<number>;
     /**
@@ -121,6 +121,10 @@ export class ApiKey extends pulumi.CustomResource {
      * New name for the API key
      */
     declare public readonly name: pulumi.Output<string>;
+    /**
+     * Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
+     */
+    declare public /*out*/ readonly propagationSeconds: pulumi.Output<number>;
     /**
      * Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
      */
@@ -182,6 +186,7 @@ export class ApiKey extends pulumi.CustomResource {
             resourceInputs["limitRemaining"] = state?.limitRemaining;
             resourceInputs["limitReset"] = state?.limitReset;
             resourceInputs["name"] = state?.name;
+            resourceInputs["propagationSeconds"] = state?.propagationSeconds;
             resourceInputs["tags"] = state?.tags;
             resourceInputs["updatedAt"] = state?.updatedAt;
             resourceInputs["usage"] = state?.usage;
@@ -212,6 +217,7 @@ export class ApiKey extends pulumi.CustomResource {
             resourceInputs["label"] = undefined /*out*/;
             resourceInputs["lastUsedAt"] = undefined /*out*/;
             resourceInputs["limitRemaining"] = undefined /*out*/;
+            resourceInputs["propagationSeconds"] = undefined /*out*/;
             resourceInputs["updatedAt"] = undefined /*out*/;
             resourceInputs["usage"] = undefined /*out*/;
             resourceInputs["usageDaily"] = undefined /*out*/;
@@ -290,7 +296,7 @@ export interface ApiKeyState {
      */
     lastUsedAt?: pulumi.Input<string | undefined>;
     /**
-     * New spending limit for the API key in USD
+     * New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.
      */
     limit?: pulumi.Input<number | undefined>;
     /**
@@ -305,6 +311,10 @@ export interface ApiKeyState {
      * New name for the API key
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
+     */
+    propagationSeconds?: pulumi.Input<number | undefined>;
     /**
      * Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
      */
@@ -360,7 +370,7 @@ export interface ApiKeyArgs {
      */
     includeByokInLimit?: pulumi.Input<boolean | undefined>;
     /**
-     * New spending limit for the API key in USD
+     * New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.
      */
     limit?: pulumi.Input<number | undefined>;
     /**
