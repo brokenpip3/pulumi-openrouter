@@ -15,6 +15,8 @@ import (
 type Workspace struct {
 	pulumi.CustomResourceState
 
+	// This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.
+	ApiKeyTagPolicy WorkspaceApiKeyTagPolicyOutput `pulumi:"apiKeyTagPolicy"`
 	// Required to delete the default workspace. Deleting it permanently disables the account’s unscoped inference API keys (management/provisioning keys are retained) and its budgets, guardrails, classifiers, and broadcast destinations. Ignored for non-default workspaces. must be one of ["true", "false"]
 	ConfirmDefaultWorkspaceDeletion pulumi.StringPtrOutput `pulumi:"confirmDefaultWorkspaceDeletion"`
 	// ISO 8601 timestamp of when the workspace was created
@@ -86,6 +88,8 @@ func GetWorkspace(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Workspace resources.
 type workspaceState struct {
+	// This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.
+	ApiKeyTagPolicy *WorkspaceApiKeyTagPolicy `pulumi:"apiKeyTagPolicy"`
 	// Required to delete the default workspace. Deleting it permanently disables the account’s unscoped inference API keys (management/provisioning keys are retained) and its budgets, guardrails, classifiers, and broadcast destinations. Ignored for non-default workspaces. must be one of ["true", "false"]
 	ConfirmDefaultWorkspaceDeletion *string `pulumi:"confirmDefaultWorkspaceDeletion"`
 	// ISO 8601 timestamp of when the workspace was created
@@ -125,6 +129,8 @@ type workspaceState struct {
 }
 
 type WorkspaceState struct {
+	// This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.
+	ApiKeyTagPolicy WorkspaceApiKeyTagPolicyPtrInput
 	// Required to delete the default workspace. Deleting it permanently disables the account’s unscoped inference API keys (management/provisioning keys are retained) and its budgets, guardrails, classifiers, and broadcast destinations. Ignored for non-default workspaces. must be one of ["true", "false"]
 	ConfirmDefaultWorkspaceDeletion pulumi.StringPtrInput
 	// ISO 8601 timestamp of when the workspace was created
@@ -317,6 +323,11 @@ func (o WorkspaceOutput) ToWorkspaceOutput() WorkspaceOutput {
 
 func (o WorkspaceOutput) ToWorkspaceOutputWithContext(ctx context.Context) WorkspaceOutput {
 	return o
+}
+
+// This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.
+func (o WorkspaceOutput) ApiKeyTagPolicy() WorkspaceApiKeyTagPolicyOutput {
+	return o.ApplyT(func(v *Workspace) WorkspaceApiKeyTagPolicyOutput { return v.ApiKeyTagPolicy }).(WorkspaceApiKeyTagPolicyOutput)
 }
 
 // Required to delete the default workspace. Deleting it permanently disables the account’s unscoped inference API keys (management/provisioning keys are retained) and its budgets, guardrails, classifiers, and broadcast destinations. Ignored for non-default workspaces. must be one of ["true", "false"]

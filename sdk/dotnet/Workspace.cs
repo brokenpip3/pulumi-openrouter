@@ -13,6 +13,12 @@ namespace Pulumi.Openrouter
     public partial class Workspace : global::Pulumi.CustomResource
     {
         /// <summary>
+        /// This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.
+        /// </summary>
+        [Output("apiKeyTagPolicy")]
+        public Output<Outputs.WorkspaceApiKeyTagPolicy> ApiKeyTagPolicy { get; private set; } = null!;
+
+        /// <summary>
         /// Required to delete the default workspace. Deleting it permanently disables the account’s unscoped inference API keys (management/provisioning keys are retained) and its budgets, guardrails, classifiers, and broadcast destinations. Ignored for non-default workspaces. must be one of ["true", "false"]
         /// </summary>
         [Output("confirmDefaultWorkspaceDeletion")]
@@ -265,6 +271,12 @@ namespace Pulumi.Openrouter
 
     public sealed class WorkspaceState : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.
+        /// </summary>
+        [Input("apiKeyTagPolicy")]
+        public Input<Inputs.WorkspaceApiKeyTagPolicyGetArgs>? ApiKeyTagPolicy { get; set; }
+
         /// <summary>
         /// Required to delete the default workspace. Deleting it permanently disables the account’s unscoped inference API keys (management/provisioning keys are retained) and its budgets, guardrails, classifiers, and broadcast destinations. Ignored for non-default workspaces. must be one of ["true", "false"]
         /// </summary>

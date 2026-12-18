@@ -7,7 +7,6 @@ import (
 	"context"
 	"reflect"
 
-	"errors"
 	"github.com/brokenpip3/pulumi-openrouter/sdk/go/openrouter/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
@@ -15,6 +14,8 @@ import (
 type OrganizationSettings struct {
 	pulumi.CustomResourceState
 
+	// Rules for the tags on every API key in the organization. Each workspace's own rules apply on top. Present only when the management key can view organization settings. Replaced as a whole: send every field. A policy that some workspace could not meet returns 400.
+	ApiKeyTagPolicy OrganizationSettingsApiKeyTagPolicyOutput `pulumi:"apiKeyTagPolicy"`
 	// When true, the signed-in dashboard lists only the models the organization can use. `GET /api/v1/models` called with an API key always returns only the models that key can use, whatever this setting says; anonymous requests receive the public catalog.
 	IsFilteredModelCatalogEnabled pulumi.BoolOutput `pulumi:"isFilteredModelCatalogEnabled"`
 }
@@ -23,12 +24,9 @@ type OrganizationSettings struct {
 func NewOrganizationSettings(ctx *pulumi.Context,
 	name string, args *OrganizationSettingsArgs, opts ...pulumi.ResourceOption) (*OrganizationSettings, error) {
 	if args == nil {
-		return nil, errors.New("missing one or more required arguments")
+		args = &OrganizationSettingsArgs{}
 	}
 
-	if args.IsFilteredModelCatalogEnabled == nil {
-		return nil, errors.New("invalid value for required argument 'IsFilteredModelCatalogEnabled'")
-	}
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource OrganizationSettings
 	err := ctx.RegisterResource("openrouter:index/organizationSettings:OrganizationSettings", name, args, &resource, opts...)
@@ -52,11 +50,15 @@ func GetOrganizationSettings(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering OrganizationSettings resources.
 type organizationSettingsState struct {
+	// Rules for the tags on every API key in the organization. Each workspace's own rules apply on top. Present only when the management key can view organization settings. Replaced as a whole: send every field. A policy that some workspace could not meet returns 400.
+	ApiKeyTagPolicy *OrganizationSettingsApiKeyTagPolicy `pulumi:"apiKeyTagPolicy"`
 	// When true, the signed-in dashboard lists only the models the organization can use. `GET /api/v1/models` called with an API key always returns only the models that key can use, whatever this setting says; anonymous requests receive the public catalog.
 	IsFilteredModelCatalogEnabled *bool `pulumi:"isFilteredModelCatalogEnabled"`
 }
 
 type OrganizationSettingsState struct {
+	// Rules for the tags on every API key in the organization. Each workspace's own rules apply on top. Present only when the management key can view organization settings. Replaced as a whole: send every field. A policy that some workspace could not meet returns 400.
+	ApiKeyTagPolicy OrganizationSettingsApiKeyTagPolicyPtrInput
 	// When true, the signed-in dashboard lists only the models the organization can use. `GET /api/v1/models` called with an API key always returns only the models that key can use, whatever this setting says; anonymous requests receive the public catalog.
 	IsFilteredModelCatalogEnabled pulumi.BoolPtrInput
 }
@@ -72,14 +74,18 @@ func OrganizationSettingsExists(ctx *pulumi.Context,
 }
 
 type organizationSettingsArgs struct {
+	// Rules for the tags on every API key in the organization. Each workspace's own rules apply on top. Present only when the management key can view organization settings. Replaced as a whole: send every field. A policy that some workspace could not meet returns 400.
+	ApiKeyTagPolicy *OrganizationSettingsApiKeyTagPolicy `pulumi:"apiKeyTagPolicy"`
 	// When true, the signed-in dashboard lists only the models the organization can use. `GET /api/v1/models` called with an API key always returns only the models that key can use, whatever this setting says; anonymous requests receive the public catalog.
-	IsFilteredModelCatalogEnabled bool `pulumi:"isFilteredModelCatalogEnabled"`
+	IsFilteredModelCatalogEnabled *bool `pulumi:"isFilteredModelCatalogEnabled"`
 }
 
 // The set of arguments for constructing a OrganizationSettings resource.
 type OrganizationSettingsArgs struct {
+	// Rules for the tags on every API key in the organization. Each workspace's own rules apply on top. Present only when the management key can view organization settings. Replaced as a whole: send every field. A policy that some workspace could not meet returns 400.
+	ApiKeyTagPolicy OrganizationSettingsApiKeyTagPolicyPtrInput
 	// When true, the signed-in dashboard lists only the models the organization can use. `GET /api/v1/models` called with an API key always returns only the models that key can use, whatever this setting says; anonymous requests receive the public catalog.
-	IsFilteredModelCatalogEnabled pulumi.BoolInput
+	IsFilteredModelCatalogEnabled pulumi.BoolPtrInput
 }
 
 func (OrganizationSettingsArgs) ElementType() reflect.Type {
@@ -167,6 +173,11 @@ func (o OrganizationSettingsOutput) ToOrganizationSettingsOutput() OrganizationS
 
 func (o OrganizationSettingsOutput) ToOrganizationSettingsOutputWithContext(ctx context.Context) OrganizationSettingsOutput {
 	return o
+}
+
+// Rules for the tags on every API key in the organization. Each workspace's own rules apply on top. Present only when the management key can view organization settings. Replaced as a whole: send every field. A policy that some workspace could not meet returns 400.
+func (o OrganizationSettingsOutput) ApiKeyTagPolicy() OrganizationSettingsApiKeyTagPolicyOutput {
+	return o.ApplyT(func(v *OrganizationSettings) OrganizationSettingsApiKeyTagPolicyOutput { return v.ApiKeyTagPolicy }).(OrganizationSettingsApiKeyTagPolicyOutput)
 }
 
 // When true, the signed-in dashboard lists only the models the organization can use. `GET /api/v1/models` called with an API key always returns only the models that key can use, whatever this setting says; anonymous requests receive the public catalog.

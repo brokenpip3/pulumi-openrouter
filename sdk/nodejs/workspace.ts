@@ -2,6 +2,8 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "./types/input";
+import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 export class Workspace extends pulumi.CustomResource {
@@ -43,6 +45,10 @@ export class Workspace extends pulumi.CustomResource {
         return obj['__pulumiType'] === Workspace.__pulumiType;
     }
 
+    /**
+     * This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.
+     */
+    declare public /*out*/ readonly apiKeyTagPolicy: pulumi.Output<outputs.WorkspaceApiKeyTagPolicy>;
     /**
      * Required to delete the default workspace. Deleting it permanently disables the account’s unscoped inference API keys (management/provisioning keys are retained) and its budgets, guardrails, classifiers, and broadcast destinations. Ignored for non-default workspaces. must be one of ["true", "false"]
      */
@@ -129,6 +135,7 @@ export class Workspace extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as WorkspaceState | undefined;
+            resourceInputs["apiKeyTagPolicy"] = state?.apiKeyTagPolicy;
             resourceInputs["confirmDefaultWorkspaceDeletion"] = state?.confirmDefaultWorkspaceDeletion;
             resourceInputs["createdAt"] = state?.createdAt;
             resourceInputs["createdBy"] = state?.createdBy;
@@ -165,6 +172,7 @@ export class Workspace extends pulumi.CustomResource {
             resourceInputs["isObservabilityIoLoggingEnabled"] = args?.isObservabilityIoLoggingEnabled;
             resourceInputs["name"] = args?.name;
             resourceInputs["slug"] = args?.slug;
+            resourceInputs["apiKeyTagPolicy"] = undefined /*out*/;
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["createdBy"] = undefined /*out*/;
             resourceInputs["defaultGuardrailId"] = undefined /*out*/;
@@ -180,6 +188,10 @@ export class Workspace extends pulumi.CustomResource {
  * Input properties used for looking up and filtering Workspace resources.
  */
 export interface WorkspaceState {
+    /**
+     * This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.
+     */
+    apiKeyTagPolicy?: pulumi.Input<inputs.WorkspaceApiKeyTagPolicy | undefined>;
     /**
      * Required to delete the default workspace. Deleting it permanently disables the account’s unscoped inference API keys (management/provisioning keys are retained) and its budgets, guardrails, classifiers, and broadcast destinations. Ignored for non-default workspaces. must be one of ["true", "false"]
      */

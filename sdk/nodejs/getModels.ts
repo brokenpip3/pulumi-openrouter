@@ -18,6 +18,7 @@ export function getModels(args?: GetModelsArgs, opts?: pulumi.InvokeOptions): Pr
         "inputModalities": args.inputModalities,
         "maxAgeDays": args.maxAgeDays,
         "maxAgenticIndex": args.maxAgenticIndex,
+        "maxCodingAgentIndex": args.maxCodingAgentIndex,
         "maxCodingIndex": args.maxCodingIndex,
         "maxCyberIndex": args.maxCyberIndex,
         "maxDecisionIndex": args.maxDecisionIndex,
@@ -35,6 +36,7 @@ export function getModels(args?: GetModelsArgs, opts?: pulumi.InvokeOptions): Pr
         "maxToolSuccessRate": args.maxToolSuccessRate,
         "minAgeDays": args.minAgeDays,
         "minAgenticIndex": args.minAgenticIndex,
+        "minCodingAgentIndex": args.minCodingAgentIndex,
         "minCodingIndex": args.minCodingIndex,
         "minCyberIndex": args.minCyberIndex,
         "minDecisionIndex": args.minDecisionIndex,
@@ -78,6 +80,7 @@ export interface GetModelsArgs {
      * @deprecated This will be removed in a future release, please migrate away from it as soon as possible
      */
     maxAgenticIndex?: number;
+    maxCodingAgentIndex?: number;
     /**
      * @deprecated This will be removed in a future release, please migrate away from it as soon as possible
      */
@@ -101,6 +104,7 @@ export interface GetModelsArgs {
      * @deprecated This will be removed in a future release, please migrate away from it as soon as possible
      */
     minAgenticIndex?: number;
+    minCodingAgentIndex?: number;
     /**
      * @deprecated This will be removed in a future release, please migrate away from it as soon as possible
      */
@@ -148,6 +152,7 @@ export interface GetModelsResult {
      * @deprecated This will be removed in a future release, please migrate away from it as soon as possible
      */
     readonly maxAgenticIndex?: number;
+    readonly maxCodingAgentIndex?: number;
     /**
      * @deprecated This will be removed in a future release, please migrate away from it as soon as possible
      */
@@ -171,6 +176,7 @@ export interface GetModelsResult {
      * @deprecated This will be removed in a future release, please migrate away from it as soon as possible
      */
     readonly minAgenticIndex?: number;
+    readonly minCodingAgentIndex?: number;
     /**
      * @deprecated This will be removed in a future release, please migrate away from it as soon as possible
      */
@@ -213,6 +219,7 @@ export function getModelsOutput(args?: GetModelsOutputArgs, opts?: pulumi.Invoke
         "inputModalities": args.inputModalities,
         "maxAgeDays": args.maxAgeDays,
         "maxAgenticIndex": args.maxAgenticIndex,
+        "maxCodingAgentIndex": args.maxCodingAgentIndex,
         "maxCodingIndex": args.maxCodingIndex,
         "maxCyberIndex": args.maxCyberIndex,
         "maxDecisionIndex": args.maxDecisionIndex,
@@ -230,6 +237,7 @@ export function getModelsOutput(args?: GetModelsOutputArgs, opts?: pulumi.Invoke
         "maxToolSuccessRate": args.maxToolSuccessRate,
         "minAgeDays": args.minAgeDays,
         "minAgenticIndex": args.minAgenticIndex,
+        "minCodingAgentIndex": args.minCodingAgentIndex,
         "minCodingIndex": args.minCodingIndex,
         "minCyberIndex": args.minCyberIndex,
         "minDecisionIndex": args.minDecisionIndex,
@@ -273,6 +281,7 @@ export interface GetModelsOutputArgs {
      * @deprecated This will be removed in a future release, please migrate away from it as soon as possible
      */
     maxAgenticIndex?: pulumi.Input<number | undefined>;
+    maxCodingAgentIndex?: pulumi.Input<number | undefined>;
     /**
      * @deprecated This will be removed in a future release, please migrate away from it as soon as possible
      */
@@ -296,6 +305,7 @@ export interface GetModelsOutputArgs {
      * @deprecated This will be removed in a future release, please migrate away from it as soon as possible
      */
     minAgenticIndex?: pulumi.Input<number | undefined>;
+    minCodingAgentIndex?: pulumi.Input<number | undefined>;
     /**
      * @deprecated This will be removed in a future release, please migrate away from it as soon as possible
      */

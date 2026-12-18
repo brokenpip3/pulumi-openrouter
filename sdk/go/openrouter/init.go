@@ -69,6 +69,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &WorkspaceDefaultGuardrail{}
 	case "openrouter:index/workspaceMember:WorkspaceMember":
 		r = &WorkspaceMember{}
+	case "openrouter:index/workspaceRoutingConfig:WorkspaceRoutingConfig":
+		r = &WorkspaceRoutingConfig{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -218,6 +220,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"openrouter",
 		"index/workspaceMember",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"openrouter",
+		"index/workspaceRoutingConfig",
 		&module{version},
 	)
 	pulumi.RegisterResourcePackage(

@@ -60,6 +60,9 @@ namespace Pulumi.Openrouter.Inputs
         [Input("enforceFirstPartyHarnessModels")]
         public Input<bool>? EnforceFirstPartyHarnessModels { get; set; }
 
+        [Input("enforceVerifiedZdr")]
+        public Input<bool>? EnforceVerifiedZdr { get; set; }
+
         [Input("enforceZdr")]
         public Input<bool>? EnforceZdr { get; set; }
 
@@ -80,6 +83,10 @@ namespace Pulumi.Openrouter.Inputs
 
         [Input("ignoredModels")]
         private InputList<string>? _ignoredModels;
+
+        /// <summary>
+        /// Model identifiers to exclude from routing (slug or CanonicalSlug accepted). `["all"]` blocks every model wherever this policy applies; `All` must be the only entry.
+        /// </summary>
         public InputList<string> IgnoredModels
         {
             get => _ignoredModels ?? (_ignoredModels = new InputList<string>());

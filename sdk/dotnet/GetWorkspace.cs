@@ -48,6 +48,7 @@ namespace Pulumi.Openrouter
     [OutputType]
     public sealed class GetWorkspaceResult
     {
+        public readonly Outputs.GetWorkspaceApiKeyTagPolicyResult ApiKeyTagPolicy;
         public readonly string CreatedAt;
         public readonly string CreatedBy;
         public readonly string DefaultGuardrailId;
@@ -69,6 +70,8 @@ namespace Pulumi.Openrouter
 
         [OutputConstructor]
         private GetWorkspaceResult(
+            Outputs.GetWorkspaceApiKeyTagPolicyResult apiKeyTagPolicy,
+
             string createdAt,
 
             string createdBy,
@@ -105,6 +108,7 @@ namespace Pulumi.Openrouter
 
             string updatedAt)
         {
+            ApiKeyTagPolicy = apiKeyTagPolicy;
             CreatedAt = createdAt;
             CreatedBy = createdBy;
             DefaultGuardrailId = defaultGuardrailId;

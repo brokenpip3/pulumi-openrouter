@@ -37,6 +37,10 @@ export interface GuardrailContentFilter {
      */
     label?: pulumi.Input<string | undefined>;
     /**
+     * Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
      * A regex pattern to match against request content. Not Null
      */
     pattern?: pulumi.Input<string | undefined>;
@@ -69,7 +73,7 @@ export interface GuardrailPolicyAccountBudgetConfig {
      */
     includeByokInBudgets: pulumi.Input<boolean>;
     /**
-     * Spending limit in USD. Must be provided together with `resetInterval`: a request that sets only one of the two is rejected with a 400.
+     * Spending limit in USD
      */
     limitUsd?: pulumi.Input<number | undefined>;
     /**
@@ -90,12 +94,16 @@ export interface GuardrailPolicyAccountModelAvailabilityConfig {
     enableFreeModelTraining?: pulumi.Input<boolean | undefined>;
     enablePaidModelTraining?: pulumi.Input<boolean | undefined>;
     enforceFirstPartyHarnessModels?: pulumi.Input<boolean | undefined>;
+    enforceVerifiedZdr?: pulumi.Input<boolean | undefined>;
     enforceZdr?: pulumi.Input<boolean | undefined>;
     enforceZdrAnthropic?: pulumi.Input<boolean | undefined>;
     enforceZdrGoogle?: pulumi.Input<boolean | undefined>;
     enforceZdrOpenai?: pulumi.Input<boolean | undefined>;
     enforceZdrOther?: pulumi.Input<boolean | undefined>;
     enforceZdrXai?: pulumi.Input<boolean | undefined>;
+    /**
+     * Model identifiers to exclude from routing (slug or canonicalSlug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
+     */
     ignoredModels?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     ignoredProviders?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     platformBannedAuthors?: pulumi.Input<pulumi.Input<string>[] | undefined>;
@@ -255,6 +263,7 @@ export interface GuardrailPolicyAccountModerationConfigContentFilter {
      */
     action?: pulumi.Input<string | undefined>;
     label?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Not Null
      */
@@ -283,7 +292,7 @@ export interface GuardrailPolicyBudgetConfig {
      */
     includeByokInBudgets: pulumi.Input<boolean>;
     /**
-     * Spending limit in USD. Must be provided together with `resetInterval`: a request that sets only one of the two is rejected with a 400.
+     * Spending limit in USD
      */
     limitUsd?: pulumi.Input<number | undefined>;
     /**
@@ -338,12 +347,16 @@ export interface GuardrailPolicyModelAvailabilityConfig {
     enableFreeModelTraining?: pulumi.Input<boolean | undefined>;
     enablePaidModelTraining?: pulumi.Input<boolean | undefined>;
     enforceFirstPartyHarnessModels?: pulumi.Input<boolean | undefined>;
+    enforceVerifiedZdr?: pulumi.Input<boolean | undefined>;
     enforceZdr?: pulumi.Input<boolean | undefined>;
     enforceZdrAnthropic?: pulumi.Input<boolean | undefined>;
     enforceZdrGoogle?: pulumi.Input<boolean | undefined>;
     enforceZdrOpenai?: pulumi.Input<boolean | undefined>;
     enforceZdrOther?: pulumi.Input<boolean | undefined>;
     enforceZdrXai?: pulumi.Input<boolean | undefined>;
+    /**
+     * Model identifiers to exclude from routing (slug or canonicalSlug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
+     */
     ignoredModels?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     ignoredProviders?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     platformBannedAuthors?: pulumi.Input<pulumi.Input<string>[] | undefined>;
@@ -503,6 +516,7 @@ export interface GuardrailPolicyModerationConfigContentFilter {
      */
     action?: pulumi.Input<string | undefined>;
     label?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Not Null
      */
@@ -1800,7 +1814,7 @@ export interface ObservabilityDestinationS3 {
 export interface ObservabilityDestinationS3Config {
     accessKeyId?: pulumi.Input<string | undefined>;
     /**
-     * IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys. Default: "accessKeys"
+     * IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys.
      */
     authMode?: pulumi.Input<string | undefined>;
     bucketName?: pulumi.Input<string | undefined>;
@@ -1817,7 +1831,7 @@ export interface ObservabilityDestinationS3Config {
      */
     headers?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
+     * Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
      */
     pathTemplate?: pulumi.Input<string | undefined>;
     prefix?: pulumi.Input<string | undefined>;
@@ -2241,6 +2255,21 @@ export interface ObservabilityDestinationWebhookFilterRulesGroupRuleValue {
     str?: pulumi.Input<string | undefined>;
 }
 
+export interface OrganizationSettingsApiKeyTagPolicy {
+    /**
+     * When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys. Not Null
+     */
+    isAdminDefinedKeysOnly?: pulumi.Input<boolean | undefined>;
+    /**
+     * When true, every new API key must carry at least one tag, plus each key in `requiredTagKeys`. Not Null
+     */
+    isTagsRequiredOnNewKeys?: pulumi.Input<boolean | undefined>;
+    /**
+     * Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `isTagsRequiredOnNewKeys` is true. At most 5, including the organization's own required keys. Not Null
+     */
+    requiredTagKeys?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
 export interface PrivateEndpointActivate {
     /**
      * Workspace whose BYOK credential is used for the live validation call. The workspace must belong to your account.
@@ -2338,7 +2367,7 @@ export interface PrivateEndpointSettingsPromptCaching {
      */
     cacheControl?: pulumi.Input<boolean | undefined>;
     /**
-     * Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key; this does not control upstream retention.
+     * Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
      */
     promptCacheKey?: pulumi.Input<boolean | undefined>;
 }
@@ -2373,6 +2402,25 @@ export interface PrivateEndpointSettingsToolChoice {
     required?: pulumi.Input<boolean | undefined>;
 }
 
+export interface WorkspaceApiKeyTagPolicy {
+    /**
+     * Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.
+     */
+    effectiveRequiredTagKeys?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
+     */
+    isAdminDefinedKeysOnly?: pulumi.Input<boolean | undefined>;
+    /**
+     * When true, every new API key must carry at least one tag, plus each key in `requiredTagKeys`.
+     */
+    isTagsRequiredOnNewKeys?: pulumi.Input<boolean | undefined>;
+    /**
+     * Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `isTagsRequiredOnNewKeys` is true. At most 5, including the organization's own required keys.
+     */
+    requiredTagKeys?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
 export interface WorkspaceDefaultGuardrailContentFilter {
     /**
      * Action taken when the pattern matches. Not Null; must be one of ["redact", "block", "flag"]
@@ -2386,6 +2434,10 @@ export interface WorkspaceDefaultGuardrailContentFilter {
      * Optional label used in redaction placeholders or error messages
      */
     label?: pulumi.Input<string | undefined>;
+    /**
+     * Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+     */
+    name?: pulumi.Input<string | undefined>;
     /**
      * A regex pattern to match against request content. Not Null
      */
@@ -2411,4 +2463,99 @@ export interface WorkspaceDefaultGuardrailContentFilterBuiltin {
      * The builtin filter identifier. Not Null; must be one of ["email", "phone", "ssn", "credit-card", "ip-address", "secrets", "person-name", "address", "regex-prompt-injection"]
      */
     slug?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceRoutingConfigDefault {
+    /**
+     * Provider slug for a single route.
+     */
+    provider?: pulumi.Input<string | undefined>;
+    /**
+     * Traffic split members in order.
+     */
+    splits?: pulumi.Input<pulumi.Input<inputs.WorkspaceRoutingConfigDefaultSplit>[] | undefined>;
+    /**
+     * Route type for a single route: `public`, `byok`, or `onprem`.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceRoutingConfigDefaultSplit {
+    /**
+     * Provider slug.
+     */
+    provider: pulumi.Input<string>;
+    /**
+     * Percentage of traffic to send to this member. Use an integer from 1 to 99.
+     */
+    share: pulumi.Input<number>;
+    /**
+     * Route type: `public`, `byok`, or `onprem`.
+     */
+    type: pulumi.Input<string>;
+}
+
+export interface WorkspaceRoutingConfigModels {
+    /**
+     * Ordered provider list for the model.
+     */
+    entries: pulumi.Input<pulumi.Input<inputs.WorkspaceRoutingConfigModelsEntry>[]>;
+}
+
+export interface WorkspaceRoutingConfigModelsEntry {
+    /**
+     * Provider slug for a single route.
+     */
+    provider?: pulumi.Input<string | undefined>;
+    /**
+     * Traffic split members in order.
+     */
+    splits?: pulumi.Input<pulumi.Input<inputs.WorkspaceRoutingConfigModelsEntrySplit>[] | undefined>;
+    /**
+     * Route type for a single route: `public`, `byok`, or `onprem`.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface WorkspaceRoutingConfigModelsEntrySplit {
+    /**
+     * Provider slug.
+     */
+    provider: pulumi.Input<string>;
+    /**
+     * Percentage of traffic to send to this member. Use an integer from 1 to 99.
+     */
+    share: pulumi.Input<number>;
+    /**
+     * Route type: `public`, `byok`, or `onprem`.
+     */
+    type: pulumi.Input<string>;
+}
+
+export interface WorkspaceRoutingConfigProblem {
+    code: pulumi.Input<string>;
+    entry: pulumi.Input<inputs.WorkspaceRoutingConfigProblemEntry>;
+    list: pulumi.Input<inputs.WorkspaceRoutingConfigProblemList>;
+    model: pulumi.Input<string>;
+}
+
+export interface WorkspaceRoutingConfigProblemEntry {
+    provider: pulumi.Input<string>;
+    type: pulumi.Input<string>;
+}
+
+export interface WorkspaceRoutingConfigProblemList {
+    key: pulumi.Input<string>;
+    level: pulumi.Input<string>;
+}
+
+export interface WorkspaceRoutingConfigRequestOverrides {
+    /**
+     * Action for a routing field that has no rule in `fields`. Use `ignore` or `reject`.
+     */
+    defaultAction: pulumi.Input<string>;
+    /**
+     * Action for each named routing field. Use `allow`, `ignore`, or `reject`. Use an empty map to apply `defaultAction` to every field.
+     */
+    fields: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
 }
