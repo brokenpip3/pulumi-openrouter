@@ -165,6 +165,21 @@ export const getScimOrganizationRoleMappings: typeof import("./getScimOrganizati
 export const getScimOrganizationRoleMappingsOutput: typeof import("./getScimOrganizationRoleMappings").getScimOrganizationRoleMappingsOutput = null as any;
 utilities.lazyLoad(exports, ["getScimOrganizationRoleMappings","getScimOrganizationRoleMappingsOutput"], () => require("./getScimOrganizationRoleMappings"));
 
+export { GetShadowRuleArgs, GetShadowRuleResult, GetShadowRuleOutputArgs } from "./getShadowRule";
+export const getShadowRule: typeof import("./getShadowRule").getShadowRule = null as any;
+export const getShadowRuleOutput: typeof import("./getShadowRule").getShadowRuleOutput = null as any;
+utilities.lazyLoad(exports, ["getShadowRule","getShadowRuleOutput"], () => require("./getShadowRule"));
+
+export { GetShadowRuleTargetsArgs, GetShadowRuleTargetsResult, GetShadowRuleTargetsOutputArgs } from "./getShadowRuleTargets";
+export const getShadowRuleTargets: typeof import("./getShadowRuleTargets").getShadowRuleTargets = null as any;
+export const getShadowRuleTargetsOutput: typeof import("./getShadowRuleTargets").getShadowRuleTargetsOutput = null as any;
+utilities.lazyLoad(exports, ["getShadowRuleTargets","getShadowRuleTargetsOutput"], () => require("./getShadowRuleTargets"));
+
+export { GetShadowRulesArgs, GetShadowRulesResult, GetShadowRulesOutputArgs } from "./getShadowRules";
+export const getShadowRules: typeof import("./getShadowRules").getShadowRules = null as any;
+export const getShadowRulesOutput: typeof import("./getShadowRules").getShadowRulesOutput = null as any;
+utilities.lazyLoad(exports, ["getShadowRules","getShadowRulesOutput"], () => require("./getShadowRules"));
+
 export { GetWorkspaceArgs, GetWorkspaceResult, GetWorkspaceOutputArgs } from "./getWorkspace";
 export const getWorkspace: typeof import("./getWorkspace").getWorkspace = null as any;
 export const getWorkspaceOutput: typeof import("./getWorkspace").getWorkspaceOutput = null as any;
@@ -184,6 +199,16 @@ export { GetWorkspaceMembersArgs, GetWorkspaceMembersResult, GetWorkspaceMembers
 export const getWorkspaceMembers: typeof import("./getWorkspaceMembers").getWorkspaceMembers = null as any;
 export const getWorkspaceMembersOutput: typeof import("./getWorkspaceMembers").getWorkspaceMembersOutput = null as any;
 utilities.lazyLoad(exports, ["getWorkspaceMembers","getWorkspaceMembersOutput"], () => require("./getWorkspaceMembers"));
+
+export { GetWorkspaceRoutingConfigArgs, GetWorkspaceRoutingConfigResult, GetWorkspaceRoutingConfigOutputArgs } from "./getWorkspaceRoutingConfig";
+export const getWorkspaceRoutingConfig: typeof import("./getWorkspaceRoutingConfig").getWorkspaceRoutingConfig = null as any;
+export const getWorkspaceRoutingConfigOutput: typeof import("./getWorkspaceRoutingConfig").getWorkspaceRoutingConfigOutput = null as any;
+utilities.lazyLoad(exports, ["getWorkspaceRoutingConfig","getWorkspaceRoutingConfigOutput"], () => require("./getWorkspaceRoutingConfig"));
+
+export { GetWorkspaceRoutingConfigsResult } from "./getWorkspaceRoutingConfigs";
+export const getWorkspaceRoutingConfigs: typeof import("./getWorkspaceRoutingConfigs").getWorkspaceRoutingConfigs = null as any;
+export const getWorkspaceRoutingConfigsOutput: typeof import("./getWorkspaceRoutingConfigs").getWorkspaceRoutingConfigsOutput = null as any;
+utilities.lazyLoad(exports, ["getWorkspaceRoutingConfigs","getWorkspaceRoutingConfigsOutput"], () => require("./getWorkspaceRoutingConfigs"));
 
 export { GetWorkspacesResult } from "./getWorkspaces";
 export const getWorkspaces: typeof import("./getWorkspaces").getWorkspaces = null as any;
@@ -283,6 +308,11 @@ export type ScimOrganizationRoleMapping = import("./scimOrganizationRoleMapping"
 export const ScimOrganizationRoleMapping: typeof import("./scimOrganizationRoleMapping").ScimOrganizationRoleMapping = null as any;
 utilities.lazyLoad(exports, ["ScimOrganizationRoleMapping"], () => require("./scimOrganizationRoleMapping"));
 
+export { ShadowRuleArgs, ShadowRuleState } from "./shadowRule";
+export type ShadowRule = import("./shadowRule").ShadowRule;
+export const ShadowRule: typeof import("./shadowRule").ShadowRule = null as any;
+utilities.lazyLoad(exports, ["ShadowRule"], () => require("./shadowRule"));
+
 export { WorkspaceArgs, WorkspaceState } from "./workspace";
 export type Workspace = import("./workspace").Workspace;
 export const Workspace: typeof import("./workspace").Workspace = null as any;
@@ -302,6 +332,16 @@ export { WorkspaceMemberArgs, WorkspaceMemberState } from "./workspaceMember";
 export type WorkspaceMember = import("./workspaceMember").WorkspaceMember;
 export const WorkspaceMember: typeof import("./workspaceMember").WorkspaceMember = null as any;
 utilities.lazyLoad(exports, ["WorkspaceMember"], () => require("./workspaceMember"));
+
+export { WorkspaceRoutingConfigArgs, WorkspaceRoutingConfigState } from "./workspaceRoutingConfig";
+export type WorkspaceRoutingConfig = import("./workspaceRoutingConfig").WorkspaceRoutingConfig;
+export const WorkspaceRoutingConfig: typeof import("./workspaceRoutingConfig").WorkspaceRoutingConfig = null as any;
+utilities.lazyLoad(exports, ["WorkspaceRoutingConfig"], () => require("./workspaceRoutingConfig"));
+
+export { WorkspaceShadowKeyArgs, WorkspaceShadowKeyState } from "./workspaceShadowKey";
+export type WorkspaceShadowKey = import("./workspaceShadowKey").WorkspaceShadowKey;
+export const WorkspaceShadowKey: typeof import("./workspaceShadowKey").WorkspaceShadowKey = null as any;
+utilities.lazyLoad(exports, ["WorkspaceShadowKey"], () => require("./workspaceShadowKey"));
 
 
 // Export sub-modules:
@@ -357,6 +397,8 @@ const _module = {
                 return new ScimGroupMapping(name, <any>undefined, { urn })
             case "openrouter:index/scimOrganizationRoleMapping:ScimOrganizationRoleMapping":
                 return new ScimOrganizationRoleMapping(name, <any>undefined, { urn })
+            case "openrouter:index/shadowRule:ShadowRule":
+                return new ShadowRule(name, <any>undefined, { urn })
             case "openrouter:index/workspace:Workspace":
                 return new Workspace(name, <any>undefined, { urn })
             case "openrouter:index/workspaceBudget:WorkspaceBudget":
@@ -365,6 +407,10 @@ const _module = {
                 return new WorkspaceDefaultGuardrail(name, <any>undefined, { urn })
             case "openrouter:index/workspaceMember:WorkspaceMember":
                 return new WorkspaceMember(name, <any>undefined, { urn })
+            case "openrouter:index/workspaceRoutingConfig:WorkspaceRoutingConfig":
+                return new WorkspaceRoutingConfig(name, <any>undefined, { urn })
+            case "openrouter:index/workspaceShadowKey:WorkspaceShadowKey":
+                return new WorkspaceShadowKey(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
@@ -390,10 +436,13 @@ pulumi.runtime.registerResourceModule("openrouter", "index/organizationSettings"
 pulumi.runtime.registerResourceModule("openrouter", "index/privateEndpoint", _module)
 pulumi.runtime.registerResourceModule("openrouter", "index/scimGroupMapping", _module)
 pulumi.runtime.registerResourceModule("openrouter", "index/scimOrganizationRoleMapping", _module)
+pulumi.runtime.registerResourceModule("openrouter", "index/shadowRule", _module)
 pulumi.runtime.registerResourceModule("openrouter", "index/workspace", _module)
 pulumi.runtime.registerResourceModule("openrouter", "index/workspaceBudget", _module)
 pulumi.runtime.registerResourceModule("openrouter", "index/workspaceDefaultGuardrail", _module)
 pulumi.runtime.registerResourceModule("openrouter", "index/workspaceMember", _module)
+pulumi.runtime.registerResourceModule("openrouter", "index/workspaceRoutingConfig", _module)
+pulumi.runtime.registerResourceModule("openrouter", "index/workspaceShadowKey", _module)
 pulumi.runtime.registerResourcePackage("openrouter", {
     version: utilities.getVersion(),
     constructProvider: (name: string, type: string, urn: string): pulumi.ProviderResource => {

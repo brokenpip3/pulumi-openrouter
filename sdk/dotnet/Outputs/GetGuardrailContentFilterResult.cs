@@ -26,6 +26,10 @@ namespace Pulumi.Openrouter.Outputs
         /// </summary>
         public readonly string Label;
         /// <summary>
+        /// Optional name for this pattern, reported in guardrail events as `CustomPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+        /// </summary>
+        public readonly string Name;
+        /// <summary>
         /// A regex pattern to match against request content
         /// </summary>
         public readonly string Pattern;
@@ -38,11 +42,14 @@ namespace Pulumi.Openrouter.Outputs
 
             string label,
 
+            string name,
+
             string pattern)
         {
             Action = action;
             IsEnforced = isEnforced;
             Label = label;
+            Name = name;
             Pattern = pattern;
         }
     }

@@ -48,6 +48,9 @@ namespace Pulumi.Openrouter
         [Input("maxAgenticIndex")]
         public double? MaxAgenticIndex { get; set; }
 
+        [Input("maxCodingAgentIndex")]
+        public double? MaxCodingAgentIndex { get; set; }
+
         [Input("maxCodingIndex")]
         public double? MaxCodingIndex { get; set; }
 
@@ -98,6 +101,9 @@ namespace Pulumi.Openrouter
 
         [Input("minAgenticIndex")]
         public double? MinAgenticIndex { get; set; }
+
+        [Input("minCodingAgentIndex")]
+        public double? MinCodingAgentIndex { get; set; }
 
         [Input("minCodingIndex")]
         public double? MinCodingIndex { get; set; }
@@ -206,6 +212,9 @@ namespace Pulumi.Openrouter
         [Input("maxAgenticIndex")]
         public Input<double>? MaxAgenticIndex { get; set; }
 
+        [Input("maxCodingAgentIndex")]
+        public Input<double>? MaxCodingAgentIndex { get; set; }
+
         [Input("maxCodingIndex")]
         public Input<double>? MaxCodingIndex { get; set; }
 
@@ -256,6 +265,9 @@ namespace Pulumi.Openrouter
 
         [Input("minAgenticIndex")]
         public Input<double>? MinAgenticIndex { get; set; }
+
+        [Input("minCodingAgentIndex")]
+        public Input<double>? MinCodingAgentIndex { get; set; }
 
         [Input("minCodingIndex")]
         public Input<double>? MinCodingIndex { get; set; }
@@ -352,6 +364,7 @@ namespace Pulumi.Openrouter
         public readonly Outputs.GetModelsLinksResult Links;
         public readonly int? MaxAgeDays;
         public readonly double? MaxAgenticIndex;
+        public readonly double? MaxCodingAgentIndex;
         public readonly double? MaxCodingIndex;
         public readonly double? MaxCyberIndex;
         public readonly double? MaxDecisionIndex;
@@ -369,6 +382,7 @@ namespace Pulumi.Openrouter
         public readonly double? MaxToolSuccessRate;
         public readonly int? MinAgeDays;
         public readonly double? MinAgenticIndex;
+        public readonly double? MinCodingAgentIndex;
         public readonly double? MinCodingIndex;
         public readonly double? MinCyberIndex;
         public readonly double? MinDecisionIndex;
@@ -418,6 +432,8 @@ namespace Pulumi.Openrouter
 
             double? maxAgenticIndex,
 
+            double? maxCodingAgentIndex,
+
             double? maxCodingIndex,
 
             double? maxCyberIndex,
@@ -451,6 +467,8 @@ namespace Pulumi.Openrouter
             int? minAgeDays,
 
             double? minAgenticIndex,
+
+            double? minCodingAgentIndex,
 
             double? minCodingIndex,
 
@@ -514,6 +532,7 @@ namespace Pulumi.Openrouter
             Links = links;
             MaxAgeDays = maxAgeDays;
             MaxAgenticIndex = maxAgenticIndex;
+            MaxCodingAgentIndex = maxCodingAgentIndex;
             MaxCodingIndex = maxCodingIndex;
             MaxCyberIndex = maxCyberIndex;
             MaxDecisionIndex = maxDecisionIndex;
@@ -531,6 +550,7 @@ namespace Pulumi.Openrouter
             MaxToolSuccessRate = maxToolSuccessRate;
             MinAgeDays = minAgeDays;
             MinAgenticIndex = minAgenticIndex;
+            MinCodingAgentIndex = minCodingAgentIndex;
             MinCodingIndex = minCodingIndex;
             MinCyberIndex = minCyberIndex;
             MinDecisionIndex = minDecisionIndex;

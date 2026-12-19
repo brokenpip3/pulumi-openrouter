@@ -19,7 +19,7 @@ type PrivateEndpoint struct {
 	Activate PrivateEndpointActivatePtrOutput `pulumi:"activate"`
 	// HTTPS base URL of your deployment. Required unless the provider derives its URL from the BYOK credential (Azure, Amazon Bedrock, Google Vertex).
 	BaseUrl pulumi.StringOutput `pulumi:"baseUrl"`
-	// Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested parameters stay. The order configured here is the order state keeps, and a repeated name is rejected before a request is sent, so the list holds at most as many entries as there are declarable parameters. `toolChoice` requires `tools` to be tested or declared.
+	// Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested and catalog-inherited parameters stay. The order configured here is the order state keeps, and a repeated name is rejected before a request is sent, so the list holds at most as many entries as there are declarable parameters. `toolChoice` requires `tools` to be in this list or already on the endpoint and tested, listed by the catalog, or not declared by you. A catalog listing does not add `tools` to an endpoint that lacks it.
 	DeclaredParameters pulumi.StringArrayOutput `pulumi:"declaredParameters"`
 	// Attest where this deployment processes data. must be one of ["global", "europe", "us"]; Requires replacement if changed.
 	DeclaredRegion pulumi.StringOutput `pulumi:"declaredRegion"`
@@ -94,7 +94,7 @@ type privateEndpointState struct {
 	Activate *PrivateEndpointActivate `pulumi:"activate"`
 	// HTTPS base URL of your deployment. Required unless the provider derives its URL from the BYOK credential (Azure, Amazon Bedrock, Google Vertex).
 	BaseUrl *string `pulumi:"baseUrl"`
-	// Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested parameters stay. The order configured here is the order state keeps, and a repeated name is rejected before a request is sent, so the list holds at most as many entries as there are declarable parameters. `toolChoice` requires `tools` to be tested or declared.
+	// Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested and catalog-inherited parameters stay. The order configured here is the order state keeps, and a repeated name is rejected before a request is sent, so the list holds at most as many entries as there are declarable parameters. `toolChoice` requires `tools` to be in this list or already on the endpoint and tested, listed by the catalog, or not declared by you. A catalog listing does not add `tools` to an endpoint that lacks it.
 	DeclaredParameters []string `pulumi:"declaredParameters"`
 	// Attest where this deployment processes data. must be one of ["global", "europe", "us"]; Requires replacement if changed.
 	DeclaredRegion *string `pulumi:"declaredRegion"`
@@ -131,7 +131,7 @@ type PrivateEndpointState struct {
 	Activate PrivateEndpointActivatePtrInput
 	// HTTPS base URL of your deployment. Required unless the provider derives its URL from the BYOK credential (Azure, Amazon Bedrock, Google Vertex).
 	BaseUrl pulumi.StringPtrInput
-	// Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested parameters stay. The order configured here is the order state keeps, and a repeated name is rejected before a request is sent, so the list holds at most as many entries as there are declarable parameters. `toolChoice` requires `tools` to be tested or declared.
+	// Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested and catalog-inherited parameters stay. The order configured here is the order state keeps, and a repeated name is rejected before a request is sent, so the list holds at most as many entries as there are declarable parameters. `toolChoice` requires `tools` to be in this list or already on the endpoint and tested, listed by the catalog, or not declared by you. A catalog listing does not add `tools` to an endpoint that lacks it.
 	DeclaredParameters pulumi.StringArrayInput
 	// Attest where this deployment processes data. must be one of ["global", "europe", "us"]; Requires replacement if changed.
 	DeclaredRegion pulumi.StringPtrInput
@@ -178,7 +178,7 @@ type privateEndpointArgs struct {
 	Activate *PrivateEndpointActivate `pulumi:"activate"`
 	// HTTPS base URL of your deployment. Required unless the provider derives its URL from the BYOK credential (Azure, Amazon Bedrock, Google Vertex).
 	BaseUrl *string `pulumi:"baseUrl"`
-	// Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested parameters stay. The order configured here is the order state keeps, and a repeated name is rejected before a request is sent, so the list holds at most as many entries as there are declarable parameters. `toolChoice` requires `tools` to be tested or declared.
+	// Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested and catalog-inherited parameters stay. The order configured here is the order state keeps, and a repeated name is rejected before a request is sent, so the list holds at most as many entries as there are declarable parameters. `toolChoice` requires `tools` to be in this list or already on the endpoint and tested, listed by the catalog, or not declared by you. A catalog listing does not add `tools` to an endpoint that lacks it.
 	DeclaredParameters []string `pulumi:"declaredParameters"`
 	// Attest where this deployment processes data. must be one of ["global", "europe", "us"]; Requires replacement if changed.
 	DeclaredRegion *string `pulumi:"declaredRegion"`
@@ -204,7 +204,7 @@ type PrivateEndpointArgs struct {
 	Activate PrivateEndpointActivatePtrInput
 	// HTTPS base URL of your deployment. Required unless the provider derives its URL from the BYOK credential (Azure, Amazon Bedrock, Google Vertex).
 	BaseUrl pulumi.StringPtrInput
-	// Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested parameters stay. The order configured here is the order state keeps, and a repeated name is rejected before a request is sent, so the list holds at most as many entries as there are declarable parameters. `toolChoice` requires `tools` to be tested or declared.
+	// Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested and catalog-inherited parameters stay. The order configured here is the order state keeps, and a repeated name is rejected before a request is sent, so the list holds at most as many entries as there are declarable parameters. `toolChoice` requires `tools` to be in this list or already on the endpoint and tested, listed by the catalog, or not declared by you. A catalog listing does not add `tools` to an endpoint that lacks it.
 	DeclaredParameters pulumi.StringArrayInput
 	// Attest where this deployment processes data. must be one of ["global", "europe", "us"]; Requires replacement if changed.
 	DeclaredRegion pulumi.StringPtrInput
@@ -321,7 +321,7 @@ func (o PrivateEndpointOutput) BaseUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v *PrivateEndpoint) pulumi.StringOutput { return v.BaseUrl }).(pulumi.StringOutput)
 }
 
-// Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested parameters stay. The order configured here is the order state keeps, and a repeated name is rejected before a request is sent, so the list holds at most as many entries as there are declarable parameters. `toolChoice` requires `tools` to be tested or declared.
+// Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested and catalog-inherited parameters stay. The order configured here is the order state keeps, and a repeated name is rejected before a request is sent, so the list holds at most as many entries as there are declarable parameters. `toolChoice` requires `tools` to be in this list or already on the endpoint and tested, listed by the catalog, or not declared by you. A catalog listing does not add `tools` to an endpoint that lacks it.
 func (o PrivateEndpointOutput) DeclaredParameters() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *PrivateEndpoint) pulumi.StringArrayOutput { return v.DeclaredParameters }).(pulumi.StringArrayOutput)
 }

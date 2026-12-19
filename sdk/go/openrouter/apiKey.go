@@ -44,7 +44,7 @@ type ApiKey struct {
 	Label pulumi.StringOutput `pulumi:"label"`
 	// ISO 8601 UTC timestamp of the most recent usage recorded for the API key, or null if no usage has been recorded since the end of 2025
 	LastUsedAt pulumi.StringOutput `pulumi:"lastUsedAt"`
-	// New spending limit for the API key in USD
+	// New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.
 	Limit pulumi.Float64Output `pulumi:"limit"`
 	// Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `includeByokInLimit` is true.
 	LimitRemaining pulumi.Float64Output `pulumi:"limitRemaining"`
@@ -52,6 +52,8 @@ type ApiKey struct {
 	LimitReset pulumi.StringOutput `pulumi:"limitReset"`
 	// New name for the API key
 	Name pulumi.StringOutput `pulumi:"name"`
+	// Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
+	PropagationSeconds pulumi.Float64Output `pulumi:"propagationSeconds"`
 	// Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
 	Tags ApiKeyTagArrayOutput `pulumi:"tags"`
 	// ISO 8601 timestamp of when the API key was last updated
@@ -132,7 +134,7 @@ type apiKeyState struct {
 	Label *string `pulumi:"label"`
 	// ISO 8601 UTC timestamp of the most recent usage recorded for the API key, or null if no usage has been recorded since the end of 2025
 	LastUsedAt *string `pulumi:"lastUsedAt"`
-	// New spending limit for the API key in USD
+	// New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.
 	Limit *float64 `pulumi:"limit"`
 	// Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `includeByokInLimit` is true.
 	LimitRemaining *float64 `pulumi:"limitRemaining"`
@@ -140,6 +142,8 @@ type apiKeyState struct {
 	LimitReset *string `pulumi:"limitReset"`
 	// New name for the API key
 	Name *string `pulumi:"name"`
+	// Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
+	PropagationSeconds *float64 `pulumi:"propagationSeconds"`
 	// Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
 	Tags []ApiKeyTag `pulumi:"tags"`
 	// ISO 8601 timestamp of when the API key was last updated
@@ -187,7 +191,7 @@ type ApiKeyState struct {
 	Label pulumi.StringPtrInput
 	// ISO 8601 UTC timestamp of the most recent usage recorded for the API key, or null if no usage has been recorded since the end of 2025
 	LastUsedAt pulumi.StringPtrInput
-	// New spending limit for the API key in USD
+	// New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.
 	Limit pulumi.Float64PtrInput
 	// Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `includeByokInLimit` is true.
 	LimitRemaining pulumi.Float64PtrInput
@@ -195,6 +199,8 @@ type ApiKeyState struct {
 	LimitReset pulumi.StringPtrInput
 	// New name for the API key
 	Name pulumi.StringPtrInput
+	// Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
+	PropagationSeconds pulumi.Float64PtrInput
 	// Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
 	Tags ApiKeyTagArrayInput
 	// ISO 8601 timestamp of when the API key was last updated
@@ -232,7 +238,7 @@ type apiKeyArgs struct {
 	External *ApiKeyExternal `pulumi:"external"`
 	// Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
 	IncludeByokInLimit *bool `pulumi:"includeByokInLimit"`
-	// New spending limit for the API key in USD
+	// New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.
 	Limit *float64 `pulumi:"limit"`
 	// New limit reset type for the API key (daily, weekly, monthly, or null for no reset). Resets happen automatically at midnight UTC, and weeks are Monday through Sunday. must be one of ["daily", "weekly", "monthly"]
 	LimitReset *string `pulumi:"limitReset"`
@@ -256,7 +262,7 @@ type ApiKeyArgs struct {
 	External ApiKeyExternalPtrInput
 	// Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
 	IncludeByokInLimit pulumi.BoolPtrInput
-	// New spending limit for the API key in USD
+	// New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.
 	Limit pulumi.Float64PtrInput
 	// New limit reset type for the API key (daily, weekly, monthly, or null for no reset). Resets happen automatically at midnight UTC, and weeks are Monday through Sunday. must be one of ["daily", "weekly", "monthly"]
 	LimitReset pulumi.StringPtrInput
@@ -430,7 +436,7 @@ func (o ApiKeyOutput) LastUsedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApiKey) pulumi.StringOutput { return v.LastUsedAt }).(pulumi.StringOutput)
 }
 
-// New spending limit for the API key in USD
+// New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.
 func (o ApiKeyOutput) Limit() pulumi.Float64Output {
 	return o.ApplyT(func(v *ApiKey) pulumi.Float64Output { return v.Limit }).(pulumi.Float64Output)
 }
@@ -448,6 +454,11 @@ func (o ApiKeyOutput) LimitReset() pulumi.StringOutput {
 // New name for the API key
 func (o ApiKeyOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApiKey) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
+}
+
+// Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
+func (o ApiKeyOutput) PropagationSeconds() pulumi.Float64Output {
+	return o.ApplyT(func(v *ApiKey) pulumi.Float64Output { return v.PropagationSeconds }).(pulumi.Float64Output)
 }
 
 // Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.

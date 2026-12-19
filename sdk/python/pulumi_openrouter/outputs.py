@@ -161,6 +161,7 @@ __all__ = [
     'ObservabilityDestinationWebhookFilterRulesGroup',
     'ObservabilityDestinationWebhookFilterRulesGroupRule',
     'ObservabilityDestinationWebhookFilterRulesGroupRuleValue',
+    'OrganizationSettingsApiKeyTagPolicy',
     'PrivateEndpointActivate',
     'PrivateEndpointPricing',
     'PrivateEndpointSettings',
@@ -169,8 +170,18 @@ __all__ = [
     'PrivateEndpointSettingsPromptCaching',
     'PrivateEndpointSettingsReasoning',
     'PrivateEndpointSettingsToolChoice',
+    'WorkspaceApiKeyTagPolicy',
     'WorkspaceDefaultGuardrailContentFilter',
     'WorkspaceDefaultGuardrailContentFilterBuiltin',
+    'WorkspaceRoutingConfigDefault',
+    'WorkspaceRoutingConfigDefaultSplit',
+    'WorkspaceRoutingConfigModels',
+    'WorkspaceRoutingConfigModelsEntry',
+    'WorkspaceRoutingConfigModelsEntrySplit',
+    'WorkspaceRoutingConfigProblem',
+    'WorkspaceRoutingConfigProblemEntry',
+    'WorkspaceRoutingConfigProblemList',
+    'WorkspaceRoutingConfigRequestOverrides',
     'GetApiKeyTagResult',
     'GetApiKeysDataResult',
     'GetApiKeysDataTagResult',
@@ -437,6 +448,7 @@ __all__ = [
     'GetObservabilityDestinationsDataWebhookFilterRulesGroupRuleResult',
     'GetObservabilityDestinationsDataWebhookFilterRulesGroupRuleValueResult',
     'GetOrganizationMembersDataResult',
+    'GetOrganizationSettingsApiKeyTagPolicyResult',
     'GetPresetDataResult',
     'GetPresetDataDesignatedVersionResult',
     'GetPresetsDataResult',
@@ -451,9 +463,30 @@ __all__ = [
     'GetScimGroupMappingsDataResult',
     'GetScimGroupsDataResult',
     'GetScimOrganizationRoleMappingsDataResult',
+    'GetShadowRuleTargetsByokKeyResult',
+    'GetShadowRuleTargetsEndpointResult',
+    'GetShadowRulesRuleResult',
+    'GetWorkspaceApiKeyTagPolicyResult',
     'GetWorkspaceBudgetsDataResult',
     'GetWorkspaceMembersDataResult',
+    'GetWorkspaceRoutingConfigDefaultResult',
+    'GetWorkspaceRoutingConfigDefaultSplitResult',
+    'GetWorkspaceRoutingConfigModelsResult',
+    'GetWorkspaceRoutingConfigModelsEntryResult',
+    'GetWorkspaceRoutingConfigModelsEntrySplitResult',
+    'GetWorkspaceRoutingConfigProblemResult',
+    'GetWorkspaceRoutingConfigProblemEntryResult',
+    'GetWorkspaceRoutingConfigProblemListResult',
+    'GetWorkspaceRoutingConfigRequestOverridesResult',
+    'GetWorkspaceRoutingConfigsDataResult',
+    'GetWorkspaceRoutingConfigsDataDefaultResult',
+    'GetWorkspaceRoutingConfigsDataDefaultSplitResult',
+    'GetWorkspaceRoutingConfigsDataModelsResult',
+    'GetWorkspaceRoutingConfigsDataModelsEntryResult',
+    'GetWorkspaceRoutingConfigsDataModelsEntrySplitResult',
+    'GetWorkspaceRoutingConfigsDataRequestOverridesResult',
     'GetWorkspacesDataResult',
+    'GetWorkspacesDataApiKeyTagPolicyResult',
 ]
 
 @pulumi.output_type
@@ -528,11 +561,13 @@ class GuardrailContentFilter(dict):
                  action: Optional[_builtins.str] = None,
                  is_enforced: Optional[_builtins.bool] = None,
                  label: Optional[_builtins.str] = None,
+                 name: Optional[_builtins.str] = None,
                  pattern: Optional[_builtins.str] = None):
         """
         :param _builtins.str action: Action taken when the pattern matches. Not Null; must be one of ["redact", "block", "flag"]
         :param _builtins.bool is_enforced: Whether inference applies this pattern. False for a pattern saved before pattern validation that is too complex to run safely; it is kept but skipped until replaced.
         :param _builtins.str label: Optional label used in redaction placeholders or error messages
+        :param _builtins.str name: Optional name for this pattern, reported in guardrail events as `custom_patterns_detected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
         :param _builtins.str pattern: A regex pattern to match against request content. Not Null
         """
         if action is not None:
@@ -541,6 +576,8 @@ class GuardrailContentFilter(dict):
             pulumi.set(__self__, "is_enforced", is_enforced)
         if label is not None:
             pulumi.set(__self__, "label", label)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
         if pattern is not None:
             pulumi.set(__self__, "pattern", pattern)
 
@@ -567,6 +604,14 @@ class GuardrailContentFilter(dict):
         Optional label used in redaction placeholders or error messages
         """
         return pulumi.get(self, "label")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Optional name for this pattern, reported in guardrail events as `custom_patterns_detected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+        """
+        return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter
@@ -679,7 +724,7 @@ class GuardrailPolicyAccountBudgetConfig(dict):
                  reset_interval: Optional[_builtins.str] = None):
         """
         :param _builtins.bool include_byok_in_budgets: Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
-        :param _builtins.float limit_usd: Spending limit in USD. Must be provided together with `reset_interval`: a request that sets only one of the two is rejected with a 400.
+        :param _builtins.float limit_usd: Spending limit in USD
         :param _builtins.str reset_interval: Interval at which the limit resets (daily, weekly, monthly). must be one of ["daily", "weekly", "monthly"]
         """
         pulumi.set(__self__, "include_byok_in_budgets", include_byok_in_budgets)
@@ -700,7 +745,7 @@ class GuardrailPolicyAccountBudgetConfig(dict):
     @pulumi.getter(name="limitUsd")
     def limit_usd(self) -> Optional[_builtins.float]:
         """
-        Spending limit in USD. Must be provided together with `reset_interval`: a request that sets only one of the two is rejected with a 400.
+        Spending limit in USD
         """
         return pulumi.get(self, "limit_usd")
 
@@ -740,6 +785,8 @@ class GuardrailPolicyAccountModelAvailabilityConfig(dict):
             suggest = "enable_paid_model_training"
         elif key == "enforceFirstPartyHarnessModels":
             suggest = "enforce_first_party_harness_models"
+        elif key == "enforceVerifiedZdr":
+            suggest = "enforce_verified_zdr"
         elif key == "enforceZdr":
             suggest = "enforce_zdr"
         elif key == "enforceZdrAnthropic":
@@ -788,6 +835,7 @@ class GuardrailPolicyAccountModelAvailabilityConfig(dict):
                  enable_free_model_training: Optional[_builtins.bool] = None,
                  enable_paid_model_training: Optional[_builtins.bool] = None,
                  enforce_first_party_harness_models: Optional[_builtins.bool] = None,
+                 enforce_verified_zdr: Optional[_builtins.bool] = None,
                  enforce_zdr: Optional[_builtins.bool] = None,
                  enforce_zdr_anthropic: Optional[_builtins.bool] = None,
                  enforce_zdr_google: Optional[_builtins.bool] = None,
@@ -800,6 +848,9 @@ class GuardrailPolicyAccountModelAvailabilityConfig(dict):
                  platform_banned_models: Optional[Sequence[_builtins.str]] = None,
                  platform_banned_providers: Optional[Sequence[_builtins.str]] = None,
                  require_eu_data_region: Optional[_builtins.bool] = None):
+        """
+        :param Sequence[_builtins.str] ignored_models: Model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
+        """
         if allow_provisional_providers is not None:
             pulumi.set(__self__, "allow_provisional_providers", allow_provisional_providers)
         if allow_safety_retention_google is not None:
@@ -822,6 +873,8 @@ class GuardrailPolicyAccountModelAvailabilityConfig(dict):
             pulumi.set(__self__, "enable_paid_model_training", enable_paid_model_training)
         if enforce_first_party_harness_models is not None:
             pulumi.set(__self__, "enforce_first_party_harness_models", enforce_first_party_harness_models)
+        if enforce_verified_zdr is not None:
+            pulumi.set(__self__, "enforce_verified_zdr", enforce_verified_zdr)
         if enforce_zdr is not None:
             pulumi.set(__self__, "enforce_zdr", enforce_zdr)
         if enforce_zdr_anthropic is not None:
@@ -903,6 +956,11 @@ class GuardrailPolicyAccountModelAvailabilityConfig(dict):
         return pulumi.get(self, "enforce_first_party_harness_models")
 
     @_builtins.property
+    @pulumi.getter(name="enforceVerifiedZdr")
+    def enforce_verified_zdr(self) -> Optional[_builtins.bool]:
+        return pulumi.get(self, "enforce_verified_zdr")
+
+    @_builtins.property
     @pulumi.getter(name="enforceZdr")
     def enforce_zdr(self) -> Optional[_builtins.bool]:
         return pulumi.get(self, "enforce_zdr")
@@ -935,6 +993,9 @@ class GuardrailPolicyAccountModelAvailabilityConfig(dict):
     @_builtins.property
     @pulumi.getter(name="ignoredModels")
     def ignored_models(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
+        """
         return pulumi.get(self, "ignored_models")
 
     @_builtins.property
@@ -1634,6 +1695,7 @@ class GuardrailPolicyAccountModerationConfigContentFilter(dict):
     def __init__(__self__, *,
                  action: Optional[_builtins.str] = None,
                  label: Optional[_builtins.str] = None,
+                 name: Optional[_builtins.str] = None,
                  pattern: Optional[_builtins.str] = None):
         """
         :param _builtins.str action: Not Null; must be one of ["redact", "block", "flag"]
@@ -1643,6 +1705,8 @@ class GuardrailPolicyAccountModerationConfigContentFilter(dict):
             pulumi.set(__self__, "action", action)
         if label is not None:
             pulumi.set(__self__, "label", label)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
         if pattern is not None:
             pulumi.set(__self__, "pattern", pattern)
 
@@ -1658,6 +1722,11 @@ class GuardrailPolicyAccountModerationConfigContentFilter(dict):
     @pulumi.getter
     def label(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "label")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter
@@ -1765,7 +1834,7 @@ class GuardrailPolicyBudgetConfig(dict):
                  reset_interval: Optional[_builtins.str] = None):
         """
         :param _builtins.bool include_byok_in_budgets: Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
-        :param _builtins.float limit_usd: Spending limit in USD. Must be provided together with `reset_interval`: a request that sets only one of the two is rejected with a 400.
+        :param _builtins.float limit_usd: Spending limit in USD
         :param _builtins.str reset_interval: Interval at which the limit resets (daily, weekly, monthly). must be one of ["daily", "weekly", "monthly"]
         """
         pulumi.set(__self__, "include_byok_in_budgets", include_byok_in_budgets)
@@ -1786,7 +1855,7 @@ class GuardrailPolicyBudgetConfig(dict):
     @pulumi.getter(name="limitUsd")
     def limit_usd(self) -> Optional[_builtins.float]:
         """
-        Spending limit in USD. Must be provided together with `reset_interval`: a request that sets only one of the two is rejected with a 400.
+        Spending limit in USD
         """
         return pulumi.get(self, "limit_usd")
 
@@ -1961,6 +2030,8 @@ class GuardrailPolicyModelAvailabilityConfig(dict):
             suggest = "enable_paid_model_training"
         elif key == "enforceFirstPartyHarnessModels":
             suggest = "enforce_first_party_harness_models"
+        elif key == "enforceVerifiedZdr":
+            suggest = "enforce_verified_zdr"
         elif key == "enforceZdr":
             suggest = "enforce_zdr"
         elif key == "enforceZdrAnthropic":
@@ -2009,6 +2080,7 @@ class GuardrailPolicyModelAvailabilityConfig(dict):
                  enable_free_model_training: Optional[_builtins.bool] = None,
                  enable_paid_model_training: Optional[_builtins.bool] = None,
                  enforce_first_party_harness_models: Optional[_builtins.bool] = None,
+                 enforce_verified_zdr: Optional[_builtins.bool] = None,
                  enforce_zdr: Optional[_builtins.bool] = None,
                  enforce_zdr_anthropic: Optional[_builtins.bool] = None,
                  enforce_zdr_google: Optional[_builtins.bool] = None,
@@ -2021,6 +2093,9 @@ class GuardrailPolicyModelAvailabilityConfig(dict):
                  platform_banned_models: Optional[Sequence[_builtins.str]] = None,
                  platform_banned_providers: Optional[Sequence[_builtins.str]] = None,
                  require_eu_data_region: Optional[_builtins.bool] = None):
+        """
+        :param Sequence[_builtins.str] ignored_models: Model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
+        """
         if allow_provisional_providers is not None:
             pulumi.set(__self__, "allow_provisional_providers", allow_provisional_providers)
         if allow_safety_retention_google is not None:
@@ -2043,6 +2118,8 @@ class GuardrailPolicyModelAvailabilityConfig(dict):
             pulumi.set(__self__, "enable_paid_model_training", enable_paid_model_training)
         if enforce_first_party_harness_models is not None:
             pulumi.set(__self__, "enforce_first_party_harness_models", enforce_first_party_harness_models)
+        if enforce_verified_zdr is not None:
+            pulumi.set(__self__, "enforce_verified_zdr", enforce_verified_zdr)
         if enforce_zdr is not None:
             pulumi.set(__self__, "enforce_zdr", enforce_zdr)
         if enforce_zdr_anthropic is not None:
@@ -2124,6 +2201,11 @@ class GuardrailPolicyModelAvailabilityConfig(dict):
         return pulumi.get(self, "enforce_first_party_harness_models")
 
     @_builtins.property
+    @pulumi.getter(name="enforceVerifiedZdr")
+    def enforce_verified_zdr(self) -> Optional[_builtins.bool]:
+        return pulumi.get(self, "enforce_verified_zdr")
+
+    @_builtins.property
     @pulumi.getter(name="enforceZdr")
     def enforce_zdr(self) -> Optional[_builtins.bool]:
         return pulumi.get(self, "enforce_zdr")
@@ -2156,6 +2238,9 @@ class GuardrailPolicyModelAvailabilityConfig(dict):
     @_builtins.property
     @pulumi.getter(name="ignoredModels")
     def ignored_models(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
+        """
         return pulumi.get(self, "ignored_models")
 
     @_builtins.property
@@ -2855,6 +2940,7 @@ class GuardrailPolicyModerationConfigContentFilter(dict):
     def __init__(__self__, *,
                  action: Optional[_builtins.str] = None,
                  label: Optional[_builtins.str] = None,
+                 name: Optional[_builtins.str] = None,
                  pattern: Optional[_builtins.str] = None):
         """
         :param _builtins.str action: Not Null; must be one of ["redact", "block", "flag"]
@@ -2864,6 +2950,8 @@ class GuardrailPolicyModerationConfigContentFilter(dict):
             pulumi.set(__self__, "action", action)
         if label is not None:
             pulumi.set(__self__, "label", label)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
         if pattern is not None:
             pulumi.set(__self__, "pattern", pattern)
 
@@ -2879,6 +2967,11 @@ class GuardrailPolicyModerationConfigContentFilter(dict):
     @pulumi.getter
     def label(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "label")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter
@@ -4620,7 +4713,7 @@ class ObservabilityDestinationFilterRulesGroupRule(dict):
                  operator: _builtins.str,
                  value: Optional['outputs.ObservabilityDestinationFilterRulesGroupRuleValue'] = None):
         """
-        :param _builtins.str field: must be one of ["model", "provider", "session_id", "user_id", "api_key_name", "finish_reason", "input", "output", "total_cost", "total_tokens", "prompt_tokens", "completion_tokens"]
+        :param _builtins.str field: must be one of ["model", "provider", "session_id", "user_id", "api_key_name", "finish_reason", "zdr_enforced", "input", "output", "total_cost", "total_tokens", "prompt_tokens", "completion_tokens"]
         :param _builtins.str operator: must be one of ["equals", "not_equals", "contains", "not_contains", "regex", "starts_with", "ends_with", "gt", "lt", "gte", "lte", "exists", "not_exists"]
         """
         pulumi.set(__self__, "field", field)
@@ -4632,7 +4725,7 @@ class ObservabilityDestinationFilterRulesGroupRule(dict):
     @pulumi.getter
     def field(self) -> _builtins.str:
         """
-        must be one of ["model", "provider", "session_id", "user_id", "api_key_name", "finish_reason", "input", "output", "total_cost", "total_tokens", "prompt_tokens", "completion_tokens"]
+        must be one of ["model", "provider", "session_id", "user_id", "api_key_name", "finish_reason", "zdr_enforced", "input", "output", "total_cost", "total_tokens", "prompt_tokens", "completion_tokens"]
         """
         return pulumi.get(self, "field")
 
@@ -8043,11 +8136,11 @@ class ObservabilityDestinationS3Config(dict):
                  secret_access_key: Optional[_builtins.str] = None,
                  session_token: Optional[_builtins.str] = None):
         """
-        :param _builtins.str auth_mode: IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys. Default: "access_keys"
+        :param _builtins.str auth_mode: IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys.
         :param _builtins.str endpoint: Only for S3-compatible services like Cloudflare R2 (https://account-id.r2.cloudflarestorage.com) or MinIO. Leave blank for standard AWS S3.
         :param _builtins.str external_id: Generated by OpenRouter when you save. Require it as sts:ExternalId in your role's trust policy.
         :param Mapping[str, _builtins.str] headers: Custom HTTP headers to include in requests to this destination.
-        :param _builtins.str path_template: Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
+        :param _builtins.str path_template: Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
         :param _builtins.str provider: The object storage service that hosts the bucket. AWS S3 supports IAM role authentication; the other providers use access keys.
         :param _builtins.str region: Required for IAM role authentication. With access keys, AWS S3 detects the bucket region when you leave this blank.
         :param _builtins.str role_arn: The IAM role in your account that OpenRouter assumes. Its trust policy must allow sts:AssumeRole from arn:aws:iam::536697249728:role/openrouter-broadcast-exporter and require the external ID below, and its permissions must allow s3:PutObject on the bucket and prefix (plus kms:GenerateDataKey for SSE-KMS buckets).
@@ -8088,7 +8181,7 @@ class ObservabilityDestinationS3Config(dict):
     @pulumi.getter(name="authMode")
     def auth_mode(self) -> Optional[_builtins.str]:
         """
-        IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys. Default: "access_keys"
+        IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys.
         """
         return pulumi.get(self, "auth_mode")
 
@@ -8125,7 +8218,7 @@ class ObservabilityDestinationS3Config(dict):
     @pulumi.getter(name="pathTemplate")
     def path_template(self) -> Optional[_builtins.str]:
         """
-        Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
+        Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
         """
         return pulumi.get(self, "path_template")
 
@@ -9805,6 +9898,70 @@ class ObservabilityDestinationWebhookFilterRulesGroupRuleValue(dict):
 
 
 @pulumi.output_type
+class OrganizationSettingsApiKeyTagPolicy(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "isAdminDefinedKeysOnly":
+            suggest = "is_admin_defined_keys_only"
+        elif key == "isTagsRequiredOnNewKeys":
+            suggest = "is_tags_required_on_new_keys"
+        elif key == "requiredTagKeys":
+            suggest = "required_tag_keys"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OrganizationSettingsApiKeyTagPolicy. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OrganizationSettingsApiKeyTagPolicy.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OrganizationSettingsApiKeyTagPolicy.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 is_admin_defined_keys_only: Optional[_builtins.bool] = None,
+                 is_tags_required_on_new_keys: Optional[_builtins.bool] = None,
+                 required_tag_keys: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.bool is_admin_defined_keys_only: When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys. Not Null
+        :param _builtins.bool is_tags_required_on_new_keys: When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`. Not Null
+        :param Sequence[_builtins.str] required_tag_keys: Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization's own required keys. Not Null
+        """
+        if is_admin_defined_keys_only is not None:
+            pulumi.set(__self__, "is_admin_defined_keys_only", is_admin_defined_keys_only)
+        if is_tags_required_on_new_keys is not None:
+            pulumi.set(__self__, "is_tags_required_on_new_keys", is_tags_required_on_new_keys)
+        if required_tag_keys is not None:
+            pulumi.set(__self__, "required_tag_keys", required_tag_keys)
+
+    @_builtins.property
+    @pulumi.getter(name="isAdminDefinedKeysOnly")
+    def is_admin_defined_keys_only(self) -> Optional[_builtins.bool]:
+        """
+        When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys. Not Null
+        """
+        return pulumi.get(self, "is_admin_defined_keys_only")
+
+    @_builtins.property
+    @pulumi.getter(name="isTagsRequiredOnNewKeys")
+    def is_tags_required_on_new_keys(self) -> Optional[_builtins.bool]:
+        """
+        When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`. Not Null
+        """
+        return pulumi.get(self, "is_tags_required_on_new_keys")
+
+    @_builtins.property
+    @pulumi.getter(name="requiredTagKeys")
+    def required_tag_keys(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization's own required keys. Not Null
+        """
+        return pulumi.get(self, "required_tag_keys")
+
+
+@pulumi.output_type
 class PrivateEndpointActivate(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -10198,7 +10355,7 @@ class PrivateEndpointSettingsPromptCaching(dict):
                  prompt_cache_key: Optional[_builtins.bool] = None):
         """
         :param _builtins.bool cache_control: Forward top-level, message, and tool cache_control markers. Defaults on after endpoint validation accepts these fields; otherwise off. Set false to opt out, or true to declare support explicitly.
-        :param _builtins.bool prompt_cache_key: Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key; this does not control upstream retention.
+        :param _builtins.bool prompt_cache_key: Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
         """
         if cache_control is not None:
             pulumi.set(__self__, "cache_control", cache_control)
@@ -10217,7 +10374,7 @@ class PrivateEndpointSettingsPromptCaching(dict):
     @pulumi.getter(name="promptCacheKey")
     def prompt_cache_key(self) -> Optional[_builtins.bool]:
         """
-        Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key; this does not control upstream retention.
+        Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
         """
         return pulumi.get(self, "prompt_cache_key")
 
@@ -10326,6 +10483,84 @@ class PrivateEndpointSettingsToolChoice(dict):
 
 
 @pulumi.output_type
+class WorkspaceApiKeyTagPolicy(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "effectiveRequiredTagKeys":
+            suggest = "effective_required_tag_keys"
+        elif key == "isAdminDefinedKeysOnly":
+            suggest = "is_admin_defined_keys_only"
+        elif key == "isTagsRequiredOnNewKeys":
+            suggest = "is_tags_required_on_new_keys"
+        elif key == "requiredTagKeys":
+            suggest = "required_tag_keys"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in WorkspaceApiKeyTagPolicy. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        WorkspaceApiKeyTagPolicy.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        WorkspaceApiKeyTagPolicy.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 effective_required_tag_keys: Optional[Sequence[_builtins.str]] = None,
+                 is_admin_defined_keys_only: Optional[_builtins.bool] = None,
+                 is_tags_required_on_new_keys: Optional[_builtins.bool] = None,
+                 required_tag_keys: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] effective_required_tag_keys: Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.
+        :param _builtins.bool is_admin_defined_keys_only: When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
+        :param _builtins.bool is_tags_required_on_new_keys: When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`.
+        :param Sequence[_builtins.str] required_tag_keys: Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization's own required keys.
+        """
+        if effective_required_tag_keys is not None:
+            pulumi.set(__self__, "effective_required_tag_keys", effective_required_tag_keys)
+        if is_admin_defined_keys_only is not None:
+            pulumi.set(__self__, "is_admin_defined_keys_only", is_admin_defined_keys_only)
+        if is_tags_required_on_new_keys is not None:
+            pulumi.set(__self__, "is_tags_required_on_new_keys", is_tags_required_on_new_keys)
+        if required_tag_keys is not None:
+            pulumi.set(__self__, "required_tag_keys", required_tag_keys)
+
+    @_builtins.property
+    @pulumi.getter(name="effectiveRequiredTagKeys")
+    def effective_required_tag_keys(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.
+        """
+        return pulumi.get(self, "effective_required_tag_keys")
+
+    @_builtins.property
+    @pulumi.getter(name="isAdminDefinedKeysOnly")
+    def is_admin_defined_keys_only(self) -> Optional[_builtins.bool]:
+        """
+        When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
+        """
+        return pulumi.get(self, "is_admin_defined_keys_only")
+
+    @_builtins.property
+    @pulumi.getter(name="isTagsRequiredOnNewKeys")
+    def is_tags_required_on_new_keys(self) -> Optional[_builtins.bool]:
+        """
+        When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`.
+        """
+        return pulumi.get(self, "is_tags_required_on_new_keys")
+
+    @_builtins.property
+    @pulumi.getter(name="requiredTagKeys")
+    def required_tag_keys(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization's own required keys.
+        """
+        return pulumi.get(self, "required_tag_keys")
+
+
+@pulumi.output_type
 class WorkspaceDefaultGuardrailContentFilter(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -10348,11 +10583,13 @@ class WorkspaceDefaultGuardrailContentFilter(dict):
                  action: Optional[_builtins.str] = None,
                  is_enforced: Optional[_builtins.bool] = None,
                  label: Optional[_builtins.str] = None,
+                 name: Optional[_builtins.str] = None,
                  pattern: Optional[_builtins.str] = None):
         """
         :param _builtins.str action: Action taken when the pattern matches. Not Null; must be one of ["redact", "block", "flag"]
         :param _builtins.bool is_enforced: Whether inference applies this pattern. False for a pattern saved before pattern validation that is too complex to run safely; it is kept but skipped until replaced.
         :param _builtins.str label: Optional label used in redaction placeholders or error messages
+        :param _builtins.str name: Optional name for this pattern, reported in guardrail events as `custom_patterns_detected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
         :param _builtins.str pattern: A regex pattern to match against request content. Not Null
         """
         if action is not None:
@@ -10361,6 +10598,8 @@ class WorkspaceDefaultGuardrailContentFilter(dict):
             pulumi.set(__self__, "is_enforced", is_enforced)
         if label is not None:
             pulumi.set(__self__, "label", label)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
         if pattern is not None:
             pulumi.set(__self__, "pattern", pattern)
 
@@ -10387,6 +10626,14 @@ class WorkspaceDefaultGuardrailContentFilter(dict):
         Optional label used in redaction placeholders or error messages
         """
         return pulumi.get(self, "label")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Optional name for this pattern, reported in guardrail events as `custom_patterns_detected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+        """
+        return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter
@@ -10468,6 +10715,307 @@ class WorkspaceDefaultGuardrailContentFilterBuiltin(dict):
         The builtin filter identifier. Not Null; must be one of ["email", "phone", "ssn", "credit-card", "ip-address", "secrets", "person-name", "address", "regex-prompt-injection"]
         """
         return pulumi.get(self, "slug")
+
+
+@pulumi.output_type
+class WorkspaceRoutingConfigDefault(dict):
+    def __init__(__self__, *,
+                 provider: Optional[_builtins.str] = None,
+                 splits: Optional[Sequence['outputs.WorkspaceRoutingConfigDefaultSplit']] = None,
+                 type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str provider: Provider slug for a single route.
+        :param Sequence['WorkspaceRoutingConfigDefaultSplitArgs'] splits: Traffic split members in order.
+        :param _builtins.str type: Route type for a single route: `public`, `byok`, or `onprem`.
+        """
+        if provider is not None:
+            pulumi.set(__self__, "provider", provider)
+        if splits is not None:
+            pulumi.set(__self__, "splits", splits)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def provider(self) -> Optional[_builtins.str]:
+        """
+        Provider slug for a single route.
+        """
+        return pulumi.get(self, "provider")
+
+    @_builtins.property
+    @pulumi.getter
+    def splits(self) -> Optional[Sequence['outputs.WorkspaceRoutingConfigDefaultSplit']]:
+        """
+        Traffic split members in order.
+        """
+        return pulumi.get(self, "splits")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        Route type for a single route: `public`, `byok`, or `onprem`.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class WorkspaceRoutingConfigDefaultSplit(dict):
+    def __init__(__self__, *,
+                 provider: _builtins.str,
+                 share: _builtins.int,
+                 type: _builtins.str):
+        """
+        :param _builtins.str provider: Provider slug.
+        :param _builtins.int share: Percentage of traffic to send to this member. Use an integer from 1 to 99.
+        :param _builtins.str type: Route type: `public`, `byok`, or `onprem`.
+        """
+        pulumi.set(__self__, "provider", provider)
+        pulumi.set(__self__, "share", share)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def provider(self) -> _builtins.str:
+        """
+        Provider slug.
+        """
+        return pulumi.get(self, "provider")
+
+    @_builtins.property
+    @pulumi.getter
+    def share(self) -> _builtins.int:
+        """
+        Percentage of traffic to send to this member. Use an integer from 1 to 99.
+        """
+        return pulumi.get(self, "share")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Route type: `public`, `byok`, or `onprem`.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class WorkspaceRoutingConfigModels(dict):
+    def __init__(__self__, *,
+                 entries: Sequence['outputs.WorkspaceRoutingConfigModelsEntry']):
+        """
+        :param Sequence['WorkspaceRoutingConfigModelsEntryArgs'] entries: Ordered provider list for the model.
+        """
+        pulumi.set(__self__, "entries", entries)
+
+    @_builtins.property
+    @pulumi.getter
+    def entries(self) -> Sequence['outputs.WorkspaceRoutingConfigModelsEntry']:
+        """
+        Ordered provider list for the model.
+        """
+        return pulumi.get(self, "entries")
+
+
+@pulumi.output_type
+class WorkspaceRoutingConfigModelsEntry(dict):
+    def __init__(__self__, *,
+                 provider: Optional[_builtins.str] = None,
+                 splits: Optional[Sequence['outputs.WorkspaceRoutingConfigModelsEntrySplit']] = None,
+                 type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str provider: Provider slug for a single route.
+        :param Sequence['WorkspaceRoutingConfigModelsEntrySplitArgs'] splits: Traffic split members in order.
+        :param _builtins.str type: Route type for a single route: `public`, `byok`, or `onprem`.
+        """
+        if provider is not None:
+            pulumi.set(__self__, "provider", provider)
+        if splits is not None:
+            pulumi.set(__self__, "splits", splits)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def provider(self) -> Optional[_builtins.str]:
+        """
+        Provider slug for a single route.
+        """
+        return pulumi.get(self, "provider")
+
+    @_builtins.property
+    @pulumi.getter
+    def splits(self) -> Optional[Sequence['outputs.WorkspaceRoutingConfigModelsEntrySplit']]:
+        """
+        Traffic split members in order.
+        """
+        return pulumi.get(self, "splits")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        Route type for a single route: `public`, `byok`, or `onprem`.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class WorkspaceRoutingConfigModelsEntrySplit(dict):
+    def __init__(__self__, *,
+                 provider: _builtins.str,
+                 share: _builtins.int,
+                 type: _builtins.str):
+        """
+        :param _builtins.str provider: Provider slug.
+        :param _builtins.int share: Percentage of traffic to send to this member. Use an integer from 1 to 99.
+        :param _builtins.str type: Route type: `public`, `byok`, or `onprem`.
+        """
+        pulumi.set(__self__, "provider", provider)
+        pulumi.set(__self__, "share", share)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def provider(self) -> _builtins.str:
+        """
+        Provider slug.
+        """
+        return pulumi.get(self, "provider")
+
+    @_builtins.property
+    @pulumi.getter
+    def share(self) -> _builtins.int:
+        """
+        Percentage of traffic to send to this member. Use an integer from 1 to 99.
+        """
+        return pulumi.get(self, "share")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Route type: `public`, `byok`, or `onprem`.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class WorkspaceRoutingConfigProblem(dict):
+    def __init__(__self__, *,
+                 code: _builtins.str,
+                 entry: 'outputs.WorkspaceRoutingConfigProblemEntry',
+                 list: 'outputs.WorkspaceRoutingConfigProblemList',
+                 model: _builtins.str):
+        pulumi.set(__self__, "code", code)
+        pulumi.set(__self__, "entry", entry)
+        pulumi.set(__self__, "list", list)
+        pulumi.set(__self__, "model", model)
+
+    @_builtins.property
+    @pulumi.getter
+    def code(self) -> _builtins.str:
+        return pulumi.get(self, "code")
+
+    @_builtins.property
+    @pulumi.getter
+    def entry(self) -> 'outputs.WorkspaceRoutingConfigProblemEntry':
+        return pulumi.get(self, "entry")
+
+    @_builtins.property
+    @pulumi.getter
+    def list(self) -> 'outputs.WorkspaceRoutingConfigProblemList':
+        return pulumi.get(self, "list")
+
+    @_builtins.property
+    @pulumi.getter
+    def model(self) -> _builtins.str:
+        return pulumi.get(self, "model")
+
+
+@pulumi.output_type
+class WorkspaceRoutingConfigProblemEntry(dict):
+    def __init__(__self__, *,
+                 provider: _builtins.str,
+                 type: _builtins.str):
+        pulumi.set(__self__, "provider", provider)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def provider(self) -> _builtins.str:
+        return pulumi.get(self, "provider")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class WorkspaceRoutingConfigProblemList(dict):
+    def __init__(__self__, *,
+                 key: _builtins.str,
+                 level: _builtins.str):
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "level", level)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def level(self) -> _builtins.str:
+        return pulumi.get(self, "level")
+
+
+@pulumi.output_type
+class WorkspaceRoutingConfigRequestOverrides(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "defaultAction":
+            suggest = "default_action"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in WorkspaceRoutingConfigRequestOverrides. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        WorkspaceRoutingConfigRequestOverrides.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        WorkspaceRoutingConfigRequestOverrides.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 default_action: _builtins.str,
+                 fields: Mapping[str, _builtins.str]):
+        """
+        :param _builtins.str default_action: Action for a routing field that has no rule in `fields`. Use `ignore` or `reject`.
+        :param Mapping[str, _builtins.str] fields: Action for each named routing field. Use `allow`, `ignore`, or `reject`. Use an empty map to apply `default_action` to every field.
+        """
+        pulumi.set(__self__, "default_action", default_action)
+        pulumi.set(__self__, "fields", fields)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultAction")
+    def default_action(self) -> _builtins.str:
+        """
+        Action for a routing field that has no rule in `fields`. Use `ignore` or `reject`.
+        """
+        return pulumi.get(self, "default_action")
+
+    @_builtins.property
+    @pulumi.getter
+    def fields(self) -> Mapping[str, _builtins.str]:
+        """
+        Action for each named routing field. Use `allow`, `ignore`, or `reject`. Use an empty map to apply `default_action` to every field.
+        """
+        return pulumi.get(self, "fields")
 
 
 @pulumi.output_type
@@ -10996,14 +11544,36 @@ class GetByokKeysDataResult(dict):
 @pulumi.output_type
 class GetCreditsDataResult(dict):
     def __init__(__self__, *,
+                 grant_credits: _builtins.float,
+                 grant_usage: _builtins.float,
                  total_credits: _builtins.float,
                  total_usage: _builtins.float):
         """
+        :param _builtins.float grant_credits: Total credits across active (unexpired, non-exhausted) credit pool grants; omitted when the account has none. Grants may expire or carry model, provider, or author restrictions.
+        :param _builtins.float grant_usage: Total credits used across active (unexpired, non-exhausted) credit pool grants, including pending reservations; omitted when the account has none.
         :param _builtins.float total_credits: Total credits purchased
         :param _builtins.float total_usage: Total credits used
         """
+        pulumi.set(__self__, "grant_credits", grant_credits)
+        pulumi.set(__self__, "grant_usage", grant_usage)
         pulumi.set(__self__, "total_credits", total_credits)
         pulumi.set(__self__, "total_usage", total_usage)
+
+    @_builtins.property
+    @pulumi.getter(name="grantCredits")
+    def grant_credits(self) -> _builtins.float:
+        """
+        Total credits across active (unexpired, non-exhausted) credit pool grants; omitted when the account has none. Grants may expire or carry model, provider, or author restrictions.
+        """
+        return pulumi.get(self, "grant_credits")
+
+    @_builtins.property
+    @pulumi.getter(name="grantUsage")
+    def grant_usage(self) -> _builtins.float:
+        """
+        Total credits used across active (unexpired, non-exhausted) credit pool grants, including pending reservations; omitted when the account has none.
+        """
+        return pulumi.get(self, "grant_usage")
 
     @_builtins.property
     @pulumi.getter(name="totalCredits")
@@ -11028,16 +11598,19 @@ class GetGuardrailContentFilterResult(dict):
                  action: _builtins.str,
                  is_enforced: _builtins.bool,
                  label: _builtins.str,
+                 name: _builtins.str,
                  pattern: _builtins.str):
         """
         :param _builtins.str action: Action taken when the pattern matches
         :param _builtins.bool is_enforced: Whether inference applies this pattern. False for a pattern saved before pattern validation that is too complex to run safely; it is kept but skipped until replaced.
         :param _builtins.str label: Optional label used in redaction placeholders or error messages
+        :param _builtins.str name: Optional name for this pattern, reported in guardrail events as `custom_patterns_detected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
         :param _builtins.str pattern: A regex pattern to match against request content
         """
         pulumi.set(__self__, "action", action)
         pulumi.set(__self__, "is_enforced", is_enforced)
         pulumi.set(__self__, "label", label)
+        pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "pattern", pattern)
 
     @_builtins.property
@@ -11063,6 +11636,14 @@ class GetGuardrailContentFilterResult(dict):
         Optional label used in redaction placeholders or error messages
         """
         return pulumi.get(self, "label")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Optional name for this pattern, reported in guardrail events as `custom_patterns_detected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+        """
+        return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter
@@ -11289,7 +11870,7 @@ class GetGuardrailPolicyBudgetConfigResult(dict):
                  reset_interval: _builtins.str):
         """
         :param _builtins.bool include_byok_in_budgets: Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
-        :param _builtins.float limit_usd: Spending limit in USD. Must be provided together with `reset_interval`: a request that sets only one of the two is rejected with a 400.
+        :param _builtins.float limit_usd: Spending limit in USD
         :param _builtins.str reset_interval: Interval at which the limit resets (daily, weekly, monthly)
         """
         pulumi.set(__self__, "include_byok_in_budgets", include_byok_in_budgets)
@@ -11308,7 +11889,7 @@ class GetGuardrailPolicyBudgetConfigResult(dict):
     @pulumi.getter(name="limitUsd")
     def limit_usd(self) -> _builtins.float:
         """
-        Spending limit in USD. Must be provided together with `reset_interval`: a request that sets only one of the two is rejected with a 400.
+        Spending limit in USD
         """
         return pulumi.get(self, "limit_usd")
 
@@ -11429,6 +12010,7 @@ class GetGuardrailPolicyModelAvailabilityConfigResult(dict):
                  enable_free_model_training: _builtins.bool,
                  enable_paid_model_training: _builtins.bool,
                  enforce_first_party_harness_models: _builtins.bool,
+                 enforce_verified_zdr: _builtins.bool,
                  enforce_zdr: _builtins.bool,
                  enforce_zdr_anthropic: _builtins.bool,
                  enforce_zdr_google: _builtins.bool,
@@ -11441,6 +12023,9 @@ class GetGuardrailPolicyModelAvailabilityConfigResult(dict):
                  platform_banned_models: Sequence[_builtins.str],
                  platform_banned_providers: Sequence[_builtins.str],
                  require_eu_data_region: _builtins.bool):
+        """
+        :param Sequence[_builtins.str] ignored_models: Model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
+        """
         pulumi.set(__self__, "allow_provisional_providers", allow_provisional_providers)
         pulumi.set(__self__, "allow_safety_retention_google", allow_safety_retention_google)
         pulumi.set(__self__, "allow_safety_retention_openai", allow_safety_retention_openai)
@@ -11452,6 +12037,7 @@ class GetGuardrailPolicyModelAvailabilityConfigResult(dict):
         pulumi.set(__self__, "enable_free_model_training", enable_free_model_training)
         pulumi.set(__self__, "enable_paid_model_training", enable_paid_model_training)
         pulumi.set(__self__, "enforce_first_party_harness_models", enforce_first_party_harness_models)
+        pulumi.set(__self__, "enforce_verified_zdr", enforce_verified_zdr)
         pulumi.set(__self__, "enforce_zdr", enforce_zdr)
         pulumi.set(__self__, "enforce_zdr_anthropic", enforce_zdr_anthropic)
         pulumi.set(__self__, "enforce_zdr_google", enforce_zdr_google)
@@ -11521,6 +12107,11 @@ class GetGuardrailPolicyModelAvailabilityConfigResult(dict):
         return pulumi.get(self, "enforce_first_party_harness_models")
 
     @_builtins.property
+    @pulumi.getter(name="enforceVerifiedZdr")
+    def enforce_verified_zdr(self) -> _builtins.bool:
+        return pulumi.get(self, "enforce_verified_zdr")
+
+    @_builtins.property
     @pulumi.getter(name="enforceZdr")
     def enforce_zdr(self) -> _builtins.bool:
         return pulumi.get(self, "enforce_zdr")
@@ -11553,6 +12144,9 @@ class GetGuardrailPolicyModelAvailabilityConfigResult(dict):
     @_builtins.property
     @pulumi.getter(name="ignoredModels")
     def ignored_models(self) -> Sequence[_builtins.str]:
+        """
+        Model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
+        """
         return pulumi.get(self, "ignored_models")
 
     @_builtins.property
@@ -12019,9 +12613,11 @@ class GetGuardrailPolicyModerationConfigContentFilterResult(dict):
     def __init__(__self__, *,
                  action: _builtins.str,
                  label: _builtins.str,
+                 name: _builtins.str,
                  pattern: _builtins.str):
         pulumi.set(__self__, "action", action)
         pulumi.set(__self__, "label", label)
+        pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "pattern", pattern)
 
     @_builtins.property
@@ -12033,6 +12629,11 @@ class GetGuardrailPolicyModerationConfigContentFilterResult(dict):
     @pulumi.getter
     def label(self) -> _builtins.str:
         return pulumi.get(self, "label")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter
@@ -12170,6 +12771,7 @@ class GetGuardrailsDataResult(dict):
                  enable_free_model_training: _builtins.bool,
                  enable_paid_model_training: _builtins.bool,
                  enforce_first_party_harness_models: _builtins.bool,
+                 enforce_verified_zdr: _builtins.bool,
                  enforce_zdr: _builtins.bool,
                  enforce_zdr_anthropic: _builtins.bool,
                  enforce_zdr_google: _builtins.bool,
@@ -12201,6 +12803,7 @@ class GetGuardrailsDataResult(dict):
         :param _builtins.bool enable_free_model_training: Whether this guardrail allows free endpoints that train on request data.
         :param _builtins.bool enable_paid_model_training: Whether this guardrail allows paid endpoints that train on request data.
         :param _builtins.bool enforce_first_party_harness_models: Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.
+        :param _builtins.bool enforce_verified_zdr: Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
         :param _builtins.bool enforce_zdr: Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforce_zdr_other instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
         :param _builtins.bool enforce_zdr_anthropic: Whether to enforce zero data retention for Anthropic models. Falls back to enforce_zdr when not provided.
         :param _builtins.bool enforce_zdr_google: Whether to enforce zero data retention for Google models. Falls back to enforce_zdr when not provided.
@@ -12208,7 +12811,7 @@ class GetGuardrailsDataResult(dict):
         :param _builtins.bool enforce_zdr_other: Whether to enforce zero data retention for models that are not from Anthropic, OpenAI, Google, or xAI. Falls back to enforce_zdr when not provided.
         :param _builtins.bool enforce_zdr_xai: Whether to enforce zero data retention for xAI models. Falls back to enforce_zdr when not provided.
         :param _builtins.str id: Unique identifier for the guardrail
-        :param Sequence[_builtins.str] ignored_models: Array of model canonical_slugs to exclude from routing
+        :param Sequence[_builtins.str] ignored_models: Array of model canonical_slugs to exclude from routing. `["all"]` blocks every model.
         :param Sequence[_builtins.str] ignored_providers: List of provider IDs to exclude from routing
         :param _builtins.bool include_byok_in_budgets: Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
         :param _builtins.float limit_usd: Spending limit in USD
@@ -12232,6 +12835,7 @@ class GetGuardrailsDataResult(dict):
         pulumi.set(__self__, "enable_free_model_training", enable_free_model_training)
         pulumi.set(__self__, "enable_paid_model_training", enable_paid_model_training)
         pulumi.set(__self__, "enforce_first_party_harness_models", enforce_first_party_harness_models)
+        pulumi.set(__self__, "enforce_verified_zdr", enforce_verified_zdr)
         pulumi.set(__self__, "enforce_zdr", enforce_zdr)
         pulumi.set(__self__, "enforce_zdr_anthropic", enforce_zdr_anthropic)
         pulumi.set(__self__, "enforce_zdr_google", enforce_zdr_google)
@@ -12369,6 +12973,14 @@ class GetGuardrailsDataResult(dict):
         return pulumi.get(self, "enforce_first_party_harness_models")
 
     @_builtins.property
+    @pulumi.getter(name="enforceVerifiedZdr")
+    def enforce_verified_zdr(self) -> _builtins.bool:
+        """
+        Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
+        """
+        return pulumi.get(self, "enforce_verified_zdr")
+
+    @_builtins.property
     @pulumi.getter(name="enforceZdr")
     @_utilities.deprecated("""This will be removed in a future release, please migrate away from it as soon as possible""")
     def enforce_zdr(self) -> _builtins.bool:
@@ -12429,7 +13041,7 @@ class GetGuardrailsDataResult(dict):
     @pulumi.getter(name="ignoredModels")
     def ignored_models(self) -> Sequence[_builtins.str]:
         """
-        Array of model canonical_slugs to exclude from routing
+        Array of model canonical_slugs to exclude from routing. `["all"]` blocks every model.
         """
         return pulumi.get(self, "ignored_models")
 
@@ -12496,16 +13108,19 @@ class GetGuardrailsDataContentFilterResult(dict):
                  action: _builtins.str,
                  is_enforced: _builtins.bool,
                  label: _builtins.str,
+                 name: _builtins.str,
                  pattern: _builtins.str):
         """
         :param _builtins.str action: Action taken when the pattern matches
         :param _builtins.bool is_enforced: Whether inference applies this pattern. False for a pattern saved before pattern validation that is too complex to run safely; it is kept but skipped until replaced.
         :param _builtins.str label: Optional label used in redaction placeholders or error messages
+        :param _builtins.str name: Optional name for this pattern, reported in guardrail events as `custom_patterns_detected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
         :param _builtins.str pattern: A regex pattern to match against request content
         """
         pulumi.set(__self__, "action", action)
         pulumi.set(__self__, "is_enforced", is_enforced)
         pulumi.set(__self__, "label", label)
+        pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "pattern", pattern)
 
     @_builtins.property
@@ -12531,6 +13146,14 @@ class GetGuardrailsDataContentFilterResult(dict):
         Optional label used in redaction placeholders or error messages
         """
         return pulumi.get(self, "label")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Optional name for this pattern, reported in guardrail events as `custom_patterns_detected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+        """
+        return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter
@@ -12635,7 +13258,7 @@ class GetModelDataResult(dict):
         :param 'GetModelDataLinksArgs' links: Related API endpoints and resources for this model.
         :param _builtins.str name: Display name of the model
         :param 'GetModelDataPerRequestLimitsArgs' per_request_limits: Per-request token limits
-        :param 'GetModelDataPricingArgs' pricing: Pricing information for the model
+        :param 'GetModelDataPricingArgs' pricing: Pricing information for the model. A prompt and completion of "-1" mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.
         :param 'GetModelDataReasoningArgs' reasoning: Reasoning effort configuration. Omitted for non-reasoning models and dynamic router models.
         :param Sequence[_builtins.str] supported_parameters: List of supported parameters for this model
         :param Sequence[_builtins.str] supported_voices: List of supported voice identifiers for TTS models. Null for non-TTS models.
@@ -12804,7 +13427,7 @@ class GetModelDataResult(dict):
     @pulumi.getter
     def pricing(self) -> 'outputs.GetModelDataPricingResult':
         """
-        Pricing information for the model
+        Pricing information for the model. A prompt and completion of "-1" mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.
         """
         return pulumi.get(self, "pricing")
 
@@ -12965,6 +13588,7 @@ class GetModelDataBenchmarksResult(dict):
 class GetModelDataBenchmarksArtificialAnalysisResult(dict):
     def __init__(__self__, *,
                  agentic_index: _builtins.float,
+                 coding_agent_index: _builtins.float,
                  coding_index: _builtins.float,
                  cyber_index: _builtins.float,
                  decision_index: _builtins.float,
@@ -12979,6 +13603,7 @@ class GetModelDataBenchmarksArtificialAnalysisResult(dict):
                  strategy_and_ops_index: _builtins.float):
         """
         :param _builtins.float agentic_index: Deprecated: Artificial Analysis has retired its Agentic Index and no longer publishes it. Always null.
+        :param _builtins.float coding_agent_index: Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.
         :param _builtins.float coding_index: Deprecated: Artificial Analysis has retired its Coding Index and no longer publishes it. Always null.
         :param _builtins.float cyber_index: Artificial Analysis Cyber Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
         :param _builtins.float decision_index: Artificial Analysis Decision Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Published for decision models and for the language models Artificial Analysis evaluates on decision tasks. Null when Artificial Analysis has not published a score for the model.
@@ -12993,6 +13618,7 @@ class GetModelDataBenchmarksArtificialAnalysisResult(dict):
         :param _builtins.float strategy_and_ops_index: Artificial Analysis Strategy & Ops Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
         """
         pulumi.set(__self__, "agentic_index", agentic_index)
+        pulumi.set(__self__, "coding_agent_index", coding_agent_index)
         pulumi.set(__self__, "coding_index", coding_index)
         pulumi.set(__self__, "cyber_index", cyber_index)
         pulumi.set(__self__, "decision_index", decision_index)
@@ -13014,6 +13640,14 @@ class GetModelDataBenchmarksArtificialAnalysisResult(dict):
         Deprecated: Artificial Analysis has retired its Agentic Index and no longer publishes it. Always null.
         """
         return pulumi.get(self, "agentic_index")
+
+    @_builtins.property
+    @pulumi.getter(name="codingAgentIndex")
+    def coding_agent_index(self) -> _builtins.float:
+        """
+        Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.
+        """
+        return pulumi.get(self, "coding_agent_index")
 
     @_builtins.property
     @pulumi.getter(name="codingIndex")
@@ -13301,7 +13935,7 @@ class GetModelDataPricingResult(dict):
         :param _builtins.str input_cache_write: Price per cache-write token, in USD per token. For providers with multiple cache TTLs (e.g. Anthropic), this is the default (5-minute) cache-write rate.
         :param _builtins.str input_cache_write1h: Price per 1-hour cache-write token, in USD per token. Only present for providers that price an extended (1-hour) cache TTL separately, such as Anthropic.
         :param _builtins.str internal_reasoning: Price in USD per internal reasoning token
-        :param Sequence['GetModelDataPricingOverrideArgs'] overrides: Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+        :param Sequence['GetModelDataPricingOverrideArgs'] overrides: Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
         :param _builtins.str prompt: Price in USD per token for prompt (input) processing
         :param _builtins.str request: Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
         :param _builtins.str web_search: Price in USD per web search
@@ -13423,7 +14057,7 @@ class GetModelDataPricingResult(dict):
     @pulumi.getter
     def overrides(self) -> Sequence['outputs.GetModelDataPricingOverrideResult']:
         """
-        Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+        Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
         """
         return pulumi.get(self, "overrides")
 
@@ -13586,17 +14220,20 @@ class GetModelDataReasoningResult(dict):
                  default_effort: _builtins.str,
                  default_enabled: _builtins.bool,
                  mandatory: _builtins.bool,
+                 persistent: _builtins.bool,
                  supported_efforts: Sequence[_builtins.str],
                  supports_max_tokens: _builtins.bool):
         """
         :param _builtins.bool default_enabled: Default reasoning enabled state when the client does not set `reasoning.enabled`.
         :param _builtins.bool mandatory: When true, reasoning cannot be disabled and effort "none" is rejected.
+        :param _builtins.bool persistent: Present and `true` when the model supports Persistent reasoning in Codex. This is a separate mode, not a `reasoning.effort` value.
         :param Sequence[_builtins.str] supported_efforts: Allowed reasoning effort values for this model, in descending effort order (highest first). Null means no allowlist — all gateway effort values are accepted.
         :param _builtins.bool supports_max_tokens: Present and `true` when the model accepts `reasoning.max_tokens` in requests (Anthropic-style) instead of or in addition to `reasoning.effort`. Omitted otherwise.
         """
         pulumi.set(__self__, "default_effort", default_effort)
         pulumi.set(__self__, "default_enabled", default_enabled)
         pulumi.set(__self__, "mandatory", mandatory)
+        pulumi.set(__self__, "persistent", persistent)
         pulumi.set(__self__, "supported_efforts", supported_efforts)
         pulumi.set(__self__, "supports_max_tokens", supports_max_tokens)
 
@@ -13620,6 +14257,14 @@ class GetModelDataReasoningResult(dict):
         When true, reasoning cannot be disabled and effort "none" is rejected.
         """
         return pulumi.get(self, "mandatory")
+
+    @_builtins.property
+    @pulumi.getter
+    def persistent(self) -> _builtins.bool:
+        """
+        Present and `true` when the model supports Persistent reasoning in Codex. This is a separate mode, not a `reasoning.effort` value.
+        """
+        return pulumi.get(self, "persistent")
 
     @_builtins.property
     @pulumi.getter(name="supportedEfforts")
@@ -13721,7 +14366,7 @@ class GetModelsDataResult(dict):
         :param 'GetModelsDataLinksArgs' links: Related API endpoints and resources for this model.
         :param _builtins.str name: Display name of the model
         :param 'GetModelsDataPerRequestLimitsArgs' per_request_limits: Per-request token limits
-        :param 'GetModelsDataPricingArgs' pricing: Pricing information for the model
+        :param 'GetModelsDataPricingArgs' pricing: Pricing information for the model. A prompt and completion of "-1" mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.
         :param 'GetModelsDataReasoningArgs' reasoning: Reasoning effort configuration. Omitted for non-reasoning models and dynamic router models.
         :param Sequence[_builtins.str] supported_parameters: List of supported parameters for this model
         :param Sequence[_builtins.str] supported_voices: List of supported voice identifiers for TTS models. Null for non-TTS models.
@@ -13890,7 +14535,7 @@ class GetModelsDataResult(dict):
     @pulumi.getter
     def pricing(self) -> 'outputs.GetModelsDataPricingResult':
         """
-        Pricing information for the model
+        Pricing information for the model. A prompt and completion of "-1" mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.
         """
         return pulumi.get(self, "pricing")
 
@@ -14051,6 +14696,7 @@ class GetModelsDataBenchmarksResult(dict):
 class GetModelsDataBenchmarksArtificialAnalysisResult(dict):
     def __init__(__self__, *,
                  agentic_index: _builtins.float,
+                 coding_agent_index: _builtins.float,
                  coding_index: _builtins.float,
                  cyber_index: _builtins.float,
                  decision_index: _builtins.float,
@@ -14065,6 +14711,7 @@ class GetModelsDataBenchmarksArtificialAnalysisResult(dict):
                  strategy_and_ops_index: _builtins.float):
         """
         :param _builtins.float agentic_index: Deprecated: Artificial Analysis has retired its Agentic Index and no longer publishes it. Always null.
+        :param _builtins.float coding_agent_index: Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.
         :param _builtins.float coding_index: Deprecated: Artificial Analysis has retired its Coding Index and no longer publishes it. Always null.
         :param _builtins.float cyber_index: Artificial Analysis Cyber Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
         :param _builtins.float decision_index: Artificial Analysis Decision Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Published for decision models and for the language models Artificial Analysis evaluates on decision tasks. Null when Artificial Analysis has not published a score for the model.
@@ -14079,6 +14726,7 @@ class GetModelsDataBenchmarksArtificialAnalysisResult(dict):
         :param _builtins.float strategy_and_ops_index: Artificial Analysis Strategy & Ops Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
         """
         pulumi.set(__self__, "agentic_index", agentic_index)
+        pulumi.set(__self__, "coding_agent_index", coding_agent_index)
         pulumi.set(__self__, "coding_index", coding_index)
         pulumi.set(__self__, "cyber_index", cyber_index)
         pulumi.set(__self__, "decision_index", decision_index)
@@ -14100,6 +14748,14 @@ class GetModelsDataBenchmarksArtificialAnalysisResult(dict):
         Deprecated: Artificial Analysis has retired its Agentic Index and no longer publishes it. Always null.
         """
         return pulumi.get(self, "agentic_index")
+
+    @_builtins.property
+    @pulumi.getter(name="codingAgentIndex")
+    def coding_agent_index(self) -> _builtins.float:
+        """
+        Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.
+        """
+        return pulumi.get(self, "coding_agent_index")
 
     @_builtins.property
     @pulumi.getter(name="codingIndex")
@@ -14387,7 +15043,7 @@ class GetModelsDataPricingResult(dict):
         :param _builtins.str input_cache_write: Price per cache-write token, in USD per token. For providers with multiple cache TTLs (e.g. Anthropic), this is the default (5-minute) cache-write rate.
         :param _builtins.str input_cache_write1h: Price per 1-hour cache-write token, in USD per token. Only present for providers that price an extended (1-hour) cache TTL separately, such as Anthropic.
         :param _builtins.str internal_reasoning: Price in USD per internal reasoning token
-        :param Sequence['GetModelsDataPricingOverrideArgs'] overrides: Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+        :param Sequence['GetModelsDataPricingOverrideArgs'] overrides: Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
         :param _builtins.str prompt: Price in USD per token for prompt (input) processing
         :param _builtins.str request: Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
         :param _builtins.str web_search: Price in USD per web search
@@ -14509,7 +15165,7 @@ class GetModelsDataPricingResult(dict):
     @pulumi.getter
     def overrides(self) -> Sequence['outputs.GetModelsDataPricingOverrideResult']:
         """
-        Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+        Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
         """
         return pulumi.get(self, "overrides")
 
@@ -14672,17 +15328,20 @@ class GetModelsDataReasoningResult(dict):
                  default_effort: _builtins.str,
                  default_enabled: _builtins.bool,
                  mandatory: _builtins.bool,
+                 persistent: _builtins.bool,
                  supported_efforts: Sequence[_builtins.str],
                  supports_max_tokens: _builtins.bool):
         """
         :param _builtins.bool default_enabled: Default reasoning enabled state when the client does not set `reasoning.enabled`.
         :param _builtins.bool mandatory: When true, reasoning cannot be disabled and effort "none" is rejected.
+        :param _builtins.bool persistent: Present and `true` when the model supports Persistent reasoning in Codex. This is a separate mode, not a `reasoning.effort` value.
         :param Sequence[_builtins.str] supported_efforts: Allowed reasoning effort values for this model, in descending effort order (highest first). Null means no allowlist — all gateway effort values are accepted.
         :param _builtins.bool supports_max_tokens: Present and `true` when the model accepts `reasoning.max_tokens` in requests (Anthropic-style) instead of or in addition to `reasoning.effort`. Omitted otherwise.
         """
         pulumi.set(__self__, "default_effort", default_effort)
         pulumi.set(__self__, "default_enabled", default_enabled)
         pulumi.set(__self__, "mandatory", mandatory)
+        pulumi.set(__self__, "persistent", persistent)
         pulumi.set(__self__, "supported_efforts", supported_efforts)
         pulumi.set(__self__, "supports_max_tokens", supports_max_tokens)
 
@@ -14706,6 +15365,14 @@ class GetModelsDataReasoningResult(dict):
         When true, reasoning cannot be disabled and effort "none" is rejected.
         """
         return pulumi.get(self, "mandatory")
+
+    @_builtins.property
+    @pulumi.getter
+    def persistent(self) -> _builtins.bool:
+        """
+        Present and `true` when the model supports Persistent reasoning in Codex. This is a separate mode, not a `reasoning.effort` value.
+        """
+        return pulumi.get(self, "persistent")
 
     @_builtins.property
     @pulumi.getter(name="supportedEfforts")
@@ -18652,7 +19319,7 @@ class GetObservabilityDestinationS3ConfigResult(dict):
         :param _builtins.str endpoint: Only for S3-compatible services like Cloudflare R2 (https://account-id.r2.cloudflarestorage.com) or MinIO. Leave blank for standard AWS S3.
         :param _builtins.str external_id: Generated by OpenRouter when you save. Require it as sts:ExternalId in your role's trust policy.
         :param Mapping[str, _builtins.str] headers: Custom HTTP headers to include in requests to this destination.
-        :param _builtins.str path_template: Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
+        :param _builtins.str path_template: Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
         :param _builtins.str provider: The object storage service that hosts the bucket. AWS S3 supports IAM role authentication; the other providers use access keys.
         :param _builtins.str region: Required for IAM role authentication. With access keys, AWS S3 detects the bucket region when you leave this blank.
         :param _builtins.str role_arn: The IAM role in your account that OpenRouter assumes. Its trust policy must allow sts:AssumeRole from arn:aws:iam::536697249728:role/openrouter-broadcast-exporter and require the external ID below, and its permissions must allow s3:PutObject on the bucket and prefix (plus kms:GenerateDataKey for SSE-KMS buckets).
@@ -18717,7 +19384,7 @@ class GetObservabilityDestinationS3ConfigResult(dict):
     @pulumi.getter(name="pathTemplate")
     def path_template(self) -> _builtins.str:
         """
-        Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
+        Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
         """
         return pulumi.get(self, "path_template")
 
@@ -24061,7 +24728,7 @@ class GetObservabilityDestinationsDataS3ConfigResult(dict):
         :param _builtins.str endpoint: Only for S3-compatible services like Cloudflare R2 (https://account-id.r2.cloudflarestorage.com) or MinIO. Leave blank for standard AWS S3.
         :param _builtins.str external_id: Generated by OpenRouter when you save. Require it as sts:ExternalId in your role's trust policy.
         :param Mapping[str, _builtins.str] headers: Custom HTTP headers to include in requests to this destination.
-        :param _builtins.str path_template: Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
+        :param _builtins.str path_template: Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
         :param _builtins.str provider: The object storage service that hosts the bucket. AWS S3 supports IAM role authentication; the other providers use access keys.
         :param _builtins.str region: Required for IAM role authentication. With access keys, AWS S3 detects the bucket region when you leave this blank.
         :param _builtins.str role_arn: The IAM role in your account that OpenRouter assumes. Its trust policy must allow sts:AssumeRole from arn:aws:iam::536697249728:role/openrouter-broadcast-exporter and require the external ID below, and its permissions must allow s3:PutObject on the bucket and prefix (plus kms:GenerateDataKey for SSE-KMS buckets).
@@ -24126,7 +24793,7 @@ class GetObservabilityDestinationsDataS3ConfigResult(dict):
     @pulumi.getter(name="pathTemplate")
     def path_template(self) -> _builtins.str:
         """
-        Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
+        Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
         """
         return pulumi.get(self, "path_template")
 
@@ -25550,6 +26217,46 @@ class GetOrganizationMembersDataResult(dict):
 
 
 @pulumi.output_type
+class GetOrganizationSettingsApiKeyTagPolicyResult(dict):
+    def __init__(__self__, *,
+                 is_admin_defined_keys_only: _builtins.bool,
+                 is_tags_required_on_new_keys: _builtins.bool,
+                 required_tag_keys: Sequence[_builtins.str]):
+        """
+        :param _builtins.bool is_admin_defined_keys_only: When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
+        :param _builtins.bool is_tags_required_on_new_keys: When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`.
+        :param Sequence[_builtins.str] required_tag_keys: Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization's own required keys.
+        """
+        pulumi.set(__self__, "is_admin_defined_keys_only", is_admin_defined_keys_only)
+        pulumi.set(__self__, "is_tags_required_on_new_keys", is_tags_required_on_new_keys)
+        pulumi.set(__self__, "required_tag_keys", required_tag_keys)
+
+    @_builtins.property
+    @pulumi.getter(name="isAdminDefinedKeysOnly")
+    def is_admin_defined_keys_only(self) -> _builtins.bool:
+        """
+        When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
+        """
+        return pulumi.get(self, "is_admin_defined_keys_only")
+
+    @_builtins.property
+    @pulumi.getter(name="isTagsRequiredOnNewKeys")
+    def is_tags_required_on_new_keys(self) -> _builtins.bool:
+        """
+        When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`.
+        """
+        return pulumi.get(self, "is_tags_required_on_new_keys")
+
+    @_builtins.property
+    @pulumi.getter(name="requiredTagKeys")
+    def required_tag_keys(self) -> Sequence[_builtins.str]:
+        """
+        Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization's own required keys.
+        """
+        return pulumi.get(self, "required_tag_keys")
+
+
+@pulumi.output_type
 class GetPresetDataResult(dict):
     def __init__(__self__, *,
                  created_at: _builtins.str,
@@ -26047,7 +26754,7 @@ class GetPrivateEndpointSettingsPromptCachingResult(dict):
                  prompt_cache_key: _builtins.bool):
         """
         :param _builtins.bool cache_control: Forward top-level, message, and tool cache_control markers. Defaults on after endpoint validation accepts these fields; otherwise off. Set false to opt out, or true to declare support explicitly.
-        :param _builtins.bool prompt_cache_key: Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key; this does not control upstream retention.
+        :param _builtins.bool prompt_cache_key: Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
         """
         pulumi.set(__self__, "cache_control", cache_control)
         pulumi.set(__self__, "prompt_cache_key", prompt_cache_key)
@@ -26064,7 +26771,7 @@ class GetPrivateEndpointSettingsPromptCachingResult(dict):
     @pulumi.getter(name="promptCacheKey")
     def prompt_cache_key(self) -> _builtins.bool:
         """
-        Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key; this does not control upstream retention.
+        Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
         """
         return pulumi.get(self, "prompt_cache_key")
 
@@ -26243,6 +26950,9 @@ class GetScimGroupMappingsDataResult(dict):
                  scim_group_id: _builtins.str,
                  updated_at: _builtins.str,
                  workspace_id: _builtins.str):
+        """
+        :param _builtins.str role: Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).
+        """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "organization_id", organization_id)
@@ -26269,6 +26979,9 @@ class GetScimGroupMappingsDataResult(dict):
     @_builtins.property
     @pulumi.getter
     def role(self) -> _builtins.str:
+        """
+        Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).
+        """
         return pulumi.get(self, "role")
 
     @_builtins.property
@@ -26400,6 +27113,320 @@ class GetScimOrganizationRoleMappingsDataResult(dict):
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> _builtins.str:
         return pulumi.get(self, "updated_at")
+
+
+@pulumi.output_type
+class GetShadowRuleTargetsByokKeyResult(dict):
+    def __init__(__self__, *,
+                 allowed_models: Sequence[_builtins.str],
+                 id: _builtins.str,
+                 name: _builtins.str):
+        """
+        :param Sequence[_builtins.str] allowed_models: Models allowed by the key, or null if unrestricted.
+        :param _builtins.str id: Public key UUID.
+        :param _builtins.str name: Key name.
+        """
+        pulumi.set(__self__, "allowed_models", allowed_models)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedModels")
+    def allowed_models(self) -> Sequence[_builtins.str]:
+        """
+        Models allowed by the key, or null if unrestricted.
+        """
+        return pulumi.get(self, "allowed_models")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        Public key UUID.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Key name.
+        """
+        return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class GetShadowRuleTargetsEndpointResult(dict):
+    def __init__(__self__, *,
+                 id: _builtins.str,
+                 ineligibility_reasons: Sequence[_builtins.str],
+                 is_draft: _builtins.bool,
+                 is_private: _builtins.bool,
+                 model: _builtins.str,
+                 provider_name: _builtins.str,
+                 provider_region: _builtins.str,
+                 quantization: _builtins.str,
+                 service_tier: _builtins.str):
+        """
+        :param _builtins.str id: Endpoint UUID.
+        :param Sequence[_builtins.str] ineligibility_reasons: Reasons this endpoint cannot receive shadow traffic.
+        :param _builtins.bool is_draft: Whether this endpoint is a draft.
+        :param _builtins.bool is_private: Whether this endpoint is private.
+        :param _builtins.str model: Model variant permaslug.
+        :param _builtins.str provider_name: Provider name.
+        :param _builtins.str provider_region: Provider region.
+        :param _builtins.str quantization: Endpoint quantization.
+        :param _builtins.str service_tier: Endpoint service tier.
+        """
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "ineligibility_reasons", ineligibility_reasons)
+        pulumi.set(__self__, "is_draft", is_draft)
+        pulumi.set(__self__, "is_private", is_private)
+        pulumi.set(__self__, "model", model)
+        pulumi.set(__self__, "provider_name", provider_name)
+        pulumi.set(__self__, "provider_region", provider_region)
+        pulumi.set(__self__, "quantization", quantization)
+        pulumi.set(__self__, "service_tier", service_tier)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        Endpoint UUID.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="ineligibilityReasons")
+    def ineligibility_reasons(self) -> Sequence[_builtins.str]:
+        """
+        Reasons this endpoint cannot receive shadow traffic.
+        """
+        return pulumi.get(self, "ineligibility_reasons")
+
+    @_builtins.property
+    @pulumi.getter(name="isDraft")
+    def is_draft(self) -> _builtins.bool:
+        """
+        Whether this endpoint is a draft.
+        """
+        return pulumi.get(self, "is_draft")
+
+    @_builtins.property
+    @pulumi.getter(name="isPrivate")
+    def is_private(self) -> _builtins.bool:
+        """
+        Whether this endpoint is private.
+        """
+        return pulumi.get(self, "is_private")
+
+    @_builtins.property
+    @pulumi.getter
+    def model(self) -> _builtins.str:
+        """
+        Model variant permaslug.
+        """
+        return pulumi.get(self, "model")
+
+    @_builtins.property
+    @pulumi.getter(name="providerName")
+    def provider_name(self) -> _builtins.str:
+        """
+        Provider name.
+        """
+        return pulumi.get(self, "provider_name")
+
+    @_builtins.property
+    @pulumi.getter(name="providerRegion")
+    def provider_region(self) -> _builtins.str:
+        """
+        Provider region.
+        """
+        return pulumi.get(self, "provider_region")
+
+    @_builtins.property
+    @pulumi.getter
+    def quantization(self) -> _builtins.str:
+        """
+        Endpoint quantization.
+        """
+        return pulumi.get(self, "quantization")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceTier")
+    def service_tier(self) -> _builtins.str:
+        """
+        Endpoint service tier.
+        """
+        return pulumi.get(self, "service_tier")
+
+
+@pulumi.output_type
+class GetShadowRulesRuleResult(dict):
+    def __init__(__self__, *,
+                 created_at: _builtins.str,
+                 enabled: _builtins.bool,
+                 id: _builtins.str,
+                 sample_percent: _builtins.int,
+                 source_model: _builtins.str,
+                 target_byok_key_id: _builtins.str,
+                 target_endpoint_id: _builtins.str,
+                 target_model: _builtins.str,
+                 updated_at: _builtins.str,
+                 workspace_id: _builtins.str):
+        """
+        :param _builtins.str created_at: Creation timestamp.
+        :param _builtins.bool enabled: Whether the rule is enabled.
+        :param _builtins.str id: Rule UUID.
+        :param _builtins.int sample_percent: Sampling percentage, or null for all matching traffic.
+        :param _builtins.str source_model: Model variant to match.
+        :param _builtins.str target_byok_key_id: Public BYOK key UUID, if used.
+        :param _builtins.str target_endpoint_id: Pinned endpoint UUID, if used.
+        :param _builtins.str target_model: Model override, or null to use the source model.
+        :param _builtins.str updated_at: Last update timestamp.
+        :param _builtins.str workspace_id: Workspace UUID.
+        """
+        pulumi.set(__self__, "created_at", created_at)
+        pulumi.set(__self__, "enabled", enabled)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "sample_percent", sample_percent)
+        pulumi.set(__self__, "source_model", source_model)
+        pulumi.set(__self__, "target_byok_key_id", target_byok_key_id)
+        pulumi.set(__self__, "target_endpoint_id", target_endpoint_id)
+        pulumi.set(__self__, "target_model", target_model)
+        pulumi.set(__self__, "updated_at", updated_at)
+        pulumi.set(__self__, "workspace_id", workspace_id)
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> _builtins.str:
+        """
+        Creation timestamp.
+        """
+        return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether the rule is enabled.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        Rule UUID.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="samplePercent")
+    def sample_percent(self) -> _builtins.int:
+        """
+        Sampling percentage, or null for all matching traffic.
+        """
+        return pulumi.get(self, "sample_percent")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceModel")
+    def source_model(self) -> _builtins.str:
+        """
+        Model variant to match.
+        """
+        return pulumi.get(self, "source_model")
+
+    @_builtins.property
+    @pulumi.getter(name="targetByokKeyId")
+    def target_byok_key_id(self) -> _builtins.str:
+        """
+        Public BYOK key UUID, if used.
+        """
+        return pulumi.get(self, "target_byok_key_id")
+
+    @_builtins.property
+    @pulumi.getter(name="targetEndpointId")
+    def target_endpoint_id(self) -> _builtins.str:
+        """
+        Pinned endpoint UUID, if used.
+        """
+        return pulumi.get(self, "target_endpoint_id")
+
+    @_builtins.property
+    @pulumi.getter(name="targetModel")
+    def target_model(self) -> _builtins.str:
+        """
+        Model override, or null to use the source model.
+        """
+        return pulumi.get(self, "target_model")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> _builtins.str:
+        """
+        Last update timestamp.
+        """
+        return pulumi.get(self, "updated_at")
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceId")
+    def workspace_id(self) -> _builtins.str:
+        """
+        Workspace UUID.
+        """
+        return pulumi.get(self, "workspace_id")
+
+
+@pulumi.output_type
+class GetWorkspaceApiKeyTagPolicyResult(dict):
+    def __init__(__self__, *,
+                 effective_required_tag_keys: Sequence[_builtins.str],
+                 is_admin_defined_keys_only: _builtins.bool,
+                 is_tags_required_on_new_keys: _builtins.bool,
+                 required_tag_keys: Sequence[_builtins.str]):
+        """
+        :param Sequence[_builtins.str] effective_required_tag_keys: Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.
+        :param _builtins.bool is_admin_defined_keys_only: When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
+        :param _builtins.bool is_tags_required_on_new_keys: When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`.
+        :param Sequence[_builtins.str] required_tag_keys: Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization's own required keys.
+        """
+        pulumi.set(__self__, "effective_required_tag_keys", effective_required_tag_keys)
+        pulumi.set(__self__, "is_admin_defined_keys_only", is_admin_defined_keys_only)
+        pulumi.set(__self__, "is_tags_required_on_new_keys", is_tags_required_on_new_keys)
+        pulumi.set(__self__, "required_tag_keys", required_tag_keys)
+
+    @_builtins.property
+    @pulumi.getter(name="effectiveRequiredTagKeys")
+    def effective_required_tag_keys(self) -> Sequence[_builtins.str]:
+        """
+        Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.
+        """
+        return pulumi.get(self, "effective_required_tag_keys")
+
+    @_builtins.property
+    @pulumi.getter(name="isAdminDefinedKeysOnly")
+    def is_admin_defined_keys_only(self) -> _builtins.bool:
+        """
+        When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
+        """
+        return pulumi.get(self, "is_admin_defined_keys_only")
+
+    @_builtins.property
+    @pulumi.getter(name="isTagsRequiredOnNewKeys")
+    def is_tags_required_on_new_keys(self) -> _builtins.bool:
+        """
+        When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`.
+        """
+        return pulumi.get(self, "is_tags_required_on_new_keys")
+
+    @_builtins.property
+    @pulumi.getter(name="requiredTagKeys")
+    def required_tag_keys(self) -> Sequence[_builtins.str]:
+        """
+        Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization's own required keys.
+        """
+        return pulumi.get(self, "required_tag_keys")
 
 
 @pulumi.output_type
@@ -26538,8 +27565,434 @@ class GetWorkspaceMembersDataResult(dict):
 
 
 @pulumi.output_type
+class GetWorkspaceRoutingConfigDefaultResult(dict):
+    def __init__(__self__, *,
+                 provider: _builtins.str,
+                 splits: Sequence['outputs.GetWorkspaceRoutingConfigDefaultSplitResult'],
+                 type: _builtins.str):
+        pulumi.set(__self__, "provider", provider)
+        pulumi.set(__self__, "splits", splits)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def provider(self) -> _builtins.str:
+        return pulumi.get(self, "provider")
+
+    @_builtins.property
+    @pulumi.getter
+    def splits(self) -> Sequence['outputs.GetWorkspaceRoutingConfigDefaultSplitResult']:
+        return pulumi.get(self, "splits")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetWorkspaceRoutingConfigDefaultSplitResult(dict):
+    def __init__(__self__, *,
+                 provider: _builtins.str,
+                 share: _builtins.int,
+                 type: _builtins.str):
+        pulumi.set(__self__, "provider", provider)
+        pulumi.set(__self__, "share", share)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def provider(self) -> _builtins.str:
+        return pulumi.get(self, "provider")
+
+    @_builtins.property
+    @pulumi.getter
+    def share(self) -> _builtins.int:
+        return pulumi.get(self, "share")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetWorkspaceRoutingConfigModelsResult(dict):
+    def __init__(__self__, *,
+                 entries: Sequence['outputs.GetWorkspaceRoutingConfigModelsEntryResult']):
+        pulumi.set(__self__, "entries", entries)
+
+    @_builtins.property
+    @pulumi.getter
+    def entries(self) -> Sequence['outputs.GetWorkspaceRoutingConfigModelsEntryResult']:
+        return pulumi.get(self, "entries")
+
+
+@pulumi.output_type
+class GetWorkspaceRoutingConfigModelsEntryResult(dict):
+    def __init__(__self__, *,
+                 provider: _builtins.str,
+                 splits: Sequence['outputs.GetWorkspaceRoutingConfigModelsEntrySplitResult'],
+                 type: _builtins.str):
+        pulumi.set(__self__, "provider", provider)
+        pulumi.set(__self__, "splits", splits)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def provider(self) -> _builtins.str:
+        return pulumi.get(self, "provider")
+
+    @_builtins.property
+    @pulumi.getter
+    def splits(self) -> Sequence['outputs.GetWorkspaceRoutingConfigModelsEntrySplitResult']:
+        return pulumi.get(self, "splits")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetWorkspaceRoutingConfigModelsEntrySplitResult(dict):
+    def __init__(__self__, *,
+                 provider: _builtins.str,
+                 share: _builtins.int,
+                 type: _builtins.str):
+        pulumi.set(__self__, "provider", provider)
+        pulumi.set(__self__, "share", share)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def provider(self) -> _builtins.str:
+        return pulumi.get(self, "provider")
+
+    @_builtins.property
+    @pulumi.getter
+    def share(self) -> _builtins.int:
+        return pulumi.get(self, "share")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetWorkspaceRoutingConfigProblemResult(dict):
+    def __init__(__self__, *,
+                 code: _builtins.str,
+                 entry: 'outputs.GetWorkspaceRoutingConfigProblemEntryResult',
+                 list: 'outputs.GetWorkspaceRoutingConfigProblemListResult',
+                 model: _builtins.str):
+        pulumi.set(__self__, "code", code)
+        pulumi.set(__self__, "entry", entry)
+        pulumi.set(__self__, "list", list)
+        pulumi.set(__self__, "model", model)
+
+    @_builtins.property
+    @pulumi.getter
+    def code(self) -> _builtins.str:
+        return pulumi.get(self, "code")
+
+    @_builtins.property
+    @pulumi.getter
+    def entry(self) -> 'outputs.GetWorkspaceRoutingConfigProblemEntryResult':
+        return pulumi.get(self, "entry")
+
+    @_builtins.property
+    @pulumi.getter
+    def list(self) -> 'outputs.GetWorkspaceRoutingConfigProblemListResult':
+        return pulumi.get(self, "list")
+
+    @_builtins.property
+    @pulumi.getter
+    def model(self) -> _builtins.str:
+        return pulumi.get(self, "model")
+
+
+@pulumi.output_type
+class GetWorkspaceRoutingConfigProblemEntryResult(dict):
+    def __init__(__self__, *,
+                 provider: _builtins.str,
+                 type: _builtins.str):
+        pulumi.set(__self__, "provider", provider)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def provider(self) -> _builtins.str:
+        return pulumi.get(self, "provider")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetWorkspaceRoutingConfigProblemListResult(dict):
+    def __init__(__self__, *,
+                 key: _builtins.str,
+                 level: _builtins.str):
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "level", level)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def level(self) -> _builtins.str:
+        return pulumi.get(self, "level")
+
+
+@pulumi.output_type
+class GetWorkspaceRoutingConfigRequestOverridesResult(dict):
+    def __init__(__self__, *,
+                 default_action: _builtins.str,
+                 fields: Mapping[str, _builtins.str]):
+        pulumi.set(__self__, "default_action", default_action)
+        pulumi.set(__self__, "fields", fields)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultAction")
+    def default_action(self) -> _builtins.str:
+        return pulumi.get(self, "default_action")
+
+    @_builtins.property
+    @pulumi.getter
+    def fields(self) -> Mapping[str, _builtins.str]:
+        return pulumi.get(self, "fields")
+
+
+@pulumi.output_type
+class GetWorkspaceRoutingConfigsDataResult(dict):
+    def __init__(__self__, *,
+                 created_at: _builtins.str,
+                 defaults: Sequence['outputs.GetWorkspaceRoutingConfigsDataDefaultResult'],
+                 id: _builtins.str,
+                 models: Mapping[str, 'outputs.GetWorkspaceRoutingConfigsDataModelsResult'],
+                 request_overrides: 'outputs.GetWorkspaceRoutingConfigsDataRequestOverridesResult',
+                 updated_at: _builtins.str,
+                 workspace_id: _builtins.str):
+        """
+        :param _builtins.str created_at: Time when the API created the configuration (RFC 3339).
+        :param Sequence['GetWorkspaceRoutingConfigsDataDefaultArgs'] defaults: OpenRouter uses this ordered list when the model has no list of its own.
+        :param _builtins.str id: Routing configuration ID.
+        :param Mapping[str, 'GetWorkspaceRoutingConfigsDataModelsArgs'] models: Lists by model permaslug, the model's permanent API identifier. Each model has an `entries` list. The data source returns an empty map when the workspace has no model lists.
+        :param 'GetWorkspaceRoutingConfigsDataRequestOverridesArgs' request_overrides: Rules for routing options that clients send with a request, such as `provider.order`.
+        :param _builtins.str updated_at: Time of the last update (RFC 3339).
+        :param _builtins.str workspace_id: Workspace UUID.
+        """
+        pulumi.set(__self__, "created_at", created_at)
+        pulumi.set(__self__, "defaults", defaults)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "models", models)
+        pulumi.set(__self__, "request_overrides", request_overrides)
+        pulumi.set(__self__, "updated_at", updated_at)
+        pulumi.set(__self__, "workspace_id", workspace_id)
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> _builtins.str:
+        """
+        Time when the API created the configuration (RFC 3339).
+        """
+        return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter
+    def defaults(self) -> Sequence['outputs.GetWorkspaceRoutingConfigsDataDefaultResult']:
+        """
+        OpenRouter uses this ordered list when the model has no list of its own.
+        """
+        return pulumi.get(self, "defaults")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        Routing configuration ID.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def models(self) -> Mapping[str, 'outputs.GetWorkspaceRoutingConfigsDataModelsResult']:
+        """
+        Lists by model permaslug, the model's permanent API identifier. Each model has an `entries` list. The data source returns an empty map when the workspace has no model lists.
+        """
+        return pulumi.get(self, "models")
+
+    @_builtins.property
+    @pulumi.getter(name="requestOverrides")
+    def request_overrides(self) -> 'outputs.GetWorkspaceRoutingConfigsDataRequestOverridesResult':
+        """
+        Rules for routing options that clients send with a request, such as `provider.order`.
+        """
+        return pulumi.get(self, "request_overrides")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> _builtins.str:
+        """
+        Time of the last update (RFC 3339).
+        """
+        return pulumi.get(self, "updated_at")
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceId")
+    def workspace_id(self) -> _builtins.str:
+        """
+        Workspace UUID.
+        """
+        return pulumi.get(self, "workspace_id")
+
+
+@pulumi.output_type
+class GetWorkspaceRoutingConfigsDataDefaultResult(dict):
+    def __init__(__self__, *,
+                 provider: _builtins.str,
+                 splits: Sequence['outputs.GetWorkspaceRoutingConfigsDataDefaultSplitResult'],
+                 type: _builtins.str):
+        pulumi.set(__self__, "provider", provider)
+        pulumi.set(__self__, "splits", splits)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def provider(self) -> _builtins.str:
+        return pulumi.get(self, "provider")
+
+    @_builtins.property
+    @pulumi.getter
+    def splits(self) -> Sequence['outputs.GetWorkspaceRoutingConfigsDataDefaultSplitResult']:
+        return pulumi.get(self, "splits")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetWorkspaceRoutingConfigsDataDefaultSplitResult(dict):
+    def __init__(__self__, *,
+                 provider: _builtins.str,
+                 share: _builtins.int,
+                 type: _builtins.str):
+        pulumi.set(__self__, "provider", provider)
+        pulumi.set(__self__, "share", share)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def provider(self) -> _builtins.str:
+        return pulumi.get(self, "provider")
+
+    @_builtins.property
+    @pulumi.getter
+    def share(self) -> _builtins.int:
+        return pulumi.get(self, "share")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetWorkspaceRoutingConfigsDataModelsResult(dict):
+    def __init__(__self__, *,
+                 entries: Sequence['outputs.GetWorkspaceRoutingConfigsDataModelsEntryResult']):
+        pulumi.set(__self__, "entries", entries)
+
+    @_builtins.property
+    @pulumi.getter
+    def entries(self) -> Sequence['outputs.GetWorkspaceRoutingConfigsDataModelsEntryResult']:
+        return pulumi.get(self, "entries")
+
+
+@pulumi.output_type
+class GetWorkspaceRoutingConfigsDataModelsEntryResult(dict):
+    def __init__(__self__, *,
+                 provider: _builtins.str,
+                 splits: Sequence['outputs.GetWorkspaceRoutingConfigsDataModelsEntrySplitResult'],
+                 type: _builtins.str):
+        pulumi.set(__self__, "provider", provider)
+        pulumi.set(__self__, "splits", splits)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def provider(self) -> _builtins.str:
+        return pulumi.get(self, "provider")
+
+    @_builtins.property
+    @pulumi.getter
+    def splits(self) -> Sequence['outputs.GetWorkspaceRoutingConfigsDataModelsEntrySplitResult']:
+        return pulumi.get(self, "splits")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetWorkspaceRoutingConfigsDataModelsEntrySplitResult(dict):
+    def __init__(__self__, *,
+                 provider: _builtins.str,
+                 share: _builtins.int,
+                 type: _builtins.str):
+        pulumi.set(__self__, "provider", provider)
+        pulumi.set(__self__, "share", share)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def provider(self) -> _builtins.str:
+        return pulumi.get(self, "provider")
+
+    @_builtins.property
+    @pulumi.getter
+    def share(self) -> _builtins.int:
+        return pulumi.get(self, "share")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetWorkspaceRoutingConfigsDataRequestOverridesResult(dict):
+    def __init__(__self__, *,
+                 default_action: _builtins.str,
+                 fields: Mapping[str, _builtins.str]):
+        pulumi.set(__self__, "default_action", default_action)
+        pulumi.set(__self__, "fields", fields)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultAction")
+    def default_action(self) -> _builtins.str:
+        return pulumi.get(self, "default_action")
+
+    @_builtins.property
+    @pulumi.getter
+    def fields(self) -> Mapping[str, _builtins.str]:
+        return pulumi.get(self, "fields")
+
+
+@pulumi.output_type
 class GetWorkspacesDataResult(dict):
     def __init__(__self__, *,
+                 api_key_tag_policy: 'outputs.GetWorkspacesDataApiKeyTagPolicyResult',
                  created_at: _builtins.str,
                  created_by: _builtins.str,
                  default_guardrail_id: _builtins.str,
@@ -26556,9 +28009,11 @@ class GetWorkspacesDataResult(dict):
                  is_observability_broadcast_enabled: _builtins.bool,
                  is_observability_io_logging_enabled: _builtins.bool,
                  name: _builtins.str,
+                 shadow_api_key_hash: _builtins.str,
                  slug: _builtins.str,
                  updated_at: _builtins.str):
         """
+        :param 'GetWorkspacesDataApiKeyTagPolicyArgs' api_key_tag_policy: This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.
         :param _builtins.str created_at: ISO 8601 timestamp of when the workspace was created
         :param _builtins.str created_by: User ID of the workspace creator
         :param _builtins.str default_guardrail_id: Deterministic ID derived from the workspace ID. The default guardrail is materialized when its configuration is first written.
@@ -26575,9 +28030,11 @@ class GetWorkspacesDataResult(dict):
         :param _builtins.bool is_observability_broadcast_enabled: Whether broadcast is enabled for this workspace
         :param _builtins.bool is_observability_io_logging_enabled: Whether private logging is enabled for this workspace
         :param _builtins.str name: Name of the workspace
+        :param _builtins.str shadow_api_key_hash: Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted.
         :param _builtins.str slug: URL-friendly slug for the workspace
         :param _builtins.str updated_at: ISO 8601 timestamp of when the workspace was last updated
         """
+        pulumi.set(__self__, "api_key_tag_policy", api_key_tag_policy)
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "created_by", created_by)
         pulumi.set(__self__, "default_guardrail_id", default_guardrail_id)
@@ -26594,8 +28051,17 @@ class GetWorkspacesDataResult(dict):
         pulumi.set(__self__, "is_observability_broadcast_enabled", is_observability_broadcast_enabled)
         pulumi.set(__self__, "is_observability_io_logging_enabled", is_observability_io_logging_enabled)
         pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "shadow_api_key_hash", shadow_api_key_hash)
         pulumi.set(__self__, "slug", slug)
         pulumi.set(__self__, "updated_at", updated_at)
+
+    @_builtins.property
+    @pulumi.getter(name="apiKeyTagPolicy")
+    def api_key_tag_policy(self) -> 'outputs.GetWorkspacesDataApiKeyTagPolicyResult':
+        """
+        This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.
+        """
+        return pulumi.get(self, "api_key_tag_policy")
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
@@ -26726,6 +28192,14 @@ class GetWorkspacesDataResult(dict):
         return pulumi.get(self, "name")
 
     @_builtins.property
+    @pulumi.getter(name="shadowApiKeyHash")
+    def shadow_api_key_hash(self) -> _builtins.str:
+        """
+        Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted.
+        """
+        return pulumi.get(self, "shadow_api_key_hash")
+
+    @_builtins.property
     @pulumi.getter
     def slug(self) -> _builtins.str:
         """
@@ -26740,5 +28214,56 @@ class GetWorkspacesDataResult(dict):
         ISO 8601 timestamp of when the workspace was last updated
         """
         return pulumi.get(self, "updated_at")
+
+
+@pulumi.output_type
+class GetWorkspacesDataApiKeyTagPolicyResult(dict):
+    def __init__(__self__, *,
+                 effective_required_tag_keys: Sequence[_builtins.str],
+                 is_admin_defined_keys_only: _builtins.bool,
+                 is_tags_required_on_new_keys: _builtins.bool,
+                 required_tag_keys: Sequence[_builtins.str]):
+        """
+        :param Sequence[_builtins.str] effective_required_tag_keys: Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.
+        :param _builtins.bool is_admin_defined_keys_only: When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
+        :param _builtins.bool is_tags_required_on_new_keys: When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`.
+        :param Sequence[_builtins.str] required_tag_keys: Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization's own required keys.
+        """
+        pulumi.set(__self__, "effective_required_tag_keys", effective_required_tag_keys)
+        pulumi.set(__self__, "is_admin_defined_keys_only", is_admin_defined_keys_only)
+        pulumi.set(__self__, "is_tags_required_on_new_keys", is_tags_required_on_new_keys)
+        pulumi.set(__self__, "required_tag_keys", required_tag_keys)
+
+    @_builtins.property
+    @pulumi.getter(name="effectiveRequiredTagKeys")
+    def effective_required_tag_keys(self) -> Sequence[_builtins.str]:
+        """
+        Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.
+        """
+        return pulumi.get(self, "effective_required_tag_keys")
+
+    @_builtins.property
+    @pulumi.getter(name="isAdminDefinedKeysOnly")
+    def is_admin_defined_keys_only(self) -> _builtins.bool:
+        """
+        When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
+        """
+        return pulumi.get(self, "is_admin_defined_keys_only")
+
+    @_builtins.property
+    @pulumi.getter(name="isTagsRequiredOnNewKeys")
+    def is_tags_required_on_new_keys(self) -> _builtins.bool:
+        """
+        When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`.
+        """
+        return pulumi.get(self, "is_tags_required_on_new_keys")
+
+    @_builtins.property
+    @pulumi.getter(name="requiredTagKeys")
+    def required_tag_keys(self) -> Sequence[_builtins.str]:
+        """
+        Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization's own required keys.
+        """
+        return pulumi.get(self, "required_tag_keys")
 
 

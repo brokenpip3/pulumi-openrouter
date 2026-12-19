@@ -31,7 +31,8 @@ type GetModelsArgs struct {
 	InputModalities *string `pulumi:"inputModalities"`
 	MaxAgeDays      *int    `pulumi:"maxAgeDays"`
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
-	MaxAgenticIndex *float64 `pulumi:"maxAgenticIndex"`
+	MaxAgenticIndex     *float64 `pulumi:"maxAgenticIndex"`
+	MaxCodingAgentIndex *float64 `pulumi:"maxCodingAgentIndex"`
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
 	MaxCodingIndex               *float64 `pulumi:"maxCodingIndex"`
 	MaxCyberIndex                *float64 `pulumi:"maxCyberIndex"`
@@ -50,7 +51,8 @@ type GetModelsArgs struct {
 	MaxToolSuccessRate           *float64 `pulumi:"maxToolSuccessRate"`
 	MinAgeDays                   *int     `pulumi:"minAgeDays"`
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
-	MinAgenticIndex *float64 `pulumi:"minAgenticIndex"`
+	MinAgenticIndex     *float64 `pulumi:"minAgenticIndex"`
+	MinCodingAgentIndex *float64 `pulumi:"minCodingAgentIndex"`
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
 	MinCodingIndex               *float64 `pulumi:"minCodingIndex"`
 	MinCyberIndex                *float64 `pulumi:"minCyberIndex"`
@@ -91,7 +93,8 @@ type GetModelsResult struct {
 	Links           GetModelsLinks  `pulumi:"links"`
 	MaxAgeDays      *int            `pulumi:"maxAgeDays"`
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
-	MaxAgenticIndex *float64 `pulumi:"maxAgenticIndex"`
+	MaxAgenticIndex     *float64 `pulumi:"maxAgenticIndex"`
+	MaxCodingAgentIndex *float64 `pulumi:"maxCodingAgentIndex"`
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
 	MaxCodingIndex               *float64 `pulumi:"maxCodingIndex"`
 	MaxCyberIndex                *float64 `pulumi:"maxCyberIndex"`
@@ -110,7 +113,8 @@ type GetModelsResult struct {
 	MaxToolSuccessRate           *float64 `pulumi:"maxToolSuccessRate"`
 	MinAgeDays                   *int     `pulumi:"minAgeDays"`
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
-	MinAgenticIndex *float64 `pulumi:"minAgenticIndex"`
+	MinAgenticIndex     *float64 `pulumi:"minAgenticIndex"`
+	MinCodingAgentIndex *float64 `pulumi:"minCodingAgentIndex"`
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
 	MinCodingIndex               *float64 `pulumi:"minCodingIndex"`
 	MinCyberIndex                *float64 `pulumi:"minCyberIndex"`
@@ -155,7 +159,8 @@ type GetModelsOutputArgs struct {
 	InputModalities pulumi.StringPtrInput `pulumi:"inputModalities"`
 	MaxAgeDays      pulumi.IntPtrInput    `pulumi:"maxAgeDays"`
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
-	MaxAgenticIndex pulumi.Float64PtrInput `pulumi:"maxAgenticIndex"`
+	MaxAgenticIndex     pulumi.Float64PtrInput `pulumi:"maxAgenticIndex"`
+	MaxCodingAgentIndex pulumi.Float64PtrInput `pulumi:"maxCodingAgentIndex"`
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
 	MaxCodingIndex               pulumi.Float64PtrInput `pulumi:"maxCodingIndex"`
 	MaxCyberIndex                pulumi.Float64PtrInput `pulumi:"maxCyberIndex"`
@@ -174,7 +179,8 @@ type GetModelsOutputArgs struct {
 	MaxToolSuccessRate           pulumi.Float64PtrInput `pulumi:"maxToolSuccessRate"`
 	MinAgeDays                   pulumi.IntPtrInput     `pulumi:"minAgeDays"`
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
-	MinAgenticIndex pulumi.Float64PtrInput `pulumi:"minAgenticIndex"`
+	MinAgenticIndex     pulumi.Float64PtrInput `pulumi:"minAgenticIndex"`
+	MinCodingAgentIndex pulumi.Float64PtrInput `pulumi:"minCodingAgentIndex"`
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
 	MinCodingIndex               pulumi.Float64PtrInput `pulumi:"minCodingIndex"`
 	MinCyberIndex                pulumi.Float64PtrInput `pulumi:"minCyberIndex"`
@@ -263,6 +269,10 @@ func (o GetModelsResultOutput) MaxAgenticIndex() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v GetModelsResult) *float64 { return v.MaxAgenticIndex }).(pulumi.Float64PtrOutput)
 }
 
+func (o GetModelsResultOutput) MaxCodingAgentIndex() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v GetModelsResult) *float64 { return v.MaxCodingAgentIndex }).(pulumi.Float64PtrOutput)
+}
+
 // Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
 func (o GetModelsResultOutput) MaxCodingIndex() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v GetModelsResult) *float64 { return v.MaxCodingIndex }).(pulumi.Float64PtrOutput)
@@ -331,6 +341,10 @@ func (o GetModelsResultOutput) MinAgeDays() pulumi.IntPtrOutput {
 // Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
 func (o GetModelsResultOutput) MinAgenticIndex() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v GetModelsResult) *float64 { return v.MinAgenticIndex }).(pulumi.Float64PtrOutput)
+}
+
+func (o GetModelsResultOutput) MinCodingAgentIndex() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v GetModelsResult) *float64 { return v.MinCodingAgentIndex }).(pulumi.Float64PtrOutput)
 }
 
 // Deprecated: This will be removed in a future release, please migrate away from it as soon as possible

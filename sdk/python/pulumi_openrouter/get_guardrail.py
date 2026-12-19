@@ -27,7 +27,7 @@ class GetGuardrailResult:
     """
     A collection of values returned by getGuardrail.
     """
-    def __init__(__self__, allow_provisional_providers=None, allow_safety_retention_google=None, allow_safety_retention_openai=None, allow_safety_retention_other=None, allowed_data_regions=None, allowed_models=None, allowed_providers=None, content_filter_builtins=None, content_filters=None, created_at=None, description=None, enable_free_model_publication=None, enable_free_model_training=None, enable_paid_model_training=None, enforce_first_party_harness_models=None, enforce_zdr=None, enforce_zdr_anthropic=None, enforce_zdr_google=None, enforce_zdr_openai=None, enforce_zdr_other=None, enforce_zdr_xai=None, id=None, ignored_models=None, ignored_providers=None, include_byok_in_budgets=None, limit_usd=None, name=None, reset_interval=None, updated_at=None, workspace_id=None):
+    def __init__(__self__, allow_provisional_providers=None, allow_safety_retention_google=None, allow_safety_retention_openai=None, allow_safety_retention_other=None, allowed_data_regions=None, allowed_models=None, allowed_providers=None, content_filter_builtins=None, content_filters=None, created_at=None, description=None, enable_free_model_publication=None, enable_free_model_training=None, enable_paid_model_training=None, enforce_first_party_harness_models=None, enforce_verified_zdr=None, enforce_zdr=None, enforce_zdr_anthropic=None, enforce_zdr_google=None, enforce_zdr_openai=None, enforce_zdr_other=None, enforce_zdr_xai=None, id=None, ignored_models=None, ignored_providers=None, include_byok_in_budgets=None, limit_usd=None, name=None, reset_interval=None, updated_at=None, workspace_id=None):
         if allow_provisional_providers and not isinstance(allow_provisional_providers, bool):
             raise TypeError("Expected argument 'allow_provisional_providers' to be a bool")
         pulumi.set(__self__, "allow_provisional_providers", allow_provisional_providers)
@@ -73,6 +73,9 @@ class GetGuardrailResult:
         if enforce_first_party_harness_models and not isinstance(enforce_first_party_harness_models, bool):
             raise TypeError("Expected argument 'enforce_first_party_harness_models' to be a bool")
         pulumi.set(__self__, "enforce_first_party_harness_models", enforce_first_party_harness_models)
+        if enforce_verified_zdr and not isinstance(enforce_verified_zdr, bool):
+            raise TypeError("Expected argument 'enforce_verified_zdr' to be a bool")
+        pulumi.set(__self__, "enforce_verified_zdr", enforce_verified_zdr)
         if enforce_zdr and not isinstance(enforce_zdr, bool):
             raise TypeError("Expected argument 'enforce_zdr' to be a bool")
         pulumi.set(__self__, "enforce_zdr", enforce_zdr)
@@ -195,6 +198,11 @@ class GetGuardrailResult:
         return pulumi.get(self, "enforce_first_party_harness_models")
 
     @_builtins.property
+    @pulumi.getter(name="enforceVerifiedZdr")
+    def enforce_verified_zdr(self) -> _builtins.bool:
+        return pulumi.get(self, "enforce_verified_zdr")
+
+    @_builtins.property
     @pulumi.getter(name="enforceZdr")
     @_utilities.deprecated("""This will be removed in a future release, please migrate away from it as soon as possible""")
     def enforce_zdr(self) -> _builtins.bool:
@@ -292,6 +300,7 @@ class AwaitableGetGuardrailResult(GetGuardrailResult):
             enable_free_model_training=self.enable_free_model_training,
             enable_paid_model_training=self.enable_paid_model_training,
             enforce_first_party_harness_models=self.enforce_first_party_harness_models,
+            enforce_verified_zdr=self.enforce_verified_zdr,
             enforce_zdr=self.enforce_zdr,
             enforce_zdr_anthropic=self.enforce_zdr_anthropic,
             enforce_zdr_google=self.enforce_zdr_google,
@@ -335,6 +344,7 @@ def get_guardrail(id: Optional[_builtins.str] = None,
         enable_free_model_training=pulumi.get(__ret__, 'enable_free_model_training'),
         enable_paid_model_training=pulumi.get(__ret__, 'enable_paid_model_training'),
         enforce_first_party_harness_models=pulumi.get(__ret__, 'enforce_first_party_harness_models'),
+        enforce_verified_zdr=pulumi.get(__ret__, 'enforce_verified_zdr'),
         enforce_zdr=pulumi.get(__ret__, 'enforce_zdr'),
         enforce_zdr_anthropic=pulumi.get(__ret__, 'enforce_zdr_anthropic'),
         enforce_zdr_google=pulumi.get(__ret__, 'enforce_zdr_google'),
@@ -375,6 +385,7 @@ def get_guardrail_output(id: pulumi.Input[Optional[_builtins.str]] = None,
         enable_free_model_training=pulumi.get(__response__, 'enable_free_model_training'),
         enable_paid_model_training=pulumi.get(__response__, 'enable_paid_model_training'),
         enforce_first_party_harness_models=pulumi.get(__response__, 'enforce_first_party_harness_models'),
+        enforce_verified_zdr=pulumi.get(__response__, 'enforce_verified_zdr'),
         enforce_zdr=pulumi.get(__response__, 'enforce_zdr'),
         enforce_zdr_anthropic=pulumi.get(__response__, 'enforce_zdr_anthropic'),
         enforce_zdr_google=pulumi.get(__response__, 'enforce_zdr_google'),
