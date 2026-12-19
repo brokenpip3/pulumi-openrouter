@@ -61,6 +61,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &ScimGroupMapping{}
 	case "openrouter:index/scimOrganizationRoleMapping:ScimOrganizationRoleMapping":
 		r = &ScimOrganizationRoleMapping{}
+	case "openrouter:index/shadowRule:ShadowRule":
+		r = &ShadowRule{}
 	case "openrouter:index/workspace:Workspace":
 		r = &Workspace{}
 	case "openrouter:index/workspaceBudget:WorkspaceBudget":
@@ -69,6 +71,10 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &WorkspaceDefaultGuardrail{}
 	case "openrouter:index/workspaceMember:WorkspaceMember":
 		r = &WorkspaceMember{}
+	case "openrouter:index/workspaceRoutingConfig:WorkspaceRoutingConfig":
+		r = &WorkspaceRoutingConfig{}
+	case "openrouter:index/workspaceShadowKey:WorkspaceShadowKey":
+		r = &WorkspaceShadowKey{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -202,6 +208,11 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"openrouter",
+		"index/shadowRule",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"openrouter",
 		"index/workspace",
 		&module{version},
 	)
@@ -218,6 +229,16 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"openrouter",
 		"index/workspaceMember",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"openrouter",
+		"index/workspaceRoutingConfig",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"openrouter",
+		"index/workspaceShadowKey",
 		&module{version},
 	)
 	pulumi.RegisterResourcePackage(

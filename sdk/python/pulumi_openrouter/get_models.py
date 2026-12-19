@@ -27,7 +27,7 @@ class GetModelsResult:
     """
     A collection of values returned by getModels.
     """
-    def __init__(__self__, arch=None, category=None, context=None, datas=None, distillable=None, endpoints=None, input_modalities=None, links=None, max_age_days=None, max_agentic_index=None, max_coding_index=None, max_cyber_index=None, max_decision_index=None, max_economics_index=None, max_engineering_index=None, max_finance_and_accounting_index=None, max_healthcare_and_medical_index=None, max_intelligence_index=None, max_legal_index=None, max_multilingual_index=None, max_openness_index=None, max_output_price=None, max_price=None, max_strategy_and_ops_index=None, max_tool_success_rate=None, min_age_days=None, min_agentic_index=None, min_coding_index=None, min_cyber_index=None, min_decision_index=None, min_economics_index=None, min_engineering_index=None, min_finance_and_accounting_index=None, min_healthcare_and_medical_index=None, min_intelligence_index=None, min_legal_index=None, min_multilingual_index=None, min_openness_index=None, min_output_price=None, min_price=None, min_strategy_and_ops_index=None, min_tool_success_rate=None, model_authors=None, output_modalities=None, providers=None, q=None, region=None, sort=None, supported_parameters=None, total_count=None, use_rss=None, use_rss_chat_links=None, zdr=None):
+    def __init__(__self__, arch=None, category=None, context=None, datas=None, distillable=None, endpoints=None, input_modalities=None, links=None, max_age_days=None, max_agentic_index=None, max_coding_agent_index=None, max_coding_index=None, max_cyber_index=None, max_decision_index=None, max_economics_index=None, max_engineering_index=None, max_finance_and_accounting_index=None, max_healthcare_and_medical_index=None, max_intelligence_index=None, max_legal_index=None, max_multilingual_index=None, max_openness_index=None, max_output_price=None, max_price=None, max_strategy_and_ops_index=None, max_tool_success_rate=None, min_age_days=None, min_agentic_index=None, min_coding_agent_index=None, min_coding_index=None, min_cyber_index=None, min_decision_index=None, min_economics_index=None, min_engineering_index=None, min_finance_and_accounting_index=None, min_healthcare_and_medical_index=None, min_intelligence_index=None, min_legal_index=None, min_multilingual_index=None, min_openness_index=None, min_output_price=None, min_price=None, min_strategy_and_ops_index=None, min_tool_success_rate=None, model_authors=None, output_modalities=None, providers=None, q=None, region=None, sort=None, supported_parameters=None, total_count=None, use_rss=None, use_rss_chat_links=None, zdr=None):
         if arch and not isinstance(arch, str):
             raise TypeError("Expected argument 'arch' to be a str")
         pulumi.set(__self__, "arch", arch)
@@ -58,6 +58,9 @@ class GetModelsResult:
         if max_agentic_index and not isinstance(max_agentic_index, float):
             raise TypeError("Expected argument 'max_agentic_index' to be a float")
         pulumi.set(__self__, "max_agentic_index", max_agentic_index)
+        if max_coding_agent_index and not isinstance(max_coding_agent_index, float):
+            raise TypeError("Expected argument 'max_coding_agent_index' to be a float")
+        pulumi.set(__self__, "max_coding_agent_index", max_coding_agent_index)
         if max_coding_index and not isinstance(max_coding_index, float):
             raise TypeError("Expected argument 'max_coding_index' to be a float")
         pulumi.set(__self__, "max_coding_index", max_coding_index)
@@ -109,6 +112,9 @@ class GetModelsResult:
         if min_agentic_index and not isinstance(min_agentic_index, float):
             raise TypeError("Expected argument 'min_agentic_index' to be a float")
         pulumi.set(__self__, "min_agentic_index", min_agentic_index)
+        if min_coding_agent_index and not isinstance(min_coding_agent_index, float):
+            raise TypeError("Expected argument 'min_coding_agent_index' to be a float")
+        pulumi.set(__self__, "min_coding_agent_index", min_coding_agent_index)
         if min_coding_index and not isinstance(min_coding_index, float):
             raise TypeError("Expected argument 'min_coding_index' to be a float")
         pulumi.set(__self__, "min_coding_index", min_coding_index)
@@ -240,6 +246,11 @@ class GetModelsResult:
         return pulumi.get(self, "max_agentic_index")
 
     @_builtins.property
+    @pulumi.getter(name="maxCodingAgentIndex")
+    def max_coding_agent_index(self) -> Optional[_builtins.float]:
+        return pulumi.get(self, "max_coding_agent_index")
+
+    @_builtins.property
     @pulumi.getter(name="maxCodingIndex")
     @_utilities.deprecated("""This will be removed in a future release, please migrate away from it as soon as possible""")
     def max_coding_index(self) -> Optional[_builtins.float]:
@@ -325,6 +336,11 @@ class GetModelsResult:
     @_utilities.deprecated("""This will be removed in a future release, please migrate away from it as soon as possible""")
     def min_agentic_index(self) -> Optional[_builtins.float]:
         return pulumi.get(self, "min_agentic_index")
+
+    @_builtins.property
+    @pulumi.getter(name="minCodingAgentIndex")
+    def min_coding_agent_index(self) -> Optional[_builtins.float]:
+        return pulumi.get(self, "min_coding_agent_index")
 
     @_builtins.property
     @pulumi.getter(name="minCodingIndex")
@@ -474,6 +490,7 @@ class AwaitableGetModelsResult(GetModelsResult):
             links=self.links,
             max_age_days=self.max_age_days,
             max_agentic_index=self.max_agentic_index,
+            max_coding_agent_index=self.max_coding_agent_index,
             max_coding_index=self.max_coding_index,
             max_cyber_index=self.max_cyber_index,
             max_decision_index=self.max_decision_index,
@@ -491,6 +508,7 @@ class AwaitableGetModelsResult(GetModelsResult):
             max_tool_success_rate=self.max_tool_success_rate,
             min_age_days=self.min_age_days,
             min_agentic_index=self.min_agentic_index,
+            min_coding_agent_index=self.min_coding_agent_index,
             min_coding_index=self.min_coding_index,
             min_cyber_index=self.min_cyber_index,
             min_decision_index=self.min_decision_index,
@@ -527,6 +545,7 @@ def get_models(arch: Optional[_builtins.str] = None,
                input_modalities: Optional[_builtins.str] = None,
                max_age_days: Optional[_builtins.int] = None,
                max_agentic_index: Optional[_builtins.float] = None,
+               max_coding_agent_index: Optional[_builtins.float] = None,
                max_coding_index: Optional[_builtins.float] = None,
                max_cyber_index: Optional[_builtins.float] = None,
                max_decision_index: Optional[_builtins.float] = None,
@@ -544,6 +563,7 @@ def get_models(arch: Optional[_builtins.str] = None,
                max_tool_success_rate: Optional[_builtins.float] = None,
                min_age_days: Optional[_builtins.int] = None,
                min_agentic_index: Optional[_builtins.float] = None,
+               min_coding_agent_index: Optional[_builtins.float] = None,
                min_coding_index: Optional[_builtins.float] = None,
                min_cyber_index: Optional[_builtins.float] = None,
                min_decision_index: Optional[_builtins.float] = None,
@@ -582,6 +602,7 @@ def get_models(arch: Optional[_builtins.str] = None,
     __args__['inputModalities'] = input_modalities
     __args__['maxAgeDays'] = max_age_days
     __args__['maxAgenticIndex'] = max_agentic_index
+    __args__['maxCodingAgentIndex'] = max_coding_agent_index
     __args__['maxCodingIndex'] = max_coding_index
     __args__['maxCyberIndex'] = max_cyber_index
     __args__['maxDecisionIndex'] = max_decision_index
@@ -599,6 +620,7 @@ def get_models(arch: Optional[_builtins.str] = None,
     __args__['maxToolSuccessRate'] = max_tool_success_rate
     __args__['minAgeDays'] = min_age_days
     __args__['minAgenticIndex'] = min_agentic_index
+    __args__['minCodingAgentIndex'] = min_coding_agent_index
     __args__['minCodingIndex'] = min_coding_index
     __args__['minCyberIndex'] = min_cyber_index
     __args__['minDecisionIndex'] = min_decision_index
@@ -638,6 +660,7 @@ def get_models(arch: Optional[_builtins.str] = None,
         links=pulumi.get(__ret__, 'links'),
         max_age_days=pulumi.get(__ret__, 'max_age_days'),
         max_agentic_index=pulumi.get(__ret__, 'max_agentic_index'),
+        max_coding_agent_index=pulumi.get(__ret__, 'max_coding_agent_index'),
         max_coding_index=pulumi.get(__ret__, 'max_coding_index'),
         max_cyber_index=pulumi.get(__ret__, 'max_cyber_index'),
         max_decision_index=pulumi.get(__ret__, 'max_decision_index'),
@@ -655,6 +678,7 @@ def get_models(arch: Optional[_builtins.str] = None,
         max_tool_success_rate=pulumi.get(__ret__, 'max_tool_success_rate'),
         min_age_days=pulumi.get(__ret__, 'min_age_days'),
         min_agentic_index=pulumi.get(__ret__, 'min_agentic_index'),
+        min_coding_agent_index=pulumi.get(__ret__, 'min_coding_agent_index'),
         min_coding_index=pulumi.get(__ret__, 'min_coding_index'),
         min_cyber_index=pulumi.get(__ret__, 'min_cyber_index'),
         min_decision_index=pulumi.get(__ret__, 'min_decision_index'),
@@ -689,6 +713,7 @@ def get_models_output(arch: pulumi.Input[Optional[Optional[_builtins.str]]] = No
                       input_modalities: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                       max_age_days: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
                       max_agentic_index: pulumi.Input[Optional[Optional[_builtins.float]]] = None,
+                      max_coding_agent_index: pulumi.Input[Optional[Optional[_builtins.float]]] = None,
                       max_coding_index: pulumi.Input[Optional[Optional[_builtins.float]]] = None,
                       max_cyber_index: pulumi.Input[Optional[Optional[_builtins.float]]] = None,
                       max_decision_index: pulumi.Input[Optional[Optional[_builtins.float]]] = None,
@@ -706,6 +731,7 @@ def get_models_output(arch: pulumi.Input[Optional[Optional[_builtins.str]]] = No
                       max_tool_success_rate: pulumi.Input[Optional[Optional[_builtins.float]]] = None,
                       min_age_days: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
                       min_agentic_index: pulumi.Input[Optional[Optional[_builtins.float]]] = None,
+                      min_coding_agent_index: pulumi.Input[Optional[Optional[_builtins.float]]] = None,
                       min_coding_index: pulumi.Input[Optional[Optional[_builtins.float]]] = None,
                       min_cyber_index: pulumi.Input[Optional[Optional[_builtins.float]]] = None,
                       min_decision_index: pulumi.Input[Optional[Optional[_builtins.float]]] = None,
@@ -744,6 +770,7 @@ def get_models_output(arch: pulumi.Input[Optional[Optional[_builtins.str]]] = No
     __args__['inputModalities'] = input_modalities
     __args__['maxAgeDays'] = max_age_days
     __args__['maxAgenticIndex'] = max_agentic_index
+    __args__['maxCodingAgentIndex'] = max_coding_agent_index
     __args__['maxCodingIndex'] = max_coding_index
     __args__['maxCyberIndex'] = max_cyber_index
     __args__['maxDecisionIndex'] = max_decision_index
@@ -761,6 +788,7 @@ def get_models_output(arch: pulumi.Input[Optional[Optional[_builtins.str]]] = No
     __args__['maxToolSuccessRate'] = max_tool_success_rate
     __args__['minAgeDays'] = min_age_days
     __args__['minAgenticIndex'] = min_agentic_index
+    __args__['minCodingAgentIndex'] = min_coding_agent_index
     __args__['minCodingIndex'] = min_coding_index
     __args__['minCyberIndex'] = min_cyber_index
     __args__['minDecisionIndex'] = min_decision_index
@@ -799,6 +827,7 @@ def get_models_output(arch: pulumi.Input[Optional[Optional[_builtins.str]]] = No
         links=pulumi.get(__response__, 'links'),
         max_age_days=pulumi.get(__response__, 'max_age_days'),
         max_agentic_index=pulumi.get(__response__, 'max_agentic_index'),
+        max_coding_agent_index=pulumi.get(__response__, 'max_coding_agent_index'),
         max_coding_index=pulumi.get(__response__, 'max_coding_index'),
         max_cyber_index=pulumi.get(__response__, 'max_cyber_index'),
         max_decision_index=pulumi.get(__response__, 'max_decision_index'),
@@ -816,6 +845,7 @@ def get_models_output(arch: pulumi.Input[Optional[Optional[_builtins.str]]] = No
         max_tool_success_rate=pulumi.get(__response__, 'max_tool_success_rate'),
         min_age_days=pulumi.get(__response__, 'min_age_days'),
         min_agentic_index=pulumi.get(__response__, 'min_agentic_index'),
+        min_coding_agent_index=pulumi.get(__response__, 'min_coding_agent_index'),
         min_coding_index=pulumi.get(__response__, 'min_coding_index'),
         min_cyber_index=pulumi.get(__response__, 'min_cyber_index'),
         min_decision_index=pulumi.get(__response__, 'min_decision_index'),

@@ -780,7 +780,16 @@
                 }
             },
             "openrouter_organization_settings": {
-                "current": "openrouter:index/organizationSettings:OrganizationSettings"
+                "current": "openrouter:index/organizationSettings:OrganizationSettings",
+                "fields": {
+                    "api_key_tag_policy": {
+                        "fields": {
+                            "required_tag_keys": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    }
+                }
             },
             "openrouter_private_endpoint": {
                 "current": "openrouter:index/privateEndpoint:PrivateEndpoint",
@@ -806,9 +815,22 @@
             "openrouter_scim_organization_role_mapping": {
                 "current": "openrouter:index/scimOrganizationRoleMapping:ScimOrganizationRoleMapping"
             },
+            "openrouter_shadow_rule": {
+                "current": "openrouter:index/shadowRule:ShadowRule"
+            },
             "openrouter_workspace": {
                 "current": "openrouter:index/workspace:Workspace",
                 "fields": {
+                    "api_key_tag_policy": {
+                        "fields": {
+                            "effective_required_tag_keys": {
+                                "maxItemsOne": false
+                            },
+                            "required_tag_keys": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
                     "disabled_server_tools": {
                         "maxItemsOne": false
                     },
@@ -848,6 +870,43 @@
             },
             "openrouter_workspace_member": {
                 "current": "openrouter:index/workspaceMember:WorkspaceMember"
+            },
+            "openrouter_workspace_routing_config": {
+                "current": "openrouter:index/workspaceRoutingConfig:WorkspaceRoutingConfig",
+                "fields": {
+                    "default": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "split": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "models": {
+                        "elem": {
+                            "fields": {
+                                "entries": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "split": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "problems": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "openrouter_workspace_shadow_key": {
+                "current": "openrouter:index/workspaceShadowKey:WorkspaceShadowKey"
             }
         },
         "datasources": {
@@ -2144,7 +2203,16 @@
                 }
             },
             "openrouter_organization_settings": {
-                "current": "openrouter:index/getOrganizationSettings:getOrganizationSettings"
+                "current": "openrouter:index/getOrganizationSettings:getOrganizationSettings",
+                "fields": {
+                    "api_key_tag_policy": {
+                        "fields": {
+                            "required_tag_keys": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    }
+                }
             },
             "openrouter_preset": {
                 "current": "openrouter:index/getPreset:getPreset"
@@ -2217,9 +2285,55 @@
                     }
                 }
             },
+            "openrouter_shadow_rule": {
+                "current": "openrouter:index/getShadowRule:getShadowRule"
+            },
+            "openrouter_shadow_rule_targets": {
+                "current": "openrouter:index/getShadowRuleTargets:getShadowRuleTargets",
+                "fields": {
+                    "byok_keys": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "allowed_models": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "endpoints": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "ineligibility_reasons": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "openrouter_shadow_rules": {
+                "current": "openrouter:index/getShadowRules:getShadowRules",
+                "fields": {
+                    "rules": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "openrouter_workspace": {
                 "current": "openrouter:index/getWorkspace:getWorkspace",
                 "fields": {
+                    "api_key_tag_policy": {
+                        "fields": {
+                            "effective_required_tag_keys": {
+                                "maxItemsOne": false
+                            },
+                            "required_tag_keys": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
                     "disabled_server_tools": {
                         "maxItemsOne": false
                     },
@@ -2247,6 +2361,78 @@
                     }
                 }
             },
+            "openrouter_workspace_routing_config": {
+                "current": "openrouter:index/getWorkspaceRoutingConfig:getWorkspaceRoutingConfig",
+                "fields": {
+                    "default": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "split": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "models": {
+                        "elem": {
+                            "fields": {
+                                "entries": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "split": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "problems": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "openrouter_workspace_routing_configs": {
+                "current": "openrouter:index/getWorkspaceRoutingConfigs:getWorkspaceRoutingConfigs",
+                "fields": {
+                    "data": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "default": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "split": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "models": {
+                                    "elem": {
+                                        "fields": {
+                                            "entries": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "split": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
             "openrouter_workspaces": {
                 "current": "openrouter:index/getWorkspaces:getWorkspaces",
                 "fields": {
@@ -2254,6 +2440,16 @@
                         "maxItemsOne": false,
                         "elem": {
                             "fields": {
+                                "api_key_tag_policy": {
+                                    "fields": {
+                                        "effective_required_tag_keys": {
+                                            "maxItemsOne": false
+                                        },
+                                        "required_tag_keys": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                },
                                 "disabled_server_tools": {
                                     "maxItemsOne": false
                                 },
@@ -2294,10 +2490,17 @@
             "openrouter_private_endpoint": {},
             "openrouter_scim_group_mapping": {},
             "openrouter_scim_organization_role_mapping": {},
+            "openrouter_shadow_rule": {},
             "openrouter_workspace": {},
             "openrouter_workspace_budget": {},
             "openrouter_workspace_default_guardrail": {},
-            "openrouter_workspace_member": {}
+            "openrouter_workspace_member": {},
+            "openrouter_workspace_routing_config": {},
+            "openrouter_workspace_shadow_key": {
+                "computeID": {
+                    "kind": "missing"
+                }
+            }
         }
     }
 }

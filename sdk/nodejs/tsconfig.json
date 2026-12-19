@@ -53,10 +53,15 @@
         "getScimGroupMappings.ts",
         "getScimGroups.ts",
         "getScimOrganizationRoleMappings.ts",
+        "getShadowRule.ts",
+        "getShadowRuleTargets.ts",
+        "getShadowRules.ts",
         "getWorkspace.ts",
         "getWorkspaceBudget.ts",
         "getWorkspaceBudgets.ts",
         "getWorkspaceMembers.ts",
+        "getWorkspaceRoutingConfig.ts",
+        "getWorkspaceRoutingConfigs.ts",
         "getWorkspaces.ts",
         "guardrail.ts",
         "guardrailKeyAssignment.ts",
@@ -78,6 +83,7 @@
         "provider.ts",
         "scimGroupMapping.ts",
         "scimOrganizationRoleMapping.ts",
+        "shadowRule.ts",
         "types/index.ts",
         "types/input.ts",
         "types/output.ts",
@@ -85,6 +91,8 @@
         "workspace.ts",
         "workspaceBudget.ts",
         "workspaceDefaultGuardrail.ts",
-        "workspaceMember.ts"
+        "workspaceMember.ts",
+        "workspaceRoutingConfig.ts",
+        "workspaceShadowKey.ts"
     ]
 }
