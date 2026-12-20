@@ -23,9 +23,8 @@ func LookupOrganizationSettings(ctx *pulumi.Context, opts ...pulumi.InvokeOption
 
 // A collection of values returned by getOrganizationSettings.
 type LookupOrganizationSettingsResult struct {
-	ApiKeyTagPolicy               GetOrganizationSettingsApiKeyTagPolicy `pulumi:"apiKeyTagPolicy"`
-	Id                            string                                 `pulumi:"id"`
-	IsFilteredModelCatalogEnabled bool                                   `pulumi:"isFilteredModelCatalogEnabled"`
+	Id                            string `pulumi:"id"`
+	IsFilteredModelCatalogEnabled bool   `pulumi:"isFilteredModelCatalogEnabled"`
 }
 
 func LookupOrganizationSettingsOutput(ctx *pulumi.Context, opts ...pulumi.InvokeOption) LookupOrganizationSettingsResultOutput {
@@ -46,12 +45,6 @@ func (o LookupOrganizationSettingsResultOutput) ToLookupOrganizationSettingsResu
 
 func (o LookupOrganizationSettingsResultOutput) ToLookupOrganizationSettingsResultOutputWithContext(ctx context.Context) LookupOrganizationSettingsResultOutput {
 	return o
-}
-
-func (o LookupOrganizationSettingsResultOutput) ApiKeyTagPolicy() GetOrganizationSettingsApiKeyTagPolicyOutput {
-	return o.ApplyT(func(v LookupOrganizationSettingsResult) GetOrganizationSettingsApiKeyTagPolicy {
-		return v.ApiKeyTagPolicy
-	}).(GetOrganizationSettingsApiKeyTagPolicyOutput)
 }
 
 func (o LookupOrganizationSettingsResultOutput) Id() pulumi.StringOutput {

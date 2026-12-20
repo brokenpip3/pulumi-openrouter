@@ -25,19 +25,15 @@ namespace Pulumi.Openrouter
     [OutputType]
     public sealed class GetOrganizationSettingsResult
     {
-        public readonly Outputs.GetOrganizationSettingsApiKeyTagPolicyResult ApiKeyTagPolicy;
         public readonly string Id;
         public readonly bool IsFilteredModelCatalogEnabled;
 
         [OutputConstructor]
         private GetOrganizationSettingsResult(
-            Outputs.GetOrganizationSettingsApiKeyTagPolicyResult apiKeyTagPolicy,
-
             string id,
 
             bool isFilteredModelCatalogEnabled)
         {
-            ApiKeyTagPolicy = apiKeyTagPolicy;
             Id = id;
             IsFilteredModelCatalogEnabled = isFilteredModelCatalogEnabled;
         }

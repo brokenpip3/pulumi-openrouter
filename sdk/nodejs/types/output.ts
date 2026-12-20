@@ -7,36 +7,18 @@ import * as outputs from "../types/output";
 
 export interface ApiKeyExternal {
     /**
+     * Optional partner-supplied API key with a minimum length of 32 characters and sufficient entropy. Stored as a SHA-256 hash and never returned. Requires replacement if changed.
+     */
+    apiKey?: string;
+    /**
      * Partner's external user identifier for attribution: 1 to 512 characters after surrounding whitespace is trimmed, well-formed Unicode, no NUL. For organization keys outside HIPAA workspaces, the value is registered as an external user if it does not exist yet, and the key is linked to it. Requires replacement if changed.
      */
     user: string;
 }
 
-export interface ApiKeyTag {
-    /**
-     * Tag key, as it was entered. Not Null
-     */
-    key: string;
-    /**
-     * Tag value, as it was entered, or null when the tag is just a key.
-     */
-    value: string;
-}
-
-export interface GetApiKeyTag {
-    /**
-     * Tag key, as it was entered.
-     */
-    key: string;
-    /**
-     * Tag value, as it was entered, or null when the tag is just a key.
-     */
-    value: string;
-}
-
 export interface GetApiKeysData {
     /**
-     * Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
+     * Total external BYOK usage (in USD) for the API key
      */
     byokUsage: number;
     /**
@@ -44,7 +26,7 @@ export interface GetApiKeysData {
      */
     byokUsageDaily: number;
     /**
-     * External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
+     * External BYOK usage (in USD) for current UTC month
      */
     byokUsageMonthly: number;
     /**
@@ -56,7 +38,7 @@ export interface GetApiKeysData {
      */
     createdAt: string;
     /**
-     * The user ID of the key creator. For organization-owned keys, this is the member who owns the key, or null for a workspace-owned key. It is also null when the management key lacks permission to view organization or workspace members, so null alone does not mean the key is workspace-owned. For individual users, this is the user's own ID.
+     * The user ID of the key creator. For organization-owned keys, this is the member who created the key. For individual users, this is the user's own ID.
      */
     creatorUserId: string;
     /**
@@ -76,7 +58,7 @@ export interface GetApiKeysData {
      */
     hash: string;
     /**
-     * Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
+     * Whether to include external BYOK usage in the credit limit
      */
     includeByokInLimit: boolean;
     /**
@@ -92,7 +74,7 @@ export interface GetApiKeysData {
      */
     limit: number;
     /**
-     * Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `includeByokInLimit` is true.
+     * Remaining spending limit in USD
      */
     limitRemaining: number;
     /**
@@ -104,44 +86,29 @@ export interface GetApiKeysData {
      */
     name: string;
     /**
-     * Custom key-value tags attached to this API key.
-     */
-    tags: outputs.GetApiKeysDataTag[];
-    /**
      * ISO 8601 timestamp of when the API key was last updated
      */
     updatedAt: string;
     /**
-     * Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byokUsage`, but a BYOK platform fee, where charged, is credit spend and is included here.
+     * Total OpenRouter credit usage (in USD) for the API key
      */
     usage: number;
     /**
-     * OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
+     * OpenRouter credit usage (in USD) for the current UTC day
      */
     usageDaily: number;
     /**
-     * OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
+     * OpenRouter credit usage (in USD) for the current UTC month
      */
     usageMonthly: number;
     /**
-     * OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
+     * OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
      */
     usageWeekly: number;
     /**
      * The workspace ID this API key belongs to.
      */
     workspaceId: string;
-}
-
-export interface GetApiKeysDataTag {
-    /**
-     * Tag key, as it was entered.
-     */
-    key: string;
-    /**
-     * Tag value, as it was entered, or null when the tag is just a key.
-     */
-    value: string;
 }
 
 export interface GetByokKeysData {
@@ -182,10 +149,6 @@ export interface GetByokKeysData {
      */
     isByokOnly: boolean;
     /**
-     * Whether requests for the models this credential covers run only on exclusive credentials covering that model: never on another provider, a non-exclusive key, or OpenRouter's shared capacity. Every exclusive credential that covers the model and is eligible for the request may serve it, so two exclusive credentials with overlapping models share those models. Only credentials eligible for the request (its API key and member restrictions) count, so a request no exclusive credential is eligible for uses normal routing. A request for a model that an eligible exclusive credential covers returns a 404 when none of those credentials can serve it. The covered models are `allowedModels` when non-empty; with no or an empty `allowedModels`, an OpenAI, Anthropic, or Google credential covers every closed-weight model by that lab (for example every `openai/*` model except open-weight models such as `openai/gpt-oss-120b`, which stay on normal routing unless listed), and other providers must set a non-empty `allowedModels`. Only valid on non-fallback credentials.
-     */
-    isExclusive: boolean;
-    /**
      * Whether this credential is treated as a fallback — used only after non-fallback keys for the same provider have been tried. Cannot be combined with `isByokOnly`.
      */
     isFallback: boolean;
@@ -217,14 +180,6 @@ export interface GetByokKeysData {
 
 export interface GetCreditsData {
     /**
-     * Total credits across active (unexpired, non-exhausted) credit pool grants; omitted when the account has none. Grants may expire or carry model, provider, or author restrictions.
-     */
-    grantCredits: number;
-    /**
-     * Total credits used across active (unexpired, non-exhausted) credit pool grants, including pending reservations; omitted when the account has none.
-     */
-    grantUsage: number;
-    /**
      * Total credits purchased
      */
     totalCredits: number;
@@ -247,10 +202,6 @@ export interface GetGuardrailContentFilter {
      * Optional label used in redaction placeholders or error messages
      */
     label: string;
-    /**
-     * Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
-     */
-    name: string;
     /**
      * A regex pattern to match against request content
      */
@@ -334,257 +285,11 @@ export interface GetGuardrailMemberAssignmentsData {
     userId: string;
 }
 
-export interface GetGuardrailPolicyBudgetConfig {
-    /**
-     * Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
-     */
-    includeByokInBudgets: boolean;
-    /**
-     * Spending limit in USD
-     */
-    limitUsd: number;
-    /**
-     * Interval at which the limit resets (daily, weekly, monthly)
-     */
-    resetInterval: string;
-}
-
-export interface GetGuardrailPolicyCapacityConfig {
-    /**
-     * Distinct dimensions defining each rate-limit bucket. Must include `member` or `apiKey` and end with `model`.
-     */
-    bucketBies: string[];
-    /**
-     * One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
-     */
-    limits: outputs.GetGuardrailPolicyCapacityConfigLimit[];
-}
-
-export interface GetGuardrailPolicyCapacityConfigLimit {
-    /**
-     * Bucket capacity and per-minute refill rate.
-     */
-    limit: number;
-    /**
-     * Either `"all"` to cover every model or a non-empty list of exact model slugs.
-     */
-    models: outputs.GetGuardrailPolicyCapacityConfigLimitModels;
-    /**
-     * Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).
-     */
-    unit: string;
-}
-
-export interface GetGuardrailPolicyCapacityConfigLimitModels {
-    arrayOfStrs: string[];
-    /**
-     * Apply this limit to every model.
-     */
-    modelsEnum: string;
-}
-
-export interface GetGuardrailPolicyModelAvailabilityConfig {
-    allowProvisionalProviders: boolean;
-    allowSafetyRetentionGoogle: boolean;
-    allowSafetyRetentionOpenai: boolean;
-    allowSafetyRetentionOther: boolean;
-    allowedDataRegions: string[];
-    allowedModels: string[];
-    allowedProviders: string[];
-    enableFreeModelPublication: boolean;
-    enableFreeModelTraining: boolean;
-    enablePaidModelTraining: boolean;
-    enforceFirstPartyHarnessModels: boolean;
-    enforceVerifiedZdr: boolean;
-    enforceZdr: boolean;
-    enforceZdrAnthropic: boolean;
-    enforceZdrGoogle: boolean;
-    enforceZdrOpenai: boolean;
-    enforceZdrOther: boolean;
-    enforceZdrXai: boolean;
-    /**
-     * Model identifiers to exclude from routing (slug or canonicalSlug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
-     */
-    ignoredModels: string[];
-    ignoredProviders: string[];
-    platformBannedAuthors: string[];
-    platformBannedModels: string[];
-    platformBannedProviders: string[];
-    requireEuDataRegion: boolean;
-}
-
-export interface GetGuardrailPolicyModerationConfig {
-    armor: outputs.GetGuardrailPolicyModerationConfigArmor;
-    broadcastModelArmorFlaggedRequests: boolean;
-    contentFilterBuiltins: outputs.GetGuardrailPolicyModerationConfigContentFilterBuiltin[];
-    contentFilters: outputs.GetGuardrailPolicyModerationConfigContentFilter[];
-    enableModelArmorInjectionProtection: boolean;
-    lakeraInjectionProtectionMode: string;
-    modelArmorInjectionConfidenceLevel: string;
-    modelArmorInjectionProtectionMode: string;
-    platformImageModeratedProviders: string[];
-    platformModeratedProviders: string[];
-}
-
-export interface GetGuardrailPolicyModerationConfigArmor {
-    /**
-     * The Armor context: Claude Code's `classifierContext` (v1), with `auto_mode.{hard_deny,soft_deny,allow}` rules as strings or `{ id, instructions, threshold? }` objects and `auto_mode.environment` entries as `"Name: value"` strings or `{ name, value }` objects. `threshold` applies when Armor evaluates; when the provider evaluates natively (Anthropic dangerous-tool-use beta) rules are judged at the provider's own boundary.
-     */
-    classifierContext: outputs.GetGuardrailPolicyModerationConfigArmorClassifierContext;
-    /**
-     * `enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts without withholding any calls, regardless of `onError`. Default `enforce`.
-     */
-    mode: string;
-    /**
-     * When the classifier cannot answer (timeout, upstream error, context too long) the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`.
-     */
-    onError: string;
-    /**
-     * Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny, 17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the Anthropic Messages API and false elsewhere.
-     */
-    useCcStyleDefaultRules: boolean;
-}
-
-export interface GetGuardrailPolicyModerationConfigArmorClassifierContext {
-    additionalProperties: {[key: string]: string};
-    autoMode: outputs.GetGuardrailPolicyModerationConfigArmorClassifierContextAutoMode;
-    v: number;
-}
-
-export interface GetGuardrailPolicyModerationConfigArmorClassifierContextAutoMode {
-    allows: outputs.GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow[];
-    environments: outputs.GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment[];
-    hardDenies: outputs.GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny[];
-    softDenies: outputs.GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny[];
-}
-
-export interface GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow {
-    armorRule: outputs.GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule;
-    str: string;
-}
-
-export interface GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule {
-    /**
-     * Stable id, unique within its source; reported as the deciding rule when it fires.
-     */
-    id: string;
-    /**
-     * What the rule matches, written for the classifier.
-     */
-    instructions: string;
-    /**
-     * Display name shown in verdict explanations; defaults to the id.
-     */
-    name: string;
-    /**
-     * Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-     */
-    threshold: number;
-}
-
-export interface GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment {
-    armorEnvironmentEntry: outputs.GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry;
-    str: string;
-}
-
-export interface GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry {
-    name: string;
-    value: string;
-}
-
-export interface GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny {
-    armorRule: outputs.GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule;
-    str: string;
-}
-
-export interface GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule {
-    /**
-     * Stable id, unique within its source; reported as the deciding rule when it fires.
-     */
-    id: string;
-    /**
-     * What the rule matches, written for the classifier.
-     */
-    instructions: string;
-    /**
-     * Display name shown in verdict explanations; defaults to the id.
-     */
-    name: string;
-    /**
-     * Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-     */
-    threshold: number;
-}
-
-export interface GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny {
-    armorRule: outputs.GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule;
-    str: string;
-}
-
-export interface GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule {
-    /**
-     * Stable id, unique within its source; reported as the deciding rule when it fires.
-     */
-    id: string;
-    /**
-     * What the rule matches, written for the classifier.
-     */
-    instructions: string;
-    /**
-     * Display name shown in verdict explanations; defaults to the id.
-     */
-    name: string;
-    /**
-     * Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-     */
-    threshold: number;
-}
-
-export interface GetGuardrailPolicyModerationConfigContentFilter {
-    action: string;
-    label: string;
-    name: string;
-    pattern: string;
-}
-
-export interface GetGuardrailPolicyModerationConfigContentFilterBuiltin {
-    action: string;
-    label: string;
-    scanScope: string;
-    slug: string;
-}
-
-export interface GetGuardrailPolicyScimGroupAssignmentsData {
-    budget: string;
-    modelAvailability: string;
-    moderation: string;
-    rateLimit: string;
-    scimGroupId: string;
-    scimGroupMappingId: string;
-    workspaceId: string;
-}
-
-export interface GetGuardrailPolicyScimGroupOptOutsData {
-    policyType: string;
-    /**
-     * Member who opted out of the group policy.
-     */
-    userId: string;
-}
-
 export interface GetGuardrailsData {
-    /**
-     * Whether requests may use provisional providers, whose security practices have not been reviewed by OpenRouter. false excludes them. true and null never override an account that excludes them. Inherits the account setting when not provided.
-     */
-    allowProvisionalProviders: boolean;
     /**
      * Whether ZDR-only requests to google/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
      */
     allowSafetyRetentionGoogle: boolean;
-    /**
-     * Whether ZDR-only requests to openai/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. Applies only while OpenAI ZDR is on for the account or this guardrail; otherwise allowSafetyRetentionOther applies. Follows allowSafetyRetentionOther when null; on update, null clears a saved choice and omitting the field leaves it unchanged. While the account enforces ZDR for OpenAI or for other models, a guardrail can only be more restrictive than that account setting.
-     */
-    allowSafetyRetentionOpenai: boolean;
     /**
      * Whether ZDR-only requests to models outside the named providers (for example open-weight models on Vertex) may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
      */
@@ -634,10 +339,6 @@ export interface GetGuardrailsData {
      */
     enforceFirstPartyHarnessModels: boolean;
     /**
-     * Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
-     */
-    enforceVerifiedZdr: boolean;
-    /**
      * Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforceZdrOther instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
      *
      * @deprecated This will be removed in a future release, please migrate away from it as soon as possible
@@ -668,7 +369,7 @@ export interface GetGuardrailsData {
      */
     id: string;
     /**
-     * Array of model canonicalSlugs to exclude from routing. `["all"]` blocks every model.
+     * Array of model canonicalSlugs to exclude from routing
      */
     ignoredModels: string[];
     /**
@@ -714,10 +415,6 @@ export interface GetGuardrailsDataContentFilter {
      * Optional label used in redaction placeholders or error messages
      */
     label: string;
-    /**
-     * Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
-     */
-    name: string;
     /**
      * A regex pattern to match against request content
      */
@@ -793,10 +490,6 @@ export interface GetModelData {
      */
     id: string;
     /**
-     * Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.
-     */
-    isOpenWeight: boolean;
-    /**
      * The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.
      */
     knowledgeCutoff: string;
@@ -813,7 +506,7 @@ export interface GetModelData {
      */
     perRequestLimits: outputs.GetModelDataPerRequestLimits;
     /**
-     * Pricing information for the model. A prompt and completion of "-1" mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.
+     * Pricing information for the model
      */
     pricing: outputs.GetModelDataPricing;
     /**
@@ -870,7 +563,7 @@ export interface GetModelDataArchitecture {
 
 export interface GetModelDataBenchmarks {
     /**
-     * Benchmark index scores published by Artificial Analysis (artificialanalysis.ai), one field per index. Each score is the model's best on that index across the configurations Artificial Analysis evaluated (for example reasoning levels), so two indexes of one model can come from different configurations. The deprecated Coding Index and Agentic Index fields are null for every model: Artificial Analysis has retired those indexes. Attribute Artificial Analysis when you republish them. Omitted when Artificial Analysis has scored the model on none of them.
+     * Artificial Analysis benchmark index scores.
      */
     artificialAnalysis: outputs.GetModelDataBenchmarksArtificialAnalysis;
     /**
@@ -881,65 +574,17 @@ export interface GetModelDataBenchmarks {
 
 export interface GetModelDataBenchmarksArtificialAnalysis {
     /**
-     * Deprecated: Artificial Analysis has retired its Agentic Index and no longer publishes it. Always null.
-     *
-     * @deprecated This will be removed in a future release, please migrate away from it as soon as possible
+     * Artificial Analysis Agentic Index score
      */
     agenticIndex: number;
     /**
-     * Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.
-     */
-    codingAgentIndex: number;
-    /**
-     * Deprecated: Artificial Analysis has retired its Coding Index and no longer publishes it. Always null.
-     *
-     * @deprecated This will be removed in a future release, please migrate away from it as soon as possible
+     * Artificial Analysis Coding Index score
      */
     codingIndex: number;
     /**
-     * Artificial Analysis Cyber Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
-     */
-    cyberIndex: number;
-    /**
-     * Artificial Analysis Decision Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Published for decision models and for the language models Artificial Analysis evaluates on decision tasks. Null when Artificial Analysis has not published a score for the model.
-     */
-    decisionIndex: number;
-    /**
-     * Artificial Analysis Economics Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-     */
-    economicsIndex: number;
-    /**
-     * Artificial Analysis Engineering Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-     */
-    engineeringIndex: number;
-    /**
-     * Artificial Analysis Finance & Accounting Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-     */
-    financeAndAccountingIndex: number;
-    /**
-     * Artificial Analysis Healthcare & Medical Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-     */
-    healthcareAndMedicalIndex: number;
-    /**
-     * Artificial Analysis Intelligence Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+     * Artificial Analysis Intelligence Index score
      */
     intelligenceIndex: number;
-    /**
-     * Artificial Analysis Legal Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-     */
-    legalIndex: number;
-    /**
-     * Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
-     */
-    multilingualIndex: number;
-    /**
-     * Artificial Analysis Openness Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
-     */
-    opennessIndex: number;
-    /**
-     * Artificial Analysis Strategy & Ops Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-     */
-    strategyAndOpsIndex: number;
 }
 
 export interface GetModelDataBenchmarksDesignArena {
@@ -1042,7 +687,7 @@ export interface GetModelDataPricing {
      */
     internalReasoning: string;
     /**
-     * Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without minPromptTokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+     * Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
      */
     overrides: outputs.GetModelDataPricingOverride[];
     /**
@@ -1050,7 +695,7 @@ export interface GetModelDataPricing {
      */
     prompt: string;
     /**
-     * Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
+     * Price in USD per request
      */
     request: string;
     /**
@@ -1116,10 +761,6 @@ export interface GetModelDataReasoning {
      * When true, reasoning cannot be disabled and effort "none" is rejected.
      */
     mandatory: boolean;
-    /**
-     * Present and `true` when the model supports Persistent reasoning in Codex. This is a separate mode, not a `reasoning.effort` value.
-     */
-    persistent: boolean;
     /**
      * Allowed reasoning effort values for this model, in descending effort order (highest first). Null means no allowlist — all gateway effort values are accepted.
      */
@@ -1195,10 +836,6 @@ export interface GetModelsData {
      */
     id: string;
     /**
-     * Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.
-     */
-    isOpenWeight: boolean;
-    /**
      * The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.
      */
     knowledgeCutoff: string;
@@ -1215,7 +852,7 @@ export interface GetModelsData {
      */
     perRequestLimits: outputs.GetModelsDataPerRequestLimits;
     /**
-     * Pricing information for the model. A prompt and completion of "-1" mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.
+     * Pricing information for the model
      */
     pricing: outputs.GetModelsDataPricing;
     /**
@@ -1272,7 +909,7 @@ export interface GetModelsDataArchitecture {
 
 export interface GetModelsDataBenchmarks {
     /**
-     * Benchmark index scores published by Artificial Analysis (artificialanalysis.ai), one field per index. Each score is the model's best on that index across the configurations Artificial Analysis evaluated (for example reasoning levels), so two indexes of one model can come from different configurations. The deprecated Coding Index and Agentic Index fields are null for every model: Artificial Analysis has retired those indexes. Attribute Artificial Analysis when you republish them. Omitted when Artificial Analysis has scored the model on none of them.
+     * Artificial Analysis benchmark index scores.
      */
     artificialAnalysis: outputs.GetModelsDataBenchmarksArtificialAnalysis;
     /**
@@ -1283,65 +920,17 @@ export interface GetModelsDataBenchmarks {
 
 export interface GetModelsDataBenchmarksArtificialAnalysis {
     /**
-     * Deprecated: Artificial Analysis has retired its Agentic Index and no longer publishes it. Always null.
-     *
-     * @deprecated This will be removed in a future release, please migrate away from it as soon as possible
+     * Artificial Analysis Agentic Index score
      */
     agenticIndex: number;
     /**
-     * Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.
-     */
-    codingAgentIndex: number;
-    /**
-     * Deprecated: Artificial Analysis has retired its Coding Index and no longer publishes it. Always null.
-     *
-     * @deprecated This will be removed in a future release, please migrate away from it as soon as possible
+     * Artificial Analysis Coding Index score
      */
     codingIndex: number;
     /**
-     * Artificial Analysis Cyber Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
-     */
-    cyberIndex: number;
-    /**
-     * Artificial Analysis Decision Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Published for decision models and for the language models Artificial Analysis evaluates on decision tasks. Null when Artificial Analysis has not published a score for the model.
-     */
-    decisionIndex: number;
-    /**
-     * Artificial Analysis Economics Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-     */
-    economicsIndex: number;
-    /**
-     * Artificial Analysis Engineering Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-     */
-    engineeringIndex: number;
-    /**
-     * Artificial Analysis Finance & Accounting Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-     */
-    financeAndAccountingIndex: number;
-    /**
-     * Artificial Analysis Healthcare & Medical Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-     */
-    healthcareAndMedicalIndex: number;
-    /**
-     * Artificial Analysis Intelligence Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+     * Artificial Analysis Intelligence Index score
      */
     intelligenceIndex: number;
-    /**
-     * Artificial Analysis Legal Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-     */
-    legalIndex: number;
-    /**
-     * Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
-     */
-    multilingualIndex: number;
-    /**
-     * Artificial Analysis Openness Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
-     */
-    opennessIndex: number;
-    /**
-     * Artificial Analysis Strategy & Ops Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-     */
-    strategyAndOpsIndex: number;
 }
 
 export interface GetModelsDataBenchmarksDesignArena {
@@ -1444,7 +1033,7 @@ export interface GetModelsDataPricing {
      */
     internalReasoning: string;
     /**
-     * Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without minPromptTokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+     * Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
      */
     overrides: outputs.GetModelsDataPricingOverride[];
     /**
@@ -1452,7 +1041,7 @@ export interface GetModelsDataPricing {
      */
     prompt: string;
     /**
-     * Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
+     * Price in USD per request
      */
     request: string;
     /**
@@ -1518,10 +1107,6 @@ export interface GetModelsDataReasoning {
      * When true, reasoning cannot be disabled and effort "none" is rejected.
      */
     mandatory: boolean;
-    /**
-     * Present and `true` when the model supports Persistent reasoning in Codex. This is a separate mode, not a `reasoning.effort` value.
-     */
-    persistent: boolean;
     /**
      * Allowed reasoning effort values for this model, in descending effort order (highest first). Null means no allowlist — all gateway effort values are accepted.
      */
@@ -2813,7 +2398,7 @@ export interface GetObservabilityDestinationS3Config {
      */
     headers: {[key: string]: string};
     /**
-     * Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
+     * Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
      */
     pathTemplate: string;
     prefix: string;
@@ -4516,7 +4101,7 @@ export interface GetObservabilityDestinationsDataS3Config {
      */
     headers: {[key: string]: string};
     /**
-     * Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
+     * Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
      */
     pathTemplate: string;
     prefix: string;
@@ -4946,10 +4531,6 @@ export interface GetOrganizationMembersData {
      */
     email: string;
     /**
-     * The member's user ID at your identity provider. When OpenRouter has set your organization's SSO connection to copy a SCIM attribute (for Entra, the object ID), it is that value, recorded when your SCIM directory provisions the member. Otherwise it is the user ID your identity provider sends when the member signs in through that connection (for Okta, `id` = `user.id`; for other identity providers, contact support), recorded after that sign-in. Set for members your organization's SCIM directory provisioned, once OpenRouter syncs them. Null before then, or when this organization's directory did not provision the member. Members can keep their last synced value after the directory is removed.
-     */
-    externalId: string;
-    /**
      * First name of the member
      */
     firstName: string;
@@ -4965,21 +4546,6 @@ export interface GetOrganizationMembersData {
      * Role of the member in the organization. `org:viewer` is coming soon and not yet available. Once launched, it has read-only organization access: it can view organization settings, billing and workspaces but not change them. Workspace roles can still grant write access in specific workspaces.
      */
     role: string;
-}
-
-export interface GetOrganizationSettingsApiKeyTagPolicy {
-    /**
-     * When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
-     */
-    isAdminDefinedKeysOnly: boolean;
-    /**
-     * When true, every new API key must carry at least one tag, plus each key in `requiredTagKeys`.
-     */
-    isTagsRequiredOnNewKeys: boolean;
-    /**
-     * Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `isTagsRequiredOnNewKeys` is true. At most 5, including the organization's own required keys.
-     */
-    requiredTagKeys: string[];
 }
 
 export interface GetPresetData {
@@ -5070,10 +4636,6 @@ export interface GetPrivateEndpointSettings {
      */
     maxPromptTokens: number;
     /**
-     * Prompt-caching controls for an OpenAI-compatible private endpoint. Accepted fields default on after validation; explicit owner settings override the defaults.
-     */
-    promptCaching: outputs.GetPrivateEndpointSettingsPromptCaching;
-    /**
      * Weight precision the deployment runs at; `unknown` when not stated.
      */
     quantization: string;
@@ -5113,17 +4675,6 @@ export interface GetPrivateEndpointSettingsInputs {
      * Accepts image URLs. `null` keeps the provider default.
      */
     imageUrls: boolean;
-}
-
-export interface GetPrivateEndpointSettingsPromptCaching {
-    /**
-     * Forward top-level, message, and tool cacheControl markers. Defaults on after endpoint validation accepts these fields; otherwise off. Set false to opt out, or true to declare support explicitly.
-     */
-    cacheControl: boolean;
-    /**
-     * Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
-     */
-    promptCacheKey: boolean;
 }
 
 export interface GetPrivateEndpointSettingsReasoning {
@@ -5187,19 +4738,6 @@ export interface GetProvidersData {
     termsOfServiceUrl: string;
 }
 
-export interface GetScimGroupMappingsData {
-    createdAt: string;
-    id: string;
-    organizationId: string;
-    /**
-     * Workspace role granted to members of the SCIM group. `viewer` and `restrictedViewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restrictedViewer` is read-only for the member’s own activity).
-     */
-    role: string;
-    scimGroupId: string;
-    updatedAt: string;
-    workspaceId: string;
-}
-
 export interface GetScimGroupsData {
     createdAt: string;
     displayName: string;
@@ -5207,141 +4745,6 @@ export interface GetScimGroupsData {
     id: string;
     organizationId: string;
     updatedAt: string;
-}
-
-export interface GetScimOrganizationRoleMappingsData {
-    createdAt: string;
-    id: string;
-    /**
-     * Resolution order when a user is in several mapped groups; lower wins.
-     */
-    precedence: number;
-    /**
-     * Organization role granted to members of the mapped SCIM group.
-     */
-    role: string;
-    scimGroupDisplayName: string;
-    /**
-     * ID of the SCIM group (from `GET /scim/groups`). `null` when the identity provider group has not been synced yet.
-     */
-    scimGroupId: string;
-    updatedAt: string;
-}
-
-export interface GetShadowRuleTargetsByokKey {
-    /**
-     * Models allowed by the key, or null if unrestricted.
-     */
-    allowedModels: string[];
-    /**
-     * Public key UUID.
-     */
-    id: string;
-    /**
-     * Key name.
-     */
-    name: string;
-}
-
-export interface GetShadowRuleTargetsEndpoint {
-    /**
-     * Endpoint UUID.
-     */
-    id: string;
-    /**
-     * Reasons this endpoint cannot receive shadow traffic.
-     */
-    ineligibilityReasons: string[];
-    /**
-     * Whether this endpoint is a draft.
-     */
-    isDraft: boolean;
-    /**
-     * Whether this endpoint is private.
-     */
-    isPrivate: boolean;
-    /**
-     * Model variant permaslug.
-     */
-    model: string;
-    /**
-     * Provider name.
-     */
-    providerName: string;
-    /**
-     * Provider region.
-     */
-    providerRegion: string;
-    /**
-     * Endpoint quantization.
-     */
-    quantization: string;
-    /**
-     * Endpoint service tier.
-     */
-    serviceTier: string;
-}
-
-export interface GetShadowRulesRule {
-    /**
-     * Creation timestamp.
-     */
-    createdAt: string;
-    /**
-     * Whether the rule is enabled.
-     */
-    enabled: boolean;
-    /**
-     * Rule UUID.
-     */
-    id: string;
-    /**
-     * Sampling percentage, or null for all matching traffic.
-     */
-    samplePercent: number;
-    /**
-     * Model variant to match.
-     */
-    sourceModel: string;
-    /**
-     * Public BYOK key UUID, if used.
-     */
-    targetByokKeyId: string;
-    /**
-     * Pinned endpoint UUID, if used.
-     */
-    targetEndpointId: string;
-    /**
-     * Model override, or null to use the source model.
-     */
-    targetModel: string;
-    /**
-     * Last update timestamp.
-     */
-    updatedAt: string;
-    /**
-     * Workspace UUID.
-     */
-    workspaceId: string;
-}
-
-export interface GetWorkspaceApiKeyTagPolicy {
-    /**
-     * Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.
-     */
-    effectiveRequiredTagKeys: string[];
-    /**
-     * When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
-     */
-    isAdminDefinedKeysOnly: boolean;
-    /**
-     * When true, every new API key must carry at least one tag, plus each key in `requiredTagKeys`.
-     */
-    isTagsRequiredOnNewKeys: boolean;
-    /**
-     * Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `isTagsRequiredOnNewKeys` is true. At most 5, including the organization's own required keys.
-     */
-    requiredTagKeys: string[];
 }
 
 export interface GetWorkspaceBudgetsData {
@@ -5394,125 +4797,7 @@ export interface GetWorkspaceMembersData {
     workspaceId: string;
 }
 
-export interface GetWorkspaceRoutingConfigDefault {
-    provider: string;
-    splits: outputs.GetWorkspaceRoutingConfigDefaultSplit[];
-    type: string;
-}
-
-export interface GetWorkspaceRoutingConfigDefaultSplit {
-    provider: string;
-    share: number;
-    type: string;
-}
-
-export interface GetWorkspaceRoutingConfigModels {
-    entries: outputs.GetWorkspaceRoutingConfigModelsEntry[];
-}
-
-export interface GetWorkspaceRoutingConfigModelsEntry {
-    provider: string;
-    splits: outputs.GetWorkspaceRoutingConfigModelsEntrySplit[];
-    type: string;
-}
-
-export interface GetWorkspaceRoutingConfigModelsEntrySplit {
-    provider: string;
-    share: number;
-    type: string;
-}
-
-export interface GetWorkspaceRoutingConfigProblem {
-    code: string;
-    entry: outputs.GetWorkspaceRoutingConfigProblemEntry;
-    list: outputs.GetWorkspaceRoutingConfigProblemList;
-    model: string;
-}
-
-export interface GetWorkspaceRoutingConfigProblemEntry {
-    provider: string;
-    type: string;
-}
-
-export interface GetWorkspaceRoutingConfigProblemList {
-    key: string;
-    level: string;
-}
-
-export interface GetWorkspaceRoutingConfigRequestOverrides {
-    defaultAction: string;
-    fields: {[key: string]: string};
-}
-
-export interface GetWorkspaceRoutingConfigsData {
-    /**
-     * Time when the API created the configuration (RFC 3339).
-     */
-    createdAt: string;
-    /**
-     * OpenRouter uses this ordered list when the model has no list of its own.
-     */
-    defaults: outputs.GetWorkspaceRoutingConfigsDataDefault[];
-    /**
-     * Routing configuration ID.
-     */
-    id: string;
-    /**
-     * Lists by model permaslug, the model's permanent API identifier. Each model has an `entries` list. The data source returns an empty map when the workspace has no model lists.
-     */
-    models: {[key: string]: outputs.GetWorkspaceRoutingConfigsDataModels};
-    /**
-     * Rules for routing options that clients send with a request, such as `provider.order`.
-     */
-    requestOverrides: outputs.GetWorkspaceRoutingConfigsDataRequestOverrides;
-    /**
-     * Time of the last update (RFC 3339).
-     */
-    updatedAt: string;
-    /**
-     * Workspace UUID.
-     */
-    workspaceId: string;
-}
-
-export interface GetWorkspaceRoutingConfigsDataDefault {
-    provider: string;
-    splits: outputs.GetWorkspaceRoutingConfigsDataDefaultSplit[];
-    type: string;
-}
-
-export interface GetWorkspaceRoutingConfigsDataDefaultSplit {
-    provider: string;
-    share: number;
-    type: string;
-}
-
-export interface GetWorkspaceRoutingConfigsDataModels {
-    entries: outputs.GetWorkspaceRoutingConfigsDataModelsEntry[];
-}
-
-export interface GetWorkspaceRoutingConfigsDataModelsEntry {
-    provider: string;
-    splits: outputs.GetWorkspaceRoutingConfigsDataModelsEntrySplit[];
-    type: string;
-}
-
-export interface GetWorkspaceRoutingConfigsDataModelsEntrySplit {
-    provider: string;
-    share: number;
-    type: string;
-}
-
-export interface GetWorkspaceRoutingConfigsDataRequestOverrides {
-    defaultAction: string;
-    fields: {[key: string]: string};
-}
-
 export interface GetWorkspacesData {
-    /**
-     * This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.
-     */
-    apiKeyTagPolicy: outputs.GetWorkspacesDataApiKeyTagPolicy;
     /**
      * ISO 8601 timestamp of when the workspace was created
      */
@@ -5550,11 +4835,11 @@ export interface GetWorkspacesData {
      */
     id: string;
     /**
-     * Whether BYOK (bring-your-own-key) spend counts toward this workspace's budgets. Omitted without settings and budget visibility. Set it via the workspace budget endpoints.
+     * Whether BYOK (bring-your-own-key) spend counts toward this workspace's budgets. Set it via the workspace budget endpoints.
      */
     includeByokInBudgets: boolean;
     /**
-     * API key IDs used to filter I/O logging. Null means all keys are logged. Omitted without access to workspace settings and API key identifiers.
+     * Optional array of API key IDs to filter I/O logging. Null means all keys are logged.
      */
     ioLoggingApiKeyIds: number[];
     /**
@@ -5578,10 +4863,6 @@ export interface GetWorkspacesData {
      */
     name: string;
     /**
-     * Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted.
-     */
-    shadowApiKeyHash: string;
-    /**
      * URL-friendly slug for the workspace
      */
     slug: string;
@@ -5589,25 +4870,6 @@ export interface GetWorkspacesData {
      * ISO 8601 timestamp of when the workspace was last updated
      */
     updatedAt: string;
-}
-
-export interface GetWorkspacesDataApiKeyTagPolicy {
-    /**
-     * Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.
-     */
-    effectiveRequiredTagKeys: string[];
-    /**
-     * When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
-     */
-    isAdminDefinedKeysOnly: boolean;
-    /**
-     * When true, every new API key must carry at least one tag, plus each key in `requiredTagKeys`.
-     */
-    isTagsRequiredOnNewKeys: boolean;
-    /**
-     * Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `isTagsRequiredOnNewKeys` is true. At most 5, including the organization's own required keys.
-     */
-    requiredTagKeys: string[];
 }
 
 export interface GuardrailContentFilter {
@@ -5623,10 +4885,6 @@ export interface GuardrailContentFilter {
      * Optional label used in redaction placeholders or error messages
      */
     label: string;
-    /**
-     * Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
-     */
-    name: string;
     /**
      * A regex pattern to match against request content. Not Null
      */
@@ -5650,478 +4908,6 @@ export interface GuardrailContentFilterBuiltin {
     scanScope: string;
     /**
      * The builtin filter identifier. Not Null; must be one of ["email", "phone", "ssn", "credit-card", "ip-address", "secrets", "person-name", "address", "regex-prompt-injection"]
-     */
-    slug: string;
-}
-
-export interface GuardrailPolicyAccountBudgetConfig {
-    /**
-     * Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
-     */
-    includeByokInBudgets: boolean;
-    /**
-     * Spending limit in USD
-     */
-    limitUsd?: number;
-    /**
-     * Interval at which the limit resets (daily, weekly, monthly). must be one of ["daily", "weekly", "monthly"]
-     */
-    resetInterval?: string;
-}
-
-export interface GuardrailPolicyAccountModelAvailabilityConfig {
-    allowProvisionalProviders: boolean;
-    allowSafetyRetentionGoogle: boolean;
-    allowSafetyRetentionOpenai: boolean;
-    allowSafetyRetentionOther: boolean;
-    allowedDataRegions: string[];
-    allowedModels: string[];
-    allowedProviders: string[];
-    enableFreeModelPublication: boolean;
-    enableFreeModelTraining: boolean;
-    enablePaidModelTraining: boolean;
-    enforceFirstPartyHarnessModels: boolean;
-    enforceVerifiedZdr: boolean;
-    enforceZdr: boolean;
-    enforceZdrAnthropic: boolean;
-    enforceZdrGoogle: boolean;
-    enforceZdrOpenai: boolean;
-    enforceZdrOther: boolean;
-    enforceZdrXai: boolean;
-    /**
-     * Model identifiers to exclude from routing (slug or canonicalSlug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
-     */
-    ignoredModels: string[];
-    ignoredProviders: string[];
-    platformBannedAuthors: string[];
-    platformBannedModels: string[];
-    platformBannedProviders: string[];
-    requireEuDataRegion: boolean;
-}
-
-export interface GuardrailPolicyAccountModerationConfig {
-    armor?: outputs.GuardrailPolicyAccountModerationConfigArmor;
-    broadcastModelArmorFlaggedRequests: boolean;
-    contentFilterBuiltins: outputs.GuardrailPolicyAccountModerationConfigContentFilterBuiltin[];
-    contentFilters: outputs.GuardrailPolicyAccountModerationConfigContentFilter[];
-    enableModelArmorInjectionProtection: boolean;
-    /**
-     * must be one of ["block", "flag"]
-     */
-    lakeraInjectionProtectionMode: string;
-    /**
-     * must be one of ["low", "medium", "high"]
-     */
-    modelArmorInjectionConfidenceLevel: string;
-    /**
-     * must be one of ["block", "flag"]
-     */
-    modelArmorInjectionProtectionMode: string;
-    platformImageModeratedProviders: string[];
-    platformModeratedProviders: string[];
-}
-
-export interface GuardrailPolicyAccountModerationConfigArmor {
-    /**
-     * The Armor context: Claude Code's `classifierContext` (v1), with `auto_mode.{hard_deny,soft_deny,allow}` rules as strings or `{ id, instructions, threshold? }` objects and `auto_mode.environment` entries as `"Name: value"` strings or `{ name, value }` objects. `threshold` applies when Armor evaluates; when the provider evaluates natively (Anthropic dangerous-tool-use beta) rules are judged at the provider's own boundary.
-     */
-    classifierContext: outputs.GuardrailPolicyAccountModerationConfigArmorClassifierContext;
-    /**
-     * `enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts without withholding any calls, regardless of `onError`. Default `enforce`. must be one of ["enforce", "audit"]
-     */
-    mode: string;
-    /**
-     * When the classifier cannot answer (timeout, upstream error, context too long) the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`. must be one of ["log", "block"]
-     */
-    onError: string;
-    /**
-     * Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny, 17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the Anthropic Messages API and false elsewhere.
-     */
-    useCcStyleDefaultRules: boolean;
-}
-
-export interface GuardrailPolicyAccountModerationConfigArmorClassifierContext {
-    additionalProperties: {[key: string]: string};
-    autoMode: outputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoMode;
-    /**
-     * Not Null
-     */
-    v: number;
-}
-
-export interface GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoMode {
-    allows: outputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllow[];
-    environments: outputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironment[];
-    hardDenies: outputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDeny[];
-    softDenies: outputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDeny[];
-}
-
-export interface GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllow {
-    armorRule?: outputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRule;
-    str?: string;
-}
-
-export interface GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRule {
-    /**
-     * Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
-     */
-    id: string;
-    /**
-     * What the rule matches, written for the classifier. Not Null
-     */
-    instructions: string;
-    /**
-     * Display name shown in verdict explanations; defaults to the id.
-     */
-    name: string;
-    /**
-     * Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-     */
-    threshold: number;
-}
-
-export interface GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironment {
-    armorEnvironmentEntry?: outputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry;
-    str?: string;
-}
-
-export interface GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry {
-    /**
-     * Not Null
-     */
-    name: string;
-    /**
-     * Not Null
-     */
-    value: string;
-}
-
-export interface GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDeny {
-    armorRule?: outputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule;
-    str?: string;
-}
-
-export interface GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule {
-    /**
-     * Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
-     */
-    id: string;
-    /**
-     * What the rule matches, written for the classifier. Not Null
-     */
-    instructions: string;
-    /**
-     * Display name shown in verdict explanations; defaults to the id.
-     */
-    name: string;
-    /**
-     * Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-     */
-    threshold: number;
-}
-
-export interface GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDeny {
-    armorRule?: outputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule;
-    str?: string;
-}
-
-export interface GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule {
-    /**
-     * Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
-     */
-    id: string;
-    /**
-     * What the rule matches, written for the classifier. Not Null
-     */
-    instructions: string;
-    /**
-     * Display name shown in verdict explanations; defaults to the id.
-     */
-    name: string;
-    /**
-     * Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-     */
-    threshold: number;
-}
-
-export interface GuardrailPolicyAccountModerationConfigContentFilter {
-    /**
-     * Not Null; must be one of ["redact", "block", "flag"]
-     */
-    action: string;
-    label: string;
-    name: string;
-    /**
-     * Not Null
-     */
-    pattern: string;
-}
-
-export interface GuardrailPolicyAccountModerationConfigContentFilterBuiltin {
-    /**
-     * Not Null; must be one of ["redact", "block", "flag"]
-     */
-    action: string;
-    label: string;
-    /**
-     * must be one of ["userOnly", "allMessages"]
-     */
-    scanScope: string;
-    /**
-     * Not Null; must be one of ["email", "phone", "ssn", "credit-card", "ip-address", "secrets", "person-name", "address", "regex-prompt-injection"]
-     */
-    slug: string;
-}
-
-export interface GuardrailPolicyBudgetConfig {
-    /**
-     * Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
-     */
-    includeByokInBudgets: boolean;
-    /**
-     * Spending limit in USD
-     */
-    limitUsd?: number;
-    /**
-     * Interval at which the limit resets (daily, weekly, monthly). must be one of ["daily", "weekly", "monthly"]
-     */
-    resetInterval?: string;
-}
-
-export interface GuardrailPolicyCapacityConfig {
-    /**
-     * Distinct dimensions defining each rate-limit bucket. Must include `member` or `apiKey` and end with `model`.
-     */
-    bucketBies: string[];
-    /**
-     * One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
-     */
-    limits: outputs.GuardrailPolicyCapacityConfigLimit[];
-}
-
-export interface GuardrailPolicyCapacityConfigLimit {
-    /**
-     * Bucket capacity and per-minute refill rate. Not Null
-     */
-    limit: number;
-    /**
-     * Either `"all"` to cover every model or a non-empty list of exact model slugs. Not Null
-     */
-    models: outputs.GuardrailPolicyCapacityConfigLimitModels;
-    /**
-     * Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`). Not Null; must be one of ["tokens", "requests"]
-     */
-    unit: string;
-}
-
-export interface GuardrailPolicyCapacityConfigLimitModels {
-    arrayOfStrs?: string[];
-    /**
-     * Apply this limit to every model. must be "all"
-     */
-    modelsEnum?: string;
-}
-
-export interface GuardrailPolicyModelAvailabilityConfig {
-    allowProvisionalProviders: boolean;
-    allowSafetyRetentionGoogle: boolean;
-    allowSafetyRetentionOpenai: boolean;
-    allowSafetyRetentionOther: boolean;
-    allowedDataRegions: string[];
-    allowedModels: string[];
-    allowedProviders: string[];
-    enableFreeModelPublication: boolean;
-    enableFreeModelTraining: boolean;
-    enablePaidModelTraining: boolean;
-    enforceFirstPartyHarnessModels: boolean;
-    enforceVerifiedZdr: boolean;
-    enforceZdr: boolean;
-    enforceZdrAnthropic: boolean;
-    enforceZdrGoogle: boolean;
-    enforceZdrOpenai: boolean;
-    enforceZdrOther: boolean;
-    enforceZdrXai: boolean;
-    /**
-     * Model identifiers to exclude from routing (slug or canonicalSlug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
-     */
-    ignoredModels: string[];
-    ignoredProviders: string[];
-    platformBannedAuthors: string[];
-    platformBannedModels: string[];
-    platformBannedProviders: string[];
-    requireEuDataRegion: boolean;
-}
-
-export interface GuardrailPolicyModerationConfig {
-    armor?: outputs.GuardrailPolicyModerationConfigArmor;
-    broadcastModelArmorFlaggedRequests: boolean;
-    contentFilterBuiltins: outputs.GuardrailPolicyModerationConfigContentFilterBuiltin[];
-    contentFilters: outputs.GuardrailPolicyModerationConfigContentFilter[];
-    enableModelArmorInjectionProtection: boolean;
-    /**
-     * must be one of ["block", "flag"]
-     */
-    lakeraInjectionProtectionMode: string;
-    /**
-     * must be one of ["low", "medium", "high"]
-     */
-    modelArmorInjectionConfidenceLevel: string;
-    /**
-     * must be one of ["block", "flag"]
-     */
-    modelArmorInjectionProtectionMode: string;
-    platformImageModeratedProviders: string[];
-    platformModeratedProviders: string[];
-}
-
-export interface GuardrailPolicyModerationConfigArmor {
-    /**
-     * The Armor context: Claude Code's `classifierContext` (v1), with `auto_mode.{hard_deny,soft_deny,allow}` rules as strings or `{ id, instructions, threshold? }` objects and `auto_mode.environment` entries as `"Name: value"` strings or `{ name, value }` objects. `threshold` applies when Armor evaluates; when the provider evaluates natively (Anthropic dangerous-tool-use beta) rules are judged at the provider's own boundary.
-     */
-    classifierContext: outputs.GuardrailPolicyModerationConfigArmorClassifierContext;
-    /**
-     * `enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts without withholding any calls, regardless of `onError`. Default `enforce`. must be one of ["enforce", "audit"]
-     */
-    mode: string;
-    /**
-     * When the classifier cannot answer (timeout, upstream error, context too long) the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`. must be one of ["log", "block"]
-     */
-    onError: string;
-    /**
-     * Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny, 17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the Anthropic Messages API and false elsewhere.
-     */
-    useCcStyleDefaultRules: boolean;
-}
-
-export interface GuardrailPolicyModerationConfigArmorClassifierContext {
-    additionalProperties: {[key: string]: string};
-    autoMode: outputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoMode;
-    /**
-     * Not Null
-     */
-    v: number;
-}
-
-export interface GuardrailPolicyModerationConfigArmorClassifierContextAutoMode {
-    allows: outputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow[];
-    environments: outputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment[];
-    hardDenies: outputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny[];
-    softDenies: outputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny[];
-}
-
-export interface GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow {
-    armorRule?: outputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule;
-    str?: string;
-}
-
-export interface GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule {
-    /**
-     * Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
-     */
-    id: string;
-    /**
-     * What the rule matches, written for the classifier. Not Null
-     */
-    instructions: string;
-    /**
-     * Display name shown in verdict explanations; defaults to the id.
-     */
-    name: string;
-    /**
-     * Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-     */
-    threshold: number;
-}
-
-export interface GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment {
-    armorEnvironmentEntry?: outputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry;
-    str?: string;
-}
-
-export interface GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry {
-    /**
-     * Not Null
-     */
-    name: string;
-    /**
-     * Not Null
-     */
-    value: string;
-}
-
-export interface GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny {
-    armorRule?: outputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule;
-    str?: string;
-}
-
-export interface GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule {
-    /**
-     * Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
-     */
-    id: string;
-    /**
-     * What the rule matches, written for the classifier. Not Null
-     */
-    instructions: string;
-    /**
-     * Display name shown in verdict explanations; defaults to the id.
-     */
-    name: string;
-    /**
-     * Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-     */
-    threshold: number;
-}
-
-export interface GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny {
-    armorRule?: outputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule;
-    str?: string;
-}
-
-export interface GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule {
-    /**
-     * Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
-     */
-    id: string;
-    /**
-     * What the rule matches, written for the classifier. Not Null
-     */
-    instructions: string;
-    /**
-     * Display name shown in verdict explanations; defaults to the id.
-     */
-    name: string;
-    /**
-     * Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-     */
-    threshold: number;
-}
-
-export interface GuardrailPolicyModerationConfigContentFilter {
-    /**
-     * Not Null; must be one of ["redact", "block", "flag"]
-     */
-    action: string;
-    label: string;
-    name: string;
-    /**
-     * Not Null
-     */
-    pattern: string;
-}
-
-export interface GuardrailPolicyModerationConfigContentFilterBuiltin {
-    /**
-     * Not Null; must be one of ["redact", "block", "flag"]
-     */
-    action: string;
-    label: string;
-    /**
-     * must be one of ["userOnly", "allMessages"]
-     */
-    scanScope: string;
-    /**
-     * Not Null; must be one of ["email", "phone", "ssn", "credit-card", "ip-address", "secrets", "person-name", "address", "regex-prompt-injection"]
      */
     slug: string;
 }
@@ -6546,7 +5332,7 @@ export interface ObservabilityDestinationFilterRulesGroup {
 
 export interface ObservabilityDestinationFilterRulesGroupRule {
     /**
-     * must be one of ["model", "provider", "sessionId", "userId", "apiKeyName", "finishReason", "zdrEnforced", "input", "output", "totalCost", "totalTokens", "promptTokens", "completionTokens"]
+     * must be one of ["model", "provider", "sessionId", "userId", "apiKeyName", "finishReason", "input", "output", "totalCost", "totalTokens", "promptTokens", "completionTokens"]
      */
     field: string;
     /**
@@ -7401,7 +6187,7 @@ export interface ObservabilityDestinationS3 {
 export interface ObservabilityDestinationS3Config {
     accessKeyId: string;
     /**
-     * IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys.
+     * IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys. Default: "accessKeys"
      */
     authMode: string;
     bucketName: string;
@@ -7418,7 +6204,7 @@ export interface ObservabilityDestinationS3Config {
      */
     headers: {[key: string]: string};
     /**
-     * Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
+     * Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
      */
     pathTemplate: string;
     prefix: string;
@@ -7842,21 +6628,6 @@ export interface ObservabilityDestinationWebhookFilterRulesGroupRuleValue {
     str: string;
 }
 
-export interface OrganizationSettingsApiKeyTagPolicy {
-    /**
-     * When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys. Not Null
-     */
-    isAdminDefinedKeysOnly: boolean;
-    /**
-     * When true, every new API key must carry at least one tag, plus each key in `requiredTagKeys`. Not Null
-     */
-    isTagsRequiredOnNewKeys: boolean;
-    /**
-     * Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `isTagsRequiredOnNewKeys` is true. At most 5, including the organization's own required keys. Not Null
-     */
-    requiredTagKeys: string[];
-}
-
 export interface PrivateEndpointActivate {
     /**
      * Workspace whose BYOK credential is used for the live validation call. The workspace must belong to your account.
@@ -7903,10 +6674,6 @@ export interface PrivateEndpointSettings {
      */
     maxPromptTokens: number;
     /**
-     * Change only the named prompt-caching flags; omitted flags keep their stored value.
-     */
-    promptCaching: outputs.PrivateEndpointSettingsPromptCaching;
-    /**
      * Weight precision the deployment runs at; `unknown` when not stated. must be one of ["int4", "int8", "fp4", "mxfp4", "nvfp4", "fp6", "fp8", "mxfp8", "fp16", "bf16", "fp32", "unknown"]
      */
     quantization: string;
@@ -7948,17 +6715,6 @@ export interface PrivateEndpointSettingsInputs {
     imageUrls: boolean;
 }
 
-export interface PrivateEndpointSettingsPromptCaching {
-    /**
-     * Forward top-level, message, and tool cacheControl markers. Defaults on after endpoint validation accepts these fields; otherwise off. Set false to opt out, or true to declare support explicitly.
-     */
-    cacheControl: boolean;
-    /**
-     * Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
-     */
-    promptCacheKey: boolean;
-}
-
 export interface PrivateEndpointSettingsReasoning {
     /**
      * Where the upstream puts reasoning tokens in its response: `reasoning` and `reasoning-content` are response fields, `content-string` is inline in the message, `none` returns no reasoning. `null` means the endpoint uses the provider default. must be one of ["content-string", "reasoning-content", "reasoning", "none"]
@@ -7989,25 +6745,6 @@ export interface PrivateEndpointSettingsToolChoice {
     required: boolean;
 }
 
-export interface WorkspaceApiKeyTagPolicy {
-    /**
-     * Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.
-     */
-    effectiveRequiredTagKeys: string[];
-    /**
-     * When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
-     */
-    isAdminDefinedKeysOnly: boolean;
-    /**
-     * When true, every new API key must carry at least one tag, plus each key in `requiredTagKeys`.
-     */
-    isTagsRequiredOnNewKeys: boolean;
-    /**
-     * Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `isTagsRequiredOnNewKeys` is true. At most 5, including the organization's own required keys.
-     */
-    requiredTagKeys: string[];
-}
-
 export interface WorkspaceDefaultGuardrailContentFilter {
     /**
      * Action taken when the pattern matches. Not Null; must be one of ["redact", "block", "flag"]
@@ -8021,10 +6758,6 @@ export interface WorkspaceDefaultGuardrailContentFilter {
      * Optional label used in redaction placeholders or error messages
      */
     label: string;
-    /**
-     * Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
-     */
-    name: string;
     /**
      * A regex pattern to match against request content. Not Null
      */
@@ -8050,100 +6783,5 @@ export interface WorkspaceDefaultGuardrailContentFilterBuiltin {
      * The builtin filter identifier. Not Null; must be one of ["email", "phone", "ssn", "credit-card", "ip-address", "secrets", "person-name", "address", "regex-prompt-injection"]
      */
     slug: string;
-}
-
-export interface WorkspaceRoutingConfigDefault {
-    /**
-     * Provider slug for a single route.
-     */
-    provider?: string;
-    /**
-     * Traffic split members in order.
-     */
-    splits?: outputs.WorkspaceRoutingConfigDefaultSplit[];
-    /**
-     * Route type for a single route: `public`, `byok`, or `onprem`.
-     */
-    type?: string;
-}
-
-export interface WorkspaceRoutingConfigDefaultSplit {
-    /**
-     * Provider slug.
-     */
-    provider: string;
-    /**
-     * Percentage of traffic to send to this member. Use an integer from 1 to 99.
-     */
-    share: number;
-    /**
-     * Route type: `public`, `byok`, or `onprem`.
-     */
-    type: string;
-}
-
-export interface WorkspaceRoutingConfigModels {
-    /**
-     * Ordered provider list for the model.
-     */
-    entries: outputs.WorkspaceRoutingConfigModelsEntry[];
-}
-
-export interface WorkspaceRoutingConfigModelsEntry {
-    /**
-     * Provider slug for a single route.
-     */
-    provider?: string;
-    /**
-     * Traffic split members in order.
-     */
-    splits?: outputs.WorkspaceRoutingConfigModelsEntrySplit[];
-    /**
-     * Route type for a single route: `public`, `byok`, or `onprem`.
-     */
-    type?: string;
-}
-
-export interface WorkspaceRoutingConfigModelsEntrySplit {
-    /**
-     * Provider slug.
-     */
-    provider: string;
-    /**
-     * Percentage of traffic to send to this member. Use an integer from 1 to 99.
-     */
-    share: number;
-    /**
-     * Route type: `public`, `byok`, or `onprem`.
-     */
-    type: string;
-}
-
-export interface WorkspaceRoutingConfigProblem {
-    code: string;
-    entry: outputs.WorkspaceRoutingConfigProblemEntry;
-    list: outputs.WorkspaceRoutingConfigProblemList;
-    model: string;
-}
-
-export interface WorkspaceRoutingConfigProblemEntry {
-    provider: string;
-    type: string;
-}
-
-export interface WorkspaceRoutingConfigProblemList {
-    key: string;
-    level: string;
-}
-
-export interface WorkspaceRoutingConfigRequestOverrides {
-    /**
-     * Action for a routing field that has no rule in `fields`. Use `ignore` or `reject`.
-     */
-    defaultAction: string;
-    /**
-     * Action for each named routing field. Use `allow`, `ignore`, or `reject`. Use an empty map to apply `defaultAction` to every field.
-     */
-    fields: {[key: string]: string};
 }
 

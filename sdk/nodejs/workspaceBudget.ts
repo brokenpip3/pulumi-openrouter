@@ -56,7 +56,7 @@ export class WorkspaceBudget extends pulumi.CustomResource {
      */
     declare public readonly interval: pulumi.Output<string>;
     /**
-     * Spending limit in USD. Must be at least 0.000001 and less than 1000000.
+     * Spending limit in USD. Must be greater than 0.
      */
     declare public readonly limitUsd: pulumi.Output<number>;
     /**
@@ -139,7 +139,7 @@ export interface WorkspaceBudgetState {
      */
     interval?: pulumi.Input<string | undefined>;
     /**
-     * Spending limit in USD. Must be at least 0.000001 and less than 1000000.
+     * Spending limit in USD. Must be greater than 0.
      */
     limitUsd?: pulumi.Input<number | undefined>;
     /**
@@ -173,7 +173,7 @@ export interface WorkspaceBudgetArgs {
      */
     interval: pulumi.Input<string>;
     /**
-     * Spending limit in USD. Must be at least 0.000001 and less than 1000000.
+     * Spending limit in USD. Must be greater than 0.
      */
     limitUsd: pulumi.Input<number>;
     /**

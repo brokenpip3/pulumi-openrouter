@@ -14,12 +14,8 @@ import (
 type Guardrail struct {
 	pulumi.CustomResourceState
 
-	// Whether requests may use provisional providers, whose security practices have not been reviewed by OpenRouter. false excludes them. true and null never override an account that excludes them. Inherits the account setting when not provided.
-	AllowProvisionalProviders pulumi.BoolOutput `pulumi:"allowProvisionalProviders"`
 	// Whether ZDR-only requests to google/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
 	AllowSafetyRetentionGoogle pulumi.BoolOutput `pulumi:"allowSafetyRetentionGoogle"`
-	// Whether ZDR-only requests to openai/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. Applies only while OpenAI ZDR is on for the account or this guardrail; otherwise allowSafetyRetentionOther applies. Follows allowSafetyRetentionOther when null; on update, null clears a saved choice and omitting the field leaves it unchanged. While the account enforces ZDR for OpenAI or for other models, a guardrail can only be more restrictive than that account setting.
-	AllowSafetyRetentionOpenai pulumi.BoolOutput `pulumi:"allowSafetyRetentionOpenai"`
 	// Whether ZDR-only requests to models outside the named providers (for example open-weight models on Vertex) may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
 	AllowSafetyRetentionOther pulumi.BoolOutput `pulumi:"allowSafetyRetentionOther"`
 	// Data regions through which requests governed by this guardrail must arrive. `global` is https://openrouter.ai, `europe` is https://eu.openrouter.ai, and `us` is https://us.openrouter.ai. Requests arriving through any other region are rejected. `null` leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value. An empty array is rejected.
@@ -44,8 +40,6 @@ type Guardrail struct {
 	EnablePaidModelTraining pulumi.BoolOutput `pulumi:"enablePaidModelTraining"`
 	// Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.
 	EnforceFirstPartyHarnessModels pulumi.BoolOutput `pulumi:"enforceFirstPartyHarnessModels"`
-	// Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
-	EnforceVerifiedZdr pulumi.BoolOutput `pulumi:"enforceVerifiedZdr"`
 	// Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforceZdrOther instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
 	//
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
@@ -60,7 +54,7 @@ type Guardrail struct {
 	EnforceZdrOther pulumi.BoolOutput `pulumi:"enforceZdrOther"`
 	// Whether to enforce zero data retention for xAI models. Falls back to enforceZdr when not provided.
 	EnforceZdrXai pulumi.BoolOutput `pulumi:"enforceZdrXai"`
-	// Array of model identifiers to exclude from routing (slug or canonicalSlug accepted). `["all"]` blocks every model; `all` must be the only entry.
+	// Array of model identifiers to exclude from routing (slug or canonicalSlug accepted)
 	IgnoredModels pulumi.StringArrayOutput `pulumi:"ignoredModels"`
 	// List of provider IDs to exclude from routing
 	IgnoredProviders pulumi.StringArrayOutput `pulumi:"ignoredProviders"`
@@ -108,12 +102,8 @@ func GetGuardrail(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Guardrail resources.
 type guardrailState struct {
-	// Whether requests may use provisional providers, whose security practices have not been reviewed by OpenRouter. false excludes them. true and null never override an account that excludes them. Inherits the account setting when not provided.
-	AllowProvisionalProviders *bool `pulumi:"allowProvisionalProviders"`
 	// Whether ZDR-only requests to google/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
 	AllowSafetyRetentionGoogle *bool `pulumi:"allowSafetyRetentionGoogle"`
-	// Whether ZDR-only requests to openai/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. Applies only while OpenAI ZDR is on for the account or this guardrail; otherwise allowSafetyRetentionOther applies. Follows allowSafetyRetentionOther when null; on update, null clears a saved choice and omitting the field leaves it unchanged. While the account enforces ZDR for OpenAI or for other models, a guardrail can only be more restrictive than that account setting.
-	AllowSafetyRetentionOpenai *bool `pulumi:"allowSafetyRetentionOpenai"`
 	// Whether ZDR-only requests to models outside the named providers (for example open-weight models on Vertex) may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
 	AllowSafetyRetentionOther *bool `pulumi:"allowSafetyRetentionOther"`
 	// Data regions through which requests governed by this guardrail must arrive. `global` is https://openrouter.ai, `europe` is https://eu.openrouter.ai, and `us` is https://us.openrouter.ai. Requests arriving through any other region are rejected. `null` leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value. An empty array is rejected.
@@ -138,8 +128,6 @@ type guardrailState struct {
 	EnablePaidModelTraining *bool `pulumi:"enablePaidModelTraining"`
 	// Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.
 	EnforceFirstPartyHarnessModels *bool `pulumi:"enforceFirstPartyHarnessModels"`
-	// Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
-	EnforceVerifiedZdr *bool `pulumi:"enforceVerifiedZdr"`
 	// Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforceZdrOther instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
 	//
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
@@ -154,7 +142,7 @@ type guardrailState struct {
 	EnforceZdrOther *bool `pulumi:"enforceZdrOther"`
 	// Whether to enforce zero data retention for xAI models. Falls back to enforceZdr when not provided.
 	EnforceZdrXai *bool `pulumi:"enforceZdrXai"`
-	// Array of model identifiers to exclude from routing (slug or canonicalSlug accepted). `["all"]` blocks every model; `all` must be the only entry.
+	// Array of model identifiers to exclude from routing (slug or canonicalSlug accepted)
 	IgnoredModels []string `pulumi:"ignoredModels"`
 	// List of provider IDs to exclude from routing
 	IgnoredProviders []string `pulumi:"ignoredProviders"`
@@ -173,12 +161,8 @@ type guardrailState struct {
 }
 
 type GuardrailState struct {
-	// Whether requests may use provisional providers, whose security practices have not been reviewed by OpenRouter. false excludes them. true and null never override an account that excludes them. Inherits the account setting when not provided.
-	AllowProvisionalProviders pulumi.BoolPtrInput
 	// Whether ZDR-only requests to google/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
 	AllowSafetyRetentionGoogle pulumi.BoolPtrInput
-	// Whether ZDR-only requests to openai/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. Applies only while OpenAI ZDR is on for the account or this guardrail; otherwise allowSafetyRetentionOther applies. Follows allowSafetyRetentionOther when null; on update, null clears a saved choice and omitting the field leaves it unchanged. While the account enforces ZDR for OpenAI or for other models, a guardrail can only be more restrictive than that account setting.
-	AllowSafetyRetentionOpenai pulumi.BoolPtrInput
 	// Whether ZDR-only requests to models outside the named providers (for example open-weight models on Vertex) may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
 	AllowSafetyRetentionOther pulumi.BoolPtrInput
 	// Data regions through which requests governed by this guardrail must arrive. `global` is https://openrouter.ai, `europe` is https://eu.openrouter.ai, and `us` is https://us.openrouter.ai. Requests arriving through any other region are rejected. `null` leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value. An empty array is rejected.
@@ -203,8 +187,6 @@ type GuardrailState struct {
 	EnablePaidModelTraining pulumi.BoolPtrInput
 	// Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.
 	EnforceFirstPartyHarnessModels pulumi.BoolPtrInput
-	// Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
-	EnforceVerifiedZdr pulumi.BoolPtrInput
 	// Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforceZdrOther instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
 	//
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
@@ -219,7 +201,7 @@ type GuardrailState struct {
 	EnforceZdrOther pulumi.BoolPtrInput
 	// Whether to enforce zero data retention for xAI models. Falls back to enforceZdr when not provided.
 	EnforceZdrXai pulumi.BoolPtrInput
-	// Array of model identifiers to exclude from routing (slug or canonicalSlug accepted). `["all"]` blocks every model; `all` must be the only entry.
+	// Array of model identifiers to exclude from routing (slug or canonicalSlug accepted)
 	IgnoredModels pulumi.StringArrayInput
 	// List of provider IDs to exclude from routing
 	IgnoredProviders pulumi.StringArrayInput
@@ -248,12 +230,8 @@ func GuardrailExists(ctx *pulumi.Context,
 }
 
 type guardrailArgs struct {
-	// Whether requests may use provisional providers, whose security practices have not been reviewed by OpenRouter. false excludes them. true and null never override an account that excludes them. Inherits the account setting when not provided.
-	AllowProvisionalProviders *bool `pulumi:"allowProvisionalProviders"`
 	// Whether ZDR-only requests to google/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
 	AllowSafetyRetentionGoogle *bool `pulumi:"allowSafetyRetentionGoogle"`
-	// Whether ZDR-only requests to openai/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. Applies only while OpenAI ZDR is on for the account or this guardrail; otherwise allowSafetyRetentionOther applies. Follows allowSafetyRetentionOther when null; on update, null clears a saved choice and omitting the field leaves it unchanged. While the account enforces ZDR for OpenAI or for other models, a guardrail can only be more restrictive than that account setting.
-	AllowSafetyRetentionOpenai *bool `pulumi:"allowSafetyRetentionOpenai"`
 	// Whether ZDR-only requests to models outside the named providers (for example open-weight models on Vertex) may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
 	AllowSafetyRetentionOther *bool `pulumi:"allowSafetyRetentionOther"`
 	// Data regions through which requests governed by this guardrail must arrive. `global` is https://openrouter.ai, `europe` is https://eu.openrouter.ai, and `us` is https://us.openrouter.ai. Requests arriving through any other region are rejected. `null` leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value. An empty array is rejected.
@@ -276,8 +254,6 @@ type guardrailArgs struct {
 	EnablePaidModelTraining *bool `pulumi:"enablePaidModelTraining"`
 	// Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.
 	EnforceFirstPartyHarnessModels *bool `pulumi:"enforceFirstPartyHarnessModels"`
-	// Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
-	EnforceVerifiedZdr *bool `pulumi:"enforceVerifiedZdr"`
 	// Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforceZdrOther instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
 	//
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
@@ -292,7 +268,7 @@ type guardrailArgs struct {
 	EnforceZdrOther *bool `pulumi:"enforceZdrOther"`
 	// Whether to enforce zero data retention for xAI models. Falls back to enforceZdr when not provided.
 	EnforceZdrXai *bool `pulumi:"enforceZdrXai"`
-	// Array of model identifiers to exclude from routing (slug or canonicalSlug accepted). `["all"]` blocks every model; `all` must be the only entry.
+	// Array of model identifiers to exclude from routing (slug or canonicalSlug accepted)
 	IgnoredModels []string `pulumi:"ignoredModels"`
 	// List of provider IDs to exclude from routing
 	IgnoredProviders []string `pulumi:"ignoredProviders"`
@@ -310,12 +286,8 @@ type guardrailArgs struct {
 
 // The set of arguments for constructing a Guardrail resource.
 type GuardrailArgs struct {
-	// Whether requests may use provisional providers, whose security practices have not been reviewed by OpenRouter. false excludes them. true and null never override an account that excludes them. Inherits the account setting when not provided.
-	AllowProvisionalProviders pulumi.BoolPtrInput
 	// Whether ZDR-only requests to google/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
 	AllowSafetyRetentionGoogle pulumi.BoolPtrInput
-	// Whether ZDR-only requests to openai/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. Applies only while OpenAI ZDR is on for the account or this guardrail; otherwise allowSafetyRetentionOther applies. Follows allowSafetyRetentionOther when null; on update, null clears a saved choice and omitting the field leaves it unchanged. While the account enforces ZDR for OpenAI or for other models, a guardrail can only be more restrictive than that account setting.
-	AllowSafetyRetentionOpenai pulumi.BoolPtrInput
 	// Whether ZDR-only requests to models outside the named providers (for example open-weight models on Vertex) may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
 	AllowSafetyRetentionOther pulumi.BoolPtrInput
 	// Data regions through which requests governed by this guardrail must arrive. `global` is https://openrouter.ai, `europe` is https://eu.openrouter.ai, and `us` is https://us.openrouter.ai. Requests arriving through any other region are rejected. `null` leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value. An empty array is rejected.
@@ -338,8 +310,6 @@ type GuardrailArgs struct {
 	EnablePaidModelTraining pulumi.BoolPtrInput
 	// Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.
 	EnforceFirstPartyHarnessModels pulumi.BoolPtrInput
-	// Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
-	EnforceVerifiedZdr pulumi.BoolPtrInput
 	// Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforceZdrOther instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
 	//
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
@@ -354,7 +324,7 @@ type GuardrailArgs struct {
 	EnforceZdrOther pulumi.BoolPtrInput
 	// Whether to enforce zero data retention for xAI models. Falls back to enforceZdr when not provided.
 	EnforceZdrXai pulumi.BoolPtrInput
-	// Array of model identifiers to exclude from routing (slug or canonicalSlug accepted). `["all"]` blocks every model; `all` must be the only entry.
+	// Array of model identifiers to exclude from routing (slug or canonicalSlug accepted)
 	IgnoredModels pulumi.StringArrayInput
 	// List of provider IDs to exclude from routing
 	IgnoredProviders pulumi.StringArrayInput
@@ -457,19 +427,9 @@ func (o GuardrailOutput) ToGuardrailOutputWithContext(ctx context.Context) Guard
 	return o
 }
 
-// Whether requests may use provisional providers, whose security practices have not been reviewed by OpenRouter. false excludes them. true and null never override an account that excludes them. Inherits the account setting when not provided.
-func (o GuardrailOutput) AllowProvisionalProviders() pulumi.BoolOutput {
-	return o.ApplyT(func(v *Guardrail) pulumi.BoolOutput { return v.AllowProvisionalProviders }).(pulumi.BoolOutput)
-}
-
 // Whether ZDR-only requests to google/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
 func (o GuardrailOutput) AllowSafetyRetentionGoogle() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Guardrail) pulumi.BoolOutput { return v.AllowSafetyRetentionGoogle }).(pulumi.BoolOutput)
-}
-
-// Whether ZDR-only requests to openai/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. Applies only while OpenAI ZDR is on for the account or this guardrail; otherwise allowSafetyRetentionOther applies. Follows allowSafetyRetentionOther when null; on update, null clears a saved choice and omitting the field leaves it unchanged. While the account enforces ZDR for OpenAI or for other models, a guardrail can only be more restrictive than that account setting.
-func (o GuardrailOutput) AllowSafetyRetentionOpenai() pulumi.BoolOutput {
-	return o.ApplyT(func(v *Guardrail) pulumi.BoolOutput { return v.AllowSafetyRetentionOpenai }).(pulumi.BoolOutput)
 }
 
 // Whether ZDR-only requests to models outside the named providers (for example open-weight models on Vertex) may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
@@ -532,11 +492,6 @@ func (o GuardrailOutput) EnforceFirstPartyHarnessModels() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Guardrail) pulumi.BoolOutput { return v.EnforceFirstPartyHarnessModels }).(pulumi.BoolOutput)
 }
 
-// Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
-func (o GuardrailOutput) EnforceVerifiedZdr() pulumi.BoolOutput {
-	return o.ApplyT(func(v *Guardrail) pulumi.BoolOutput { return v.EnforceVerifiedZdr }).(pulumi.BoolOutput)
-}
-
 // Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforceZdrOther instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
 //
 // Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
@@ -569,7 +524,7 @@ func (o GuardrailOutput) EnforceZdrXai() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Guardrail) pulumi.BoolOutput { return v.EnforceZdrXai }).(pulumi.BoolOutput)
 }
 
-// Array of model identifiers to exclude from routing (slug or canonicalSlug accepted). `["all"]` blocks every model; `all` must be the only entry.
+// Array of model identifiers to exclude from routing (slug or canonicalSlug accepted)
 func (o GuardrailOutput) IgnoredModels() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Guardrail) pulumi.StringArrayOutput { return v.IgnoredModels }).(pulumi.StringArrayOutput)
 }

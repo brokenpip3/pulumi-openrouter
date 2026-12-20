@@ -14,106 +14,29 @@ namespace Pulumi.Openrouter.Outputs
     public sealed class GetModelsDataBenchmarksArtificialAnalysisResult
     {
         /// <summary>
-        /// Deprecated: Artificial Analysis has retired its Agentic Index and no longer publishes it. Always null.
+        /// Artificial Analysis Agentic Index score
         /// </summary>
         public readonly double AgenticIndex;
         /// <summary>
-        /// Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.
-        /// </summary>
-        public readonly double CodingAgentIndex;
-        /// <summary>
-        /// Deprecated: Artificial Analysis has retired its Coding Index and no longer publishes it. Always null.
+        /// Artificial Analysis Coding Index score
         /// </summary>
         public readonly double CodingIndex;
         /// <summary>
-        /// Artificial Analysis Cyber Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
-        /// </summary>
-        public readonly double CyberIndex;
-        /// <summary>
-        /// Artificial Analysis Decision Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Published for decision models and for the language models Artificial Analysis evaluates on decision tasks. Null when Artificial Analysis has not published a score for the model.
-        /// </summary>
-        public readonly double DecisionIndex;
-        /// <summary>
-        /// Artificial Analysis Economics Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-        /// </summary>
-        public readonly double EconomicsIndex;
-        /// <summary>
-        /// Artificial Analysis Engineering Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-        /// </summary>
-        public readonly double EngineeringIndex;
-        /// <summary>
-        /// Artificial Analysis Finance &amp; Accounting Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-        /// </summary>
-        public readonly double FinanceAndAccountingIndex;
-        /// <summary>
-        /// Artificial Analysis Healthcare &amp; Medical Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-        /// </summary>
-        public readonly double HealthcareAndMedicalIndex;
-        /// <summary>
-        /// Artificial Analysis Intelligence Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+        /// Artificial Analysis Intelligence Index score
         /// </summary>
         public readonly double IntelligenceIndex;
-        /// <summary>
-        /// Artificial Analysis Legal Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-        /// </summary>
-        public readonly double LegalIndex;
-        /// <summary>
-        /// Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
-        /// </summary>
-        public readonly double MultilingualIndex;
-        /// <summary>
-        /// Artificial Analysis Openness Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
-        /// </summary>
-        public readonly double OpennessIndex;
-        /// <summary>
-        /// Artificial Analysis Strategy &amp; Ops Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-        /// </summary>
-        public readonly double StrategyAndOpsIndex;
 
         [OutputConstructor]
         private GetModelsDataBenchmarksArtificialAnalysisResult(
             double agenticIndex,
 
-            double codingAgentIndex,
-
             double codingIndex,
 
-            double cyberIndex,
-
-            double decisionIndex,
-
-            double economicsIndex,
-
-            double engineeringIndex,
-
-            double financeAndAccountingIndex,
-
-            double healthcareAndMedicalIndex,
-
-            double intelligenceIndex,
-
-            double legalIndex,
-
-            double multilingualIndex,
-
-            double opennessIndex,
-
-            double strategyAndOpsIndex)
+            double intelligenceIndex)
         {
             AgenticIndex = agenticIndex;
-            CodingAgentIndex = codingAgentIndex;
             CodingIndex = codingIndex;
-            CyberIndex = cyberIndex;
-            DecisionIndex = decisionIndex;
-            EconomicsIndex = economicsIndex;
-            EngineeringIndex = engineeringIndex;
-            FinanceAndAccountingIndex = financeAndAccountingIndex;
-            HealthcareAndMedicalIndex = healthcareAndMedicalIndex;
             IntelligenceIndex = intelligenceIndex;
-            LegalIndex = legalIndex;
-            MultilingualIndex = multilingualIndex;
-            OpennessIndex = opennessIndex;
-            StrategyAndOpsIndex = strategyAndOpsIndex;
         }
     }
 }

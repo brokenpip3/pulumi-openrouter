@@ -23,20 +23,16 @@ func GetApiKeys(ctx *pulumi.Context, args *GetApiKeysArgs, opts ...pulumi.Invoke
 
 // A collection of arguments for invoking getApiKeys.
 type GetApiKeysArgs struct {
-	CreatorUserId   *string `pulumi:"creatorUserId"`
 	IncludeDisabled *string `pulumi:"includeDisabled"`
 	IncludeExpired  *string `pulumi:"includeExpired"`
-	Tag             *string `pulumi:"tag"`
 	WorkspaceId     *string `pulumi:"workspaceId"`
 }
 
 // A collection of values returned by getApiKeys.
 type GetApiKeysResult struct {
-	CreatorUserId   *string          `pulumi:"creatorUserId"`
 	Datas           []GetApiKeysData `pulumi:"datas"`
 	IncludeDisabled *string          `pulumi:"includeDisabled"`
 	IncludeExpired  *string          `pulumi:"includeExpired"`
-	Tag             *string          `pulumi:"tag"`
 	WorkspaceId     *string          `pulumi:"workspaceId"`
 }
 
@@ -47,10 +43,8 @@ func GetApiKeysOutput(ctx *pulumi.Context, args GetApiKeysOutputArgs, opts ...pu
 
 // A collection of arguments for invoking getApiKeys.
 type GetApiKeysOutputArgs struct {
-	CreatorUserId   pulumi.StringPtrInput `pulumi:"creatorUserId"`
 	IncludeDisabled pulumi.StringPtrInput `pulumi:"includeDisabled"`
 	IncludeExpired  pulumi.StringPtrInput `pulumi:"includeExpired"`
-	Tag             pulumi.StringPtrInput `pulumi:"tag"`
 	WorkspaceId     pulumi.StringPtrInput `pulumi:"workspaceId"`
 }
 
@@ -73,10 +67,6 @@ func (o GetApiKeysResultOutput) ToGetApiKeysResultOutputWithContext(ctx context.
 	return o
 }
 
-func (o GetApiKeysResultOutput) CreatorUserId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetApiKeysResult) *string { return v.CreatorUserId }).(pulumi.StringPtrOutput)
-}
-
 func (o GetApiKeysResultOutput) Datas() GetApiKeysDataArrayOutput {
 	return o.ApplyT(func(v GetApiKeysResult) []GetApiKeysData { return v.Datas }).(GetApiKeysDataArrayOutput)
 }
@@ -87,10 +77,6 @@ func (o GetApiKeysResultOutput) IncludeDisabled() pulumi.StringPtrOutput {
 
 func (o GetApiKeysResultOutput) IncludeExpired() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetApiKeysResult) *string { return v.IncludeExpired }).(pulumi.StringPtrOutput)
-}
-
-func (o GetApiKeysResultOutput) Tag() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetApiKeysResult) *string { return v.Tag }).(pulumi.StringPtrOutput)
 }
 
 func (o GetApiKeysResultOutput) WorkspaceId() pulumi.StringPtrOutput {

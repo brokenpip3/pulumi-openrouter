@@ -15,7 +15,7 @@ namespace Pulumi.Openrouter.Outputs
     {
         public readonly string? AccessKeyId;
         /// <summary>
-        /// IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys.
+        /// IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys. Default: "AccessKeys"
         /// </summary>
         public readonly string? AuthMode;
         public readonly string? BucketName;
@@ -32,7 +32,7 @@ namespace Pulumi.Openrouter.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Headers;
         /// <summary>
-        /// Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
+        /// Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
         /// </summary>
         public readonly string? PathTemplate;
         public readonly string? Prefix;

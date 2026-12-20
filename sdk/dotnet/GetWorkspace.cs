@@ -48,7 +48,6 @@ namespace Pulumi.Openrouter
     [OutputType]
     public sealed class GetWorkspaceResult
     {
-        public readonly Outputs.GetWorkspaceApiKeyTagPolicyResult ApiKeyTagPolicy;
         public readonly string CreatedAt;
         public readonly string CreatedBy;
         public readonly string DefaultGuardrailId;
@@ -65,14 +64,11 @@ namespace Pulumi.Openrouter
         public readonly bool IsObservabilityBroadcastEnabled;
         public readonly bool IsObservabilityIoLoggingEnabled;
         public readonly string Name;
-        public readonly string ShadowApiKeyHash;
         public readonly string Slug;
         public readonly string UpdatedAt;
 
         [OutputConstructor]
         private GetWorkspaceResult(
-            Outputs.GetWorkspaceApiKeyTagPolicyResult apiKeyTagPolicy,
-
             string createdAt,
 
             string createdBy,
@@ -105,13 +101,10 @@ namespace Pulumi.Openrouter
 
             string name,
 
-            string shadowApiKeyHash,
-
             string slug,
 
             string updatedAt)
         {
-            ApiKeyTagPolicy = apiKeyTagPolicy;
             CreatedAt = createdAt;
             CreatedBy = createdBy;
             DefaultGuardrailId = defaultGuardrailId;
@@ -128,7 +121,6 @@ namespace Pulumi.Openrouter
             IsObservabilityBroadcastEnabled = isObservabilityBroadcastEnabled;
             IsObservabilityIoLoggingEnabled = isObservabilityIoLoggingEnabled;
             Name = name;
-            ShadowApiKeyHash = shadowApiKeyHash;
             Slug = slug;
             UpdatedAt = updatedAt;
         }

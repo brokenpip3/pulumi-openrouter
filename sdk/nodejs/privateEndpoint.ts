@@ -54,7 +54,7 @@ export class PrivateEndpoint extends pulumi.CustomResource {
      */
     declare public readonly baseUrl: pulumi.Output<string>;
     /**
-     * Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested and catalog-inherited parameters stay. The order configured here is the order state keeps, and a repeated name is rejected before a request is sent, so the list holds at most as many entries as there are declarable parameters. `toolChoice` requires `tools` to be in this list or already on the endpoint and tested, listed by the catalog, or not declared by you. A catalog listing does not add `tools` to an endpoint that lacks it.
+     * Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested parameters stay. The order configured here is the order state keeps, and a repeated name is rejected before a request is sent, so the list holds at most as many entries as there are declarable parameters. `toolChoice` requires `tools` to be tested or declared.
      */
     declare public readonly declaredParameters: pulumi.Output<string[]>;
     /**
@@ -86,7 +86,7 @@ export class PrivateEndpoint extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly modelSlug: pulumi.Output<string>;
     /**
-     * Negotiated per-token rates reported for requests routed to this endpoint. If you create an endpoint without `pricing`, `prompt` and `completion` default to 0, and Activity, Logs, and Broadcast exports report $0 cost for its requests.
+     * Negotiated per-token rates reported for requests routed to this endpoint.
      */
     declare public readonly pricing: pulumi.Output<outputs.PrivateEndpointPricing>;
     /**
@@ -191,7 +191,7 @@ export interface PrivateEndpointState {
      */
     baseUrl?: pulumi.Input<string | undefined>;
     /**
-     * Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested and catalog-inherited parameters stay. The order configured here is the order state keeps, and a repeated name is rejected before a request is sent, so the list holds at most as many entries as there are declarable parameters. `toolChoice` requires `tools` to be in this list or already on the endpoint and tested, listed by the catalog, or not declared by you. A catalog listing does not add `tools` to an endpoint that lacks it.
+     * Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested parameters stay. The order configured here is the order state keeps, and a repeated name is rejected before a request is sent, so the list holds at most as many entries as there are declarable parameters. `toolChoice` requires `tools` to be tested or declared.
      */
     declaredParameters?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -223,7 +223,7 @@ export interface PrivateEndpointState {
      */
     modelSlug?: pulumi.Input<string | undefined>;
     /**
-     * Negotiated per-token rates reported for requests routed to this endpoint. If you create an endpoint without `pricing`, `prompt` and `completion` default to 0, and Activity, Logs, and Broadcast exports report $0 cost for its requests.
+     * Negotiated per-token rates reported for requests routed to this endpoint.
      */
     pricing?: pulumi.Input<inputs.PrivateEndpointPricing | undefined>;
     /**
@@ -265,7 +265,7 @@ export interface PrivateEndpointArgs {
      */
     baseUrl?: pulumi.Input<string | undefined>;
     /**
-     * Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested and catalog-inherited parameters stay. The order configured here is the order state keeps, and a repeated name is rejected before a request is sent, so the list holds at most as many entries as there are declarable parameters. `toolChoice` requires `tools` to be in this list or already on the endpoint and tested, listed by the catalog, or not declared by you. A catalog listing does not add `tools` to an endpoint that lacks it.
+     * Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested parameters stay. The order configured here is the order state keeps, and a repeated name is rejected before a request is sent, so the list holds at most as many entries as there are declarable parameters. `toolChoice` requires `tools` to be tested or declared.
      */
     declaredParameters?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -285,7 +285,7 @@ export interface PrivateEndpointArgs {
      */
     modelPermaslug: pulumi.Input<string>;
     /**
-     * Negotiated per-token rates reported for requests routed to this endpoint. If you create an endpoint without `pricing`, `prompt` and `completion` default to 0, and Activity, Logs, and Broadcast exports report $0 cost for its requests.
+     * Negotiated per-token rates reported for requests routed to this endpoint.
      */
     pricing?: pulumi.Input<inputs.PrivateEndpointPricing | undefined>;
     /**

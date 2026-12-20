@@ -14,10 +14,6 @@ namespace Pulumi.Openrouter.Outputs
     public sealed class GetWorkspacesDataResult
     {
         /// <summary>
-        /// This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.
-        /// </summary>
-        public readonly Outputs.GetWorkspacesDataApiKeyTagPolicyResult ApiKeyTagPolicy;
-        /// <summary>
         /// ISO 8601 timestamp of when the workspace was created
         /// </summary>
         public readonly string CreatedAt;
@@ -54,11 +50,11 @@ namespace Pulumi.Openrouter.Outputs
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Whether BYOK (bring-your-own-key) spend counts toward this workspace's budgets. Omitted without settings and budget visibility. Set it via the workspace budget endpoints.
+        /// Whether BYOK (bring-your-own-key) spend counts toward this workspace's budgets. Set it via the workspace budget endpoints.
         /// </summary>
         public readonly bool IncludeByokInBudgets;
         /// <summary>
-        /// API key IDs used to filter I/O logging. Null means all keys are logged. Omitted without access to workspace settings and API key identifiers.
+        /// Optional array of API key IDs to filter I/O logging. Null means all keys are logged.
         /// </summary>
         public readonly ImmutableArray<int> IoLoggingApiKeyIds;
         /// <summary>
@@ -82,10 +78,6 @@ namespace Pulumi.Openrouter.Outputs
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Enterprise private beta. The API key (`Hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `Null` when unset or deleted.
-        /// </summary>
-        public readonly string ShadowApiKeyHash;
-        /// <summary>
         /// URL-friendly slug for the workspace
         /// </summary>
         public readonly string Slug;
@@ -96,8 +88,6 @@ namespace Pulumi.Openrouter.Outputs
 
         [OutputConstructor]
         private GetWorkspacesDataResult(
-            Outputs.GetWorkspacesDataApiKeyTagPolicyResult apiKeyTagPolicy,
-
             string createdAt,
 
             string createdBy,
@@ -130,13 +120,10 @@ namespace Pulumi.Openrouter.Outputs
 
             string name,
 
-            string shadowApiKeyHash,
-
             string slug,
 
             string updatedAt)
         {
-            ApiKeyTagPolicy = apiKeyTagPolicy;
             CreatedAt = createdAt;
             CreatedBy = createdBy;
             DefaultGuardrailId = defaultGuardrailId;
@@ -153,7 +140,6 @@ namespace Pulumi.Openrouter.Outputs
             IsObservabilityBroadcastEnabled = isObservabilityBroadcastEnabled;
             IsObservabilityIoLoggingEnabled = isObservabilityIoLoggingEnabled;
             Name = name;
-            ShadowApiKeyHash = shadowApiKeyHash;
             Slug = slug;
             UpdatedAt = updatedAt;
         }

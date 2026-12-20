@@ -7,20 +7,13 @@ import * as outputs from "../types/output";
 
 export interface ApiKeyExternal {
     /**
+     * Optional partner-supplied API key with a minimum length of 32 characters and sufficient entropy. Stored as a SHA-256 hash and never returned. Requires replacement if changed.
+     */
+    apiKey?: pulumi.Input<string | undefined>;
+    /**
      * Partner's external user identifier for attribution: 1 to 512 characters after surrounding whitespace is trimmed, well-formed Unicode, no NUL. For organization keys outside HIPAA workspaces, the value is registered as an external user if it does not exist yet, and the key is linked to it. Requires replacement if changed.
      */
     user: pulumi.Input<string>;
-}
-
-export interface ApiKeyTag {
-    /**
-     * Tag key, as it was entered. Not Null
-     */
-    key?: pulumi.Input<string | undefined>;
-    /**
-     * Tag value, as it was entered, or null when the tag is just a key.
-     */
-    value?: pulumi.Input<string | undefined>;
 }
 
 export interface GuardrailContentFilter {
@@ -36,10 +29,6 @@ export interface GuardrailContentFilter {
      * Optional label used in redaction placeholders or error messages
      */
     label?: pulumi.Input<string | undefined>;
-    /**
-     * Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
-     */
-    name?: pulumi.Input<string | undefined>;
     /**
      * A regex pattern to match against request content. Not Null
      */
@@ -63,478 +52,6 @@ export interface GuardrailContentFilterBuiltin {
     scanScope?: pulumi.Input<string | undefined>;
     /**
      * The builtin filter identifier. Not Null; must be one of ["email", "phone", "ssn", "credit-card", "ip-address", "secrets", "person-name", "address", "regex-prompt-injection"]
-     */
-    slug?: pulumi.Input<string | undefined>;
-}
-
-export interface GuardrailPolicyAccountBudgetConfig {
-    /**
-     * Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
-     */
-    includeByokInBudgets: pulumi.Input<boolean>;
-    /**
-     * Spending limit in USD
-     */
-    limitUsd?: pulumi.Input<number | undefined>;
-    /**
-     * Interval at which the limit resets (daily, weekly, monthly). must be one of ["daily", "weekly", "monthly"]
-     */
-    resetInterval?: pulumi.Input<string | undefined>;
-}
-
-export interface GuardrailPolicyAccountModelAvailabilityConfig {
-    allowProvisionalProviders?: pulumi.Input<boolean | undefined>;
-    allowSafetyRetentionGoogle?: pulumi.Input<boolean | undefined>;
-    allowSafetyRetentionOpenai?: pulumi.Input<boolean | undefined>;
-    allowSafetyRetentionOther?: pulumi.Input<boolean | undefined>;
-    allowedDataRegions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-    allowedModels?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-    allowedProviders?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-    enableFreeModelPublication?: pulumi.Input<boolean | undefined>;
-    enableFreeModelTraining?: pulumi.Input<boolean | undefined>;
-    enablePaidModelTraining?: pulumi.Input<boolean | undefined>;
-    enforceFirstPartyHarnessModels?: pulumi.Input<boolean | undefined>;
-    enforceVerifiedZdr?: pulumi.Input<boolean | undefined>;
-    enforceZdr?: pulumi.Input<boolean | undefined>;
-    enforceZdrAnthropic?: pulumi.Input<boolean | undefined>;
-    enforceZdrGoogle?: pulumi.Input<boolean | undefined>;
-    enforceZdrOpenai?: pulumi.Input<boolean | undefined>;
-    enforceZdrOther?: pulumi.Input<boolean | undefined>;
-    enforceZdrXai?: pulumi.Input<boolean | undefined>;
-    /**
-     * Model identifiers to exclude from routing (slug or canonicalSlug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
-     */
-    ignoredModels?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-    ignoredProviders?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-    platformBannedAuthors?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-    platformBannedModels?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-    platformBannedProviders?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-    requireEuDataRegion?: pulumi.Input<boolean | undefined>;
-}
-
-export interface GuardrailPolicyAccountModerationConfig {
-    armor?: pulumi.Input<inputs.GuardrailPolicyAccountModerationConfigArmor | undefined>;
-    broadcastModelArmorFlaggedRequests?: pulumi.Input<boolean | undefined>;
-    contentFilterBuiltins?: pulumi.Input<pulumi.Input<inputs.GuardrailPolicyAccountModerationConfigContentFilterBuiltin>[] | undefined>;
-    contentFilters?: pulumi.Input<pulumi.Input<inputs.GuardrailPolicyAccountModerationConfigContentFilter>[] | undefined>;
-    enableModelArmorInjectionProtection?: pulumi.Input<boolean | undefined>;
-    /**
-     * must be one of ["block", "flag"]
-     */
-    lakeraInjectionProtectionMode?: pulumi.Input<string | undefined>;
-    /**
-     * must be one of ["low", "medium", "high"]
-     */
-    modelArmorInjectionConfidenceLevel?: pulumi.Input<string | undefined>;
-    /**
-     * must be one of ["block", "flag"]
-     */
-    modelArmorInjectionProtectionMode?: pulumi.Input<string | undefined>;
-    platformImageModeratedProviders?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-    platformModeratedProviders?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-}
-
-export interface GuardrailPolicyAccountModerationConfigArmor {
-    /**
-     * The Armor context: Claude Code's `classifierContext` (v1), with `auto_mode.{hard_deny,soft_deny,allow}` rules as strings or `{ id, instructions, threshold? }` objects and `auto_mode.environment` entries as `"Name: value"` strings or `{ name, value }` objects. `threshold` applies when Armor evaluates; when the provider evaluates natively (Anthropic dangerous-tool-use beta) rules are judged at the provider's own boundary.
-     */
-    classifierContext?: pulumi.Input<inputs.GuardrailPolicyAccountModerationConfigArmorClassifierContext | undefined>;
-    /**
-     * `enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts without withholding any calls, regardless of `onError`. Default `enforce`. must be one of ["enforce", "audit"]
-     */
-    mode?: pulumi.Input<string | undefined>;
-    /**
-     * When the classifier cannot answer (timeout, upstream error, context too long) the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`. must be one of ["log", "block"]
-     */
-    onError?: pulumi.Input<string | undefined>;
-    /**
-     * Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny, 17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the Anthropic Messages API and false elsewhere.
-     */
-    useCcStyleDefaultRules?: pulumi.Input<boolean | undefined>;
-}
-
-export interface GuardrailPolicyAccountModerationConfigArmorClassifierContext {
-    additionalProperties?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-    autoMode?: pulumi.Input<inputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoMode | undefined>;
-    /**
-     * Not Null
-     */
-    v?: pulumi.Input<number | undefined>;
-}
-
-export interface GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoMode {
-    allows?: pulumi.Input<pulumi.Input<inputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllow>[] | undefined>;
-    environments?: pulumi.Input<pulumi.Input<inputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironment>[] | undefined>;
-    hardDenies?: pulumi.Input<pulumi.Input<inputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDeny>[] | undefined>;
-    softDenies?: pulumi.Input<pulumi.Input<inputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDeny>[] | undefined>;
-}
-
-export interface GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllow {
-    armorRule?: pulumi.Input<inputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRule | undefined>;
-    str?: pulumi.Input<string | undefined>;
-}
-
-export interface GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRule {
-    /**
-     * Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
-     */
-    id?: pulumi.Input<string | undefined>;
-    /**
-     * What the rule matches, written for the classifier. Not Null
-     */
-    instructions?: pulumi.Input<string | undefined>;
-    /**
-     * Display name shown in verdict explanations; defaults to the id.
-     */
-    name?: pulumi.Input<string | undefined>;
-    /**
-     * Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-     */
-    threshold?: pulumi.Input<number | undefined>;
-}
-
-export interface GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironment {
-    armorEnvironmentEntry?: pulumi.Input<inputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry | undefined>;
-    str?: pulumi.Input<string | undefined>;
-}
-
-export interface GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry {
-    /**
-     * Not Null
-     */
-    name?: pulumi.Input<string | undefined>;
-    /**
-     * Not Null
-     */
-    value?: pulumi.Input<string | undefined>;
-}
-
-export interface GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDeny {
-    armorRule?: pulumi.Input<inputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule | undefined>;
-    str?: pulumi.Input<string | undefined>;
-}
-
-export interface GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule {
-    /**
-     * Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
-     */
-    id?: pulumi.Input<string | undefined>;
-    /**
-     * What the rule matches, written for the classifier. Not Null
-     */
-    instructions?: pulumi.Input<string | undefined>;
-    /**
-     * Display name shown in verdict explanations; defaults to the id.
-     */
-    name?: pulumi.Input<string | undefined>;
-    /**
-     * Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-     */
-    threshold?: pulumi.Input<number | undefined>;
-}
-
-export interface GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDeny {
-    armorRule?: pulumi.Input<inputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule | undefined>;
-    str?: pulumi.Input<string | undefined>;
-}
-
-export interface GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule {
-    /**
-     * Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
-     */
-    id?: pulumi.Input<string | undefined>;
-    /**
-     * What the rule matches, written for the classifier. Not Null
-     */
-    instructions?: pulumi.Input<string | undefined>;
-    /**
-     * Display name shown in verdict explanations; defaults to the id.
-     */
-    name?: pulumi.Input<string | undefined>;
-    /**
-     * Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-     */
-    threshold?: pulumi.Input<number | undefined>;
-}
-
-export interface GuardrailPolicyAccountModerationConfigContentFilter {
-    /**
-     * Not Null; must be one of ["redact", "block", "flag"]
-     */
-    action?: pulumi.Input<string | undefined>;
-    label?: pulumi.Input<string | undefined>;
-    name?: pulumi.Input<string | undefined>;
-    /**
-     * Not Null
-     */
-    pattern?: pulumi.Input<string | undefined>;
-}
-
-export interface GuardrailPolicyAccountModerationConfigContentFilterBuiltin {
-    /**
-     * Not Null; must be one of ["redact", "block", "flag"]
-     */
-    action?: pulumi.Input<string | undefined>;
-    label?: pulumi.Input<string | undefined>;
-    /**
-     * must be one of ["userOnly", "allMessages"]
-     */
-    scanScope?: pulumi.Input<string | undefined>;
-    /**
-     * Not Null; must be one of ["email", "phone", "ssn", "credit-card", "ip-address", "secrets", "person-name", "address", "regex-prompt-injection"]
-     */
-    slug?: pulumi.Input<string | undefined>;
-}
-
-export interface GuardrailPolicyBudgetConfig {
-    /**
-     * Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
-     */
-    includeByokInBudgets: pulumi.Input<boolean>;
-    /**
-     * Spending limit in USD
-     */
-    limitUsd?: pulumi.Input<number | undefined>;
-    /**
-     * Interval at which the limit resets (daily, weekly, monthly). must be one of ["daily", "weekly", "monthly"]
-     */
-    resetInterval?: pulumi.Input<string | undefined>;
-}
-
-export interface GuardrailPolicyCapacityConfig {
-    /**
-     * Distinct dimensions defining each rate-limit bucket. Must include `member` or `apiKey` and end with `model`.
-     */
-    bucketBies: pulumi.Input<pulumi.Input<string>[]>;
-    /**
-     * One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
-     */
-    limits: pulumi.Input<pulumi.Input<inputs.GuardrailPolicyCapacityConfigLimit>[]>;
-}
-
-export interface GuardrailPolicyCapacityConfigLimit {
-    /**
-     * Bucket capacity and per-minute refill rate. Not Null
-     */
-    limit?: pulumi.Input<number | undefined>;
-    /**
-     * Either `"all"` to cover every model or a non-empty list of exact model slugs. Not Null
-     */
-    models?: pulumi.Input<inputs.GuardrailPolicyCapacityConfigLimitModels | undefined>;
-    /**
-     * Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`). Not Null; must be one of ["tokens", "requests"]
-     */
-    unit?: pulumi.Input<string | undefined>;
-}
-
-export interface GuardrailPolicyCapacityConfigLimitModels {
-    arrayOfStrs?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-    /**
-     * Apply this limit to every model. must be "all"
-     */
-    modelsEnum?: pulumi.Input<string | undefined>;
-}
-
-export interface GuardrailPolicyModelAvailabilityConfig {
-    allowProvisionalProviders?: pulumi.Input<boolean | undefined>;
-    allowSafetyRetentionGoogle?: pulumi.Input<boolean | undefined>;
-    allowSafetyRetentionOpenai?: pulumi.Input<boolean | undefined>;
-    allowSafetyRetentionOther?: pulumi.Input<boolean | undefined>;
-    allowedDataRegions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-    allowedModels?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-    allowedProviders?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-    enableFreeModelPublication?: pulumi.Input<boolean | undefined>;
-    enableFreeModelTraining?: pulumi.Input<boolean | undefined>;
-    enablePaidModelTraining?: pulumi.Input<boolean | undefined>;
-    enforceFirstPartyHarnessModels?: pulumi.Input<boolean | undefined>;
-    enforceVerifiedZdr?: pulumi.Input<boolean | undefined>;
-    enforceZdr?: pulumi.Input<boolean | undefined>;
-    enforceZdrAnthropic?: pulumi.Input<boolean | undefined>;
-    enforceZdrGoogle?: pulumi.Input<boolean | undefined>;
-    enforceZdrOpenai?: pulumi.Input<boolean | undefined>;
-    enforceZdrOther?: pulumi.Input<boolean | undefined>;
-    enforceZdrXai?: pulumi.Input<boolean | undefined>;
-    /**
-     * Model identifiers to exclude from routing (slug or canonicalSlug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
-     */
-    ignoredModels?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-    ignoredProviders?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-    platformBannedAuthors?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-    platformBannedModels?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-    platformBannedProviders?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-    requireEuDataRegion?: pulumi.Input<boolean | undefined>;
-}
-
-export interface GuardrailPolicyModerationConfig {
-    armor?: pulumi.Input<inputs.GuardrailPolicyModerationConfigArmor | undefined>;
-    broadcastModelArmorFlaggedRequests?: pulumi.Input<boolean | undefined>;
-    contentFilterBuiltins?: pulumi.Input<pulumi.Input<inputs.GuardrailPolicyModerationConfigContentFilterBuiltin>[] | undefined>;
-    contentFilters?: pulumi.Input<pulumi.Input<inputs.GuardrailPolicyModerationConfigContentFilter>[] | undefined>;
-    enableModelArmorInjectionProtection?: pulumi.Input<boolean | undefined>;
-    /**
-     * must be one of ["block", "flag"]
-     */
-    lakeraInjectionProtectionMode?: pulumi.Input<string | undefined>;
-    /**
-     * must be one of ["low", "medium", "high"]
-     */
-    modelArmorInjectionConfidenceLevel?: pulumi.Input<string | undefined>;
-    /**
-     * must be one of ["block", "flag"]
-     */
-    modelArmorInjectionProtectionMode?: pulumi.Input<string | undefined>;
-    platformImageModeratedProviders?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-    platformModeratedProviders?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-}
-
-export interface GuardrailPolicyModerationConfigArmor {
-    /**
-     * The Armor context: Claude Code's `classifierContext` (v1), with `auto_mode.{hard_deny,soft_deny,allow}` rules as strings or `{ id, instructions, threshold? }` objects and `auto_mode.environment` entries as `"Name: value"` strings or `{ name, value }` objects. `threshold` applies when Armor evaluates; when the provider evaluates natively (Anthropic dangerous-tool-use beta) rules are judged at the provider's own boundary.
-     */
-    classifierContext?: pulumi.Input<inputs.GuardrailPolicyModerationConfigArmorClassifierContext | undefined>;
-    /**
-     * `enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts without withholding any calls, regardless of `onError`. Default `enforce`. must be one of ["enforce", "audit"]
-     */
-    mode?: pulumi.Input<string | undefined>;
-    /**
-     * When the classifier cannot answer (timeout, upstream error, context too long) the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`. must be one of ["log", "block"]
-     */
-    onError?: pulumi.Input<string | undefined>;
-    /**
-     * Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny, 17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the Anthropic Messages API and false elsewhere.
-     */
-    useCcStyleDefaultRules?: pulumi.Input<boolean | undefined>;
-}
-
-export interface GuardrailPolicyModerationConfigArmorClassifierContext {
-    additionalProperties?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-    autoMode?: pulumi.Input<inputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoMode | undefined>;
-    /**
-     * Not Null
-     */
-    v?: pulumi.Input<number | undefined>;
-}
-
-export interface GuardrailPolicyModerationConfigArmorClassifierContextAutoMode {
-    allows?: pulumi.Input<pulumi.Input<inputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow>[] | undefined>;
-    environments?: pulumi.Input<pulumi.Input<inputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment>[] | undefined>;
-    hardDenies?: pulumi.Input<pulumi.Input<inputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny>[] | undefined>;
-    softDenies?: pulumi.Input<pulumi.Input<inputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny>[] | undefined>;
-}
-
-export interface GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow {
-    armorRule?: pulumi.Input<inputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule | undefined>;
-    str?: pulumi.Input<string | undefined>;
-}
-
-export interface GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule {
-    /**
-     * Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
-     */
-    id?: pulumi.Input<string | undefined>;
-    /**
-     * What the rule matches, written for the classifier. Not Null
-     */
-    instructions?: pulumi.Input<string | undefined>;
-    /**
-     * Display name shown in verdict explanations; defaults to the id.
-     */
-    name?: pulumi.Input<string | undefined>;
-    /**
-     * Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-     */
-    threshold?: pulumi.Input<number | undefined>;
-}
-
-export interface GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment {
-    armorEnvironmentEntry?: pulumi.Input<inputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry | undefined>;
-    str?: pulumi.Input<string | undefined>;
-}
-
-export interface GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry {
-    /**
-     * Not Null
-     */
-    name?: pulumi.Input<string | undefined>;
-    /**
-     * Not Null
-     */
-    value?: pulumi.Input<string | undefined>;
-}
-
-export interface GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny {
-    armorRule?: pulumi.Input<inputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule | undefined>;
-    str?: pulumi.Input<string | undefined>;
-}
-
-export interface GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule {
-    /**
-     * Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
-     */
-    id?: pulumi.Input<string | undefined>;
-    /**
-     * What the rule matches, written for the classifier. Not Null
-     */
-    instructions?: pulumi.Input<string | undefined>;
-    /**
-     * Display name shown in verdict explanations; defaults to the id.
-     */
-    name?: pulumi.Input<string | undefined>;
-    /**
-     * Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-     */
-    threshold?: pulumi.Input<number | undefined>;
-}
-
-export interface GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny {
-    armorRule?: pulumi.Input<inputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule | undefined>;
-    str?: pulumi.Input<string | undefined>;
-}
-
-export interface GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule {
-    /**
-     * Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
-     */
-    id?: pulumi.Input<string | undefined>;
-    /**
-     * What the rule matches, written for the classifier. Not Null
-     */
-    instructions?: pulumi.Input<string | undefined>;
-    /**
-     * Display name shown in verdict explanations; defaults to the id.
-     */
-    name?: pulumi.Input<string | undefined>;
-    /**
-     * Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-     */
-    threshold?: pulumi.Input<number | undefined>;
-}
-
-export interface GuardrailPolicyModerationConfigContentFilter {
-    /**
-     * Not Null; must be one of ["redact", "block", "flag"]
-     */
-    action?: pulumi.Input<string | undefined>;
-    label?: pulumi.Input<string | undefined>;
-    name?: pulumi.Input<string | undefined>;
-    /**
-     * Not Null
-     */
-    pattern?: pulumi.Input<string | undefined>;
-}
-
-export interface GuardrailPolicyModerationConfigContentFilterBuiltin {
-    /**
-     * Not Null; must be one of ["redact", "block", "flag"]
-     */
-    action?: pulumi.Input<string | undefined>;
-    label?: pulumi.Input<string | undefined>;
-    /**
-     * must be one of ["userOnly", "allMessages"]
-     */
-    scanScope?: pulumi.Input<string | undefined>;
-    /**
-     * Not Null; must be one of ["email", "phone", "ssn", "credit-card", "ip-address", "secrets", "person-name", "address", "regex-prompt-injection"]
      */
     slug?: pulumi.Input<string | undefined>;
 }
@@ -959,7 +476,7 @@ export interface ObservabilityDestinationFilterRulesGroup {
 
 export interface ObservabilityDestinationFilterRulesGroupRule {
     /**
-     * must be one of ["model", "provider", "sessionId", "userId", "apiKeyName", "finishReason", "zdrEnforced", "input", "output", "totalCost", "totalTokens", "promptTokens", "completionTokens"]
+     * must be one of ["model", "provider", "sessionId", "userId", "apiKeyName", "finishReason", "input", "output", "totalCost", "totalTokens", "promptTokens", "completionTokens"]
      */
     field: pulumi.Input<string>;
     /**
@@ -1814,7 +1331,7 @@ export interface ObservabilityDestinationS3 {
 export interface ObservabilityDestinationS3Config {
     accessKeyId?: pulumi.Input<string | undefined>;
     /**
-     * IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys.
+     * IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys. Default: "accessKeys"
      */
     authMode?: pulumi.Input<string | undefined>;
     bucketName?: pulumi.Input<string | undefined>;
@@ -1831,7 +1348,7 @@ export interface ObservabilityDestinationS3Config {
      */
     headers?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
+     * Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
      */
     pathTemplate?: pulumi.Input<string | undefined>;
     prefix?: pulumi.Input<string | undefined>;
@@ -2255,21 +1772,6 @@ export interface ObservabilityDestinationWebhookFilterRulesGroupRuleValue {
     str?: pulumi.Input<string | undefined>;
 }
 
-export interface OrganizationSettingsApiKeyTagPolicy {
-    /**
-     * When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys. Not Null
-     */
-    isAdminDefinedKeysOnly?: pulumi.Input<boolean | undefined>;
-    /**
-     * When true, every new API key must carry at least one tag, plus each key in `requiredTagKeys`. Not Null
-     */
-    isTagsRequiredOnNewKeys?: pulumi.Input<boolean | undefined>;
-    /**
-     * Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `isTagsRequiredOnNewKeys` is true. At most 5, including the organization's own required keys. Not Null
-     */
-    requiredTagKeys?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-}
-
 export interface PrivateEndpointActivate {
     /**
      * Workspace whose BYOK credential is used for the live validation call. The workspace must belong to your account.
@@ -2316,10 +1818,6 @@ export interface PrivateEndpointSettings {
      */
     maxPromptTokens?: pulumi.Input<number | undefined>;
     /**
-     * Change only the named prompt-caching flags; omitted flags keep their stored value.
-     */
-    promptCaching?: pulumi.Input<inputs.PrivateEndpointSettingsPromptCaching | undefined>;
-    /**
      * Weight precision the deployment runs at; `unknown` when not stated. must be one of ["int4", "int8", "fp4", "mxfp4", "nvfp4", "fp6", "fp8", "mxfp8", "fp16", "bf16", "fp32", "unknown"]
      */
     quantization?: pulumi.Input<string | undefined>;
@@ -2361,17 +1859,6 @@ export interface PrivateEndpointSettingsInputs {
     imageUrls?: pulumi.Input<boolean | undefined>;
 }
 
-export interface PrivateEndpointSettingsPromptCaching {
-    /**
-     * Forward top-level, message, and tool cacheControl markers. Defaults on after endpoint validation accepts these fields; otherwise off. Set false to opt out, or true to declare support explicitly.
-     */
-    cacheControl?: pulumi.Input<boolean | undefined>;
-    /**
-     * Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
-     */
-    promptCacheKey?: pulumi.Input<boolean | undefined>;
-}
-
 export interface PrivateEndpointSettingsReasoning {
     /**
      * Where the upstream puts reasoning tokens in its response: `reasoning` and `reasoning-content` are response fields, `content-string` is inline in the message, `none` returns no reasoning. `null` means the endpoint uses the provider default. must be one of ["content-string", "reasoning-content", "reasoning", "none"]
@@ -2402,25 +1889,6 @@ export interface PrivateEndpointSettingsToolChoice {
     required?: pulumi.Input<boolean | undefined>;
 }
 
-export interface WorkspaceApiKeyTagPolicy {
-    /**
-     * Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.
-     */
-    effectiveRequiredTagKeys?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-    /**
-     * When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
-     */
-    isAdminDefinedKeysOnly?: pulumi.Input<boolean | undefined>;
-    /**
-     * When true, every new API key must carry at least one tag, plus each key in `requiredTagKeys`.
-     */
-    isTagsRequiredOnNewKeys?: pulumi.Input<boolean | undefined>;
-    /**
-     * Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `isTagsRequiredOnNewKeys` is true. At most 5, including the organization's own required keys.
-     */
-    requiredTagKeys?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-}
-
 export interface WorkspaceDefaultGuardrailContentFilter {
     /**
      * Action taken when the pattern matches. Not Null; must be one of ["redact", "block", "flag"]
@@ -2434,10 +1902,6 @@ export interface WorkspaceDefaultGuardrailContentFilter {
      * Optional label used in redaction placeholders or error messages
      */
     label?: pulumi.Input<string | undefined>;
-    /**
-     * Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
-     */
-    name?: pulumi.Input<string | undefined>;
     /**
      * A regex pattern to match against request content. Not Null
      */
@@ -2463,99 +1927,4 @@ export interface WorkspaceDefaultGuardrailContentFilterBuiltin {
      * The builtin filter identifier. Not Null; must be one of ["email", "phone", "ssn", "credit-card", "ip-address", "secrets", "person-name", "address", "regex-prompt-injection"]
      */
     slug?: pulumi.Input<string | undefined>;
-}
-
-export interface WorkspaceRoutingConfigDefault {
-    /**
-     * Provider slug for a single route.
-     */
-    provider?: pulumi.Input<string | undefined>;
-    /**
-     * Traffic split members in order.
-     */
-    splits?: pulumi.Input<pulumi.Input<inputs.WorkspaceRoutingConfigDefaultSplit>[] | undefined>;
-    /**
-     * Route type for a single route: `public`, `byok`, or `onprem`.
-     */
-    type?: pulumi.Input<string | undefined>;
-}
-
-export interface WorkspaceRoutingConfigDefaultSplit {
-    /**
-     * Provider slug.
-     */
-    provider: pulumi.Input<string>;
-    /**
-     * Percentage of traffic to send to this member. Use an integer from 1 to 99.
-     */
-    share: pulumi.Input<number>;
-    /**
-     * Route type: `public`, `byok`, or `onprem`.
-     */
-    type: pulumi.Input<string>;
-}
-
-export interface WorkspaceRoutingConfigModels {
-    /**
-     * Ordered provider list for the model.
-     */
-    entries: pulumi.Input<pulumi.Input<inputs.WorkspaceRoutingConfigModelsEntry>[]>;
-}
-
-export interface WorkspaceRoutingConfigModelsEntry {
-    /**
-     * Provider slug for a single route.
-     */
-    provider?: pulumi.Input<string | undefined>;
-    /**
-     * Traffic split members in order.
-     */
-    splits?: pulumi.Input<pulumi.Input<inputs.WorkspaceRoutingConfigModelsEntrySplit>[] | undefined>;
-    /**
-     * Route type for a single route: `public`, `byok`, or `onprem`.
-     */
-    type?: pulumi.Input<string | undefined>;
-}
-
-export interface WorkspaceRoutingConfigModelsEntrySplit {
-    /**
-     * Provider slug.
-     */
-    provider: pulumi.Input<string>;
-    /**
-     * Percentage of traffic to send to this member. Use an integer from 1 to 99.
-     */
-    share: pulumi.Input<number>;
-    /**
-     * Route type: `public`, `byok`, or `onprem`.
-     */
-    type: pulumi.Input<string>;
-}
-
-export interface WorkspaceRoutingConfigProblem {
-    code: pulumi.Input<string>;
-    entry: pulumi.Input<inputs.WorkspaceRoutingConfigProblemEntry>;
-    list: pulumi.Input<inputs.WorkspaceRoutingConfigProblemList>;
-    model: pulumi.Input<string>;
-}
-
-export interface WorkspaceRoutingConfigProblemEntry {
-    provider: pulumi.Input<string>;
-    type: pulumi.Input<string>;
-}
-
-export interface WorkspaceRoutingConfigProblemList {
-    key: pulumi.Input<string>;
-    level: pulumi.Input<string>;
-}
-
-export interface WorkspaceRoutingConfigRequestOverrides {
-    /**
-     * Action for a routing field that has no rule in `fields`. Use `ignore` or `reject`.
-     */
-    defaultAction: pulumi.Input<string>;
-    /**
-     * Action for each named routing field. Use `allow`, `ignore`, or `reject`. Use an empty map to apply `defaultAction` to every field.
-     */
-    fields: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
 }

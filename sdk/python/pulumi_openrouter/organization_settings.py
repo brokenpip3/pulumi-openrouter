@@ -13,79 +13,44 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
-from . import outputs
-from ._inputs import *
 
 __all__ = ['OrganizationSettingsArgs', 'OrganizationSettings']
 
 @pulumi.input_type
 class OrganizationSettingsArgs:
     def __init__(__self__, *,
-                 api_key_tag_policy: pulumi.Input[Optional['OrganizationSettingsApiKeyTagPolicyArgs']] = None,
-                 is_filtered_model_catalog_enabled: pulumi.Input[Optional[_builtins.bool]] = None):
+                 is_filtered_model_catalog_enabled: pulumi.Input[_builtins.bool]):
         """
         The set of arguments for constructing a OrganizationSettings resource.
 
-        :param pulumi.Input['OrganizationSettingsApiKeyTagPolicyArgs'] api_key_tag_policy: Rules for the tags on every API key in the organization. Each workspace's own rules apply on top. Present only when the management key can view organization settings. Replaced as a whole: send every field. A policy that some workspace could not meet returns 400.
         :param pulumi.Input[_builtins.bool] is_filtered_model_catalog_enabled: When true, the signed-in dashboard lists only the models the organization can use. `GET /api/v1/models` called with an API key always returns only the models that key can use, whatever this setting says; anonymous requests receive the public catalog.
         """
-        if api_key_tag_policy is not None:
-            pulumi.set(__self__, "api_key_tag_policy", api_key_tag_policy)
-        if is_filtered_model_catalog_enabled is not None:
-            pulumi.set(__self__, "is_filtered_model_catalog_enabled", is_filtered_model_catalog_enabled)
-
-    @_builtins.property
-    @pulumi.getter(name="apiKeyTagPolicy")
-    def api_key_tag_policy(self) -> pulumi.Input[Optional['OrganizationSettingsApiKeyTagPolicyArgs']]:
-        """
-        Rules for the tags on every API key in the organization. Each workspace's own rules apply on top. Present only when the management key can view organization settings. Replaced as a whole: send every field. A policy that some workspace could not meet returns 400.
-        """
-        return pulumi.get(self, "api_key_tag_policy")
-
-    @api_key_tag_policy.setter
-    def api_key_tag_policy(self, value: pulumi.Input[Optional['OrganizationSettingsApiKeyTagPolicyArgs']]):
-        pulumi.set(self, "api_key_tag_policy", value)
+        pulumi.set(__self__, "is_filtered_model_catalog_enabled", is_filtered_model_catalog_enabled)
 
     @_builtins.property
     @pulumi.getter(name="isFilteredModelCatalogEnabled")
-    def is_filtered_model_catalog_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def is_filtered_model_catalog_enabled(self) -> pulumi.Input[_builtins.bool]:
         """
         When true, the signed-in dashboard lists only the models the organization can use. `GET /api/v1/models` called with an API key always returns only the models that key can use, whatever this setting says; anonymous requests receive the public catalog.
         """
         return pulumi.get(self, "is_filtered_model_catalog_enabled")
 
     @is_filtered_model_catalog_enabled.setter
-    def is_filtered_model_catalog_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def is_filtered_model_catalog_enabled(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "is_filtered_model_catalog_enabled", value)
 
 
 @pulumi.input_type
 class _OrganizationSettingsState:
     def __init__(__self__, *,
-                 api_key_tag_policy: pulumi.Input[Optional['OrganizationSettingsApiKeyTagPolicyArgs']] = None,
                  is_filtered_model_catalog_enabled: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         Input properties used for looking up and filtering OrganizationSettings resources.
 
-        :param pulumi.Input['OrganizationSettingsApiKeyTagPolicyArgs'] api_key_tag_policy: Rules for the tags on every API key in the organization. Each workspace's own rules apply on top. Present only when the management key can view organization settings. Replaced as a whole: send every field. A policy that some workspace could not meet returns 400.
         :param pulumi.Input[_builtins.bool] is_filtered_model_catalog_enabled: When true, the signed-in dashboard lists only the models the organization can use. `GET /api/v1/models` called with an API key always returns only the models that key can use, whatever this setting says; anonymous requests receive the public catalog.
         """
-        if api_key_tag_policy is not None:
-            pulumi.set(__self__, "api_key_tag_policy", api_key_tag_policy)
         if is_filtered_model_catalog_enabled is not None:
             pulumi.set(__self__, "is_filtered_model_catalog_enabled", is_filtered_model_catalog_enabled)
-
-    @_builtins.property
-    @pulumi.getter(name="apiKeyTagPolicy")
-    def api_key_tag_policy(self) -> pulumi.Input[Optional['OrganizationSettingsApiKeyTagPolicyArgs']]:
-        """
-        Rules for the tags on every API key in the organization. Each workspace's own rules apply on top. Present only when the management key can view organization settings. Replaced as a whole: send every field. A policy that some workspace could not meet returns 400.
-        """
-        return pulumi.get(self, "api_key_tag_policy")
-
-    @api_key_tag_policy.setter
-    def api_key_tag_policy(self, value: pulumi.Input[Optional['OrganizationSettingsApiKeyTagPolicyArgs']]):
-        pulumi.set(self, "api_key_tag_policy", value)
 
     @_builtins.property
     @pulumi.getter(name="isFilteredModelCatalogEnabled")
@@ -106,7 +71,6 @@ class OrganizationSettings(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 api_key_tag_policy: pulumi.Input[Optional[Union['OrganizationSettingsApiKeyTagPolicyArgs', 'OrganizationSettingsApiKeyTagPolicyArgsDict', 'outputs.OrganizationSettingsApiKeyTagPolicy']]] = None,
                  is_filtered_model_catalog_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         """
@@ -114,14 +78,13 @@ class OrganizationSettings(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['OrganizationSettingsApiKeyTagPolicyArgs', 'OrganizationSettingsApiKeyTagPolicyArgsDict', 'outputs.OrganizationSettingsApiKeyTagPolicy']] api_key_tag_policy: Rules for the tags on every API key in the organization. Each workspace's own rules apply on top. Present only when the management key can view organization settings. Replaced as a whole: send every field. A policy that some workspace could not meet returns 400.
         :param pulumi.Input[_builtins.bool] is_filtered_model_catalog_enabled: When true, the signed-in dashboard lists only the models the organization can use. `GET /api/v1/models` called with an API key always returns only the models that key can use, whatever this setting says; anonymous requests receive the public catalog.
         """
         ...
     @overload
     def __init__(__self__,
                  resource_name: str,
-                 args: Optional[OrganizationSettingsArgs] = None,
+                 args: OrganizationSettingsArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Create a OrganizationSettings resource with the given unique name, props, and options.
@@ -141,7 +104,6 @@ class OrganizationSettings(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 api_key_tag_policy: pulumi.Input[Optional[Union['OrganizationSettingsApiKeyTagPolicyArgs', 'OrganizationSettingsApiKeyTagPolicyArgsDict', 'outputs.OrganizationSettingsApiKeyTagPolicy']]] = None,
                  is_filtered_model_catalog_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -152,7 +114,8 @@ class OrganizationSettings(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = OrganizationSettingsArgs.__new__(OrganizationSettingsArgs)
 
-            __props__.__dict__["api_key_tag_policy"] = api_key_tag_policy
+            if is_filtered_model_catalog_enabled is None and not opts.urn:
+                raise TypeError("Missing required property 'is_filtered_model_catalog_enabled'")
             __props__.__dict__["is_filtered_model_catalog_enabled"] = is_filtered_model_catalog_enabled
         super(OrganizationSettings, __self__).__init__(
             'openrouter:index/organizationSettings:OrganizationSettings',
@@ -164,7 +127,6 @@ class OrganizationSettings(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            api_key_tag_policy: pulumi.Input[Optional[Union['OrganizationSettingsApiKeyTagPolicyArgs', 'OrganizationSettingsApiKeyTagPolicyArgsDict', 'outputs.OrganizationSettingsApiKeyTagPolicy']]] = None,
             is_filtered_model_catalog_enabled: pulumi.Input[Optional[_builtins.bool]] = None) -> 'OrganizationSettings':
         """
         Get an existing OrganizationSettings resource's state with the given name, id, and optional extra
@@ -173,34 +135,22 @@ class OrganizationSettings(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['OrganizationSettingsApiKeyTagPolicyArgs', 'OrganizationSettingsApiKeyTagPolicyArgsDict', 'outputs.OrganizationSettingsApiKeyTagPolicy']] api_key_tag_policy: Rules for the tags on every API key in the organization. Each workspace's own rules apply on top. Present only when the management key can view organization settings. Replaced as a whole: send every field. A policy that some workspace could not meet returns 400.
         :param pulumi.Input[_builtins.bool] is_filtered_model_catalog_enabled: When true, the signed-in dashboard lists only the models the organization can use. `GET /api/v1/models` called with an API key always returns only the models that key can use, whatever this setting says; anonymous requests receive the public catalog.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
         __props__ = _OrganizationSettingsState.__new__(_OrganizationSettingsState)
 
-        __props__.__dict__["api_key_tag_policy"] = api_key_tag_policy
         __props__.__dict__["is_filtered_model_catalog_enabled"] = is_filtered_model_catalog_enabled
         return OrganizationSettings(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            api_key_tag_policy: pulumi.Input[Optional[Union['OrganizationSettingsApiKeyTagPolicyArgs', 'OrganizationSettingsApiKeyTagPolicyArgsDict', 'outputs.OrganizationSettingsApiKeyTagPolicy']]] = None,
             is_filtered_model_catalog_enabled: pulumi.Input[Optional[_builtins.bool]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
-        __props__["apiKeyTagPolicy"] = api_key_tag_policy
         __props__["isFilteredModelCatalogEnabled"] = is_filtered_model_catalog_enabled
         return pulumi.runtime.exists_resource(None, 'openrouter:index/organizationSettings:OrganizationSettings', id, __props__, opts or pulumi.ResourceOptions())
-
-    @_builtins.property
-    @pulumi.getter(name="apiKeyTagPolicy")
-    def api_key_tag_policy(self) -> pulumi.Output['outputs.OrganizationSettingsApiKeyTagPolicy']:
-        """
-        Rules for the tags on every API key in the organization. Each workspace's own rules apply on top. Present only when the management key can view organization settings. Replaced as a whole: send every field. A policy that some workspace could not meet returns 400.
-        """
-        return pulumi.get(self, "api_key_tag_policy")
 
     @_builtins.property
     @pulumi.getter(name="isFilteredModelCatalogEnabled")

@@ -15,8 +15,6 @@ import (
 type Workspace struct {
 	pulumi.CustomResourceState
 
-	// This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.
-	ApiKeyTagPolicy WorkspaceApiKeyTagPolicyOutput `pulumi:"apiKeyTagPolicy"`
 	// Required to delete the default workspace. Deleting it permanently disables the account’s unscoped inference API keys (management/provisioning keys are retained) and its budgets, guardrails, classifiers, and broadcast destinations. Ignored for non-default workspaces. must be one of ["true", "false"]
 	ConfirmDefaultWorkspaceDeletion pulumi.StringPtrOutput `pulumi:"confirmDefaultWorkspaceDeletion"`
 	// ISO 8601 timestamp of when the workspace was created
@@ -35,22 +33,20 @@ type Workspace struct {
 	Description pulumi.StringOutput `pulumi:"description"`
 	// OpenRouter server tools that requests in this workspace may not invoke. Requests naming a disabled tool are rejected with 403. An empty array or null clears the list.
 	DisabledServerTools pulumi.StringArrayOutput `pulumi:"disabledServerTools"`
-	// Whether BYOK (bring-your-own-key) spend counts toward this workspace's budgets. Omitted without settings and budget visibility. Set it via the workspace budget endpoints.
+	// Whether BYOK (bring-your-own-key) spend counts toward this workspace's budgets. Set it via the workspace budget endpoints.
 	IncludeByokInBudgets pulumi.BoolOutput `pulumi:"includeByokInBudgets"`
-	// Optional array of API key IDs to filter I/O logging. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
+	// Optional array of API key IDs to filter I/O logging
 	IoLoggingApiKeyIds pulumi.IntArrayOutput `pulumi:"ioLoggingApiKeyIds"`
-	// Sampling rate for I/O logging (0.0001-1). Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
+	// Sampling rate for I/O logging (0.0001-1)
 	IoLoggingSamplingRate pulumi.Float64Output `pulumi:"ioLoggingSamplingRate"`
-	// Whether data discount logging is enabled. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
+	// Whether data discount logging is enabled. Enabling it requires the account to allow workspace data-discount logging; otherwise the request returns 403.
 	IsDataDiscountLoggingEnabled pulumi.BoolOutput `pulumi:"isDataDiscountLoggingEnabled"`
 	// Whether broadcast is enabled
 	IsObservabilityBroadcastEnabled pulumi.BoolOutput `pulumi:"isObservabilityBroadcastEnabled"`
-	// Whether private logging is enabled. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
+	// Whether private logging is enabled
 	IsObservabilityIoLoggingEnabled pulumi.BoolOutput `pulumi:"isObservabilityIoLoggingEnabled"`
 	// Name for the new workspace
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted. Omit to keep it; `null` clears it. Changing it needs a management key granted `shadow_rules:write`. Setting one is refused in a workspace whose mode removes shadow traffic, such as HIPAA.
-	ShadowApiKeyHash pulumi.StringOutput `pulumi:"shadowApiKeyHash"`
 	// URL-friendly slug (lowercase alphanumeric segments separated by single hyphens, no leading/trailing hyphens)
 	Slug pulumi.StringOutput `pulumi:"slug"`
 	// ISO 8601 timestamp of when the workspace was last updated
@@ -90,8 +86,6 @@ func GetWorkspace(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Workspace resources.
 type workspaceState struct {
-	// This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.
-	ApiKeyTagPolicy *WorkspaceApiKeyTagPolicy `pulumi:"apiKeyTagPolicy"`
 	// Required to delete the default workspace. Deleting it permanently disables the account’s unscoped inference API keys (management/provisioning keys are retained) and its budgets, guardrails, classifiers, and broadcast destinations. Ignored for non-default workspaces. must be one of ["true", "false"]
 	ConfirmDefaultWorkspaceDeletion *string `pulumi:"confirmDefaultWorkspaceDeletion"`
 	// ISO 8601 timestamp of when the workspace was created
@@ -110,22 +104,20 @@ type workspaceState struct {
 	Description *string `pulumi:"description"`
 	// OpenRouter server tools that requests in this workspace may not invoke. Requests naming a disabled tool are rejected with 403. An empty array or null clears the list.
 	DisabledServerTools []string `pulumi:"disabledServerTools"`
-	// Whether BYOK (bring-your-own-key) spend counts toward this workspace's budgets. Omitted without settings and budget visibility. Set it via the workspace budget endpoints.
+	// Whether BYOK (bring-your-own-key) spend counts toward this workspace's budgets. Set it via the workspace budget endpoints.
 	IncludeByokInBudgets *bool `pulumi:"includeByokInBudgets"`
-	// Optional array of API key IDs to filter I/O logging. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
+	// Optional array of API key IDs to filter I/O logging
 	IoLoggingApiKeyIds []int `pulumi:"ioLoggingApiKeyIds"`
-	// Sampling rate for I/O logging (0.0001-1). Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
+	// Sampling rate for I/O logging (0.0001-1)
 	IoLoggingSamplingRate *float64 `pulumi:"ioLoggingSamplingRate"`
-	// Whether data discount logging is enabled. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
+	// Whether data discount logging is enabled. Enabling it requires the account to allow workspace data-discount logging; otherwise the request returns 403.
 	IsDataDiscountLoggingEnabled *bool `pulumi:"isDataDiscountLoggingEnabled"`
 	// Whether broadcast is enabled
 	IsObservabilityBroadcastEnabled *bool `pulumi:"isObservabilityBroadcastEnabled"`
-	// Whether private logging is enabled. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
+	// Whether private logging is enabled
 	IsObservabilityIoLoggingEnabled *bool `pulumi:"isObservabilityIoLoggingEnabled"`
 	// Name for the new workspace
 	Name *string `pulumi:"name"`
-	// Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted. Omit to keep it; `null` clears it. Changing it needs a management key granted `shadow_rules:write`. Setting one is refused in a workspace whose mode removes shadow traffic, such as HIPAA.
-	ShadowApiKeyHash *string `pulumi:"shadowApiKeyHash"`
 	// URL-friendly slug (lowercase alphanumeric segments separated by single hyphens, no leading/trailing hyphens)
 	Slug *string `pulumi:"slug"`
 	// ISO 8601 timestamp of when the workspace was last updated
@@ -133,8 +125,6 @@ type workspaceState struct {
 }
 
 type WorkspaceState struct {
-	// This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.
-	ApiKeyTagPolicy WorkspaceApiKeyTagPolicyPtrInput
 	// Required to delete the default workspace. Deleting it permanently disables the account’s unscoped inference API keys (management/provisioning keys are retained) and its budgets, guardrails, classifiers, and broadcast destinations. Ignored for non-default workspaces. must be one of ["true", "false"]
 	ConfirmDefaultWorkspaceDeletion pulumi.StringPtrInput
 	// ISO 8601 timestamp of when the workspace was created
@@ -153,22 +143,20 @@ type WorkspaceState struct {
 	Description pulumi.StringPtrInput
 	// OpenRouter server tools that requests in this workspace may not invoke. Requests naming a disabled tool are rejected with 403. An empty array or null clears the list.
 	DisabledServerTools pulumi.StringArrayInput
-	// Whether BYOK (bring-your-own-key) spend counts toward this workspace's budgets. Omitted without settings and budget visibility. Set it via the workspace budget endpoints.
+	// Whether BYOK (bring-your-own-key) spend counts toward this workspace's budgets. Set it via the workspace budget endpoints.
 	IncludeByokInBudgets pulumi.BoolPtrInput
-	// Optional array of API key IDs to filter I/O logging. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
+	// Optional array of API key IDs to filter I/O logging
 	IoLoggingApiKeyIds pulumi.IntArrayInput
-	// Sampling rate for I/O logging (0.0001-1). Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
+	// Sampling rate for I/O logging (0.0001-1)
 	IoLoggingSamplingRate pulumi.Float64PtrInput
-	// Whether data discount logging is enabled. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
+	// Whether data discount logging is enabled. Enabling it requires the account to allow workspace data-discount logging; otherwise the request returns 403.
 	IsDataDiscountLoggingEnabled pulumi.BoolPtrInput
 	// Whether broadcast is enabled
 	IsObservabilityBroadcastEnabled pulumi.BoolPtrInput
-	// Whether private logging is enabled. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
+	// Whether private logging is enabled
 	IsObservabilityIoLoggingEnabled pulumi.BoolPtrInput
 	// Name for the new workspace
 	Name pulumi.StringPtrInput
-	// Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted. Omit to keep it; `null` clears it. Changing it needs a management key granted `shadow_rules:write`. Setting one is refused in a workspace whose mode removes shadow traffic, such as HIPAA.
-	ShadowApiKeyHash pulumi.StringPtrInput
 	// URL-friendly slug (lowercase alphanumeric segments separated by single hyphens, no leading/trailing hyphens)
 	Slug pulumi.StringPtrInput
 	// ISO 8601 timestamp of when the workspace was last updated
@@ -198,15 +186,15 @@ type workspaceArgs struct {
 	Description *string `pulumi:"description"`
 	// OpenRouter server tools that requests in this workspace may not invoke. Requests naming a disabled tool are rejected with 403. An empty array or null clears the list.
 	DisabledServerTools []string `pulumi:"disabledServerTools"`
-	// Optional array of API key IDs to filter I/O logging. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
+	// Optional array of API key IDs to filter I/O logging
 	IoLoggingApiKeyIds []int `pulumi:"ioLoggingApiKeyIds"`
-	// Sampling rate for I/O logging (0.0001-1). Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
+	// Sampling rate for I/O logging (0.0001-1)
 	IoLoggingSamplingRate *float64 `pulumi:"ioLoggingSamplingRate"`
-	// Whether data discount logging is enabled. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
+	// Whether data discount logging is enabled. Enabling it requires the account to allow workspace data-discount logging; otherwise the request returns 403.
 	IsDataDiscountLoggingEnabled *bool `pulumi:"isDataDiscountLoggingEnabled"`
 	// Whether broadcast is enabled
 	IsObservabilityBroadcastEnabled *bool `pulumi:"isObservabilityBroadcastEnabled"`
-	// Whether private logging is enabled. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
+	// Whether private logging is enabled
 	IsObservabilityIoLoggingEnabled *bool `pulumi:"isObservabilityIoLoggingEnabled"`
 	// Name for the new workspace
 	Name *string `pulumi:"name"`
@@ -228,15 +216,15 @@ type WorkspaceArgs struct {
 	Description pulumi.StringPtrInput
 	// OpenRouter server tools that requests in this workspace may not invoke. Requests naming a disabled tool are rejected with 403. An empty array or null clears the list.
 	DisabledServerTools pulumi.StringArrayInput
-	// Optional array of API key IDs to filter I/O logging. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
+	// Optional array of API key IDs to filter I/O logging
 	IoLoggingApiKeyIds pulumi.IntArrayInput
-	// Sampling rate for I/O logging (0.0001-1). Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
+	// Sampling rate for I/O logging (0.0001-1)
 	IoLoggingSamplingRate pulumi.Float64PtrInput
-	// Whether data discount logging is enabled. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
+	// Whether data discount logging is enabled. Enabling it requires the account to allow workspace data-discount logging; otherwise the request returns 403.
 	IsDataDiscountLoggingEnabled pulumi.BoolPtrInput
 	// Whether broadcast is enabled
 	IsObservabilityBroadcastEnabled pulumi.BoolPtrInput
-	// Whether private logging is enabled. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
+	// Whether private logging is enabled
 	IsObservabilityIoLoggingEnabled pulumi.BoolPtrInput
 	// Name for the new workspace
 	Name pulumi.StringPtrInput
@@ -331,11 +319,6 @@ func (o WorkspaceOutput) ToWorkspaceOutputWithContext(ctx context.Context) Works
 	return o
 }
 
-// This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.
-func (o WorkspaceOutput) ApiKeyTagPolicy() WorkspaceApiKeyTagPolicyOutput {
-	return o.ApplyT(func(v *Workspace) WorkspaceApiKeyTagPolicyOutput { return v.ApiKeyTagPolicy }).(WorkspaceApiKeyTagPolicyOutput)
-}
-
 // Required to delete the default workspace. Deleting it permanently disables the account’s unscoped inference API keys (management/provisioning keys are retained) and its budgets, guardrails, classifiers, and broadcast destinations. Ignored for non-default workspaces. must be one of ["true", "false"]
 func (o WorkspaceOutput) ConfirmDefaultWorkspaceDeletion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Workspace) pulumi.StringPtrOutput { return v.ConfirmDefaultWorkspaceDeletion }).(pulumi.StringPtrOutput)
@@ -381,22 +364,22 @@ func (o WorkspaceOutput) DisabledServerTools() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Workspace) pulumi.StringArrayOutput { return v.DisabledServerTools }).(pulumi.StringArrayOutput)
 }
 
-// Whether BYOK (bring-your-own-key) spend counts toward this workspace's budgets. Omitted without settings and budget visibility. Set it via the workspace budget endpoints.
+// Whether BYOK (bring-your-own-key) spend counts toward this workspace's budgets. Set it via the workspace budget endpoints.
 func (o WorkspaceOutput) IncludeByokInBudgets() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Workspace) pulumi.BoolOutput { return v.IncludeByokInBudgets }).(pulumi.BoolOutput)
 }
 
-// Optional array of API key IDs to filter I/O logging. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
+// Optional array of API key IDs to filter I/O logging
 func (o WorkspaceOutput) IoLoggingApiKeyIds() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v *Workspace) pulumi.IntArrayOutput { return v.IoLoggingApiKeyIds }).(pulumi.IntArrayOutput)
 }
 
-// Sampling rate for I/O logging (0.0001-1). Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
+// Sampling rate for I/O logging (0.0001-1)
 func (o WorkspaceOutput) IoLoggingSamplingRate() pulumi.Float64Output {
 	return o.ApplyT(func(v *Workspace) pulumi.Float64Output { return v.IoLoggingSamplingRate }).(pulumi.Float64Output)
 }
 
-// Whether data discount logging is enabled. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
+// Whether data discount logging is enabled. Enabling it requires the account to allow workspace data-discount logging; otherwise the request returns 403.
 func (o WorkspaceOutput) IsDataDiscountLoggingEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Workspace) pulumi.BoolOutput { return v.IsDataDiscountLoggingEnabled }).(pulumi.BoolOutput)
 }
@@ -406,7 +389,7 @@ func (o WorkspaceOutput) IsObservabilityBroadcastEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Workspace) pulumi.BoolOutput { return v.IsObservabilityBroadcastEnabled }).(pulumi.BoolOutput)
 }
 
-// Whether private logging is enabled. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
+// Whether private logging is enabled
 func (o WorkspaceOutput) IsObservabilityIoLoggingEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Workspace) pulumi.BoolOutput { return v.IsObservabilityIoLoggingEnabled }).(pulumi.BoolOutput)
 }
@@ -414,11 +397,6 @@ func (o WorkspaceOutput) IsObservabilityIoLoggingEnabled() pulumi.BoolOutput {
 // Name for the new workspace
 func (o WorkspaceOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Workspace) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
-}
-
-// Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted. Omit to keep it; `null` clears it. Changing it needs a management key granted `shadow_rules:write`. Setting one is refused in a workspace whose mode removes shadow traffic, such as HIPAA.
-func (o WorkspaceOutput) ShadowApiKeyHash() pulumi.StringOutput {
-	return o.ApplyT(func(v *Workspace) pulumi.StringOutput { return v.ShadowApiKeyHash }).(pulumi.StringOutput)
 }
 
 // URL-friendly slug (lowercase alphanumeric segments separated by single hyphens, no leading/trailing hyphens)

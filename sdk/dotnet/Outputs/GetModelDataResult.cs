@@ -62,10 +62,6 @@ namespace Pulumi.Openrouter.Outputs
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.
-        /// </summary>
-        public readonly bool IsOpenWeight;
-        /// <summary>
         /// The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.
         /// </summary>
         public readonly string KnowledgeCutoff;
@@ -82,7 +78,7 @@ namespace Pulumi.Openrouter.Outputs
         /// </summary>
         public readonly Outputs.GetModelDataPerRequestLimitsResult PerRequestLimits;
         /// <summary>
-        /// Pricing information for the model. A prompt and completion of "-1" mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.
+        /// Pricing information for the model
         /// </summary>
         public readonly Outputs.GetModelDataPricingResult Pricing;
         /// <summary>
@@ -128,8 +124,6 @@ namespace Pulumi.Openrouter.Outputs
 
             string id,
 
-            bool isOpenWeight,
-
             string knowledgeCutoff,
 
             Outputs.GetModelDataLinksResult links,
@@ -160,7 +154,6 @@ namespace Pulumi.Openrouter.Outputs
             ExpirationDate = expirationDate;
             HuggingFaceId = huggingFaceId;
             Id = id;
-            IsOpenWeight = isOpenWeight;
             KnowledgeCutoff = knowledgeCutoff;
             Links = links;
             Name = name;
