@@ -18,6 +18,10 @@ namespace Pulumi.Openrouter.Outputs
         /// </summary>
         public readonly string Email;
         /// <summary>
+        /// The member's user ID at your identity provider. When OpenRouter has set your organization's SSO connection to copy a SCIM attribute (for Entra, the object ID), it is that value, recorded when your SCIM directory provisions the member. Otherwise it is the user ID your identity provider sends when the member signs in through that connection (for Okta, `Id` = `user.id`; for other identity providers, contact support), recorded after that sign-in. Set for members your organization's SCIM directory provisioned, once OpenRouter syncs them. Null before then, or when this organization's directory did not provision the member. Members can keep their last synced value after the directory is removed.
+        /// </summary>
+        public readonly string ExternalId;
+        /// <summary>
         /// First name of the member
         /// </summary>
         public readonly string FirstName;
@@ -38,6 +42,8 @@ namespace Pulumi.Openrouter.Outputs
         private GetOrganizationMembersDataResult(
             string email,
 
+            string externalId,
+
             string firstName,
 
             string id,
@@ -47,6 +53,7 @@ namespace Pulumi.Openrouter.Outputs
             string role)
         {
             Email = email;
+            ExternalId = externalId;
             FirstName = firstName;
             Id = id;
             LastName = lastName;

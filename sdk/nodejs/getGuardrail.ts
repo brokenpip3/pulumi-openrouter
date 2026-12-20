@@ -24,7 +24,9 @@ export interface GetGuardrailArgs {
  * A collection of values returned by getGuardrail.
  */
 export interface GetGuardrailResult {
+    readonly allowProvisionalProviders: boolean;
     readonly allowSafetyRetentionGoogle: boolean;
+    readonly allowSafetyRetentionOpenai: boolean;
     readonly allowSafetyRetentionOther: boolean;
     readonly allowedDataRegions: string[];
     readonly allowedModels: string[];
@@ -37,6 +39,7 @@ export interface GetGuardrailResult {
     readonly enableFreeModelTraining: boolean;
     readonly enablePaidModelTraining: boolean;
     readonly enforceFirstPartyHarnessModels: boolean;
+    readonly enforceVerifiedZdr: boolean;
     /**
      * @deprecated This will be removed in a future release, please migrate away from it as soon as possible
      */

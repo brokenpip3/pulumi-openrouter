@@ -14,6 +14,14 @@ namespace Pulumi.Openrouter.Outputs
     public sealed class GetCreditsDataResult
     {
         /// <summary>
+        /// Total credits across active (unexpired, non-exhausted) credit pool grants; omitted when the account has none. Grants may expire or carry model, provider, or author restrictions.
+        /// </summary>
+        public readonly double GrantCredits;
+        /// <summary>
+        /// Total credits used across active (unexpired, non-exhausted) credit pool grants, including pending reservations; omitted when the account has none.
+        /// </summary>
+        public readonly double GrantUsage;
+        /// <summary>
         /// Total credits purchased
         /// </summary>
         public readonly double TotalCredits;
@@ -24,10 +32,16 @@ namespace Pulumi.Openrouter.Outputs
 
         [OutputConstructor]
         private GetCreditsDataResult(
+            double grantCredits,
+
+            double grantUsage,
+
             double totalCredits,
 
             double totalUsage)
         {
+            GrantCredits = grantCredits;
+            GrantUsage = grantUsage;
             TotalCredits = totalCredits;
             TotalUsage = totalUsage;
         }

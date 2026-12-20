@@ -48,7 +48,9 @@ namespace Pulumi.Openrouter
     [OutputType]
     public sealed class GetGuardrailResult
     {
+        public readonly bool AllowProvisionalProviders;
         public readonly bool AllowSafetyRetentionGoogle;
+        public readonly bool AllowSafetyRetentionOpenai;
         public readonly bool AllowSafetyRetentionOther;
         public readonly ImmutableArray<string> AllowedDataRegions;
         public readonly ImmutableArray<string> AllowedModels;
@@ -61,6 +63,7 @@ namespace Pulumi.Openrouter
         public readonly bool EnableFreeModelTraining;
         public readonly bool EnablePaidModelTraining;
         public readonly bool EnforceFirstPartyHarnessModels;
+        public readonly bool EnforceVerifiedZdr;
         public readonly bool EnforceZdr;
         public readonly bool EnforceZdrAnthropic;
         public readonly bool EnforceZdrGoogle;
@@ -79,7 +82,11 @@ namespace Pulumi.Openrouter
 
         [OutputConstructor]
         private GetGuardrailResult(
+            bool allowProvisionalProviders,
+
             bool allowSafetyRetentionGoogle,
+
+            bool allowSafetyRetentionOpenai,
 
             bool allowSafetyRetentionOther,
 
@@ -104,6 +111,8 @@ namespace Pulumi.Openrouter
             bool enablePaidModelTraining,
 
             bool enforceFirstPartyHarnessModels,
+
+            bool enforceVerifiedZdr,
 
             bool enforceZdr,
 
@@ -135,7 +144,9 @@ namespace Pulumi.Openrouter
 
             string workspaceId)
         {
+            AllowProvisionalProviders = allowProvisionalProviders;
             AllowSafetyRetentionGoogle = allowSafetyRetentionGoogle;
+            AllowSafetyRetentionOpenai = allowSafetyRetentionOpenai;
             AllowSafetyRetentionOther = allowSafetyRetentionOther;
             AllowedDataRegions = allowedDataRegions;
             AllowedModels = allowedModels;
@@ -148,6 +159,7 @@ namespace Pulumi.Openrouter
             EnableFreeModelTraining = enableFreeModelTraining;
             EnablePaidModelTraining = enablePaidModelTraining;
             EnforceFirstPartyHarnessModels = enforceFirstPartyHarnessModels;
+            EnforceVerifiedZdr = enforceVerifiedZdr;
             EnforceZdr = enforceZdr;
             EnforceZdrAnthropic = enforceZdrAnthropic;
             EnforceZdrGoogle = enforceZdrGoogle;

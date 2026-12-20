@@ -13,6 +13,7 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
+from . import outputs
 
 __all__ = [
     'GetWorkspaceResult',
@@ -26,7 +27,10 @@ class GetWorkspaceResult:
     """
     A collection of values returned by getWorkspace.
     """
-    def __init__(__self__, created_at=None, created_by=None, default_guardrail_id=None, default_image_model=None, default_provider_sort=None, default_text_model=None, description=None, disabled_server_tools=None, id=None, include_byok_in_budgets=None, io_logging_api_key_ids=None, io_logging_sampling_rate=None, is_data_discount_logging_enabled=None, is_observability_broadcast_enabled=None, is_observability_io_logging_enabled=None, name=None, slug=None, updated_at=None):
+    def __init__(__self__, api_key_tag_policy=None, created_at=None, created_by=None, default_guardrail_id=None, default_image_model=None, default_provider_sort=None, default_text_model=None, description=None, disabled_server_tools=None, id=None, include_byok_in_budgets=None, io_logging_api_key_ids=None, io_logging_sampling_rate=None, is_data_discount_logging_enabled=None, is_observability_broadcast_enabled=None, is_observability_io_logging_enabled=None, name=None, shadow_api_key_hash=None, slug=None, updated_at=None):
+        if api_key_tag_policy and not isinstance(api_key_tag_policy, dict):
+            raise TypeError("Expected argument 'api_key_tag_policy' to be a dict")
+        pulumi.set(__self__, "api_key_tag_policy", api_key_tag_policy)
         if created_at and not isinstance(created_at, str):
             raise TypeError("Expected argument 'created_at' to be a str")
         pulumi.set(__self__, "created_at", created_at)
@@ -75,12 +79,20 @@ class GetWorkspaceResult:
         if name and not isinstance(name, str):
             raise TypeError("Expected argument 'name' to be a str")
         pulumi.set(__self__, "name", name)
+        if shadow_api_key_hash and not isinstance(shadow_api_key_hash, str):
+            raise TypeError("Expected argument 'shadow_api_key_hash' to be a str")
+        pulumi.set(__self__, "shadow_api_key_hash", shadow_api_key_hash)
         if slug and not isinstance(slug, str):
             raise TypeError("Expected argument 'slug' to be a str")
         pulumi.set(__self__, "slug", slug)
         if updated_at and not isinstance(updated_at, str):
             raise TypeError("Expected argument 'updated_at' to be a str")
         pulumi.set(__self__, "updated_at", updated_at)
+
+    @_builtins.property
+    @pulumi.getter(name="apiKeyTagPolicy")
+    def api_key_tag_policy(self) -> 'outputs.GetWorkspaceApiKeyTagPolicyResult':
+        return pulumi.get(self, "api_key_tag_policy")
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
@@ -163,6 +175,11 @@ class GetWorkspaceResult:
         return pulumi.get(self, "name")
 
     @_builtins.property
+    @pulumi.getter(name="shadowApiKeyHash")
+    def shadow_api_key_hash(self) -> _builtins.str:
+        return pulumi.get(self, "shadow_api_key_hash")
+
+    @_builtins.property
     @pulumi.getter
     def slug(self) -> _builtins.str:
         return pulumi.get(self, "slug")
@@ -179,6 +196,7 @@ class AwaitableGetWorkspaceResult(GetWorkspaceResult):
         if False:
             yield self
         return GetWorkspaceResult(
+            api_key_tag_policy=self.api_key_tag_policy,
             created_at=self.created_at,
             created_by=self.created_by,
             default_guardrail_id=self.default_guardrail_id,
@@ -195,6 +213,7 @@ class AwaitableGetWorkspaceResult(GetWorkspaceResult):
             is_observability_broadcast_enabled=self.is_observability_broadcast_enabled,
             is_observability_io_logging_enabled=self.is_observability_io_logging_enabled,
             name=self.name,
+            shadow_api_key_hash=self.shadow_api_key_hash,
             slug=self.slug,
             updated_at=self.updated_at)
 
@@ -210,6 +229,7 @@ def get_workspace(id: Optional[_builtins.str] = None,
     __ret__ = pulumi.runtime.invoke('openrouter:index/getWorkspace:getWorkspace', __args__, opts=opts, typ=GetWorkspaceResult).value
 
     return AwaitableGetWorkspaceResult(
+        api_key_tag_policy=pulumi.get(__ret__, 'api_key_tag_policy'),
         created_at=pulumi.get(__ret__, 'created_at'),
         created_by=pulumi.get(__ret__, 'created_by'),
         default_guardrail_id=pulumi.get(__ret__, 'default_guardrail_id'),
@@ -226,6 +246,7 @@ def get_workspace(id: Optional[_builtins.str] = None,
         is_observability_broadcast_enabled=pulumi.get(__ret__, 'is_observability_broadcast_enabled'),
         is_observability_io_logging_enabled=pulumi.get(__ret__, 'is_observability_io_logging_enabled'),
         name=pulumi.get(__ret__, 'name'),
+        shadow_api_key_hash=pulumi.get(__ret__, 'shadow_api_key_hash'),
         slug=pulumi.get(__ret__, 'slug'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
 def get_workspace_output(id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -238,6 +259,7 @@ def get_workspace_output(id: pulumi.Input[Optional[_builtins.str]] = None,
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('openrouter:index/getWorkspace:getWorkspace', __args__, opts=opts, typ=GetWorkspaceResult)
     return __ret__.apply(lambda __response__: GetWorkspaceResult(
+        api_key_tag_policy=pulumi.get(__response__, 'api_key_tag_policy'),
         created_at=pulumi.get(__response__, 'created_at'),
         created_by=pulumi.get(__response__, 'created_by'),
         default_guardrail_id=pulumi.get(__response__, 'default_guardrail_id'),
@@ -254,5 +276,6 @@ def get_workspace_output(id: pulumi.Input[Optional[_builtins.str]] = None,
         is_observability_broadcast_enabled=pulumi.get(__response__, 'is_observability_broadcast_enabled'),
         is_observability_io_logging_enabled=pulumi.get(__response__, 'is_observability_io_logging_enabled'),
         name=pulumi.get(__response__, 'name'),
+        shadow_api_key_hash=pulumi.get(__response__, 'shadow_api_key_hash'),
         slug=pulumi.get(__response__, 'slug'),
         updated_at=pulumi.get(__response__, 'updated_at')))

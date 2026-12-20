@@ -25,7 +25,7 @@ namespace Pulumi.Openrouter
         public Output<string> BaseUrl { get; private set; } = null!;
 
         /// <summary>
-        /// Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested parameters stay. The order configured here is the order state keeps, and a repeated name is rejected before a request is sent, so the list holds at most as many entries as there are declarable parameters. `ToolChoice` requires `Tools` to be tested or declared.
+        /// Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested and catalog-inherited parameters stay. The order configured here is the order state keeps, and a repeated name is rejected before a request is sent, so the list holds at most as many entries as there are declarable parameters. `ToolChoice` requires `Tools` to be in this list or already on the endpoint and tested, listed by the catalog, or not declared by you. A catalog listing does not add `Tools` to an endpoint that lacks it.
         /// </summary>
         [Output("declaredParameters")]
         public Output<ImmutableArray<string>> DeclaredParameters { get; private set; } = null!;
@@ -73,7 +73,7 @@ namespace Pulumi.Openrouter
         public Output<string> ModelSlug { get; private set; } = null!;
 
         /// <summary>
-        /// Negotiated per-token rates reported for requests routed to this endpoint.
+        /// Negotiated per-token rates reported for requests routed to this endpoint. If you create an endpoint without `Pricing`, `Prompt` and `Completion` default to 0, and Activity, Logs, and Broadcast exports report $0 cost for its requests.
         /// </summary>
         [Output("pricing")]
         public Output<Outputs.PrivateEndpointPricing> Pricing { get; private set; } = null!;
@@ -177,7 +177,7 @@ namespace Pulumi.Openrouter
         private InputList<string>? _declaredParameters;
 
         /// <summary>
-        /// Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested parameters stay. The order configured here is the order state keeps, and a repeated name is rejected before a request is sent, so the list holds at most as many entries as there are declarable parameters. `ToolChoice` requires `Tools` to be tested or declared.
+        /// Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested and catalog-inherited parameters stay. The order configured here is the order state keeps, and a repeated name is rejected before a request is sent, so the list holds at most as many entries as there are declarable parameters. `ToolChoice` requires `Tools` to be in this list or already on the endpoint and tested, listed by the catalog, or not declared by you. A catalog listing does not add `Tools` to an endpoint that lacks it.
         /// </summary>
         public InputList<string> DeclaredParameters
         {
@@ -210,7 +210,7 @@ namespace Pulumi.Openrouter
         public Input<string> ModelPermaslug { get; set; } = null!;
 
         /// <summary>
-        /// Negotiated per-token rates reported for requests routed to this endpoint.
+        /// Negotiated per-token rates reported for requests routed to this endpoint. If you create an endpoint without `Pricing`, `Prompt` and `Completion` default to 0, and Activity, Logs, and Broadcast exports report $0 cost for its requests.
         /// </summary>
         [Input("pricing")]
         public Input<Inputs.PrivateEndpointPricingArgs>? Pricing { get; set; }
@@ -257,7 +257,7 @@ namespace Pulumi.Openrouter
         private InputList<string>? _declaredParameters;
 
         /// <summary>
-        /// Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested parameters stay. The order configured here is the order state keeps, and a repeated name is rejected before a request is sent, so the list holds at most as many entries as there are declarable parameters. `ToolChoice` requires `Tools` to be tested or declared.
+        /// Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested and catalog-inherited parameters stay. The order configured here is the order state keeps, and a repeated name is rejected before a request is sent, so the list holds at most as many entries as there are declarable parameters. `ToolChoice` requires `Tools` to be in this list or already on the endpoint and tested, listed by the catalog, or not declared by you. A catalog listing does not add `Tools` to an endpoint that lacks it.
         /// </summary>
         public InputList<string> DeclaredParameters
         {
@@ -308,7 +308,7 @@ namespace Pulumi.Openrouter
         public Input<string>? ModelSlug { get; set; }
 
         /// <summary>
-        /// Negotiated per-token rates reported for requests routed to this endpoint.
+        /// Negotiated per-token rates reported for requests routed to this endpoint. If you create an endpoint without `Pricing`, `Prompt` and `Completion` default to 0, and Activity, Logs, and Broadcast exports report $0 cost for its requests.
         /// </summary>
         [Input("pricing")]
         public Input<Inputs.PrivateEndpointPricingGetArgs>? Pricing { get; set; }

@@ -24,11 +24,17 @@ namespace Pulumi.Openrouter
 
     public sealed class GetApiKeysArgs : global::Pulumi.InvokeArgs
     {
+        [Input("creatorUserId")]
+        public string? CreatorUserId { get; set; }
+
         [Input("includeDisabled")]
         public string? IncludeDisabled { get; set; }
 
         [Input("includeExpired")]
         public string? IncludeExpired { get; set; }
+
+        [Input("tag")]
+        public string? Tag { get; set; }
 
         [Input("workspaceId")]
         public string? WorkspaceId { get; set; }
@@ -41,11 +47,17 @@ namespace Pulumi.Openrouter
 
     public sealed class GetApiKeysInvokeArgs : global::Pulumi.InvokeArgs
     {
+        [Input("creatorUserId")]
+        public Input<string>? CreatorUserId { get; set; }
+
         [Input("includeDisabled")]
         public Input<string>? IncludeDisabled { get; set; }
 
         [Input("includeExpired")]
         public Input<string>? IncludeExpired { get; set; }
+
+        [Input("tag")]
+        public Input<string>? Tag { get; set; }
 
         [Input("workspaceId")]
         public Input<string>? WorkspaceId { get; set; }
@@ -60,24 +72,32 @@ namespace Pulumi.Openrouter
     [OutputType]
     public sealed class GetApiKeysResult
     {
+        public readonly string? CreatorUserId;
         public readonly ImmutableArray<Outputs.GetApiKeysDataResult> Datas;
         public readonly string? IncludeDisabled;
         public readonly string? IncludeExpired;
+        public readonly string? Tag;
         public readonly string? WorkspaceId;
 
         [OutputConstructor]
         private GetApiKeysResult(
+            string? creatorUserId,
+
             ImmutableArray<Outputs.GetApiKeysDataResult> datas,
 
             string? includeDisabled,
 
             string? includeExpired,
 
+            string? tag,
+
             string? workspaceId)
         {
+            CreatorUserId = creatorUserId;
             Datas = datas;
             IncludeDisabled = includeDisabled;
             IncludeExpired = includeExpired;
+            Tag = tag;
             WorkspaceId = workspaceId;
         }
     }
