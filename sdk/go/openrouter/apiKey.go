@@ -14,17 +14,17 @@ import (
 type ApiKey struct {
 	pulumi.CustomResourceState
 
-	// Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
+	// Total external BYOK usage (in USD) for the API key
 	ByokUsage pulumi.Float64Output `pulumi:"byokUsage"`
 	// External BYOK usage (in USD) for the current UTC day
 	ByokUsageDaily pulumi.Float64Output `pulumi:"byokUsageDaily"`
-	// External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
+	// External BYOK usage (in USD) for current UTC month
 	ByokUsageMonthly pulumi.Float64Output `pulumi:"byokUsageMonthly"`
 	// External BYOK usage (in USD) for the current UTC week (Monday-Sunday)
 	ByokUsageWeekly pulumi.Float64Output `pulumi:"byokUsageWeekly"`
 	// ISO 8601 timestamp of when the API key was created
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
-	// Optional user ID of the organization member who owns the key. Omit it or set it to null to create a workspace-owned key that belongs to the workspace instead of a member. The member must belong to the organization, and a workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
+	// Optional user ID of the key creator. Only meaningful for organization-owned keys where a specific member is creating the key. A workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
 	CreatorUserId pulumi.StringOutput `pulumi:"creatorUserId"`
 	// Whether to disable the API key
 	Disabled pulumi.BoolOutput `pulumi:"disabled"`
@@ -36,7 +36,7 @@ type ApiKey struct {
 	ExternalUser pulumi.StringOutput `pulumi:"externalUser"`
 	// The hash identifier of the API key to update
 	Hash pulumi.StringOutput `pulumi:"hash"`
-	// Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
+	// Whether to include BYOK usage in the limit
 	IncludeByokInLimit pulumi.BoolOutput `pulumi:"includeByokInLimit"`
 	// The actual API key string (only shown once)
 	Key pulumi.StringOutput `pulumi:"key"`
@@ -44,27 +44,23 @@ type ApiKey struct {
 	Label pulumi.StringOutput `pulumi:"label"`
 	// ISO 8601 UTC timestamp of the most recent usage recorded for the API key, or null if no usage has been recorded since the end of 2025
 	LastUsedAt pulumi.StringOutput `pulumi:"lastUsedAt"`
-	// New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.
+	// New spending limit for the API key in USD
 	Limit pulumi.Float64Output `pulumi:"limit"`
-	// Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `includeByokInLimit` is true.
+	// Remaining spending limit in USD
 	LimitRemaining pulumi.Float64Output `pulumi:"limitRemaining"`
 	// New limit reset type for the API key (daily, weekly, monthly, or null for no reset). Resets happen automatically at midnight UTC, and weeks are Monday through Sunday. must be one of ["daily", "weekly", "monthly"]
 	LimitReset pulumi.StringOutput `pulumi:"limitReset"`
 	// New name for the API key
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
-	PropagationSeconds pulumi.Float64Output `pulumi:"propagationSeconds"`
-	// Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
-	Tags ApiKeyTagArrayOutput `pulumi:"tags"`
 	// ISO 8601 timestamp of when the API key was last updated
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
-	// Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byokUsage`, but a BYOK platform fee, where charged, is credit spend and is included here.
+	// Total OpenRouter credit usage (in USD) for the API key
 	Usage pulumi.Float64Output `pulumi:"usage"`
-	// OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
+	// OpenRouter credit usage (in USD) for the current UTC day
 	UsageDaily pulumi.Float64Output `pulumi:"usageDaily"`
-	// OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
+	// OpenRouter credit usage (in USD) for the current UTC month
 	UsageMonthly pulumi.Float64Output `pulumi:"usageMonthly"`
-	// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
+	// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
 	UsageWeekly pulumi.Float64Output `pulumi:"usageWeekly"`
 	// Move the API key to this workspace. The key keeps its value; guardrail selections move with it, except direct guardrail assignments owned by the key's current workspace, which are removed along with the selections derived from them, while other workspace-scoped settings (presets, BYOK keys, broadcast destinations, routing rules) do not. Sending the key's current workspace is a no-op.
 	WorkspaceId pulumi.StringOutput `pulumi:"workspaceId"`
@@ -104,17 +100,17 @@ func GetApiKey(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ApiKey resources.
 type apiKeyState struct {
-	// Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
+	// Total external BYOK usage (in USD) for the API key
 	ByokUsage *float64 `pulumi:"byokUsage"`
 	// External BYOK usage (in USD) for the current UTC day
 	ByokUsageDaily *float64 `pulumi:"byokUsageDaily"`
-	// External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
+	// External BYOK usage (in USD) for current UTC month
 	ByokUsageMonthly *float64 `pulumi:"byokUsageMonthly"`
 	// External BYOK usage (in USD) for the current UTC week (Monday-Sunday)
 	ByokUsageWeekly *float64 `pulumi:"byokUsageWeekly"`
 	// ISO 8601 timestamp of when the API key was created
 	CreatedAt *string `pulumi:"createdAt"`
-	// Optional user ID of the organization member who owns the key. Omit it or set it to null to create a workspace-owned key that belongs to the workspace instead of a member. The member must belong to the organization, and a workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
+	// Optional user ID of the key creator. Only meaningful for organization-owned keys where a specific member is creating the key. A workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
 	CreatorUserId *string `pulumi:"creatorUserId"`
 	// Whether to disable the API key
 	Disabled *bool `pulumi:"disabled"`
@@ -126,7 +122,7 @@ type apiKeyState struct {
 	ExternalUser *string `pulumi:"externalUser"`
 	// The hash identifier of the API key to update
 	Hash *string `pulumi:"hash"`
-	// Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
+	// Whether to include BYOK usage in the limit
 	IncludeByokInLimit *bool `pulumi:"includeByokInLimit"`
 	// The actual API key string (only shown once)
 	Key *string `pulumi:"key"`
@@ -134,44 +130,40 @@ type apiKeyState struct {
 	Label *string `pulumi:"label"`
 	// ISO 8601 UTC timestamp of the most recent usage recorded for the API key, or null if no usage has been recorded since the end of 2025
 	LastUsedAt *string `pulumi:"lastUsedAt"`
-	// New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.
+	// New spending limit for the API key in USD
 	Limit *float64 `pulumi:"limit"`
-	// Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `includeByokInLimit` is true.
+	// Remaining spending limit in USD
 	LimitRemaining *float64 `pulumi:"limitRemaining"`
 	// New limit reset type for the API key (daily, weekly, monthly, or null for no reset). Resets happen automatically at midnight UTC, and weeks are Monday through Sunday. must be one of ["daily", "weekly", "monthly"]
 	LimitReset *string `pulumi:"limitReset"`
 	// New name for the API key
 	Name *string `pulumi:"name"`
-	// Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
-	PropagationSeconds *float64 `pulumi:"propagationSeconds"`
-	// Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
-	Tags []ApiKeyTag `pulumi:"tags"`
 	// ISO 8601 timestamp of when the API key was last updated
 	UpdatedAt *string `pulumi:"updatedAt"`
-	// Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byokUsage`, but a BYOK platform fee, where charged, is credit spend and is included here.
+	// Total OpenRouter credit usage (in USD) for the API key
 	Usage *float64 `pulumi:"usage"`
-	// OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
+	// OpenRouter credit usage (in USD) for the current UTC day
 	UsageDaily *float64 `pulumi:"usageDaily"`
-	// OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
+	// OpenRouter credit usage (in USD) for the current UTC month
 	UsageMonthly *float64 `pulumi:"usageMonthly"`
-	// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
+	// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
 	UsageWeekly *float64 `pulumi:"usageWeekly"`
 	// Move the API key to this workspace. The key keeps its value; guardrail selections move with it, except direct guardrail assignments owned by the key's current workspace, which are removed along with the selections derived from them, while other workspace-scoped settings (presets, BYOK keys, broadcast destinations, routing rules) do not. Sending the key's current workspace is a no-op.
 	WorkspaceId *string `pulumi:"workspaceId"`
 }
 
 type ApiKeyState struct {
-	// Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
+	// Total external BYOK usage (in USD) for the API key
 	ByokUsage pulumi.Float64PtrInput
 	// External BYOK usage (in USD) for the current UTC day
 	ByokUsageDaily pulumi.Float64PtrInput
-	// External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
+	// External BYOK usage (in USD) for current UTC month
 	ByokUsageMonthly pulumi.Float64PtrInput
 	// External BYOK usage (in USD) for the current UTC week (Monday-Sunday)
 	ByokUsageWeekly pulumi.Float64PtrInput
 	// ISO 8601 timestamp of when the API key was created
 	CreatedAt pulumi.StringPtrInput
-	// Optional user ID of the organization member who owns the key. Omit it or set it to null to create a workspace-owned key that belongs to the workspace instead of a member. The member must belong to the organization, and a workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
+	// Optional user ID of the key creator. Only meaningful for organization-owned keys where a specific member is creating the key. A workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
 	CreatorUserId pulumi.StringPtrInput
 	// Whether to disable the API key
 	Disabled pulumi.BoolPtrInput
@@ -183,7 +175,7 @@ type ApiKeyState struct {
 	ExternalUser pulumi.StringPtrInput
 	// The hash identifier of the API key to update
 	Hash pulumi.StringPtrInput
-	// Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
+	// Whether to include BYOK usage in the limit
 	IncludeByokInLimit pulumi.BoolPtrInput
 	// The actual API key string (only shown once)
 	Key pulumi.StringPtrInput
@@ -191,27 +183,23 @@ type ApiKeyState struct {
 	Label pulumi.StringPtrInput
 	// ISO 8601 UTC timestamp of the most recent usage recorded for the API key, or null if no usage has been recorded since the end of 2025
 	LastUsedAt pulumi.StringPtrInput
-	// New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.
+	// New spending limit for the API key in USD
 	Limit pulumi.Float64PtrInput
-	// Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `includeByokInLimit` is true.
+	// Remaining spending limit in USD
 	LimitRemaining pulumi.Float64PtrInput
 	// New limit reset type for the API key (daily, weekly, monthly, or null for no reset). Resets happen automatically at midnight UTC, and weeks are Monday through Sunday. must be one of ["daily", "weekly", "monthly"]
 	LimitReset pulumi.StringPtrInput
 	// New name for the API key
 	Name pulumi.StringPtrInput
-	// Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
-	PropagationSeconds pulumi.Float64PtrInput
-	// Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
-	Tags ApiKeyTagArrayInput
 	// ISO 8601 timestamp of when the API key was last updated
 	UpdatedAt pulumi.StringPtrInput
-	// Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byokUsage`, but a BYOK platform fee, where charged, is credit spend and is included here.
+	// Total OpenRouter credit usage (in USD) for the API key
 	Usage pulumi.Float64PtrInput
-	// OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
+	// OpenRouter credit usage (in USD) for the current UTC day
 	UsageDaily pulumi.Float64PtrInput
-	// OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
+	// OpenRouter credit usage (in USD) for the current UTC month
 	UsageMonthly pulumi.Float64PtrInput
-	// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
+	// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
 	UsageWeekly pulumi.Float64PtrInput
 	// Move the API key to this workspace. The key keeps its value; guardrail selections move with it, except direct guardrail assignments owned by the key's current workspace, which are removed along with the selections derived from them, while other workspace-scoped settings (presets, BYOK keys, broadcast destinations, routing rules) do not. Sending the key's current workspace is a no-op.
 	WorkspaceId pulumi.StringPtrInput
@@ -228,7 +216,7 @@ func ApiKeyExists(ctx *pulumi.Context,
 }
 
 type apiKeyArgs struct {
-	// Optional user ID of the organization member who owns the key. Omit it or set it to null to create a workspace-owned key that belongs to the workspace instead of a member. The member must belong to the organization, and a workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
+	// Optional user ID of the key creator. Only meaningful for organization-owned keys where a specific member is creating the key. A workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
 	CreatorUserId *string `pulumi:"creatorUserId"`
 	// Whether to disable the API key
 	Disabled *bool `pulumi:"disabled"`
@@ -236,23 +224,21 @@ type apiKeyArgs struct {
 	ExpiresAt *string `pulumi:"expiresAt"`
 	// Optional partner-defined identity associated with the created API key. Requires replacement if changed.
 	External *ApiKeyExternal `pulumi:"external"`
-	// Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
+	// Whether to include BYOK usage in the limit
 	IncludeByokInLimit *bool `pulumi:"includeByokInLimit"`
-	// New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.
+	// New spending limit for the API key in USD
 	Limit *float64 `pulumi:"limit"`
 	// New limit reset type for the API key (daily, weekly, monthly, or null for no reset). Resets happen automatically at midnight UTC, and weeks are Monday through Sunday. must be one of ["daily", "weekly", "monthly"]
 	LimitReset *string `pulumi:"limitReset"`
 	// New name for the API key
 	Name *string `pulumi:"name"`
-	// Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
-	Tags []ApiKeyTag `pulumi:"tags"`
 	// Move the API key to this workspace. The key keeps its value; guardrail selections move with it, except direct guardrail assignments owned by the key's current workspace, which are removed along with the selections derived from them, while other workspace-scoped settings (presets, BYOK keys, broadcast destinations, routing rules) do not. Sending the key's current workspace is a no-op.
 	WorkspaceId *string `pulumi:"workspaceId"`
 }
 
 // The set of arguments for constructing a ApiKey resource.
 type ApiKeyArgs struct {
-	// Optional user ID of the organization member who owns the key. Omit it or set it to null to create a workspace-owned key that belongs to the workspace instead of a member. The member must belong to the organization, and a workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
+	// Optional user ID of the key creator. Only meaningful for organization-owned keys where a specific member is creating the key. A workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
 	CreatorUserId pulumi.StringPtrInput
 	// Whether to disable the API key
 	Disabled pulumi.BoolPtrInput
@@ -260,16 +246,14 @@ type ApiKeyArgs struct {
 	ExpiresAt pulumi.StringPtrInput
 	// Optional partner-defined identity associated with the created API key. Requires replacement if changed.
 	External ApiKeyExternalPtrInput
-	// Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
+	// Whether to include BYOK usage in the limit
 	IncludeByokInLimit pulumi.BoolPtrInput
-	// New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.
+	// New spending limit for the API key in USD
 	Limit pulumi.Float64PtrInput
 	// New limit reset type for the API key (daily, weekly, monthly, or null for no reset). Resets happen automatically at midnight UTC, and weeks are Monday through Sunday. must be one of ["daily", "weekly", "monthly"]
 	LimitReset pulumi.StringPtrInput
 	// New name for the API key
 	Name pulumi.StringPtrInput
-	// Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
-	Tags ApiKeyTagArrayInput
 	// Move the API key to this workspace. The key keeps its value; guardrail selections move with it, except direct guardrail assignments owned by the key's current workspace, which are removed along with the selections derived from them, while other workspace-scoped settings (presets, BYOK keys, broadcast destinations, routing rules) do not. Sending the key's current workspace is a no-op.
 	WorkspaceId pulumi.StringPtrInput
 }
@@ -361,7 +345,7 @@ func (o ApiKeyOutput) ToApiKeyOutputWithContext(ctx context.Context) ApiKeyOutpu
 	return o
 }
 
-// Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
+// Total external BYOK usage (in USD) for the API key
 func (o ApiKeyOutput) ByokUsage() pulumi.Float64Output {
 	return o.ApplyT(func(v *ApiKey) pulumi.Float64Output { return v.ByokUsage }).(pulumi.Float64Output)
 }
@@ -371,7 +355,7 @@ func (o ApiKeyOutput) ByokUsageDaily() pulumi.Float64Output {
 	return o.ApplyT(func(v *ApiKey) pulumi.Float64Output { return v.ByokUsageDaily }).(pulumi.Float64Output)
 }
 
-// External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
+// External BYOK usage (in USD) for current UTC month
 func (o ApiKeyOutput) ByokUsageMonthly() pulumi.Float64Output {
 	return o.ApplyT(func(v *ApiKey) pulumi.Float64Output { return v.ByokUsageMonthly }).(pulumi.Float64Output)
 }
@@ -386,7 +370,7 @@ func (o ApiKeyOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApiKey) pulumi.StringOutput { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// Optional user ID of the organization member who owns the key. Omit it or set it to null to create a workspace-owned key that belongs to the workspace instead of a member. The member must belong to the organization, and a workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
+// Optional user ID of the key creator. Only meaningful for organization-owned keys where a specific member is creating the key. A workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
 func (o ApiKeyOutput) CreatorUserId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApiKey) pulumi.StringOutput { return v.CreatorUserId }).(pulumi.StringOutput)
 }
@@ -416,7 +400,7 @@ func (o ApiKeyOutput) Hash() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApiKey) pulumi.StringOutput { return v.Hash }).(pulumi.StringOutput)
 }
 
-// Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
+// Whether to include BYOK usage in the limit
 func (o ApiKeyOutput) IncludeByokInLimit() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ApiKey) pulumi.BoolOutput { return v.IncludeByokInLimit }).(pulumi.BoolOutput)
 }
@@ -436,12 +420,12 @@ func (o ApiKeyOutput) LastUsedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApiKey) pulumi.StringOutput { return v.LastUsedAt }).(pulumi.StringOutput)
 }
 
-// New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.
+// New spending limit for the API key in USD
 func (o ApiKeyOutput) Limit() pulumi.Float64Output {
 	return o.ApplyT(func(v *ApiKey) pulumi.Float64Output { return v.Limit }).(pulumi.Float64Output)
 }
 
-// Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `includeByokInLimit` is true.
+// Remaining spending limit in USD
 func (o ApiKeyOutput) LimitRemaining() pulumi.Float64Output {
 	return o.ApplyT(func(v *ApiKey) pulumi.Float64Output { return v.LimitRemaining }).(pulumi.Float64Output)
 }
@@ -456,37 +440,27 @@ func (o ApiKeyOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApiKey) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
-func (o ApiKeyOutput) PropagationSeconds() pulumi.Float64Output {
-	return o.ApplyT(func(v *ApiKey) pulumi.Float64Output { return v.PropagationSeconds }).(pulumi.Float64Output)
-}
-
-// Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
-func (o ApiKeyOutput) Tags() ApiKeyTagArrayOutput {
-	return o.ApplyT(func(v *ApiKey) ApiKeyTagArrayOutput { return v.Tags }).(ApiKeyTagArrayOutput)
-}
-
 // ISO 8601 timestamp of when the API key was last updated
 func (o ApiKeyOutput) UpdatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApiKey) pulumi.StringOutput { return v.UpdatedAt }).(pulumi.StringOutput)
 }
 
-// Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byokUsage`, but a BYOK platform fee, where charged, is credit spend and is included here.
+// Total OpenRouter credit usage (in USD) for the API key
 func (o ApiKeyOutput) Usage() pulumi.Float64Output {
 	return o.ApplyT(func(v *ApiKey) pulumi.Float64Output { return v.Usage }).(pulumi.Float64Output)
 }
 
-// OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
+// OpenRouter credit usage (in USD) for the current UTC day
 func (o ApiKeyOutput) UsageDaily() pulumi.Float64Output {
 	return o.ApplyT(func(v *ApiKey) pulumi.Float64Output { return v.UsageDaily }).(pulumi.Float64Output)
 }
 
-// OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
+// OpenRouter credit usage (in USD) for the current UTC month
 func (o ApiKeyOutput) UsageMonthly() pulumi.Float64Output {
 	return o.ApplyT(func(v *ApiKey) pulumi.Float64Output { return v.UsageMonthly }).(pulumi.Float64Output)
 }
 
-// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
+// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
 func (o ApiKeyOutput) UsageWeekly() pulumi.Float64Output {
 	return o.ApplyT(func(v *ApiKey) pulumi.Float64Output { return v.UsageWeekly }).(pulumi.Float64Output)
 }

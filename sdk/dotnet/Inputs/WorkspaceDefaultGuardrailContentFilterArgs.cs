@@ -31,12 +31,6 @@ namespace Pulumi.Openrouter.Inputs
         public Input<string>? Label { get; set; }
 
         /// <summary>
-        /// Optional name for this pattern, reported in guardrail events as `CustomPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
-        /// </summary>
-        [Input("name")]
-        public Input<string>? Name { get; set; }
-
-        /// <summary>
         /// A regex pattern to match against request content. Not Null
         /// </summary>
         [Input("pattern")]

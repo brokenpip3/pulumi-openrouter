@@ -28,9 +28,7 @@ type LookupGuardrailArgs struct {
 
 // A collection of values returned by getGuardrail.
 type LookupGuardrailResult struct {
-	AllowProvisionalProviders      bool                               `pulumi:"allowProvisionalProviders"`
 	AllowSafetyRetentionGoogle     bool                               `pulumi:"allowSafetyRetentionGoogle"`
-	AllowSafetyRetentionOpenai     bool                               `pulumi:"allowSafetyRetentionOpenai"`
 	AllowSafetyRetentionOther      bool                               `pulumi:"allowSafetyRetentionOther"`
 	AllowedDataRegions             []string                           `pulumi:"allowedDataRegions"`
 	AllowedModels                  []string                           `pulumi:"allowedModels"`
@@ -43,7 +41,6 @@ type LookupGuardrailResult struct {
 	EnableFreeModelTraining        bool                               `pulumi:"enableFreeModelTraining"`
 	EnablePaidModelTraining        bool                               `pulumi:"enablePaidModelTraining"`
 	EnforceFirstPartyHarnessModels bool                               `pulumi:"enforceFirstPartyHarnessModels"`
-	EnforceVerifiedZdr             bool                               `pulumi:"enforceVerifiedZdr"`
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
 	EnforceZdr           bool     `pulumi:"enforceZdr"`
 	EnforceZdrAnthropic  bool     `pulumi:"enforceZdrAnthropic"`
@@ -91,16 +88,8 @@ func (o LookupGuardrailResultOutput) ToLookupGuardrailResultOutputWithContext(ct
 	return o
 }
 
-func (o LookupGuardrailResultOutput) AllowProvisionalProviders() pulumi.BoolOutput {
-	return o.ApplyT(func(v LookupGuardrailResult) bool { return v.AllowProvisionalProviders }).(pulumi.BoolOutput)
-}
-
 func (o LookupGuardrailResultOutput) AllowSafetyRetentionGoogle() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupGuardrailResult) bool { return v.AllowSafetyRetentionGoogle }).(pulumi.BoolOutput)
-}
-
-func (o LookupGuardrailResultOutput) AllowSafetyRetentionOpenai() pulumi.BoolOutput {
-	return o.ApplyT(func(v LookupGuardrailResult) bool { return v.AllowSafetyRetentionOpenai }).(pulumi.BoolOutput)
 }
 
 func (o LookupGuardrailResultOutput) AllowSafetyRetentionOther() pulumi.BoolOutput {
@@ -149,10 +138,6 @@ func (o LookupGuardrailResultOutput) EnablePaidModelTraining() pulumi.BoolOutput
 
 func (o LookupGuardrailResultOutput) EnforceFirstPartyHarnessModels() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupGuardrailResult) bool { return v.EnforceFirstPartyHarnessModels }).(pulumi.BoolOutput)
-}
-
-func (o LookupGuardrailResultOutput) EnforceVerifiedZdr() pulumi.BoolOutput {
-	return o.ApplyT(func(v LookupGuardrailResult) bool { return v.EnforceVerifiedZdr }).(pulumi.BoolOutput)
 }
 
 // Deprecated: This will be removed in a future release, please migrate away from it as soon as possible

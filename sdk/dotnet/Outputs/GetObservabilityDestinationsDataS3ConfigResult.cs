@@ -32,7 +32,7 @@ namespace Pulumi.Openrouter.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string> Headers;
         /// <summary>
-        /// Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
+        /// Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
         /// </summary>
         public readonly string PathTemplate;
         public readonly string Prefix;

@@ -21,7 +21,7 @@ type WorkspaceBudget struct {
 	IncludeByokInBudgets pulumi.BoolOutput `pulumi:"includeByokInBudgets"`
 	// Budget reset interval. Use "lifetime" for a one-time budget that never resets. must be one of ["daily", "weekly", "monthly", "lifetime"]
 	Interval pulumi.StringOutput `pulumi:"interval"`
-	// Spending limit in USD. Must be at least 0.000001 and less than 1000000.
+	// Spending limit in USD. Must be greater than 0.
 	LimitUsd pulumi.Float64Output `pulumi:"limitUsd"`
 	// Interval at which spend resets. Null means a lifetime (one-time) budget.
 	ResetInterval pulumi.StringOutput `pulumi:"resetInterval"`
@@ -78,7 +78,7 @@ type workspaceBudgetState struct {
 	IncludeByokInBudgets *bool `pulumi:"includeByokInBudgets"`
 	// Budget reset interval. Use "lifetime" for a one-time budget that never resets. must be one of ["daily", "weekly", "monthly", "lifetime"]
 	Interval *string `pulumi:"interval"`
-	// Spending limit in USD. Must be at least 0.000001 and less than 1000000.
+	// Spending limit in USD. Must be greater than 0.
 	LimitUsd *float64 `pulumi:"limitUsd"`
 	// Interval at which spend resets. Null means a lifetime (one-time) budget.
 	ResetInterval *string `pulumi:"resetInterval"`
@@ -97,7 +97,7 @@ type WorkspaceBudgetState struct {
 	IncludeByokInBudgets pulumi.BoolPtrInput
 	// Budget reset interval. Use "lifetime" for a one-time budget that never resets. must be one of ["daily", "weekly", "monthly", "lifetime"]
 	Interval pulumi.StringPtrInput
-	// Spending limit in USD. Must be at least 0.000001 and less than 1000000.
+	// Spending limit in USD. Must be greater than 0.
 	LimitUsd pulumi.Float64PtrInput
 	// Interval at which spend resets. Null means a lifetime (one-time) budget.
 	ResetInterval pulumi.StringPtrInput
@@ -124,7 +124,7 @@ type workspaceBudgetArgs struct {
 	IncludeByokInBudgets *bool `pulumi:"includeByokInBudgets"`
 	// Budget reset interval. Use "lifetime" for a one-time budget that never resets. must be one of ["daily", "weekly", "monthly", "lifetime"]
 	Interval string `pulumi:"interval"`
-	// Spending limit in USD. Must be at least 0.000001 and less than 1000000.
+	// Spending limit in USD. Must be greater than 0.
 	LimitUsd float64 `pulumi:"limitUsd"`
 	// The workspace ID (UUID) or slug
 	WorkspaceRef string `pulumi:"workspaceRef"`
@@ -136,7 +136,7 @@ type WorkspaceBudgetArgs struct {
 	IncludeByokInBudgets pulumi.BoolPtrInput
 	// Budget reset interval. Use "lifetime" for a one-time budget that never resets. must be one of ["daily", "weekly", "monthly", "lifetime"]
 	Interval pulumi.StringInput
-	// Spending limit in USD. Must be at least 0.000001 and less than 1000000.
+	// Spending limit in USD. Must be greater than 0.
 	LimitUsd pulumi.Float64Input
 	// The workspace ID (UUID) or slug
 	WorkspaceRef pulumi.StringInput
@@ -244,7 +244,7 @@ func (o WorkspaceBudgetOutput) Interval() pulumi.StringOutput {
 	return o.ApplyT(func(v *WorkspaceBudget) pulumi.StringOutput { return v.Interval }).(pulumi.StringOutput)
 }
 
-// Spending limit in USD. Must be at least 0.000001 and less than 1000000.
+// Spending limit in USD. Must be greater than 0.
 func (o WorkspaceBudgetOutput) LimitUsd() pulumi.Float64Output {
 	return o.ApplyT(func(v *WorkspaceBudget) pulumi.Float64Output { return v.LimitUsd }).(pulumi.Float64Output)
 }

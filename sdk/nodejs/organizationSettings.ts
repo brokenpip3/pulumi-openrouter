@@ -2,8 +2,6 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
-import * as inputs from "./types/input";
-import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 export class OrganizationSettings extends pulumi.CustomResource {
@@ -46,10 +44,6 @@ export class OrganizationSettings extends pulumi.CustomResource {
     }
 
     /**
-     * Rules for the tags on every API key in the organization. Each workspace's own rules apply on top. Present only when the management key can view organization settings. Replaced as a whole: send every field. A policy that some workspace could not meet returns 400.
-     */
-    declare public readonly apiKeyTagPolicy: pulumi.Output<outputs.OrganizationSettingsApiKeyTagPolicy>;
-    /**
      * When true, the signed-in dashboard lists only the models the organization can use. `GET /api/v1/models` called with an API key always returns only the models that key can use, whatever this setting says; anonymous requests receive the public catalog.
      */
     declare public readonly isFilteredModelCatalogEnabled: pulumi.Output<boolean>;
@@ -61,17 +55,18 @@ export class OrganizationSettings extends pulumi.CustomResource {
      * @param args The arguments to use to populate this resource's properties.
      * @param opts A bag of options that control this resource's behavior.
      */
-    constructor(name: string, args?: OrganizationSettingsArgs, opts?: pulumi.CustomResourceOptions)
+    constructor(name: string, args: OrganizationSettingsArgs, opts?: pulumi.CustomResourceOptions)
     constructor(name: string, argsOrState?: OrganizationSettingsArgs | OrganizationSettingsState, opts?: pulumi.CustomResourceOptions) {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as OrganizationSettingsState | undefined;
-            resourceInputs["apiKeyTagPolicy"] = state?.apiKeyTagPolicy;
             resourceInputs["isFilteredModelCatalogEnabled"] = state?.isFilteredModelCatalogEnabled;
         } else {
             const args = argsOrState as OrganizationSettingsArgs | undefined;
-            resourceInputs["apiKeyTagPolicy"] = args?.apiKeyTagPolicy;
+            if (args?.isFilteredModelCatalogEnabled === undefined && !opts.urn) {
+                throw new Error("Missing required property 'isFilteredModelCatalogEnabled'");
+            }
             resourceInputs["isFilteredModelCatalogEnabled"] = args?.isFilteredModelCatalogEnabled;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -84,10 +79,6 @@ export class OrganizationSettings extends pulumi.CustomResource {
  */
 export interface OrganizationSettingsState {
     /**
-     * Rules for the tags on every API key in the organization. Each workspace's own rules apply on top. Present only when the management key can view organization settings. Replaced as a whole: send every field. A policy that some workspace could not meet returns 400.
-     */
-    apiKeyTagPolicy?: pulumi.Input<inputs.OrganizationSettingsApiKeyTagPolicy | undefined>;
-    /**
      * When true, the signed-in dashboard lists only the models the organization can use. `GET /api/v1/models` called with an API key always returns only the models that key can use, whatever this setting says; anonymous requests receive the public catalog.
      */
     isFilteredModelCatalogEnabled?: pulumi.Input<boolean | undefined>;
@@ -98,11 +89,7 @@ export interface OrganizationSettingsState {
  */
 export interface OrganizationSettingsArgs {
     /**
-     * Rules for the tags on every API key in the organization. Each workspace's own rules apply on top. Present only when the management key can view organization settings. Replaced as a whole: send every field. A policy that some workspace could not meet returns 400.
-     */
-    apiKeyTagPolicy?: pulumi.Input<inputs.OrganizationSettingsApiKeyTagPolicy | undefined>;
-    /**
      * When true, the signed-in dashboard lists only the models the organization can use. `GET /api/v1/models` called with an API key always returns only the models that key can use, whatever this setting says; anonymous requests receive the public catalog.
      */
-    isFilteredModelCatalogEnabled?: pulumi.Input<boolean | undefined>;
+    isFilteredModelCatalogEnabled: pulumi.Input<boolean>;
 }

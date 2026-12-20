@@ -2,8 +2,6 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
-import * as inputs from "./types/input";
-import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 export function getWorkspace(args: GetWorkspaceArgs, opts?: pulumi.InvokeOptions): Promise<GetWorkspaceResult> {
@@ -24,7 +22,6 @@ export interface GetWorkspaceArgs {
  * A collection of values returned by getWorkspace.
  */
 export interface GetWorkspaceResult {
-    readonly apiKeyTagPolicy: outputs.GetWorkspaceApiKeyTagPolicy;
     readonly createdAt: string;
     readonly createdBy: string;
     readonly defaultGuardrailId: string;
@@ -41,7 +38,6 @@ export interface GetWorkspaceResult {
     readonly isObservabilityBroadcastEnabled: boolean;
     readonly isObservabilityIoLoggingEnabled: boolean;
     readonly name: string;
-    readonly shadowApiKeyHash: string;
     readonly slug: string;
     readonly updatedAt: string;
 }

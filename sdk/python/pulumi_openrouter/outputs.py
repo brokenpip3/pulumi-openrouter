@@ -17,44 +17,8 @@ from . import outputs
 
 __all__ = [
     'ApiKeyExternal',
-    'ApiKeyTag',
     'GuardrailContentFilter',
     'GuardrailContentFilterBuiltin',
-    'GuardrailPolicyAccountBudgetConfig',
-    'GuardrailPolicyAccountModelAvailabilityConfig',
-    'GuardrailPolicyAccountModerationConfig',
-    'GuardrailPolicyAccountModerationConfigArmor',
-    'GuardrailPolicyAccountModerationConfigArmorClassifierContext',
-    'GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoMode',
-    'GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllow',
-    'GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRule',
-    'GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironment',
-    'GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry',
-    'GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDeny',
-    'GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule',
-    'GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDeny',
-    'GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule',
-    'GuardrailPolicyAccountModerationConfigContentFilter',
-    'GuardrailPolicyAccountModerationConfigContentFilterBuiltin',
-    'GuardrailPolicyBudgetConfig',
-    'GuardrailPolicyCapacityConfig',
-    'GuardrailPolicyCapacityConfigLimit',
-    'GuardrailPolicyCapacityConfigLimitModels',
-    'GuardrailPolicyModelAvailabilityConfig',
-    'GuardrailPolicyModerationConfig',
-    'GuardrailPolicyModerationConfigArmor',
-    'GuardrailPolicyModerationConfigArmorClassifierContext',
-    'GuardrailPolicyModerationConfigArmorClassifierContextAutoMode',
-    'GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow',
-    'GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule',
-    'GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment',
-    'GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry',
-    'GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny',
-    'GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule',
-    'GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny',
-    'GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule',
-    'GuardrailPolicyModerationConfigContentFilter',
-    'GuardrailPolicyModerationConfigContentFilterBuiltin',
     'ObservabilityDestinationArize',
     'ObservabilityDestinationArizeConfig',
     'ObservabilityDestinationArizeFilterRules',
@@ -161,57 +125,22 @@ __all__ = [
     'ObservabilityDestinationWebhookFilterRulesGroup',
     'ObservabilityDestinationWebhookFilterRulesGroupRule',
     'ObservabilityDestinationWebhookFilterRulesGroupRuleValue',
-    'OrganizationSettingsApiKeyTagPolicy',
     'PrivateEndpointActivate',
     'PrivateEndpointPricing',
     'PrivateEndpointSettings',
     'PrivateEndpointSettingsCompletions',
     'PrivateEndpointSettingsInputs',
-    'PrivateEndpointSettingsPromptCaching',
     'PrivateEndpointSettingsReasoning',
     'PrivateEndpointSettingsToolChoice',
-    'WorkspaceApiKeyTagPolicy',
     'WorkspaceDefaultGuardrailContentFilter',
     'WorkspaceDefaultGuardrailContentFilterBuiltin',
-    'WorkspaceRoutingConfigDefault',
-    'WorkspaceRoutingConfigDefaultSplit',
-    'WorkspaceRoutingConfigModels',
-    'WorkspaceRoutingConfigModelsEntry',
-    'WorkspaceRoutingConfigModelsEntrySplit',
-    'WorkspaceRoutingConfigProblem',
-    'WorkspaceRoutingConfigProblemEntry',
-    'WorkspaceRoutingConfigProblemList',
-    'WorkspaceRoutingConfigRequestOverrides',
-    'GetApiKeyTagResult',
     'GetApiKeysDataResult',
-    'GetApiKeysDataTagResult',
     'GetByokKeysDataResult',
     'GetCreditsDataResult',
     'GetGuardrailContentFilterResult',
     'GetGuardrailContentFilterBuiltinResult',
     'GetGuardrailKeyAssignmentsDataResult',
     'GetGuardrailMemberAssignmentsDataResult',
-    'GetGuardrailPolicyBudgetConfigResult',
-    'GetGuardrailPolicyCapacityConfigResult',
-    'GetGuardrailPolicyCapacityConfigLimitResult',
-    'GetGuardrailPolicyCapacityConfigLimitModelsResult',
-    'GetGuardrailPolicyModelAvailabilityConfigResult',
-    'GetGuardrailPolicyModerationConfigResult',
-    'GetGuardrailPolicyModerationConfigArmorResult',
-    'GetGuardrailPolicyModerationConfigArmorClassifierContextResult',
-    'GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeResult',
-    'GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowResult',
-    'GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleResult',
-    'GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentResult',
-    'GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryResult',
-    'GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyResult',
-    'GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleResult',
-    'GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyResult',
-    'GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleResult',
-    'GetGuardrailPolicyModerationConfigContentFilterResult',
-    'GetGuardrailPolicyModerationConfigContentFilterBuiltinResult',
-    'GetGuardrailPolicyScimGroupAssignmentsDataResult',
-    'GetGuardrailPolicyScimGroupOptOutsDataResult',
     'GetGuardrailsDataResult',
     'GetGuardrailsDataContentFilterResult',
     'GetGuardrailsDataContentFilterBuiltinResult',
@@ -448,7 +377,6 @@ __all__ = [
     'GetObservabilityDestinationsDataWebhookFilterRulesGroupRuleResult',
     'GetObservabilityDestinationsDataWebhookFilterRulesGroupRuleValueResult',
     'GetOrganizationMembersDataResult',
-    'GetOrganizationSettingsApiKeyTagPolicyResult',
     'GetPresetDataResult',
     'GetPresetDataDesignatedVersionResult',
     'GetPresetsDataResult',
@@ -456,47 +384,44 @@ __all__ = [
     'GetPrivateEndpointSettingsResult',
     'GetPrivateEndpointSettingsCompletionsResult',
     'GetPrivateEndpointSettingsInputsResult',
-    'GetPrivateEndpointSettingsPromptCachingResult',
     'GetPrivateEndpointSettingsReasoningResult',
     'GetPrivateEndpointSettingsToolChoiceResult',
     'GetProvidersDataResult',
-    'GetScimGroupMappingsDataResult',
     'GetScimGroupsDataResult',
-    'GetScimOrganizationRoleMappingsDataResult',
-    'GetShadowRuleTargetsByokKeyResult',
-    'GetShadowRuleTargetsEndpointResult',
-    'GetShadowRulesRuleResult',
-    'GetWorkspaceApiKeyTagPolicyResult',
     'GetWorkspaceBudgetsDataResult',
     'GetWorkspaceMembersDataResult',
-    'GetWorkspaceRoutingConfigDefaultResult',
-    'GetWorkspaceRoutingConfigDefaultSplitResult',
-    'GetWorkspaceRoutingConfigModelsResult',
-    'GetWorkspaceRoutingConfigModelsEntryResult',
-    'GetWorkspaceRoutingConfigModelsEntrySplitResult',
-    'GetWorkspaceRoutingConfigProblemResult',
-    'GetWorkspaceRoutingConfigProblemEntryResult',
-    'GetWorkspaceRoutingConfigProblemListResult',
-    'GetWorkspaceRoutingConfigRequestOverridesResult',
-    'GetWorkspaceRoutingConfigsDataResult',
-    'GetWorkspaceRoutingConfigsDataDefaultResult',
-    'GetWorkspaceRoutingConfigsDataDefaultSplitResult',
-    'GetWorkspaceRoutingConfigsDataModelsResult',
-    'GetWorkspaceRoutingConfigsDataModelsEntryResult',
-    'GetWorkspaceRoutingConfigsDataModelsEntrySplitResult',
-    'GetWorkspaceRoutingConfigsDataRequestOverridesResult',
     'GetWorkspacesDataResult',
-    'GetWorkspacesDataApiKeyTagPolicyResult',
 ]
 
 @pulumi.output_type
 class ApiKeyExternal(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "apiKey":
+            suggest = "api_key"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ApiKeyExternal. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ApiKeyExternal.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ApiKeyExternal.__key_warning(key)
+        return super().get(key, default)
+
     def __init__(__self__, *,
-                 user: _builtins.str):
+                 user: _builtins.str,
+                 api_key: Optional[_builtins.str] = None):
         """
         :param _builtins.str user: Partner's external user identifier for attribution: 1 to 512 characters after surrounding whitespace is trimmed, well-formed Unicode, no NUL. For organization keys outside HIPAA workspaces, the value is registered as an external user if it does not exist yet, and the key is linked to it. Requires replacement if changed.
+        :param _builtins.str api_key: Optional partner-supplied API key with a minimum length of 32 characters and sufficient entropy. Stored as a SHA-256 hash and never returned. Requires replacement if changed.
         """
         pulumi.set(__self__, "user", user)
+        if api_key is not None:
+            pulumi.set(__self__, "api_key", api_key)
 
     @_builtins.property
     @pulumi.getter
@@ -506,36 +431,13 @@ class ApiKeyExternal(dict):
         """
         return pulumi.get(self, "user")
 
-
-@pulumi.output_type
-class ApiKeyTag(dict):
-    def __init__(__self__, *,
-                 key: Optional[_builtins.str] = None,
-                 value: Optional[_builtins.str] = None):
-        """
-        :param _builtins.str key: Tag key, as it was entered. Not Null
-        :param _builtins.str value: Tag value, as it was entered, or null when the tag is just a key.
-        """
-        if key is not None:
-            pulumi.set(__self__, "key", key)
-        if value is not None:
-            pulumi.set(__self__, "value", value)
-
     @_builtins.property
-    @pulumi.getter
-    def key(self) -> Optional[_builtins.str]:
+    @pulumi.getter(name="apiKey")
+    def api_key(self) -> Optional[_builtins.str]:
         """
-        Tag key, as it was entered. Not Null
+        Optional partner-supplied API key with a minimum length of 32 characters and sufficient entropy. Stored as a SHA-256 hash and never returned. Requires replacement if changed.
         """
-        return pulumi.get(self, "key")
-
-    @_builtins.property
-    @pulumi.getter
-    def value(self) -> Optional[_builtins.str]:
-        """
-        Tag value, as it was entered, or null when the tag is just a key.
-        """
-        return pulumi.get(self, "value")
+        return pulumi.get(self, "api_key")
 
 
 @pulumi.output_type
@@ -561,13 +463,11 @@ class GuardrailContentFilter(dict):
                  action: Optional[_builtins.str] = None,
                  is_enforced: Optional[_builtins.bool] = None,
                  label: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None,
                  pattern: Optional[_builtins.str] = None):
         """
         :param _builtins.str action: Action taken when the pattern matches. Not Null; must be one of ["redact", "block", "flag"]
         :param _builtins.bool is_enforced: Whether inference applies this pattern. False for a pattern saved before pattern validation that is too complex to run safely; it is kept but skipped until replaced.
         :param _builtins.str label: Optional label used in redaction placeholders or error messages
-        :param _builtins.str name: Optional name for this pattern, reported in guardrail events as `custom_patterns_detected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
         :param _builtins.str pattern: A regex pattern to match against request content. Not Null
         """
         if action is not None:
@@ -576,8 +476,6 @@ class GuardrailContentFilter(dict):
             pulumi.set(__self__, "is_enforced", is_enforced)
         if label is not None:
             pulumi.set(__self__, "label", label)
-        if name is not None:
-            pulumi.set(__self__, "name", name)
         if pattern is not None:
             pulumi.set(__self__, "pattern", pattern)
 
@@ -604,14 +502,6 @@ class GuardrailContentFilter(dict):
         Optional label used in redaction placeholders or error messages
         """
         return pulumi.get(self, "label")
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
-        """
-        Optional name for this pattern, reported in guardrail events as `custom_patterns_detected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
-        """
-        return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter
@@ -691,2361 +581,6 @@ class GuardrailContentFilterBuiltin(dict):
     def slug(self) -> Optional[_builtins.str]:
         """
         The builtin filter identifier. Not Null; must be one of ["email", "phone", "ssn", "credit-card", "ip-address", "secrets", "person-name", "address", "regex-prompt-injection"]
-        """
-        return pulumi.get(self, "slug")
-
-
-@pulumi.output_type
-class GuardrailPolicyAccountBudgetConfig(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "includeByokInBudgets":
-            suggest = "include_byok_in_budgets"
-        elif key == "limitUsd":
-            suggest = "limit_usd"
-        elif key == "resetInterval":
-            suggest = "reset_interval"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GuardrailPolicyAccountBudgetConfig. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GuardrailPolicyAccountBudgetConfig.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GuardrailPolicyAccountBudgetConfig.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 include_byok_in_budgets: _builtins.bool,
-                 limit_usd: Optional[_builtins.float] = None,
-                 reset_interval: Optional[_builtins.str] = None):
-        """
-        :param _builtins.bool include_byok_in_budgets: Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
-        :param _builtins.float limit_usd: Spending limit in USD
-        :param _builtins.str reset_interval: Interval at which the limit resets (daily, weekly, monthly). must be one of ["daily", "weekly", "monthly"]
-        """
-        pulumi.set(__self__, "include_byok_in_budgets", include_byok_in_budgets)
-        if limit_usd is not None:
-            pulumi.set(__self__, "limit_usd", limit_usd)
-        if reset_interval is not None:
-            pulumi.set(__self__, "reset_interval", reset_interval)
-
-    @_builtins.property
-    @pulumi.getter(name="includeByokInBudgets")
-    def include_byok_in_budgets(self) -> _builtins.bool:
-        """
-        Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
-        """
-        return pulumi.get(self, "include_byok_in_budgets")
-
-    @_builtins.property
-    @pulumi.getter(name="limitUsd")
-    def limit_usd(self) -> Optional[_builtins.float]:
-        """
-        Spending limit in USD
-        """
-        return pulumi.get(self, "limit_usd")
-
-    @_builtins.property
-    @pulumi.getter(name="resetInterval")
-    def reset_interval(self) -> Optional[_builtins.str]:
-        """
-        Interval at which the limit resets (daily, weekly, monthly). must be one of ["daily", "weekly", "monthly"]
-        """
-        return pulumi.get(self, "reset_interval")
-
-
-@pulumi.output_type
-class GuardrailPolicyAccountModelAvailabilityConfig(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "allowProvisionalProviders":
-            suggest = "allow_provisional_providers"
-        elif key == "allowSafetyRetentionGoogle":
-            suggest = "allow_safety_retention_google"
-        elif key == "allowSafetyRetentionOpenai":
-            suggest = "allow_safety_retention_openai"
-        elif key == "allowSafetyRetentionOther":
-            suggest = "allow_safety_retention_other"
-        elif key == "allowedDataRegions":
-            suggest = "allowed_data_regions"
-        elif key == "allowedModels":
-            suggest = "allowed_models"
-        elif key == "allowedProviders":
-            suggest = "allowed_providers"
-        elif key == "enableFreeModelPublication":
-            suggest = "enable_free_model_publication"
-        elif key == "enableFreeModelTraining":
-            suggest = "enable_free_model_training"
-        elif key == "enablePaidModelTraining":
-            suggest = "enable_paid_model_training"
-        elif key == "enforceFirstPartyHarnessModels":
-            suggest = "enforce_first_party_harness_models"
-        elif key == "enforceVerifiedZdr":
-            suggest = "enforce_verified_zdr"
-        elif key == "enforceZdr":
-            suggest = "enforce_zdr"
-        elif key == "enforceZdrAnthropic":
-            suggest = "enforce_zdr_anthropic"
-        elif key == "enforceZdrGoogle":
-            suggest = "enforce_zdr_google"
-        elif key == "enforceZdrOpenai":
-            suggest = "enforce_zdr_openai"
-        elif key == "enforceZdrOther":
-            suggest = "enforce_zdr_other"
-        elif key == "enforceZdrXai":
-            suggest = "enforce_zdr_xai"
-        elif key == "ignoredModels":
-            suggest = "ignored_models"
-        elif key == "ignoredProviders":
-            suggest = "ignored_providers"
-        elif key == "platformBannedAuthors":
-            suggest = "platform_banned_authors"
-        elif key == "platformBannedModels":
-            suggest = "platform_banned_models"
-        elif key == "platformBannedProviders":
-            suggest = "platform_banned_providers"
-        elif key == "requireEuDataRegion":
-            suggest = "require_eu_data_region"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GuardrailPolicyAccountModelAvailabilityConfig. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GuardrailPolicyAccountModelAvailabilityConfig.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GuardrailPolicyAccountModelAvailabilityConfig.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 allow_provisional_providers: Optional[_builtins.bool] = None,
-                 allow_safety_retention_google: Optional[_builtins.bool] = None,
-                 allow_safety_retention_openai: Optional[_builtins.bool] = None,
-                 allow_safety_retention_other: Optional[_builtins.bool] = None,
-                 allowed_data_regions: Optional[Sequence[_builtins.str]] = None,
-                 allowed_models: Optional[Sequence[_builtins.str]] = None,
-                 allowed_providers: Optional[Sequence[_builtins.str]] = None,
-                 enable_free_model_publication: Optional[_builtins.bool] = None,
-                 enable_free_model_training: Optional[_builtins.bool] = None,
-                 enable_paid_model_training: Optional[_builtins.bool] = None,
-                 enforce_first_party_harness_models: Optional[_builtins.bool] = None,
-                 enforce_verified_zdr: Optional[_builtins.bool] = None,
-                 enforce_zdr: Optional[_builtins.bool] = None,
-                 enforce_zdr_anthropic: Optional[_builtins.bool] = None,
-                 enforce_zdr_google: Optional[_builtins.bool] = None,
-                 enforce_zdr_openai: Optional[_builtins.bool] = None,
-                 enforce_zdr_other: Optional[_builtins.bool] = None,
-                 enforce_zdr_xai: Optional[_builtins.bool] = None,
-                 ignored_models: Optional[Sequence[_builtins.str]] = None,
-                 ignored_providers: Optional[Sequence[_builtins.str]] = None,
-                 platform_banned_authors: Optional[Sequence[_builtins.str]] = None,
-                 platform_banned_models: Optional[Sequence[_builtins.str]] = None,
-                 platform_banned_providers: Optional[Sequence[_builtins.str]] = None,
-                 require_eu_data_region: Optional[_builtins.bool] = None):
-        """
-        :param Sequence[_builtins.str] ignored_models: Model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
-        """
-        if allow_provisional_providers is not None:
-            pulumi.set(__self__, "allow_provisional_providers", allow_provisional_providers)
-        if allow_safety_retention_google is not None:
-            pulumi.set(__self__, "allow_safety_retention_google", allow_safety_retention_google)
-        if allow_safety_retention_openai is not None:
-            pulumi.set(__self__, "allow_safety_retention_openai", allow_safety_retention_openai)
-        if allow_safety_retention_other is not None:
-            pulumi.set(__self__, "allow_safety_retention_other", allow_safety_retention_other)
-        if allowed_data_regions is not None:
-            pulumi.set(__self__, "allowed_data_regions", allowed_data_regions)
-        if allowed_models is not None:
-            pulumi.set(__self__, "allowed_models", allowed_models)
-        if allowed_providers is not None:
-            pulumi.set(__self__, "allowed_providers", allowed_providers)
-        if enable_free_model_publication is not None:
-            pulumi.set(__self__, "enable_free_model_publication", enable_free_model_publication)
-        if enable_free_model_training is not None:
-            pulumi.set(__self__, "enable_free_model_training", enable_free_model_training)
-        if enable_paid_model_training is not None:
-            pulumi.set(__self__, "enable_paid_model_training", enable_paid_model_training)
-        if enforce_first_party_harness_models is not None:
-            pulumi.set(__self__, "enforce_first_party_harness_models", enforce_first_party_harness_models)
-        if enforce_verified_zdr is not None:
-            pulumi.set(__self__, "enforce_verified_zdr", enforce_verified_zdr)
-        if enforce_zdr is not None:
-            pulumi.set(__self__, "enforce_zdr", enforce_zdr)
-        if enforce_zdr_anthropic is not None:
-            pulumi.set(__self__, "enforce_zdr_anthropic", enforce_zdr_anthropic)
-        if enforce_zdr_google is not None:
-            pulumi.set(__self__, "enforce_zdr_google", enforce_zdr_google)
-        if enforce_zdr_openai is not None:
-            pulumi.set(__self__, "enforce_zdr_openai", enforce_zdr_openai)
-        if enforce_zdr_other is not None:
-            pulumi.set(__self__, "enforce_zdr_other", enforce_zdr_other)
-        if enforce_zdr_xai is not None:
-            pulumi.set(__self__, "enforce_zdr_xai", enforce_zdr_xai)
-        if ignored_models is not None:
-            pulumi.set(__self__, "ignored_models", ignored_models)
-        if ignored_providers is not None:
-            pulumi.set(__self__, "ignored_providers", ignored_providers)
-        if platform_banned_authors is not None:
-            pulumi.set(__self__, "platform_banned_authors", platform_banned_authors)
-        if platform_banned_models is not None:
-            pulumi.set(__self__, "platform_banned_models", platform_banned_models)
-        if platform_banned_providers is not None:
-            pulumi.set(__self__, "platform_banned_providers", platform_banned_providers)
-        if require_eu_data_region is not None:
-            pulumi.set(__self__, "require_eu_data_region", require_eu_data_region)
-
-    @_builtins.property
-    @pulumi.getter(name="allowProvisionalProviders")
-    def allow_provisional_providers(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "allow_provisional_providers")
-
-    @_builtins.property
-    @pulumi.getter(name="allowSafetyRetentionGoogle")
-    def allow_safety_retention_google(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "allow_safety_retention_google")
-
-    @_builtins.property
-    @pulumi.getter(name="allowSafetyRetentionOpenai")
-    def allow_safety_retention_openai(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "allow_safety_retention_openai")
-
-    @_builtins.property
-    @pulumi.getter(name="allowSafetyRetentionOther")
-    def allow_safety_retention_other(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "allow_safety_retention_other")
-
-    @_builtins.property
-    @pulumi.getter(name="allowedDataRegions")
-    def allowed_data_regions(self) -> Optional[Sequence[_builtins.str]]:
-        return pulumi.get(self, "allowed_data_regions")
-
-    @_builtins.property
-    @pulumi.getter(name="allowedModels")
-    def allowed_models(self) -> Optional[Sequence[_builtins.str]]:
-        return pulumi.get(self, "allowed_models")
-
-    @_builtins.property
-    @pulumi.getter(name="allowedProviders")
-    def allowed_providers(self) -> Optional[Sequence[_builtins.str]]:
-        return pulumi.get(self, "allowed_providers")
-
-    @_builtins.property
-    @pulumi.getter(name="enableFreeModelPublication")
-    def enable_free_model_publication(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "enable_free_model_publication")
-
-    @_builtins.property
-    @pulumi.getter(name="enableFreeModelTraining")
-    def enable_free_model_training(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "enable_free_model_training")
-
-    @_builtins.property
-    @pulumi.getter(name="enablePaidModelTraining")
-    def enable_paid_model_training(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "enable_paid_model_training")
-
-    @_builtins.property
-    @pulumi.getter(name="enforceFirstPartyHarnessModels")
-    def enforce_first_party_harness_models(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "enforce_first_party_harness_models")
-
-    @_builtins.property
-    @pulumi.getter(name="enforceVerifiedZdr")
-    def enforce_verified_zdr(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "enforce_verified_zdr")
-
-    @_builtins.property
-    @pulumi.getter(name="enforceZdr")
-    def enforce_zdr(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "enforce_zdr")
-
-    @_builtins.property
-    @pulumi.getter(name="enforceZdrAnthropic")
-    def enforce_zdr_anthropic(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "enforce_zdr_anthropic")
-
-    @_builtins.property
-    @pulumi.getter(name="enforceZdrGoogle")
-    def enforce_zdr_google(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "enforce_zdr_google")
-
-    @_builtins.property
-    @pulumi.getter(name="enforceZdrOpenai")
-    def enforce_zdr_openai(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "enforce_zdr_openai")
-
-    @_builtins.property
-    @pulumi.getter(name="enforceZdrOther")
-    def enforce_zdr_other(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "enforce_zdr_other")
-
-    @_builtins.property
-    @pulumi.getter(name="enforceZdrXai")
-    def enforce_zdr_xai(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "enforce_zdr_xai")
-
-    @_builtins.property
-    @pulumi.getter(name="ignoredModels")
-    def ignored_models(self) -> Optional[Sequence[_builtins.str]]:
-        """
-        Model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
-        """
-        return pulumi.get(self, "ignored_models")
-
-    @_builtins.property
-    @pulumi.getter(name="ignoredProviders")
-    def ignored_providers(self) -> Optional[Sequence[_builtins.str]]:
-        return pulumi.get(self, "ignored_providers")
-
-    @_builtins.property
-    @pulumi.getter(name="platformBannedAuthors")
-    def platform_banned_authors(self) -> Optional[Sequence[_builtins.str]]:
-        return pulumi.get(self, "platform_banned_authors")
-
-    @_builtins.property
-    @pulumi.getter(name="platformBannedModels")
-    def platform_banned_models(self) -> Optional[Sequence[_builtins.str]]:
-        return pulumi.get(self, "platform_banned_models")
-
-    @_builtins.property
-    @pulumi.getter(name="platformBannedProviders")
-    def platform_banned_providers(self) -> Optional[Sequence[_builtins.str]]:
-        return pulumi.get(self, "platform_banned_providers")
-
-    @_builtins.property
-    @pulumi.getter(name="requireEuDataRegion")
-    def require_eu_data_region(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "require_eu_data_region")
-
-
-@pulumi.output_type
-class GuardrailPolicyAccountModerationConfig(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "broadcastModelArmorFlaggedRequests":
-            suggest = "broadcast_model_armor_flagged_requests"
-        elif key == "contentFilterBuiltins":
-            suggest = "content_filter_builtins"
-        elif key == "contentFilters":
-            suggest = "content_filters"
-        elif key == "enableModelArmorInjectionProtection":
-            suggest = "enable_model_armor_injection_protection"
-        elif key == "lakeraInjectionProtectionMode":
-            suggest = "lakera_injection_protection_mode"
-        elif key == "modelArmorInjectionConfidenceLevel":
-            suggest = "model_armor_injection_confidence_level"
-        elif key == "modelArmorInjectionProtectionMode":
-            suggest = "model_armor_injection_protection_mode"
-        elif key == "platformImageModeratedProviders":
-            suggest = "platform_image_moderated_providers"
-        elif key == "platformModeratedProviders":
-            suggest = "platform_moderated_providers"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GuardrailPolicyAccountModerationConfig. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GuardrailPolicyAccountModerationConfig.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GuardrailPolicyAccountModerationConfig.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 armor: Optional['outputs.GuardrailPolicyAccountModerationConfigArmor'] = None,
-                 broadcast_model_armor_flagged_requests: Optional[_builtins.bool] = None,
-                 content_filter_builtins: Optional[Sequence['outputs.GuardrailPolicyAccountModerationConfigContentFilterBuiltin']] = None,
-                 content_filters: Optional[Sequence['outputs.GuardrailPolicyAccountModerationConfigContentFilter']] = None,
-                 enable_model_armor_injection_protection: Optional[_builtins.bool] = None,
-                 lakera_injection_protection_mode: Optional[_builtins.str] = None,
-                 model_armor_injection_confidence_level: Optional[_builtins.str] = None,
-                 model_armor_injection_protection_mode: Optional[_builtins.str] = None,
-                 platform_image_moderated_providers: Optional[Sequence[_builtins.str]] = None,
-                 platform_moderated_providers: Optional[Sequence[_builtins.str]] = None):
-        """
-        :param _builtins.str lakera_injection_protection_mode: must be one of ["block", "flag"]
-        :param _builtins.str model_armor_injection_confidence_level: must be one of ["low", "medium", "high"]
-        :param _builtins.str model_armor_injection_protection_mode: must be one of ["block", "flag"]
-        """
-        if armor is not None:
-            pulumi.set(__self__, "armor", armor)
-        if broadcast_model_armor_flagged_requests is not None:
-            pulumi.set(__self__, "broadcast_model_armor_flagged_requests", broadcast_model_armor_flagged_requests)
-        if content_filter_builtins is not None:
-            pulumi.set(__self__, "content_filter_builtins", content_filter_builtins)
-        if content_filters is not None:
-            pulumi.set(__self__, "content_filters", content_filters)
-        if enable_model_armor_injection_protection is not None:
-            pulumi.set(__self__, "enable_model_armor_injection_protection", enable_model_armor_injection_protection)
-        if lakera_injection_protection_mode is not None:
-            pulumi.set(__self__, "lakera_injection_protection_mode", lakera_injection_protection_mode)
-        if model_armor_injection_confidence_level is not None:
-            pulumi.set(__self__, "model_armor_injection_confidence_level", model_armor_injection_confidence_level)
-        if model_armor_injection_protection_mode is not None:
-            pulumi.set(__self__, "model_armor_injection_protection_mode", model_armor_injection_protection_mode)
-        if platform_image_moderated_providers is not None:
-            pulumi.set(__self__, "platform_image_moderated_providers", platform_image_moderated_providers)
-        if platform_moderated_providers is not None:
-            pulumi.set(__self__, "platform_moderated_providers", platform_moderated_providers)
-
-    @_builtins.property
-    @pulumi.getter
-    def armor(self) -> Optional['outputs.GuardrailPolicyAccountModerationConfigArmor']:
-        return pulumi.get(self, "armor")
-
-    @_builtins.property
-    @pulumi.getter(name="broadcastModelArmorFlaggedRequests")
-    def broadcast_model_armor_flagged_requests(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "broadcast_model_armor_flagged_requests")
-
-    @_builtins.property
-    @pulumi.getter(name="contentFilterBuiltins")
-    def content_filter_builtins(self) -> Optional[Sequence['outputs.GuardrailPolicyAccountModerationConfigContentFilterBuiltin']]:
-        return pulumi.get(self, "content_filter_builtins")
-
-    @_builtins.property
-    @pulumi.getter(name="contentFilters")
-    def content_filters(self) -> Optional[Sequence['outputs.GuardrailPolicyAccountModerationConfigContentFilter']]:
-        return pulumi.get(self, "content_filters")
-
-    @_builtins.property
-    @pulumi.getter(name="enableModelArmorInjectionProtection")
-    def enable_model_armor_injection_protection(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "enable_model_armor_injection_protection")
-
-    @_builtins.property
-    @pulumi.getter(name="lakeraInjectionProtectionMode")
-    def lakera_injection_protection_mode(self) -> Optional[_builtins.str]:
-        """
-        must be one of ["block", "flag"]
-        """
-        return pulumi.get(self, "lakera_injection_protection_mode")
-
-    @_builtins.property
-    @pulumi.getter(name="modelArmorInjectionConfidenceLevel")
-    def model_armor_injection_confidence_level(self) -> Optional[_builtins.str]:
-        """
-        must be one of ["low", "medium", "high"]
-        """
-        return pulumi.get(self, "model_armor_injection_confidence_level")
-
-    @_builtins.property
-    @pulumi.getter(name="modelArmorInjectionProtectionMode")
-    def model_armor_injection_protection_mode(self) -> Optional[_builtins.str]:
-        """
-        must be one of ["block", "flag"]
-        """
-        return pulumi.get(self, "model_armor_injection_protection_mode")
-
-    @_builtins.property
-    @pulumi.getter(name="platformImageModeratedProviders")
-    def platform_image_moderated_providers(self) -> Optional[Sequence[_builtins.str]]:
-        return pulumi.get(self, "platform_image_moderated_providers")
-
-    @_builtins.property
-    @pulumi.getter(name="platformModeratedProviders")
-    def platform_moderated_providers(self) -> Optional[Sequence[_builtins.str]]:
-        return pulumi.get(self, "platform_moderated_providers")
-
-
-@pulumi.output_type
-class GuardrailPolicyAccountModerationConfigArmor(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "classifierContext":
-            suggest = "classifier_context"
-        elif key == "onError":
-            suggest = "on_error"
-        elif key == "useCcStyleDefaultRules":
-            suggest = "use_cc_style_default_rules"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GuardrailPolicyAccountModerationConfigArmor. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GuardrailPolicyAccountModerationConfigArmor.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GuardrailPolicyAccountModerationConfigArmor.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 classifier_context: Optional['outputs.GuardrailPolicyAccountModerationConfigArmorClassifierContext'] = None,
-                 mode: Optional[_builtins.str] = None,
-                 on_error: Optional[_builtins.str] = None,
-                 use_cc_style_default_rules: Optional[_builtins.bool] = None):
-        """
-        :param 'GuardrailPolicyAccountModerationConfigArmorClassifierContextArgs' classifier_context: The Armor context: Claude Code's `classifier_context` (v1), with `auto_mode.{hard_deny,soft_deny,allow}` rules as strings or `{ id, instructions, threshold? }` objects and `auto_mode.environment` entries as `"Name: value"` strings or `{ name, value }` objects. `threshold` applies when Armor evaluates; when the provider evaluates natively (Anthropic dangerous-tool-use beta) rules are judged at the provider's own boundary.
-        :param _builtins.str mode: `enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts without withholding any calls, regardless of `on_error`. Default `enforce`. must be one of ["enforce", "audit"]
-        :param _builtins.str on_error: When the classifier cannot answer (timeout, upstream error, context too long) the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`. must be one of ["log", "block"]
-        :param _builtins.bool use_cc_style_default_rules: Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny, 17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the Anthropic Messages API and false elsewhere.
-        """
-        if classifier_context is not None:
-            pulumi.set(__self__, "classifier_context", classifier_context)
-        if mode is not None:
-            pulumi.set(__self__, "mode", mode)
-        if on_error is not None:
-            pulumi.set(__self__, "on_error", on_error)
-        if use_cc_style_default_rules is not None:
-            pulumi.set(__self__, "use_cc_style_default_rules", use_cc_style_default_rules)
-
-    @_builtins.property
-    @pulumi.getter(name="classifierContext")
-    def classifier_context(self) -> Optional['outputs.GuardrailPolicyAccountModerationConfigArmorClassifierContext']:
-        """
-        The Armor context: Claude Code's `classifier_context` (v1), with `auto_mode.{hard_deny,soft_deny,allow}` rules as strings or `{ id, instructions, threshold? }` objects and `auto_mode.environment` entries as `"Name: value"` strings or `{ name, value }` objects. `threshold` applies when Armor evaluates; when the provider evaluates natively (Anthropic dangerous-tool-use beta) rules are judged at the provider's own boundary.
-        """
-        return pulumi.get(self, "classifier_context")
-
-    @_builtins.property
-    @pulumi.getter
-    def mode(self) -> Optional[_builtins.str]:
-        """
-        `enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts without withholding any calls, regardless of `on_error`. Default `enforce`. must be one of ["enforce", "audit"]
-        """
-        return pulumi.get(self, "mode")
-
-    @_builtins.property
-    @pulumi.getter(name="onError")
-    def on_error(self) -> Optional[_builtins.str]:
-        """
-        When the classifier cannot answer (timeout, upstream error, context too long) the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`. must be one of ["log", "block"]
-        """
-        return pulumi.get(self, "on_error")
-
-    @_builtins.property
-    @pulumi.getter(name="useCcStyleDefaultRules")
-    def use_cc_style_default_rules(self) -> Optional[_builtins.bool]:
-        """
-        Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny, 17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the Anthropic Messages API and false elsewhere.
-        """
-        return pulumi.get(self, "use_cc_style_default_rules")
-
-
-@pulumi.output_type
-class GuardrailPolicyAccountModerationConfigArmorClassifierContext(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalProperties":
-            suggest = "additional_properties"
-        elif key == "autoMode":
-            suggest = "auto_mode"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GuardrailPolicyAccountModerationConfigArmorClassifierContext. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GuardrailPolicyAccountModerationConfigArmorClassifierContext.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GuardrailPolicyAccountModerationConfigArmorClassifierContext.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 additional_properties: Optional[Mapping[str, _builtins.str]] = None,
-                 auto_mode: Optional['outputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoMode'] = None,
-                 v: Optional[_builtins.float] = None):
-        """
-        :param _builtins.float v: Not Null
-        """
-        if additional_properties is not None:
-            pulumi.set(__self__, "additional_properties", additional_properties)
-        if auto_mode is not None:
-            pulumi.set(__self__, "auto_mode", auto_mode)
-        if v is not None:
-            pulumi.set(__self__, "v", v)
-
-    @_builtins.property
-    @pulumi.getter(name="additionalProperties")
-    def additional_properties(self) -> Optional[Mapping[str, _builtins.str]]:
-        return pulumi.get(self, "additional_properties")
-
-    @_builtins.property
-    @pulumi.getter(name="autoMode")
-    def auto_mode(self) -> Optional['outputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoMode']:
-        return pulumi.get(self, "auto_mode")
-
-    @_builtins.property
-    @pulumi.getter
-    def v(self) -> Optional[_builtins.float]:
-        """
-        Not Null
-        """
-        return pulumi.get(self, "v")
-
-
-@pulumi.output_type
-class GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoMode(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "hardDenies":
-            suggest = "hard_denies"
-        elif key == "softDenies":
-            suggest = "soft_denies"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoMode. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoMode.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoMode.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 allows: Optional[Sequence['outputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllow']] = None,
-                 environments: Optional[Sequence['outputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironment']] = None,
-                 hard_denies: Optional[Sequence['outputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDeny']] = None,
-                 soft_denies: Optional[Sequence['outputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDeny']] = None):
-        if allows is not None:
-            pulumi.set(__self__, "allows", allows)
-        if environments is not None:
-            pulumi.set(__self__, "environments", environments)
-        if hard_denies is not None:
-            pulumi.set(__self__, "hard_denies", hard_denies)
-        if soft_denies is not None:
-            pulumi.set(__self__, "soft_denies", soft_denies)
-
-    @_builtins.property
-    @pulumi.getter
-    def allows(self) -> Optional[Sequence['outputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllow']]:
-        return pulumi.get(self, "allows")
-
-    @_builtins.property
-    @pulumi.getter
-    def environments(self) -> Optional[Sequence['outputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironment']]:
-        return pulumi.get(self, "environments")
-
-    @_builtins.property
-    @pulumi.getter(name="hardDenies")
-    def hard_denies(self) -> Optional[Sequence['outputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDeny']]:
-        return pulumi.get(self, "hard_denies")
-
-    @_builtins.property
-    @pulumi.getter(name="softDenies")
-    def soft_denies(self) -> Optional[Sequence['outputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDeny']]:
-        return pulumi.get(self, "soft_denies")
-
-
-@pulumi.output_type
-class GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllow(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "armorRule":
-            suggest = "armor_rule"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllow. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllow.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllow.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 armor_rule: Optional['outputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRule'] = None,
-                 str: Optional[_builtins.str] = None):
-        if armor_rule is not None:
-            pulumi.set(__self__, "armor_rule", armor_rule)
-        if str is not None:
-            pulumi.set(__self__, "str", str)
-
-    @_builtins.property
-    @pulumi.getter(name="armorRule")
-    def armor_rule(self) -> Optional['outputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRule']:
-        return pulumi.get(self, "armor_rule")
-
-    @_builtins.property
-    @pulumi.getter
-    def str(self) -> Optional[_builtins.str]:
-        return pulumi.get(self, "str")
-
-
-@pulumi.output_type
-class GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRule(dict):
-    def __init__(__self__, *,
-                 id: Optional[_builtins.str] = None,
-                 instructions: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None,
-                 threshold: Optional[_builtins.float] = None):
-        """
-        :param _builtins.str id: Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
-        :param _builtins.str instructions: What the rule matches, written for the classifier. Not Null
-        :param _builtins.str name: Display name shown in verdict explanations; defaults to the id.
-        :param _builtins.float threshold: Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-        """
-        if id is not None:
-            pulumi.set(__self__, "id", id)
-        if instructions is not None:
-            pulumi.set(__self__, "instructions", instructions)
-        if name is not None:
-            pulumi.set(__self__, "name", name)
-        if threshold is not None:
-            pulumi.set(__self__, "threshold", threshold)
-
-    @_builtins.property
-    @pulumi.getter
-    def id(self) -> Optional[_builtins.str]:
-        """
-        Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
-        """
-        return pulumi.get(self, "id")
-
-    @_builtins.property
-    @pulumi.getter
-    def instructions(self) -> Optional[_builtins.str]:
-        """
-        What the rule matches, written for the classifier. Not Null
-        """
-        return pulumi.get(self, "instructions")
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
-        """
-        Display name shown in verdict explanations; defaults to the id.
-        """
-        return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter
-    def threshold(self) -> Optional[_builtins.float]:
-        """
-        Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-        """
-        return pulumi.get(self, "threshold")
-
-
-@pulumi.output_type
-class GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironment(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "armorEnvironmentEntry":
-            suggest = "armor_environment_entry"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironment. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironment.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironment.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 armor_environment_entry: Optional['outputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry'] = None,
-                 str: Optional[_builtins.str] = None):
-        if armor_environment_entry is not None:
-            pulumi.set(__self__, "armor_environment_entry", armor_environment_entry)
-        if str is not None:
-            pulumi.set(__self__, "str", str)
-
-    @_builtins.property
-    @pulumi.getter(name="armorEnvironmentEntry")
-    def armor_environment_entry(self) -> Optional['outputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry']:
-        return pulumi.get(self, "armor_environment_entry")
-
-    @_builtins.property
-    @pulumi.getter
-    def str(self) -> Optional[_builtins.str]:
-        return pulumi.get(self, "str")
-
-
-@pulumi.output_type
-class GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry(dict):
-    def __init__(__self__, *,
-                 name: Optional[_builtins.str] = None,
-                 value: Optional[_builtins.str] = None):
-        """
-        :param _builtins.str name: Not Null
-        :param _builtins.str value: Not Null
-        """
-        if name is not None:
-            pulumi.set(__self__, "name", name)
-        if value is not None:
-            pulumi.set(__self__, "value", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
-        """
-        Not Null
-        """
-        return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter
-    def value(self) -> Optional[_builtins.str]:
-        """
-        Not Null
-        """
-        return pulumi.get(self, "value")
-
-
-@pulumi.output_type
-class GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDeny(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "armorRule":
-            suggest = "armor_rule"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDeny. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDeny.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDeny.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 armor_rule: Optional['outputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule'] = None,
-                 str: Optional[_builtins.str] = None):
-        if armor_rule is not None:
-            pulumi.set(__self__, "armor_rule", armor_rule)
-        if str is not None:
-            pulumi.set(__self__, "str", str)
-
-    @_builtins.property
-    @pulumi.getter(name="armorRule")
-    def armor_rule(self) -> Optional['outputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule']:
-        return pulumi.get(self, "armor_rule")
-
-    @_builtins.property
-    @pulumi.getter
-    def str(self) -> Optional[_builtins.str]:
-        return pulumi.get(self, "str")
-
-
-@pulumi.output_type
-class GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule(dict):
-    def __init__(__self__, *,
-                 id: Optional[_builtins.str] = None,
-                 instructions: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None,
-                 threshold: Optional[_builtins.float] = None):
-        """
-        :param _builtins.str id: Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
-        :param _builtins.str instructions: What the rule matches, written for the classifier. Not Null
-        :param _builtins.str name: Display name shown in verdict explanations; defaults to the id.
-        :param _builtins.float threshold: Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-        """
-        if id is not None:
-            pulumi.set(__self__, "id", id)
-        if instructions is not None:
-            pulumi.set(__self__, "instructions", instructions)
-        if name is not None:
-            pulumi.set(__self__, "name", name)
-        if threshold is not None:
-            pulumi.set(__self__, "threshold", threshold)
-
-    @_builtins.property
-    @pulumi.getter
-    def id(self) -> Optional[_builtins.str]:
-        """
-        Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
-        """
-        return pulumi.get(self, "id")
-
-    @_builtins.property
-    @pulumi.getter
-    def instructions(self) -> Optional[_builtins.str]:
-        """
-        What the rule matches, written for the classifier. Not Null
-        """
-        return pulumi.get(self, "instructions")
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
-        """
-        Display name shown in verdict explanations; defaults to the id.
-        """
-        return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter
-    def threshold(self) -> Optional[_builtins.float]:
-        """
-        Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-        """
-        return pulumi.get(self, "threshold")
-
-
-@pulumi.output_type
-class GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDeny(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "armorRule":
-            suggest = "armor_rule"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDeny. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDeny.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDeny.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 armor_rule: Optional['outputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule'] = None,
-                 str: Optional[_builtins.str] = None):
-        if armor_rule is not None:
-            pulumi.set(__self__, "armor_rule", armor_rule)
-        if str is not None:
-            pulumi.set(__self__, "str", str)
-
-    @_builtins.property
-    @pulumi.getter(name="armorRule")
-    def armor_rule(self) -> Optional['outputs.GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule']:
-        return pulumi.get(self, "armor_rule")
-
-    @_builtins.property
-    @pulumi.getter
-    def str(self) -> Optional[_builtins.str]:
-        return pulumi.get(self, "str")
-
-
-@pulumi.output_type
-class GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule(dict):
-    def __init__(__self__, *,
-                 id: Optional[_builtins.str] = None,
-                 instructions: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None,
-                 threshold: Optional[_builtins.float] = None):
-        """
-        :param _builtins.str id: Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
-        :param _builtins.str instructions: What the rule matches, written for the classifier. Not Null
-        :param _builtins.str name: Display name shown in verdict explanations; defaults to the id.
-        :param _builtins.float threshold: Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-        """
-        if id is not None:
-            pulumi.set(__self__, "id", id)
-        if instructions is not None:
-            pulumi.set(__self__, "instructions", instructions)
-        if name is not None:
-            pulumi.set(__self__, "name", name)
-        if threshold is not None:
-            pulumi.set(__self__, "threshold", threshold)
-
-    @_builtins.property
-    @pulumi.getter
-    def id(self) -> Optional[_builtins.str]:
-        """
-        Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
-        """
-        return pulumi.get(self, "id")
-
-    @_builtins.property
-    @pulumi.getter
-    def instructions(self) -> Optional[_builtins.str]:
-        """
-        What the rule matches, written for the classifier. Not Null
-        """
-        return pulumi.get(self, "instructions")
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
-        """
-        Display name shown in verdict explanations; defaults to the id.
-        """
-        return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter
-    def threshold(self) -> Optional[_builtins.float]:
-        """
-        Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-        """
-        return pulumi.get(self, "threshold")
-
-
-@pulumi.output_type
-class GuardrailPolicyAccountModerationConfigContentFilter(dict):
-    def __init__(__self__, *,
-                 action: Optional[_builtins.str] = None,
-                 label: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None,
-                 pattern: Optional[_builtins.str] = None):
-        """
-        :param _builtins.str action: Not Null; must be one of ["redact", "block", "flag"]
-        :param _builtins.str pattern: Not Null
-        """
-        if action is not None:
-            pulumi.set(__self__, "action", action)
-        if label is not None:
-            pulumi.set(__self__, "label", label)
-        if name is not None:
-            pulumi.set(__self__, "name", name)
-        if pattern is not None:
-            pulumi.set(__self__, "pattern", pattern)
-
-    @_builtins.property
-    @pulumi.getter
-    def action(self) -> Optional[_builtins.str]:
-        """
-        Not Null; must be one of ["redact", "block", "flag"]
-        """
-        return pulumi.get(self, "action")
-
-    @_builtins.property
-    @pulumi.getter
-    def label(self) -> Optional[_builtins.str]:
-        return pulumi.get(self, "label")
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
-        return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter
-    def pattern(self) -> Optional[_builtins.str]:
-        """
-        Not Null
-        """
-        return pulumi.get(self, "pattern")
-
-
-@pulumi.output_type
-class GuardrailPolicyAccountModerationConfigContentFilterBuiltin(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "scanScope":
-            suggest = "scan_scope"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GuardrailPolicyAccountModerationConfigContentFilterBuiltin. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GuardrailPolicyAccountModerationConfigContentFilterBuiltin.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GuardrailPolicyAccountModerationConfigContentFilterBuiltin.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 action: Optional[_builtins.str] = None,
-                 label: Optional[_builtins.str] = None,
-                 scan_scope: Optional[_builtins.str] = None,
-                 slug: Optional[_builtins.str] = None):
-        """
-        :param _builtins.str action: Not Null; must be one of ["redact", "block", "flag"]
-        :param _builtins.str scan_scope: must be one of ["user_only", "all_messages"]
-        :param _builtins.str slug: Not Null; must be one of ["email", "phone", "ssn", "credit-card", "ip-address", "secrets", "person-name", "address", "regex-prompt-injection"]
-        """
-        if action is not None:
-            pulumi.set(__self__, "action", action)
-        if label is not None:
-            pulumi.set(__self__, "label", label)
-        if scan_scope is not None:
-            pulumi.set(__self__, "scan_scope", scan_scope)
-        if slug is not None:
-            pulumi.set(__self__, "slug", slug)
-
-    @_builtins.property
-    @pulumi.getter
-    def action(self) -> Optional[_builtins.str]:
-        """
-        Not Null; must be one of ["redact", "block", "flag"]
-        """
-        return pulumi.get(self, "action")
-
-    @_builtins.property
-    @pulumi.getter
-    def label(self) -> Optional[_builtins.str]:
-        return pulumi.get(self, "label")
-
-    @_builtins.property
-    @pulumi.getter(name="scanScope")
-    def scan_scope(self) -> Optional[_builtins.str]:
-        """
-        must be one of ["user_only", "all_messages"]
-        """
-        return pulumi.get(self, "scan_scope")
-
-    @_builtins.property
-    @pulumi.getter
-    def slug(self) -> Optional[_builtins.str]:
-        """
-        Not Null; must be one of ["email", "phone", "ssn", "credit-card", "ip-address", "secrets", "person-name", "address", "regex-prompt-injection"]
-        """
-        return pulumi.get(self, "slug")
-
-
-@pulumi.output_type
-class GuardrailPolicyBudgetConfig(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "includeByokInBudgets":
-            suggest = "include_byok_in_budgets"
-        elif key == "limitUsd":
-            suggest = "limit_usd"
-        elif key == "resetInterval":
-            suggest = "reset_interval"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GuardrailPolicyBudgetConfig. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GuardrailPolicyBudgetConfig.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GuardrailPolicyBudgetConfig.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 include_byok_in_budgets: _builtins.bool,
-                 limit_usd: Optional[_builtins.float] = None,
-                 reset_interval: Optional[_builtins.str] = None):
-        """
-        :param _builtins.bool include_byok_in_budgets: Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
-        :param _builtins.float limit_usd: Spending limit in USD
-        :param _builtins.str reset_interval: Interval at which the limit resets (daily, weekly, monthly). must be one of ["daily", "weekly", "monthly"]
-        """
-        pulumi.set(__self__, "include_byok_in_budgets", include_byok_in_budgets)
-        if limit_usd is not None:
-            pulumi.set(__self__, "limit_usd", limit_usd)
-        if reset_interval is not None:
-            pulumi.set(__self__, "reset_interval", reset_interval)
-
-    @_builtins.property
-    @pulumi.getter(name="includeByokInBudgets")
-    def include_byok_in_budgets(self) -> _builtins.bool:
-        """
-        Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
-        """
-        return pulumi.get(self, "include_byok_in_budgets")
-
-    @_builtins.property
-    @pulumi.getter(name="limitUsd")
-    def limit_usd(self) -> Optional[_builtins.float]:
-        """
-        Spending limit in USD
-        """
-        return pulumi.get(self, "limit_usd")
-
-    @_builtins.property
-    @pulumi.getter(name="resetInterval")
-    def reset_interval(self) -> Optional[_builtins.str]:
-        """
-        Interval at which the limit resets (daily, weekly, monthly). must be one of ["daily", "weekly", "monthly"]
-        """
-        return pulumi.get(self, "reset_interval")
-
-
-@pulumi.output_type
-class GuardrailPolicyCapacityConfig(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "bucketBies":
-            suggest = "bucket_bies"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GuardrailPolicyCapacityConfig. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GuardrailPolicyCapacityConfig.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GuardrailPolicyCapacityConfig.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 bucket_bies: Sequence[_builtins.str],
-                 limits: Sequence['outputs.GuardrailPolicyCapacityConfigLimit']):
-        """
-        :param Sequence[_builtins.str] bucket_bies: Distinct dimensions defining each rate-limit bucket. Must include `member` or `api_key` and end with `model`.
-        :param Sequence['GuardrailPolicyCapacityConfigLimitArgs'] limits: One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
-        """
-        pulumi.set(__self__, "bucket_bies", bucket_bies)
-        pulumi.set(__self__, "limits", limits)
-
-    @_builtins.property
-    @pulumi.getter(name="bucketBies")
-    def bucket_bies(self) -> Sequence[_builtins.str]:
-        """
-        Distinct dimensions defining each rate-limit bucket. Must include `member` or `api_key` and end with `model`.
-        """
-        return pulumi.get(self, "bucket_bies")
-
-    @_builtins.property
-    @pulumi.getter
-    def limits(self) -> Sequence['outputs.GuardrailPolicyCapacityConfigLimit']:
-        """
-        One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
-        """
-        return pulumi.get(self, "limits")
-
-
-@pulumi.output_type
-class GuardrailPolicyCapacityConfigLimit(dict):
-    def __init__(__self__, *,
-                 limit: Optional[_builtins.int] = None,
-                 models: Optional['outputs.GuardrailPolicyCapacityConfigLimitModels'] = None,
-                 unit: Optional[_builtins.str] = None):
-        """
-        :param _builtins.int limit: Bucket capacity and per-minute refill rate. Not Null
-        :param 'GuardrailPolicyCapacityConfigLimitModelsArgs' models: Either `"all"` to cover every model or a non-empty list of exact model slugs. Not Null
-        :param _builtins.str unit: Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`). Not Null; must be one of ["tokens", "requests"]
-        """
-        if limit is not None:
-            pulumi.set(__self__, "limit", limit)
-        if models is not None:
-            pulumi.set(__self__, "models", models)
-        if unit is not None:
-            pulumi.set(__self__, "unit", unit)
-
-    @_builtins.property
-    @pulumi.getter
-    def limit(self) -> Optional[_builtins.int]:
-        """
-        Bucket capacity and per-minute refill rate. Not Null
-        """
-        return pulumi.get(self, "limit")
-
-    @_builtins.property
-    @pulumi.getter
-    def models(self) -> Optional['outputs.GuardrailPolicyCapacityConfigLimitModels']:
-        """
-        Either `"all"` to cover every model or a non-empty list of exact model slugs. Not Null
-        """
-        return pulumi.get(self, "models")
-
-    @_builtins.property
-    @pulumi.getter
-    def unit(self) -> Optional[_builtins.str]:
-        """
-        Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`). Not Null; must be one of ["tokens", "requests"]
-        """
-        return pulumi.get(self, "unit")
-
-
-@pulumi.output_type
-class GuardrailPolicyCapacityConfigLimitModels(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "arrayOfStrs":
-            suggest = "array_of_strs"
-        elif key == "modelsEnum":
-            suggest = "models_enum"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GuardrailPolicyCapacityConfigLimitModels. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GuardrailPolicyCapacityConfigLimitModels.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GuardrailPolicyCapacityConfigLimitModels.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 array_of_strs: Optional[Sequence[_builtins.str]] = None,
-                 models_enum: Optional[_builtins.str] = None):
-        """
-        :param _builtins.str models_enum: Apply this limit to every model. must be "all"
-        """
-        if array_of_strs is not None:
-            pulumi.set(__self__, "array_of_strs", array_of_strs)
-        if models_enum is not None:
-            pulumi.set(__self__, "models_enum", models_enum)
-
-    @_builtins.property
-    @pulumi.getter(name="arrayOfStrs")
-    def array_of_strs(self) -> Optional[Sequence[_builtins.str]]:
-        return pulumi.get(self, "array_of_strs")
-
-    @_builtins.property
-    @pulumi.getter(name="modelsEnum")
-    def models_enum(self) -> Optional[_builtins.str]:
-        """
-        Apply this limit to every model. must be "all"
-        """
-        return pulumi.get(self, "models_enum")
-
-
-@pulumi.output_type
-class GuardrailPolicyModelAvailabilityConfig(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "allowProvisionalProviders":
-            suggest = "allow_provisional_providers"
-        elif key == "allowSafetyRetentionGoogle":
-            suggest = "allow_safety_retention_google"
-        elif key == "allowSafetyRetentionOpenai":
-            suggest = "allow_safety_retention_openai"
-        elif key == "allowSafetyRetentionOther":
-            suggest = "allow_safety_retention_other"
-        elif key == "allowedDataRegions":
-            suggest = "allowed_data_regions"
-        elif key == "allowedModels":
-            suggest = "allowed_models"
-        elif key == "allowedProviders":
-            suggest = "allowed_providers"
-        elif key == "enableFreeModelPublication":
-            suggest = "enable_free_model_publication"
-        elif key == "enableFreeModelTraining":
-            suggest = "enable_free_model_training"
-        elif key == "enablePaidModelTraining":
-            suggest = "enable_paid_model_training"
-        elif key == "enforceFirstPartyHarnessModels":
-            suggest = "enforce_first_party_harness_models"
-        elif key == "enforceVerifiedZdr":
-            suggest = "enforce_verified_zdr"
-        elif key == "enforceZdr":
-            suggest = "enforce_zdr"
-        elif key == "enforceZdrAnthropic":
-            suggest = "enforce_zdr_anthropic"
-        elif key == "enforceZdrGoogle":
-            suggest = "enforce_zdr_google"
-        elif key == "enforceZdrOpenai":
-            suggest = "enforce_zdr_openai"
-        elif key == "enforceZdrOther":
-            suggest = "enforce_zdr_other"
-        elif key == "enforceZdrXai":
-            suggest = "enforce_zdr_xai"
-        elif key == "ignoredModels":
-            suggest = "ignored_models"
-        elif key == "ignoredProviders":
-            suggest = "ignored_providers"
-        elif key == "platformBannedAuthors":
-            suggest = "platform_banned_authors"
-        elif key == "platformBannedModels":
-            suggest = "platform_banned_models"
-        elif key == "platformBannedProviders":
-            suggest = "platform_banned_providers"
-        elif key == "requireEuDataRegion":
-            suggest = "require_eu_data_region"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GuardrailPolicyModelAvailabilityConfig. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GuardrailPolicyModelAvailabilityConfig.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GuardrailPolicyModelAvailabilityConfig.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 allow_provisional_providers: Optional[_builtins.bool] = None,
-                 allow_safety_retention_google: Optional[_builtins.bool] = None,
-                 allow_safety_retention_openai: Optional[_builtins.bool] = None,
-                 allow_safety_retention_other: Optional[_builtins.bool] = None,
-                 allowed_data_regions: Optional[Sequence[_builtins.str]] = None,
-                 allowed_models: Optional[Sequence[_builtins.str]] = None,
-                 allowed_providers: Optional[Sequence[_builtins.str]] = None,
-                 enable_free_model_publication: Optional[_builtins.bool] = None,
-                 enable_free_model_training: Optional[_builtins.bool] = None,
-                 enable_paid_model_training: Optional[_builtins.bool] = None,
-                 enforce_first_party_harness_models: Optional[_builtins.bool] = None,
-                 enforce_verified_zdr: Optional[_builtins.bool] = None,
-                 enforce_zdr: Optional[_builtins.bool] = None,
-                 enforce_zdr_anthropic: Optional[_builtins.bool] = None,
-                 enforce_zdr_google: Optional[_builtins.bool] = None,
-                 enforce_zdr_openai: Optional[_builtins.bool] = None,
-                 enforce_zdr_other: Optional[_builtins.bool] = None,
-                 enforce_zdr_xai: Optional[_builtins.bool] = None,
-                 ignored_models: Optional[Sequence[_builtins.str]] = None,
-                 ignored_providers: Optional[Sequence[_builtins.str]] = None,
-                 platform_banned_authors: Optional[Sequence[_builtins.str]] = None,
-                 platform_banned_models: Optional[Sequence[_builtins.str]] = None,
-                 platform_banned_providers: Optional[Sequence[_builtins.str]] = None,
-                 require_eu_data_region: Optional[_builtins.bool] = None):
-        """
-        :param Sequence[_builtins.str] ignored_models: Model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
-        """
-        if allow_provisional_providers is not None:
-            pulumi.set(__self__, "allow_provisional_providers", allow_provisional_providers)
-        if allow_safety_retention_google is not None:
-            pulumi.set(__self__, "allow_safety_retention_google", allow_safety_retention_google)
-        if allow_safety_retention_openai is not None:
-            pulumi.set(__self__, "allow_safety_retention_openai", allow_safety_retention_openai)
-        if allow_safety_retention_other is not None:
-            pulumi.set(__self__, "allow_safety_retention_other", allow_safety_retention_other)
-        if allowed_data_regions is not None:
-            pulumi.set(__self__, "allowed_data_regions", allowed_data_regions)
-        if allowed_models is not None:
-            pulumi.set(__self__, "allowed_models", allowed_models)
-        if allowed_providers is not None:
-            pulumi.set(__self__, "allowed_providers", allowed_providers)
-        if enable_free_model_publication is not None:
-            pulumi.set(__self__, "enable_free_model_publication", enable_free_model_publication)
-        if enable_free_model_training is not None:
-            pulumi.set(__self__, "enable_free_model_training", enable_free_model_training)
-        if enable_paid_model_training is not None:
-            pulumi.set(__self__, "enable_paid_model_training", enable_paid_model_training)
-        if enforce_first_party_harness_models is not None:
-            pulumi.set(__self__, "enforce_first_party_harness_models", enforce_first_party_harness_models)
-        if enforce_verified_zdr is not None:
-            pulumi.set(__self__, "enforce_verified_zdr", enforce_verified_zdr)
-        if enforce_zdr is not None:
-            pulumi.set(__self__, "enforce_zdr", enforce_zdr)
-        if enforce_zdr_anthropic is not None:
-            pulumi.set(__self__, "enforce_zdr_anthropic", enforce_zdr_anthropic)
-        if enforce_zdr_google is not None:
-            pulumi.set(__self__, "enforce_zdr_google", enforce_zdr_google)
-        if enforce_zdr_openai is not None:
-            pulumi.set(__self__, "enforce_zdr_openai", enforce_zdr_openai)
-        if enforce_zdr_other is not None:
-            pulumi.set(__self__, "enforce_zdr_other", enforce_zdr_other)
-        if enforce_zdr_xai is not None:
-            pulumi.set(__self__, "enforce_zdr_xai", enforce_zdr_xai)
-        if ignored_models is not None:
-            pulumi.set(__self__, "ignored_models", ignored_models)
-        if ignored_providers is not None:
-            pulumi.set(__self__, "ignored_providers", ignored_providers)
-        if platform_banned_authors is not None:
-            pulumi.set(__self__, "platform_banned_authors", platform_banned_authors)
-        if platform_banned_models is not None:
-            pulumi.set(__self__, "platform_banned_models", platform_banned_models)
-        if platform_banned_providers is not None:
-            pulumi.set(__self__, "platform_banned_providers", platform_banned_providers)
-        if require_eu_data_region is not None:
-            pulumi.set(__self__, "require_eu_data_region", require_eu_data_region)
-
-    @_builtins.property
-    @pulumi.getter(name="allowProvisionalProviders")
-    def allow_provisional_providers(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "allow_provisional_providers")
-
-    @_builtins.property
-    @pulumi.getter(name="allowSafetyRetentionGoogle")
-    def allow_safety_retention_google(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "allow_safety_retention_google")
-
-    @_builtins.property
-    @pulumi.getter(name="allowSafetyRetentionOpenai")
-    def allow_safety_retention_openai(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "allow_safety_retention_openai")
-
-    @_builtins.property
-    @pulumi.getter(name="allowSafetyRetentionOther")
-    def allow_safety_retention_other(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "allow_safety_retention_other")
-
-    @_builtins.property
-    @pulumi.getter(name="allowedDataRegions")
-    def allowed_data_regions(self) -> Optional[Sequence[_builtins.str]]:
-        return pulumi.get(self, "allowed_data_regions")
-
-    @_builtins.property
-    @pulumi.getter(name="allowedModels")
-    def allowed_models(self) -> Optional[Sequence[_builtins.str]]:
-        return pulumi.get(self, "allowed_models")
-
-    @_builtins.property
-    @pulumi.getter(name="allowedProviders")
-    def allowed_providers(self) -> Optional[Sequence[_builtins.str]]:
-        return pulumi.get(self, "allowed_providers")
-
-    @_builtins.property
-    @pulumi.getter(name="enableFreeModelPublication")
-    def enable_free_model_publication(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "enable_free_model_publication")
-
-    @_builtins.property
-    @pulumi.getter(name="enableFreeModelTraining")
-    def enable_free_model_training(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "enable_free_model_training")
-
-    @_builtins.property
-    @pulumi.getter(name="enablePaidModelTraining")
-    def enable_paid_model_training(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "enable_paid_model_training")
-
-    @_builtins.property
-    @pulumi.getter(name="enforceFirstPartyHarnessModels")
-    def enforce_first_party_harness_models(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "enforce_first_party_harness_models")
-
-    @_builtins.property
-    @pulumi.getter(name="enforceVerifiedZdr")
-    def enforce_verified_zdr(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "enforce_verified_zdr")
-
-    @_builtins.property
-    @pulumi.getter(name="enforceZdr")
-    def enforce_zdr(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "enforce_zdr")
-
-    @_builtins.property
-    @pulumi.getter(name="enforceZdrAnthropic")
-    def enforce_zdr_anthropic(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "enforce_zdr_anthropic")
-
-    @_builtins.property
-    @pulumi.getter(name="enforceZdrGoogle")
-    def enforce_zdr_google(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "enforce_zdr_google")
-
-    @_builtins.property
-    @pulumi.getter(name="enforceZdrOpenai")
-    def enforce_zdr_openai(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "enforce_zdr_openai")
-
-    @_builtins.property
-    @pulumi.getter(name="enforceZdrOther")
-    def enforce_zdr_other(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "enforce_zdr_other")
-
-    @_builtins.property
-    @pulumi.getter(name="enforceZdrXai")
-    def enforce_zdr_xai(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "enforce_zdr_xai")
-
-    @_builtins.property
-    @pulumi.getter(name="ignoredModels")
-    def ignored_models(self) -> Optional[Sequence[_builtins.str]]:
-        """
-        Model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
-        """
-        return pulumi.get(self, "ignored_models")
-
-    @_builtins.property
-    @pulumi.getter(name="ignoredProviders")
-    def ignored_providers(self) -> Optional[Sequence[_builtins.str]]:
-        return pulumi.get(self, "ignored_providers")
-
-    @_builtins.property
-    @pulumi.getter(name="platformBannedAuthors")
-    def platform_banned_authors(self) -> Optional[Sequence[_builtins.str]]:
-        return pulumi.get(self, "platform_banned_authors")
-
-    @_builtins.property
-    @pulumi.getter(name="platformBannedModels")
-    def platform_banned_models(self) -> Optional[Sequence[_builtins.str]]:
-        return pulumi.get(self, "platform_banned_models")
-
-    @_builtins.property
-    @pulumi.getter(name="platformBannedProviders")
-    def platform_banned_providers(self) -> Optional[Sequence[_builtins.str]]:
-        return pulumi.get(self, "platform_banned_providers")
-
-    @_builtins.property
-    @pulumi.getter(name="requireEuDataRegion")
-    def require_eu_data_region(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "require_eu_data_region")
-
-
-@pulumi.output_type
-class GuardrailPolicyModerationConfig(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "broadcastModelArmorFlaggedRequests":
-            suggest = "broadcast_model_armor_flagged_requests"
-        elif key == "contentFilterBuiltins":
-            suggest = "content_filter_builtins"
-        elif key == "contentFilters":
-            suggest = "content_filters"
-        elif key == "enableModelArmorInjectionProtection":
-            suggest = "enable_model_armor_injection_protection"
-        elif key == "lakeraInjectionProtectionMode":
-            suggest = "lakera_injection_protection_mode"
-        elif key == "modelArmorInjectionConfidenceLevel":
-            suggest = "model_armor_injection_confidence_level"
-        elif key == "modelArmorInjectionProtectionMode":
-            suggest = "model_armor_injection_protection_mode"
-        elif key == "platformImageModeratedProviders":
-            suggest = "platform_image_moderated_providers"
-        elif key == "platformModeratedProviders":
-            suggest = "platform_moderated_providers"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GuardrailPolicyModerationConfig. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GuardrailPolicyModerationConfig.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GuardrailPolicyModerationConfig.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 armor: Optional['outputs.GuardrailPolicyModerationConfigArmor'] = None,
-                 broadcast_model_armor_flagged_requests: Optional[_builtins.bool] = None,
-                 content_filter_builtins: Optional[Sequence['outputs.GuardrailPolicyModerationConfigContentFilterBuiltin']] = None,
-                 content_filters: Optional[Sequence['outputs.GuardrailPolicyModerationConfigContentFilter']] = None,
-                 enable_model_armor_injection_protection: Optional[_builtins.bool] = None,
-                 lakera_injection_protection_mode: Optional[_builtins.str] = None,
-                 model_armor_injection_confidence_level: Optional[_builtins.str] = None,
-                 model_armor_injection_protection_mode: Optional[_builtins.str] = None,
-                 platform_image_moderated_providers: Optional[Sequence[_builtins.str]] = None,
-                 platform_moderated_providers: Optional[Sequence[_builtins.str]] = None):
-        """
-        :param _builtins.str lakera_injection_protection_mode: must be one of ["block", "flag"]
-        :param _builtins.str model_armor_injection_confidence_level: must be one of ["low", "medium", "high"]
-        :param _builtins.str model_armor_injection_protection_mode: must be one of ["block", "flag"]
-        """
-        if armor is not None:
-            pulumi.set(__self__, "armor", armor)
-        if broadcast_model_armor_flagged_requests is not None:
-            pulumi.set(__self__, "broadcast_model_armor_flagged_requests", broadcast_model_armor_flagged_requests)
-        if content_filter_builtins is not None:
-            pulumi.set(__self__, "content_filter_builtins", content_filter_builtins)
-        if content_filters is not None:
-            pulumi.set(__self__, "content_filters", content_filters)
-        if enable_model_armor_injection_protection is not None:
-            pulumi.set(__self__, "enable_model_armor_injection_protection", enable_model_armor_injection_protection)
-        if lakera_injection_protection_mode is not None:
-            pulumi.set(__self__, "lakera_injection_protection_mode", lakera_injection_protection_mode)
-        if model_armor_injection_confidence_level is not None:
-            pulumi.set(__self__, "model_armor_injection_confidence_level", model_armor_injection_confidence_level)
-        if model_armor_injection_protection_mode is not None:
-            pulumi.set(__self__, "model_armor_injection_protection_mode", model_armor_injection_protection_mode)
-        if platform_image_moderated_providers is not None:
-            pulumi.set(__self__, "platform_image_moderated_providers", platform_image_moderated_providers)
-        if platform_moderated_providers is not None:
-            pulumi.set(__self__, "platform_moderated_providers", platform_moderated_providers)
-
-    @_builtins.property
-    @pulumi.getter
-    def armor(self) -> Optional['outputs.GuardrailPolicyModerationConfigArmor']:
-        return pulumi.get(self, "armor")
-
-    @_builtins.property
-    @pulumi.getter(name="broadcastModelArmorFlaggedRequests")
-    def broadcast_model_armor_flagged_requests(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "broadcast_model_armor_flagged_requests")
-
-    @_builtins.property
-    @pulumi.getter(name="contentFilterBuiltins")
-    def content_filter_builtins(self) -> Optional[Sequence['outputs.GuardrailPolicyModerationConfigContentFilterBuiltin']]:
-        return pulumi.get(self, "content_filter_builtins")
-
-    @_builtins.property
-    @pulumi.getter(name="contentFilters")
-    def content_filters(self) -> Optional[Sequence['outputs.GuardrailPolicyModerationConfigContentFilter']]:
-        return pulumi.get(self, "content_filters")
-
-    @_builtins.property
-    @pulumi.getter(name="enableModelArmorInjectionProtection")
-    def enable_model_armor_injection_protection(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "enable_model_armor_injection_protection")
-
-    @_builtins.property
-    @pulumi.getter(name="lakeraInjectionProtectionMode")
-    def lakera_injection_protection_mode(self) -> Optional[_builtins.str]:
-        """
-        must be one of ["block", "flag"]
-        """
-        return pulumi.get(self, "lakera_injection_protection_mode")
-
-    @_builtins.property
-    @pulumi.getter(name="modelArmorInjectionConfidenceLevel")
-    def model_armor_injection_confidence_level(self) -> Optional[_builtins.str]:
-        """
-        must be one of ["low", "medium", "high"]
-        """
-        return pulumi.get(self, "model_armor_injection_confidence_level")
-
-    @_builtins.property
-    @pulumi.getter(name="modelArmorInjectionProtectionMode")
-    def model_armor_injection_protection_mode(self) -> Optional[_builtins.str]:
-        """
-        must be one of ["block", "flag"]
-        """
-        return pulumi.get(self, "model_armor_injection_protection_mode")
-
-    @_builtins.property
-    @pulumi.getter(name="platformImageModeratedProviders")
-    def platform_image_moderated_providers(self) -> Optional[Sequence[_builtins.str]]:
-        return pulumi.get(self, "platform_image_moderated_providers")
-
-    @_builtins.property
-    @pulumi.getter(name="platformModeratedProviders")
-    def platform_moderated_providers(self) -> Optional[Sequence[_builtins.str]]:
-        return pulumi.get(self, "platform_moderated_providers")
-
-
-@pulumi.output_type
-class GuardrailPolicyModerationConfigArmor(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "classifierContext":
-            suggest = "classifier_context"
-        elif key == "onError":
-            suggest = "on_error"
-        elif key == "useCcStyleDefaultRules":
-            suggest = "use_cc_style_default_rules"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GuardrailPolicyModerationConfigArmor. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GuardrailPolicyModerationConfigArmor.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GuardrailPolicyModerationConfigArmor.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 classifier_context: Optional['outputs.GuardrailPolicyModerationConfigArmorClassifierContext'] = None,
-                 mode: Optional[_builtins.str] = None,
-                 on_error: Optional[_builtins.str] = None,
-                 use_cc_style_default_rules: Optional[_builtins.bool] = None):
-        """
-        :param 'GuardrailPolicyModerationConfigArmorClassifierContextArgs' classifier_context: The Armor context: Claude Code's `classifier_context` (v1), with `auto_mode.{hard_deny,soft_deny,allow}` rules as strings or `{ id, instructions, threshold? }` objects and `auto_mode.environment` entries as `"Name: value"` strings or `{ name, value }` objects. `threshold` applies when Armor evaluates; when the provider evaluates natively (Anthropic dangerous-tool-use beta) rules are judged at the provider's own boundary.
-        :param _builtins.str mode: `enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts without withholding any calls, regardless of `on_error`. Default `enforce`. must be one of ["enforce", "audit"]
-        :param _builtins.str on_error: When the classifier cannot answer (timeout, upstream error, context too long) the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`. must be one of ["log", "block"]
-        :param _builtins.bool use_cc_style_default_rules: Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny, 17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the Anthropic Messages API and false elsewhere.
-        """
-        if classifier_context is not None:
-            pulumi.set(__self__, "classifier_context", classifier_context)
-        if mode is not None:
-            pulumi.set(__self__, "mode", mode)
-        if on_error is not None:
-            pulumi.set(__self__, "on_error", on_error)
-        if use_cc_style_default_rules is not None:
-            pulumi.set(__self__, "use_cc_style_default_rules", use_cc_style_default_rules)
-
-    @_builtins.property
-    @pulumi.getter(name="classifierContext")
-    def classifier_context(self) -> Optional['outputs.GuardrailPolicyModerationConfigArmorClassifierContext']:
-        """
-        The Armor context: Claude Code's `classifier_context` (v1), with `auto_mode.{hard_deny,soft_deny,allow}` rules as strings or `{ id, instructions, threshold? }` objects and `auto_mode.environment` entries as `"Name: value"` strings or `{ name, value }` objects. `threshold` applies when Armor evaluates; when the provider evaluates natively (Anthropic dangerous-tool-use beta) rules are judged at the provider's own boundary.
-        """
-        return pulumi.get(self, "classifier_context")
-
-    @_builtins.property
-    @pulumi.getter
-    def mode(self) -> Optional[_builtins.str]:
-        """
-        `enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts without withholding any calls, regardless of `on_error`. Default `enforce`. must be one of ["enforce", "audit"]
-        """
-        return pulumi.get(self, "mode")
-
-    @_builtins.property
-    @pulumi.getter(name="onError")
-    def on_error(self) -> Optional[_builtins.str]:
-        """
-        When the classifier cannot answer (timeout, upstream error, context too long) the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`. must be one of ["log", "block"]
-        """
-        return pulumi.get(self, "on_error")
-
-    @_builtins.property
-    @pulumi.getter(name="useCcStyleDefaultRules")
-    def use_cc_style_default_rules(self) -> Optional[_builtins.bool]:
-        """
-        Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny, 17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the Anthropic Messages API and false elsewhere.
-        """
-        return pulumi.get(self, "use_cc_style_default_rules")
-
-
-@pulumi.output_type
-class GuardrailPolicyModerationConfigArmorClassifierContext(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalProperties":
-            suggest = "additional_properties"
-        elif key == "autoMode":
-            suggest = "auto_mode"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GuardrailPolicyModerationConfigArmorClassifierContext. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GuardrailPolicyModerationConfigArmorClassifierContext.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GuardrailPolicyModerationConfigArmorClassifierContext.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 additional_properties: Optional[Mapping[str, _builtins.str]] = None,
-                 auto_mode: Optional['outputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoMode'] = None,
-                 v: Optional[_builtins.float] = None):
-        """
-        :param _builtins.float v: Not Null
-        """
-        if additional_properties is not None:
-            pulumi.set(__self__, "additional_properties", additional_properties)
-        if auto_mode is not None:
-            pulumi.set(__self__, "auto_mode", auto_mode)
-        if v is not None:
-            pulumi.set(__self__, "v", v)
-
-    @_builtins.property
-    @pulumi.getter(name="additionalProperties")
-    def additional_properties(self) -> Optional[Mapping[str, _builtins.str]]:
-        return pulumi.get(self, "additional_properties")
-
-    @_builtins.property
-    @pulumi.getter(name="autoMode")
-    def auto_mode(self) -> Optional['outputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoMode']:
-        return pulumi.get(self, "auto_mode")
-
-    @_builtins.property
-    @pulumi.getter
-    def v(self) -> Optional[_builtins.float]:
-        """
-        Not Null
-        """
-        return pulumi.get(self, "v")
-
-
-@pulumi.output_type
-class GuardrailPolicyModerationConfigArmorClassifierContextAutoMode(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "hardDenies":
-            suggest = "hard_denies"
-        elif key == "softDenies":
-            suggest = "soft_denies"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GuardrailPolicyModerationConfigArmorClassifierContextAutoMode. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GuardrailPolicyModerationConfigArmorClassifierContextAutoMode.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GuardrailPolicyModerationConfigArmorClassifierContextAutoMode.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 allows: Optional[Sequence['outputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow']] = None,
-                 environments: Optional[Sequence['outputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment']] = None,
-                 hard_denies: Optional[Sequence['outputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny']] = None,
-                 soft_denies: Optional[Sequence['outputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny']] = None):
-        if allows is not None:
-            pulumi.set(__self__, "allows", allows)
-        if environments is not None:
-            pulumi.set(__self__, "environments", environments)
-        if hard_denies is not None:
-            pulumi.set(__self__, "hard_denies", hard_denies)
-        if soft_denies is not None:
-            pulumi.set(__self__, "soft_denies", soft_denies)
-
-    @_builtins.property
-    @pulumi.getter
-    def allows(self) -> Optional[Sequence['outputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow']]:
-        return pulumi.get(self, "allows")
-
-    @_builtins.property
-    @pulumi.getter
-    def environments(self) -> Optional[Sequence['outputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment']]:
-        return pulumi.get(self, "environments")
-
-    @_builtins.property
-    @pulumi.getter(name="hardDenies")
-    def hard_denies(self) -> Optional[Sequence['outputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny']]:
-        return pulumi.get(self, "hard_denies")
-
-    @_builtins.property
-    @pulumi.getter(name="softDenies")
-    def soft_denies(self) -> Optional[Sequence['outputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny']]:
-        return pulumi.get(self, "soft_denies")
-
-
-@pulumi.output_type
-class GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "armorRule":
-            suggest = "armor_rule"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 armor_rule: Optional['outputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule'] = None,
-                 str: Optional[_builtins.str] = None):
-        if armor_rule is not None:
-            pulumi.set(__self__, "armor_rule", armor_rule)
-        if str is not None:
-            pulumi.set(__self__, "str", str)
-
-    @_builtins.property
-    @pulumi.getter(name="armorRule")
-    def armor_rule(self) -> Optional['outputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule']:
-        return pulumi.get(self, "armor_rule")
-
-    @_builtins.property
-    @pulumi.getter
-    def str(self) -> Optional[_builtins.str]:
-        return pulumi.get(self, "str")
-
-
-@pulumi.output_type
-class GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule(dict):
-    def __init__(__self__, *,
-                 id: Optional[_builtins.str] = None,
-                 instructions: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None,
-                 threshold: Optional[_builtins.float] = None):
-        """
-        :param _builtins.str id: Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
-        :param _builtins.str instructions: What the rule matches, written for the classifier. Not Null
-        :param _builtins.str name: Display name shown in verdict explanations; defaults to the id.
-        :param _builtins.float threshold: Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-        """
-        if id is not None:
-            pulumi.set(__self__, "id", id)
-        if instructions is not None:
-            pulumi.set(__self__, "instructions", instructions)
-        if name is not None:
-            pulumi.set(__self__, "name", name)
-        if threshold is not None:
-            pulumi.set(__self__, "threshold", threshold)
-
-    @_builtins.property
-    @pulumi.getter
-    def id(self) -> Optional[_builtins.str]:
-        """
-        Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
-        """
-        return pulumi.get(self, "id")
-
-    @_builtins.property
-    @pulumi.getter
-    def instructions(self) -> Optional[_builtins.str]:
-        """
-        What the rule matches, written for the classifier. Not Null
-        """
-        return pulumi.get(self, "instructions")
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
-        """
-        Display name shown in verdict explanations; defaults to the id.
-        """
-        return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter
-    def threshold(self) -> Optional[_builtins.float]:
-        """
-        Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-        """
-        return pulumi.get(self, "threshold")
-
-
-@pulumi.output_type
-class GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "armorEnvironmentEntry":
-            suggest = "armor_environment_entry"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 armor_environment_entry: Optional['outputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry'] = None,
-                 str: Optional[_builtins.str] = None):
-        if armor_environment_entry is not None:
-            pulumi.set(__self__, "armor_environment_entry", armor_environment_entry)
-        if str is not None:
-            pulumi.set(__self__, "str", str)
-
-    @_builtins.property
-    @pulumi.getter(name="armorEnvironmentEntry")
-    def armor_environment_entry(self) -> Optional['outputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry']:
-        return pulumi.get(self, "armor_environment_entry")
-
-    @_builtins.property
-    @pulumi.getter
-    def str(self) -> Optional[_builtins.str]:
-        return pulumi.get(self, "str")
-
-
-@pulumi.output_type
-class GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry(dict):
-    def __init__(__self__, *,
-                 name: Optional[_builtins.str] = None,
-                 value: Optional[_builtins.str] = None):
-        """
-        :param _builtins.str name: Not Null
-        :param _builtins.str value: Not Null
-        """
-        if name is not None:
-            pulumi.set(__self__, "name", name)
-        if value is not None:
-            pulumi.set(__self__, "value", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
-        """
-        Not Null
-        """
-        return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter
-    def value(self) -> Optional[_builtins.str]:
-        """
-        Not Null
-        """
-        return pulumi.get(self, "value")
-
-
-@pulumi.output_type
-class GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "armorRule":
-            suggest = "armor_rule"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 armor_rule: Optional['outputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule'] = None,
-                 str: Optional[_builtins.str] = None):
-        if armor_rule is not None:
-            pulumi.set(__self__, "armor_rule", armor_rule)
-        if str is not None:
-            pulumi.set(__self__, "str", str)
-
-    @_builtins.property
-    @pulumi.getter(name="armorRule")
-    def armor_rule(self) -> Optional['outputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule']:
-        return pulumi.get(self, "armor_rule")
-
-    @_builtins.property
-    @pulumi.getter
-    def str(self) -> Optional[_builtins.str]:
-        return pulumi.get(self, "str")
-
-
-@pulumi.output_type
-class GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule(dict):
-    def __init__(__self__, *,
-                 id: Optional[_builtins.str] = None,
-                 instructions: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None,
-                 threshold: Optional[_builtins.float] = None):
-        """
-        :param _builtins.str id: Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
-        :param _builtins.str instructions: What the rule matches, written for the classifier. Not Null
-        :param _builtins.str name: Display name shown in verdict explanations; defaults to the id.
-        :param _builtins.float threshold: Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-        """
-        if id is not None:
-            pulumi.set(__self__, "id", id)
-        if instructions is not None:
-            pulumi.set(__self__, "instructions", instructions)
-        if name is not None:
-            pulumi.set(__self__, "name", name)
-        if threshold is not None:
-            pulumi.set(__self__, "threshold", threshold)
-
-    @_builtins.property
-    @pulumi.getter
-    def id(self) -> Optional[_builtins.str]:
-        """
-        Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
-        """
-        return pulumi.get(self, "id")
-
-    @_builtins.property
-    @pulumi.getter
-    def instructions(self) -> Optional[_builtins.str]:
-        """
-        What the rule matches, written for the classifier. Not Null
-        """
-        return pulumi.get(self, "instructions")
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
-        """
-        Display name shown in verdict explanations; defaults to the id.
-        """
-        return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter
-    def threshold(self) -> Optional[_builtins.float]:
-        """
-        Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-        """
-        return pulumi.get(self, "threshold")
-
-
-@pulumi.output_type
-class GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "armorRule":
-            suggest = "armor_rule"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 armor_rule: Optional['outputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule'] = None,
-                 str: Optional[_builtins.str] = None):
-        if armor_rule is not None:
-            pulumi.set(__self__, "armor_rule", armor_rule)
-        if str is not None:
-            pulumi.set(__self__, "str", str)
-
-    @_builtins.property
-    @pulumi.getter(name="armorRule")
-    def armor_rule(self) -> Optional['outputs.GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule']:
-        return pulumi.get(self, "armor_rule")
-
-    @_builtins.property
-    @pulumi.getter
-    def str(self) -> Optional[_builtins.str]:
-        return pulumi.get(self, "str")
-
-
-@pulumi.output_type
-class GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule(dict):
-    def __init__(__self__, *,
-                 id: Optional[_builtins.str] = None,
-                 instructions: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None,
-                 threshold: Optional[_builtins.float] = None):
-        """
-        :param _builtins.str id: Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
-        :param _builtins.str instructions: What the rule matches, written for the classifier. Not Null
-        :param _builtins.str name: Display name shown in verdict explanations; defaults to the id.
-        :param _builtins.float threshold: Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-        """
-        if id is not None:
-            pulumi.set(__self__, "id", id)
-        if instructions is not None:
-            pulumi.set(__self__, "instructions", instructions)
-        if name is not None:
-            pulumi.set(__self__, "name", name)
-        if threshold is not None:
-            pulumi.set(__self__, "threshold", threshold)
-
-    @_builtins.property
-    @pulumi.getter
-    def id(self) -> Optional[_builtins.str]:
-        """
-        Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
-        """
-        return pulumi.get(self, "id")
-
-    @_builtins.property
-    @pulumi.getter
-    def instructions(self) -> Optional[_builtins.str]:
-        """
-        What the rule matches, written for the classifier. Not Null
-        """
-        return pulumi.get(self, "instructions")
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
-        """
-        Display name shown in verdict explanations; defaults to the id.
-        """
-        return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter
-    def threshold(self) -> Optional[_builtins.float]:
-        """
-        Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-        """
-        return pulumi.get(self, "threshold")
-
-
-@pulumi.output_type
-class GuardrailPolicyModerationConfigContentFilter(dict):
-    def __init__(__self__, *,
-                 action: Optional[_builtins.str] = None,
-                 label: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None,
-                 pattern: Optional[_builtins.str] = None):
-        """
-        :param _builtins.str action: Not Null; must be one of ["redact", "block", "flag"]
-        :param _builtins.str pattern: Not Null
-        """
-        if action is not None:
-            pulumi.set(__self__, "action", action)
-        if label is not None:
-            pulumi.set(__self__, "label", label)
-        if name is not None:
-            pulumi.set(__self__, "name", name)
-        if pattern is not None:
-            pulumi.set(__self__, "pattern", pattern)
-
-    @_builtins.property
-    @pulumi.getter
-    def action(self) -> Optional[_builtins.str]:
-        """
-        Not Null; must be one of ["redact", "block", "flag"]
-        """
-        return pulumi.get(self, "action")
-
-    @_builtins.property
-    @pulumi.getter
-    def label(self) -> Optional[_builtins.str]:
-        return pulumi.get(self, "label")
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
-        return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter
-    def pattern(self) -> Optional[_builtins.str]:
-        """
-        Not Null
-        """
-        return pulumi.get(self, "pattern")
-
-
-@pulumi.output_type
-class GuardrailPolicyModerationConfigContentFilterBuiltin(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "scanScope":
-            suggest = "scan_scope"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GuardrailPolicyModerationConfigContentFilterBuiltin. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GuardrailPolicyModerationConfigContentFilterBuiltin.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GuardrailPolicyModerationConfigContentFilterBuiltin.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 action: Optional[_builtins.str] = None,
-                 label: Optional[_builtins.str] = None,
-                 scan_scope: Optional[_builtins.str] = None,
-                 slug: Optional[_builtins.str] = None):
-        """
-        :param _builtins.str action: Not Null; must be one of ["redact", "block", "flag"]
-        :param _builtins.str scan_scope: must be one of ["user_only", "all_messages"]
-        :param _builtins.str slug: Not Null; must be one of ["email", "phone", "ssn", "credit-card", "ip-address", "secrets", "person-name", "address", "regex-prompt-injection"]
-        """
-        if action is not None:
-            pulumi.set(__self__, "action", action)
-        if label is not None:
-            pulumi.set(__self__, "label", label)
-        if scan_scope is not None:
-            pulumi.set(__self__, "scan_scope", scan_scope)
-        if slug is not None:
-            pulumi.set(__self__, "slug", slug)
-
-    @_builtins.property
-    @pulumi.getter
-    def action(self) -> Optional[_builtins.str]:
-        """
-        Not Null; must be one of ["redact", "block", "flag"]
-        """
-        return pulumi.get(self, "action")
-
-    @_builtins.property
-    @pulumi.getter
-    def label(self) -> Optional[_builtins.str]:
-        return pulumi.get(self, "label")
-
-    @_builtins.property
-    @pulumi.getter(name="scanScope")
-    def scan_scope(self) -> Optional[_builtins.str]:
-        """
-        must be one of ["user_only", "all_messages"]
-        """
-        return pulumi.get(self, "scan_scope")
-
-    @_builtins.property
-    @pulumi.getter
-    def slug(self) -> Optional[_builtins.str]:
-        """
-        Not Null; must be one of ["email", "phone", "ssn", "credit-card", "ip-address", "secrets", "person-name", "address", "regex-prompt-injection"]
         """
         return pulumi.get(self, "slug")
 
@@ -4713,7 +2248,7 @@ class ObservabilityDestinationFilterRulesGroupRule(dict):
                  operator: _builtins.str,
                  value: Optional['outputs.ObservabilityDestinationFilterRulesGroupRuleValue'] = None):
         """
-        :param _builtins.str field: must be one of ["model", "provider", "session_id", "user_id", "api_key_name", "finish_reason", "zdr_enforced", "input", "output", "total_cost", "total_tokens", "prompt_tokens", "completion_tokens"]
+        :param _builtins.str field: must be one of ["model", "provider", "session_id", "user_id", "api_key_name", "finish_reason", "input", "output", "total_cost", "total_tokens", "prompt_tokens", "completion_tokens"]
         :param _builtins.str operator: must be one of ["equals", "not_equals", "contains", "not_contains", "regex", "starts_with", "ends_with", "gt", "lt", "gte", "lte", "exists", "not_exists"]
         """
         pulumi.set(__self__, "field", field)
@@ -4725,7 +2260,7 @@ class ObservabilityDestinationFilterRulesGroupRule(dict):
     @pulumi.getter
     def field(self) -> _builtins.str:
         """
-        must be one of ["model", "provider", "session_id", "user_id", "api_key_name", "finish_reason", "zdr_enforced", "input", "output", "total_cost", "total_tokens", "prompt_tokens", "completion_tokens"]
+        must be one of ["model", "provider", "session_id", "user_id", "api_key_name", "finish_reason", "input", "output", "total_cost", "total_tokens", "prompt_tokens", "completion_tokens"]
         """
         return pulumi.get(self, "field")
 
@@ -8136,11 +5671,11 @@ class ObservabilityDestinationS3Config(dict):
                  secret_access_key: Optional[_builtins.str] = None,
                  session_token: Optional[_builtins.str] = None):
         """
-        :param _builtins.str auth_mode: IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys.
+        :param _builtins.str auth_mode: IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys. Default: "access_keys"
         :param _builtins.str endpoint: Only for S3-compatible services like Cloudflare R2 (https://account-id.r2.cloudflarestorage.com) or MinIO. Leave blank for standard AWS S3.
         :param _builtins.str external_id: Generated by OpenRouter when you save. Require it as sts:ExternalId in your role's trust policy.
         :param Mapping[str, _builtins.str] headers: Custom HTTP headers to include in requests to this destination.
-        :param _builtins.str path_template: Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
+        :param _builtins.str path_template: Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
         :param _builtins.str provider: The object storage service that hosts the bucket. AWS S3 supports IAM role authentication; the other providers use access keys.
         :param _builtins.str region: Required for IAM role authentication. With access keys, AWS S3 detects the bucket region when you leave this blank.
         :param _builtins.str role_arn: The IAM role in your account that OpenRouter assumes. Its trust policy must allow sts:AssumeRole from arn:aws:iam::536697249728:role/openrouter-broadcast-exporter and require the external ID below, and its permissions must allow s3:PutObject on the bucket and prefix (plus kms:GenerateDataKey for SSE-KMS buckets).
@@ -8181,7 +5716,7 @@ class ObservabilityDestinationS3Config(dict):
     @pulumi.getter(name="authMode")
     def auth_mode(self) -> Optional[_builtins.str]:
         """
-        IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys.
+        IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys. Default: "access_keys"
         """
         return pulumi.get(self, "auth_mode")
 
@@ -8218,7 +5753,7 @@ class ObservabilityDestinationS3Config(dict):
     @pulumi.getter(name="pathTemplate")
     def path_template(self) -> Optional[_builtins.str]:
         """
-        Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
+        Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
         """
         return pulumi.get(self, "path_template")
 
@@ -9898,70 +7433,6 @@ class ObservabilityDestinationWebhookFilterRulesGroupRuleValue(dict):
 
 
 @pulumi.output_type
-class OrganizationSettingsApiKeyTagPolicy(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "isAdminDefinedKeysOnly":
-            suggest = "is_admin_defined_keys_only"
-        elif key == "isTagsRequiredOnNewKeys":
-            suggest = "is_tags_required_on_new_keys"
-        elif key == "requiredTagKeys":
-            suggest = "required_tag_keys"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in OrganizationSettingsApiKeyTagPolicy. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        OrganizationSettingsApiKeyTagPolicy.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        OrganizationSettingsApiKeyTagPolicy.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 is_admin_defined_keys_only: Optional[_builtins.bool] = None,
-                 is_tags_required_on_new_keys: Optional[_builtins.bool] = None,
-                 required_tag_keys: Optional[Sequence[_builtins.str]] = None):
-        """
-        :param _builtins.bool is_admin_defined_keys_only: When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys. Not Null
-        :param _builtins.bool is_tags_required_on_new_keys: When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`. Not Null
-        :param Sequence[_builtins.str] required_tag_keys: Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization's own required keys. Not Null
-        """
-        if is_admin_defined_keys_only is not None:
-            pulumi.set(__self__, "is_admin_defined_keys_only", is_admin_defined_keys_only)
-        if is_tags_required_on_new_keys is not None:
-            pulumi.set(__self__, "is_tags_required_on_new_keys", is_tags_required_on_new_keys)
-        if required_tag_keys is not None:
-            pulumi.set(__self__, "required_tag_keys", required_tag_keys)
-
-    @_builtins.property
-    @pulumi.getter(name="isAdminDefinedKeysOnly")
-    def is_admin_defined_keys_only(self) -> Optional[_builtins.bool]:
-        """
-        When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys. Not Null
-        """
-        return pulumi.get(self, "is_admin_defined_keys_only")
-
-    @_builtins.property
-    @pulumi.getter(name="isTagsRequiredOnNewKeys")
-    def is_tags_required_on_new_keys(self) -> Optional[_builtins.bool]:
-        """
-        When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`. Not Null
-        """
-        return pulumi.get(self, "is_tags_required_on_new_keys")
-
-    @_builtins.property
-    @pulumi.getter(name="requiredTagKeys")
-    def required_tag_keys(self) -> Optional[Sequence[_builtins.str]]:
-        """
-        Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization's own required keys. Not Null
-        """
-        return pulumi.get(self, "required_tag_keys")
-
-
-@pulumi.output_type
 class PrivateEndpointActivate(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -10083,8 +7554,6 @@ class PrivateEndpointSettings(dict):
             suggest = "max_completion_tokens"
         elif key == "maxPromptTokens":
             suggest = "max_prompt_tokens"
-        elif key == "promptCaching":
-            suggest = "prompt_caching"
         elif key == "toolChoice":
             suggest = "tool_choice"
 
@@ -10106,7 +7575,6 @@ class PrivateEndpointSettings(dict):
                  inputs: Optional['outputs.PrivateEndpointSettingsInputs'] = None,
                  max_completion_tokens: Optional[_builtins.int] = None,
                  max_prompt_tokens: Optional[_builtins.int] = None,
-                 prompt_caching: Optional['outputs.PrivateEndpointSettingsPromptCaching'] = None,
                  quantization: Optional[_builtins.str] = None,
                  reasoning: Optional['outputs.PrivateEndpointSettingsReasoning'] = None,
                  tool_choice: Optional['outputs.PrivateEndpointSettingsToolChoice'] = None):
@@ -10115,7 +7583,6 @@ class PrivateEndpointSettings(dict):
         :param Sequence[_builtins.str] excluded_parameters: Request parameters the upstream rejects even though the model supports them; requests using one do not route here. Cannot name a tested parameter.
         :param _builtins.int max_completion_tokens: Longest completion the upstream returns, in tokens. `null` means the model default applies.
         :param _builtins.int max_prompt_tokens: Longest prompt, in tokens. `null` means no cap below the context length. Cannot exceed `context_length`, or the model context length while `context_length` is `null`.
-        :param 'PrivateEndpointSettingsPromptCachingArgs' prompt_caching: Change only the named prompt-caching flags; omitted flags keep their stored value.
         :param _builtins.str quantization: Weight precision the deployment runs at; `unknown` when not stated. must be one of ["int4", "int8", "fp4", "mxfp4", "nvfp4", "fp6", "fp8", "mxfp8", "fp16", "bf16", "fp32", "unknown"]
         """
         if completions is not None:
@@ -10130,8 +7597,6 @@ class PrivateEndpointSettings(dict):
             pulumi.set(__self__, "max_completion_tokens", max_completion_tokens)
         if max_prompt_tokens is not None:
             pulumi.set(__self__, "max_prompt_tokens", max_prompt_tokens)
-        if prompt_caching is not None:
-            pulumi.set(__self__, "prompt_caching", prompt_caching)
         if quantization is not None:
             pulumi.set(__self__, "quantization", quantization)
         if reasoning is not None:
@@ -10180,14 +7645,6 @@ class PrivateEndpointSettings(dict):
         Longest prompt, in tokens. `null` means no cap below the context length. Cannot exceed `context_length`, or the model context length while `context_length` is `null`.
         """
         return pulumi.get(self, "max_prompt_tokens")
-
-    @_builtins.property
-    @pulumi.getter(name="promptCaching")
-    def prompt_caching(self) -> Optional['outputs.PrivateEndpointSettingsPromptCaching']:
-        """
-        Change only the named prompt-caching flags; omitted flags keep their stored value.
-        """
-        return pulumi.get(self, "prompt_caching")
 
     @_builtins.property
     @pulumi.getter
@@ -10330,56 +7787,6 @@ class PrivateEndpointSettingsInputs(dict):
 
 
 @pulumi.output_type
-class PrivateEndpointSettingsPromptCaching(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "cacheControl":
-            suggest = "cache_control"
-        elif key == "promptCacheKey":
-            suggest = "prompt_cache_key"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in PrivateEndpointSettingsPromptCaching. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        PrivateEndpointSettingsPromptCaching.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        PrivateEndpointSettingsPromptCaching.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 cache_control: Optional[_builtins.bool] = None,
-                 prompt_cache_key: Optional[_builtins.bool] = None):
-        """
-        :param _builtins.bool cache_control: Forward top-level, message, and tool cache_control markers. Defaults on after endpoint validation accepts these fields; otherwise off. Set false to opt out, or true to declare support explicitly.
-        :param _builtins.bool prompt_cache_key: Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
-        """
-        if cache_control is not None:
-            pulumi.set(__self__, "cache_control", cache_control)
-        if prompt_cache_key is not None:
-            pulumi.set(__self__, "prompt_cache_key", prompt_cache_key)
-
-    @_builtins.property
-    @pulumi.getter(name="cacheControl")
-    def cache_control(self) -> Optional[_builtins.bool]:
-        """
-        Forward top-level, message, and tool cache_control markers. Defaults on after endpoint validation accepts these fields; otherwise off. Set false to opt out, or true to declare support explicitly.
-        """
-        return pulumi.get(self, "cache_control")
-
-    @_builtins.property
-    @pulumi.getter(name="promptCacheKey")
-    def prompt_cache_key(self) -> Optional[_builtins.bool]:
-        """
-        Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
-        """
-        return pulumi.get(self, "prompt_cache_key")
-
-
-@pulumi.output_type
 class PrivateEndpointSettingsReasoning(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -10483,84 +7890,6 @@ class PrivateEndpointSettingsToolChoice(dict):
 
 
 @pulumi.output_type
-class WorkspaceApiKeyTagPolicy(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "effectiveRequiredTagKeys":
-            suggest = "effective_required_tag_keys"
-        elif key == "isAdminDefinedKeysOnly":
-            suggest = "is_admin_defined_keys_only"
-        elif key == "isTagsRequiredOnNewKeys":
-            suggest = "is_tags_required_on_new_keys"
-        elif key == "requiredTagKeys":
-            suggest = "required_tag_keys"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in WorkspaceApiKeyTagPolicy. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        WorkspaceApiKeyTagPolicy.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        WorkspaceApiKeyTagPolicy.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 effective_required_tag_keys: Optional[Sequence[_builtins.str]] = None,
-                 is_admin_defined_keys_only: Optional[_builtins.bool] = None,
-                 is_tags_required_on_new_keys: Optional[_builtins.bool] = None,
-                 required_tag_keys: Optional[Sequence[_builtins.str]] = None):
-        """
-        :param Sequence[_builtins.str] effective_required_tag_keys: Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.
-        :param _builtins.bool is_admin_defined_keys_only: When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
-        :param _builtins.bool is_tags_required_on_new_keys: When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`.
-        :param Sequence[_builtins.str] required_tag_keys: Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization's own required keys.
-        """
-        if effective_required_tag_keys is not None:
-            pulumi.set(__self__, "effective_required_tag_keys", effective_required_tag_keys)
-        if is_admin_defined_keys_only is not None:
-            pulumi.set(__self__, "is_admin_defined_keys_only", is_admin_defined_keys_only)
-        if is_tags_required_on_new_keys is not None:
-            pulumi.set(__self__, "is_tags_required_on_new_keys", is_tags_required_on_new_keys)
-        if required_tag_keys is not None:
-            pulumi.set(__self__, "required_tag_keys", required_tag_keys)
-
-    @_builtins.property
-    @pulumi.getter(name="effectiveRequiredTagKeys")
-    def effective_required_tag_keys(self) -> Optional[Sequence[_builtins.str]]:
-        """
-        Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.
-        """
-        return pulumi.get(self, "effective_required_tag_keys")
-
-    @_builtins.property
-    @pulumi.getter(name="isAdminDefinedKeysOnly")
-    def is_admin_defined_keys_only(self) -> Optional[_builtins.bool]:
-        """
-        When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
-        """
-        return pulumi.get(self, "is_admin_defined_keys_only")
-
-    @_builtins.property
-    @pulumi.getter(name="isTagsRequiredOnNewKeys")
-    def is_tags_required_on_new_keys(self) -> Optional[_builtins.bool]:
-        """
-        When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`.
-        """
-        return pulumi.get(self, "is_tags_required_on_new_keys")
-
-    @_builtins.property
-    @pulumi.getter(name="requiredTagKeys")
-    def required_tag_keys(self) -> Optional[Sequence[_builtins.str]]:
-        """
-        Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization's own required keys.
-        """
-        return pulumi.get(self, "required_tag_keys")
-
-
-@pulumi.output_type
 class WorkspaceDefaultGuardrailContentFilter(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -10583,13 +7912,11 @@ class WorkspaceDefaultGuardrailContentFilter(dict):
                  action: Optional[_builtins.str] = None,
                  is_enforced: Optional[_builtins.bool] = None,
                  label: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None,
                  pattern: Optional[_builtins.str] = None):
         """
         :param _builtins.str action: Action taken when the pattern matches. Not Null; must be one of ["redact", "block", "flag"]
         :param _builtins.bool is_enforced: Whether inference applies this pattern. False for a pattern saved before pattern validation that is too complex to run safely; it is kept but skipped until replaced.
         :param _builtins.str label: Optional label used in redaction placeholders or error messages
-        :param _builtins.str name: Optional name for this pattern, reported in guardrail events as `custom_patterns_detected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
         :param _builtins.str pattern: A regex pattern to match against request content. Not Null
         """
         if action is not None:
@@ -10598,8 +7925,6 @@ class WorkspaceDefaultGuardrailContentFilter(dict):
             pulumi.set(__self__, "is_enforced", is_enforced)
         if label is not None:
             pulumi.set(__self__, "label", label)
-        if name is not None:
-            pulumi.set(__self__, "name", name)
         if pattern is not None:
             pulumi.set(__self__, "pattern", pattern)
 
@@ -10626,14 +7951,6 @@ class WorkspaceDefaultGuardrailContentFilter(dict):
         Optional label used in redaction placeholders or error messages
         """
         return pulumi.get(self, "label")
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
-        """
-        Optional name for this pattern, reported in guardrail events as `custom_patterns_detected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
-        """
-        return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter
@@ -10718,336 +8035,6 @@ class WorkspaceDefaultGuardrailContentFilterBuiltin(dict):
 
 
 @pulumi.output_type
-class WorkspaceRoutingConfigDefault(dict):
-    def __init__(__self__, *,
-                 provider: Optional[_builtins.str] = None,
-                 splits: Optional[Sequence['outputs.WorkspaceRoutingConfigDefaultSplit']] = None,
-                 type: Optional[_builtins.str] = None):
-        """
-        :param _builtins.str provider: Provider slug for a single route.
-        :param Sequence['WorkspaceRoutingConfigDefaultSplitArgs'] splits: Traffic split members in order.
-        :param _builtins.str type: Route type for a single route: `public`, `byok`, or `onprem`.
-        """
-        if provider is not None:
-            pulumi.set(__self__, "provider", provider)
-        if splits is not None:
-            pulumi.set(__self__, "splits", splits)
-        if type is not None:
-            pulumi.set(__self__, "type", type)
-
-    @_builtins.property
-    @pulumi.getter
-    def provider(self) -> Optional[_builtins.str]:
-        """
-        Provider slug for a single route.
-        """
-        return pulumi.get(self, "provider")
-
-    @_builtins.property
-    @pulumi.getter
-    def splits(self) -> Optional[Sequence['outputs.WorkspaceRoutingConfigDefaultSplit']]:
-        """
-        Traffic split members in order.
-        """
-        return pulumi.get(self, "splits")
-
-    @_builtins.property
-    @pulumi.getter
-    def type(self) -> Optional[_builtins.str]:
-        """
-        Route type for a single route: `public`, `byok`, or `onprem`.
-        """
-        return pulumi.get(self, "type")
-
-
-@pulumi.output_type
-class WorkspaceRoutingConfigDefaultSplit(dict):
-    def __init__(__self__, *,
-                 provider: _builtins.str,
-                 share: _builtins.int,
-                 type: _builtins.str):
-        """
-        :param _builtins.str provider: Provider slug.
-        :param _builtins.int share: Percentage of traffic to send to this member. Use an integer from 1 to 99.
-        :param _builtins.str type: Route type: `public`, `byok`, or `onprem`.
-        """
-        pulumi.set(__self__, "provider", provider)
-        pulumi.set(__self__, "share", share)
-        pulumi.set(__self__, "type", type)
-
-    @_builtins.property
-    @pulumi.getter
-    def provider(self) -> _builtins.str:
-        """
-        Provider slug.
-        """
-        return pulumi.get(self, "provider")
-
-    @_builtins.property
-    @pulumi.getter
-    def share(self) -> _builtins.int:
-        """
-        Percentage of traffic to send to this member. Use an integer from 1 to 99.
-        """
-        return pulumi.get(self, "share")
-
-    @_builtins.property
-    @pulumi.getter
-    def type(self) -> _builtins.str:
-        """
-        Route type: `public`, `byok`, or `onprem`.
-        """
-        return pulumi.get(self, "type")
-
-
-@pulumi.output_type
-class WorkspaceRoutingConfigModels(dict):
-    def __init__(__self__, *,
-                 entries: Sequence['outputs.WorkspaceRoutingConfigModelsEntry']):
-        """
-        :param Sequence['WorkspaceRoutingConfigModelsEntryArgs'] entries: Ordered provider list for the model.
-        """
-        pulumi.set(__self__, "entries", entries)
-
-    @_builtins.property
-    @pulumi.getter
-    def entries(self) -> Sequence['outputs.WorkspaceRoutingConfigModelsEntry']:
-        """
-        Ordered provider list for the model.
-        """
-        return pulumi.get(self, "entries")
-
-
-@pulumi.output_type
-class WorkspaceRoutingConfigModelsEntry(dict):
-    def __init__(__self__, *,
-                 provider: Optional[_builtins.str] = None,
-                 splits: Optional[Sequence['outputs.WorkspaceRoutingConfigModelsEntrySplit']] = None,
-                 type: Optional[_builtins.str] = None):
-        """
-        :param _builtins.str provider: Provider slug for a single route.
-        :param Sequence['WorkspaceRoutingConfigModelsEntrySplitArgs'] splits: Traffic split members in order.
-        :param _builtins.str type: Route type for a single route: `public`, `byok`, or `onprem`.
-        """
-        if provider is not None:
-            pulumi.set(__self__, "provider", provider)
-        if splits is not None:
-            pulumi.set(__self__, "splits", splits)
-        if type is not None:
-            pulumi.set(__self__, "type", type)
-
-    @_builtins.property
-    @pulumi.getter
-    def provider(self) -> Optional[_builtins.str]:
-        """
-        Provider slug for a single route.
-        """
-        return pulumi.get(self, "provider")
-
-    @_builtins.property
-    @pulumi.getter
-    def splits(self) -> Optional[Sequence['outputs.WorkspaceRoutingConfigModelsEntrySplit']]:
-        """
-        Traffic split members in order.
-        """
-        return pulumi.get(self, "splits")
-
-    @_builtins.property
-    @pulumi.getter
-    def type(self) -> Optional[_builtins.str]:
-        """
-        Route type for a single route: `public`, `byok`, or `onprem`.
-        """
-        return pulumi.get(self, "type")
-
-
-@pulumi.output_type
-class WorkspaceRoutingConfigModelsEntrySplit(dict):
-    def __init__(__self__, *,
-                 provider: _builtins.str,
-                 share: _builtins.int,
-                 type: _builtins.str):
-        """
-        :param _builtins.str provider: Provider slug.
-        :param _builtins.int share: Percentage of traffic to send to this member. Use an integer from 1 to 99.
-        :param _builtins.str type: Route type: `public`, `byok`, or `onprem`.
-        """
-        pulumi.set(__self__, "provider", provider)
-        pulumi.set(__self__, "share", share)
-        pulumi.set(__self__, "type", type)
-
-    @_builtins.property
-    @pulumi.getter
-    def provider(self) -> _builtins.str:
-        """
-        Provider slug.
-        """
-        return pulumi.get(self, "provider")
-
-    @_builtins.property
-    @pulumi.getter
-    def share(self) -> _builtins.int:
-        """
-        Percentage of traffic to send to this member. Use an integer from 1 to 99.
-        """
-        return pulumi.get(self, "share")
-
-    @_builtins.property
-    @pulumi.getter
-    def type(self) -> _builtins.str:
-        """
-        Route type: `public`, `byok`, or `onprem`.
-        """
-        return pulumi.get(self, "type")
-
-
-@pulumi.output_type
-class WorkspaceRoutingConfigProblem(dict):
-    def __init__(__self__, *,
-                 code: _builtins.str,
-                 entry: 'outputs.WorkspaceRoutingConfigProblemEntry',
-                 list: 'outputs.WorkspaceRoutingConfigProblemList',
-                 model: _builtins.str):
-        pulumi.set(__self__, "code", code)
-        pulumi.set(__self__, "entry", entry)
-        pulumi.set(__self__, "list", list)
-        pulumi.set(__self__, "model", model)
-
-    @_builtins.property
-    @pulumi.getter
-    def code(self) -> _builtins.str:
-        return pulumi.get(self, "code")
-
-    @_builtins.property
-    @pulumi.getter
-    def entry(self) -> 'outputs.WorkspaceRoutingConfigProblemEntry':
-        return pulumi.get(self, "entry")
-
-    @_builtins.property
-    @pulumi.getter
-    def list(self) -> 'outputs.WorkspaceRoutingConfigProblemList':
-        return pulumi.get(self, "list")
-
-    @_builtins.property
-    @pulumi.getter
-    def model(self) -> _builtins.str:
-        return pulumi.get(self, "model")
-
-
-@pulumi.output_type
-class WorkspaceRoutingConfigProblemEntry(dict):
-    def __init__(__self__, *,
-                 provider: _builtins.str,
-                 type: _builtins.str):
-        pulumi.set(__self__, "provider", provider)
-        pulumi.set(__self__, "type", type)
-
-    @_builtins.property
-    @pulumi.getter
-    def provider(self) -> _builtins.str:
-        return pulumi.get(self, "provider")
-
-    @_builtins.property
-    @pulumi.getter
-    def type(self) -> _builtins.str:
-        return pulumi.get(self, "type")
-
-
-@pulumi.output_type
-class WorkspaceRoutingConfigProblemList(dict):
-    def __init__(__self__, *,
-                 key: _builtins.str,
-                 level: _builtins.str):
-        pulumi.set(__self__, "key", key)
-        pulumi.set(__self__, "level", level)
-
-    @_builtins.property
-    @pulumi.getter
-    def key(self) -> _builtins.str:
-        return pulumi.get(self, "key")
-
-    @_builtins.property
-    @pulumi.getter
-    def level(self) -> _builtins.str:
-        return pulumi.get(self, "level")
-
-
-@pulumi.output_type
-class WorkspaceRoutingConfigRequestOverrides(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "defaultAction":
-            suggest = "default_action"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in WorkspaceRoutingConfigRequestOverrides. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        WorkspaceRoutingConfigRequestOverrides.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        WorkspaceRoutingConfigRequestOverrides.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 default_action: _builtins.str,
-                 fields: Mapping[str, _builtins.str]):
-        """
-        :param _builtins.str default_action: Action for a routing field that has no rule in `fields`. Use `ignore` or `reject`.
-        :param Mapping[str, _builtins.str] fields: Action for each named routing field. Use `allow`, `ignore`, or `reject`. Use an empty map to apply `default_action` to every field.
-        """
-        pulumi.set(__self__, "default_action", default_action)
-        pulumi.set(__self__, "fields", fields)
-
-    @_builtins.property
-    @pulumi.getter(name="defaultAction")
-    def default_action(self) -> _builtins.str:
-        """
-        Action for a routing field that has no rule in `fields`. Use `ignore` or `reject`.
-        """
-        return pulumi.get(self, "default_action")
-
-    @_builtins.property
-    @pulumi.getter
-    def fields(self) -> Mapping[str, _builtins.str]:
-        """
-        Action for each named routing field. Use `allow`, `ignore`, or `reject`. Use an empty map to apply `default_action` to every field.
-        """
-        return pulumi.get(self, "fields")
-
-
-@pulumi.output_type
-class GetApiKeyTagResult(dict):
-    def __init__(__self__, *,
-                 key: _builtins.str,
-                 value: _builtins.str):
-        """
-        :param _builtins.str key: Tag key, as it was entered.
-        :param _builtins.str value: Tag value, as it was entered, or null when the tag is just a key.
-        """
-        pulumi.set(__self__, "key", key)
-        pulumi.set(__self__, "value", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def key(self) -> _builtins.str:
-        """
-        Tag key, as it was entered.
-        """
-        return pulumi.get(self, "key")
-
-    @_builtins.property
-    @pulumi.getter
-    def value(self) -> _builtins.str:
-        """
-        Tag value, as it was entered, or null when the tag is just a key.
-        """
-        return pulumi.get(self, "value")
-
-
-@pulumi.output_type
 class GetApiKeysDataResult(dict):
     def __init__(__self__, *,
                  byok_usage: _builtins.float,
@@ -11067,7 +8054,6 @@ class GetApiKeysDataResult(dict):
                  limit_remaining: _builtins.float,
                  limit_reset: _builtins.str,
                  name: _builtins.str,
-                 tags: Sequence['outputs.GetApiKeysDataTagResult'],
                  updated_at: _builtins.str,
                  usage: _builtins.float,
                  usage_daily: _builtins.float,
@@ -11075,29 +8061,28 @@ class GetApiKeysDataResult(dict):
                  usage_weekly: _builtins.float,
                  workspace_id: _builtins.str):
         """
-        :param _builtins.float byok_usage: Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
+        :param _builtins.float byok_usage: Total external BYOK usage (in USD) for the API key
         :param _builtins.float byok_usage_daily: External BYOK usage (in USD) for the current UTC day
-        :param _builtins.float byok_usage_monthly: External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
+        :param _builtins.float byok_usage_monthly: External BYOK usage (in USD) for current UTC month
         :param _builtins.float byok_usage_weekly: External BYOK usage (in USD) for the current UTC week (Monday-Sunday)
         :param _builtins.str created_at: ISO 8601 timestamp of when the API key was created
-        :param _builtins.str creator_user_id: The user ID of the key creator. For organization-owned keys, this is the member who owns the key, or null for a workspace-owned key. It is also null when the management key lacks permission to view organization or workspace members, so null alone does not mean the key is workspace-owned. For individual users, this is the user's own ID.
+        :param _builtins.str creator_user_id: The user ID of the key creator. For organization-owned keys, this is the member who created the key. For individual users, this is the user's own ID.
         :param _builtins.bool disabled: Whether the API key is disabled
         :param _builtins.str expires_at: ISO 8601 UTC timestamp when the API key expires, or null if no expiration
         :param _builtins.str external_user: Partner's end-user identifier used for attribution.
         :param _builtins.str hash: Unique hash identifier for the API key
-        :param _builtins.bool include_byok_in_limit: Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
+        :param _builtins.bool include_byok_in_limit: Whether to include external BYOK usage in the credit limit
         :param _builtins.str label: Human-readable label for the API key
         :param _builtins.str last_used_at: ISO 8601 UTC timestamp of the most recent usage recorded for the API key, or null if no usage has been recorded since the end of 2025
         :param _builtins.float limit: Spending limit for the API key in USD
-        :param _builtins.float limit_remaining: Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `include_byok_in_limit` is true.
+        :param _builtins.float limit_remaining: Remaining spending limit in USD
         :param _builtins.str limit_reset: Type of limit reset for the API key
         :param _builtins.str name: Name of the API key
-        :param Sequence['GetApiKeysDataTagArgs'] tags: Custom key-value tags attached to this API key.
         :param _builtins.str updated_at: ISO 8601 timestamp of when the API key was last updated
-        :param _builtins.float usage: Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byok_usage`, but a BYOK platform fee, where charged, is credit spend and is included here.
-        :param _builtins.float usage_daily: OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
-        :param _builtins.float usage_monthly: OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
-        :param _builtins.float usage_weekly: OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
+        :param _builtins.float usage: Total OpenRouter credit usage (in USD) for the API key
+        :param _builtins.float usage_daily: OpenRouter credit usage (in USD) for the current UTC day
+        :param _builtins.float usage_monthly: OpenRouter credit usage (in USD) for the current UTC month
+        :param _builtins.float usage_weekly: OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
         :param _builtins.str workspace_id: The workspace ID this API key belongs to.
         """
         pulumi.set(__self__, "byok_usage", byok_usage)
@@ -11117,7 +8102,6 @@ class GetApiKeysDataResult(dict):
         pulumi.set(__self__, "limit_remaining", limit_remaining)
         pulumi.set(__self__, "limit_reset", limit_reset)
         pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "tags", tags)
         pulumi.set(__self__, "updated_at", updated_at)
         pulumi.set(__self__, "usage", usage)
         pulumi.set(__self__, "usage_daily", usage_daily)
@@ -11129,7 +8113,7 @@ class GetApiKeysDataResult(dict):
     @pulumi.getter(name="byokUsage")
     def byok_usage(self) -> _builtins.float:
         """
-        Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
+        Total external BYOK usage (in USD) for the API key
         """
         return pulumi.get(self, "byok_usage")
 
@@ -11145,7 +8129,7 @@ class GetApiKeysDataResult(dict):
     @pulumi.getter(name="byokUsageMonthly")
     def byok_usage_monthly(self) -> _builtins.float:
         """
-        External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
+        External BYOK usage (in USD) for current UTC month
         """
         return pulumi.get(self, "byok_usage_monthly")
 
@@ -11169,7 +8153,7 @@ class GetApiKeysDataResult(dict):
     @pulumi.getter(name="creatorUserId")
     def creator_user_id(self) -> _builtins.str:
         """
-        The user ID of the key creator. For organization-owned keys, this is the member who owns the key, or null for a workspace-owned key. It is also null when the management key lacks permission to view organization or workspace members, so null alone does not mean the key is workspace-owned. For individual users, this is the user's own ID.
+        The user ID of the key creator. For organization-owned keys, this is the member who created the key. For individual users, this is the user's own ID.
         """
         return pulumi.get(self, "creator_user_id")
 
@@ -11209,7 +8193,7 @@ class GetApiKeysDataResult(dict):
     @pulumi.getter(name="includeByokInLimit")
     def include_byok_in_limit(self) -> _builtins.bool:
         """
-        Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
+        Whether to include external BYOK usage in the credit limit
         """
         return pulumi.get(self, "include_byok_in_limit")
 
@@ -11241,7 +8225,7 @@ class GetApiKeysDataResult(dict):
     @pulumi.getter(name="limitRemaining")
     def limit_remaining(self) -> _builtins.float:
         """
-        Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `include_byok_in_limit` is true.
+        Remaining spending limit in USD
         """
         return pulumi.get(self, "limit_remaining")
 
@@ -11262,14 +8246,6 @@ class GetApiKeysDataResult(dict):
         return pulumi.get(self, "name")
 
     @_builtins.property
-    @pulumi.getter
-    def tags(self) -> Sequence['outputs.GetApiKeysDataTagResult']:
-        """
-        Custom key-value tags attached to this API key.
-        """
-        return pulumi.get(self, "tags")
-
-    @_builtins.property
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> _builtins.str:
         """
@@ -11281,7 +8257,7 @@ class GetApiKeysDataResult(dict):
     @pulumi.getter
     def usage(self) -> _builtins.float:
         """
-        Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byok_usage`, but a BYOK platform fee, where charged, is credit spend and is included here.
+        Total OpenRouter credit usage (in USD) for the API key
         """
         return pulumi.get(self, "usage")
 
@@ -11289,7 +8265,7 @@ class GetApiKeysDataResult(dict):
     @pulumi.getter(name="usageDaily")
     def usage_daily(self) -> _builtins.float:
         """
-        OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
+        OpenRouter credit usage (in USD) for the current UTC day
         """
         return pulumi.get(self, "usage_daily")
 
@@ -11297,7 +8273,7 @@ class GetApiKeysDataResult(dict):
     @pulumi.getter(name="usageMonthly")
     def usage_monthly(self) -> _builtins.float:
         """
-        OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
+        OpenRouter credit usage (in USD) for the current UTC month
         """
         return pulumi.get(self, "usage_monthly")
 
@@ -11305,7 +8281,7 @@ class GetApiKeysDataResult(dict):
     @pulumi.getter(name="usageWeekly")
     def usage_weekly(self) -> _builtins.float:
         """
-        OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
+        OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
         """
         return pulumi.get(self, "usage_weekly")
 
@@ -11316,35 +8292,6 @@ class GetApiKeysDataResult(dict):
         The workspace ID this API key belongs to.
         """
         return pulumi.get(self, "workspace_id")
-
-
-@pulumi.output_type
-class GetApiKeysDataTagResult(dict):
-    def __init__(__self__, *,
-                 key: _builtins.str,
-                 value: _builtins.str):
-        """
-        :param _builtins.str key: Tag key, as it was entered.
-        :param _builtins.str value: Tag value, as it was entered, or null when the tag is just a key.
-        """
-        pulumi.set(__self__, "key", key)
-        pulumi.set(__self__, "value", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def key(self) -> _builtins.str:
-        """
-        Tag key, as it was entered.
-        """
-        return pulumi.get(self, "key")
-
-    @_builtins.property
-    @pulumi.getter
-    def value(self) -> _builtins.str:
-        """
-        Tag value, as it was entered, or null when the tag is just a key.
-        """
-        return pulumi.get(self, "value")
 
 
 @pulumi.output_type
@@ -11359,7 +8306,6 @@ class GetByokKeysDataResult(dict):
                  disabled: _builtins.bool,
                  id: _builtins.str,
                  is_byok_only: _builtins.bool,
-                 is_exclusive: _builtins.bool,
                  is_fallback: _builtins.bool,
                  is_required: _builtins.bool,
                  label: _builtins.str,
@@ -11377,7 +8323,6 @@ class GetByokKeysDataResult(dict):
         :param _builtins.bool disabled: Whether this credential is currently disabled.
         :param _builtins.str id: Stable public identifier for this BYOK credential.
         :param _builtins.bool is_byok_only: Whether OpenRouter's shared endpoints on this provider are removed for every model, including models outside `allowed_models` and after all of your keys for the provider fail. The provider is skipped instead of spending OpenRouter credits. Only valid on non-fallback credentials.
-        :param _builtins.bool is_exclusive: Whether requests for the models this credential covers run only on exclusive credentials covering that model: never on another provider, a non-exclusive key, or OpenRouter's shared capacity. Every exclusive credential that covers the model and is eligible for the request may serve it, so two exclusive credentials with overlapping models share those models. Only credentials eligible for the request (its API key and member restrictions) count, so a request no exclusive credential is eligible for uses normal routing. A request for a model that an eligible exclusive credential covers returns a 404 when none of those credentials can serve it. The covered models are `allowed_models` when non-empty; with no or an empty `allowed_models`, an OpenAI, Anthropic, or Google credential covers every closed-weight model by that lab (for example every `openai/*` model except open-weight models such as `openai/gpt-oss-120b`, which stay on normal routing unless listed), and other providers must set a non-empty `allowed_models`. Only valid on non-fallback credentials.
         :param _builtins.bool is_fallback: Whether this credential is treated as a fallback — used only after non-fallback keys for the same provider have been tried. Cannot be combined with `is_byok_only`.
         :param _builtins.bool is_required: Whether OpenRouter's shared endpoints on this provider are removed for the models this credential applies to (its `allowed_models`, or every model when `null`). Requests for those models run only on your keys; models outside the allowlist may still fall back to shared capacity on this provider.
         :param _builtins.str label: Short masked snippet of the key (e.g. the first/last few characters) used to identify it in the UI.
@@ -11395,7 +8340,6 @@ class GetByokKeysDataResult(dict):
         pulumi.set(__self__, "disabled", disabled)
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "is_byok_only", is_byok_only)
-        pulumi.set(__self__, "is_exclusive", is_exclusive)
         pulumi.set(__self__, "is_fallback", is_fallback)
         pulumi.set(__self__, "is_required", is_required)
         pulumi.set(__self__, "label", label)
@@ -11477,14 +8421,6 @@ class GetByokKeysDataResult(dict):
         return pulumi.get(self, "is_byok_only")
 
     @_builtins.property
-    @pulumi.getter(name="isExclusive")
-    def is_exclusive(self) -> _builtins.bool:
-        """
-        Whether requests for the models this credential covers run only on exclusive credentials covering that model: never on another provider, a non-exclusive key, or OpenRouter's shared capacity. Every exclusive credential that covers the model and is eligible for the request may serve it, so two exclusive credentials with overlapping models share those models. Only credentials eligible for the request (its API key and member restrictions) count, so a request no exclusive credential is eligible for uses normal routing. A request for a model that an eligible exclusive credential covers returns a 404 when none of those credentials can serve it. The covered models are `allowed_models` when non-empty; with no or an empty `allowed_models`, an OpenAI, Anthropic, or Google credential covers every closed-weight model by that lab (for example every `openai/*` model except open-weight models such as `openai/gpt-oss-120b`, which stay on normal routing unless listed), and other providers must set a non-empty `allowed_models`. Only valid on non-fallback credentials.
-        """
-        return pulumi.get(self, "is_exclusive")
-
-    @_builtins.property
     @pulumi.getter(name="isFallback")
     def is_fallback(self) -> _builtins.bool:
         """
@@ -11544,36 +8480,14 @@ class GetByokKeysDataResult(dict):
 @pulumi.output_type
 class GetCreditsDataResult(dict):
     def __init__(__self__, *,
-                 grant_credits: _builtins.float,
-                 grant_usage: _builtins.float,
                  total_credits: _builtins.float,
                  total_usage: _builtins.float):
         """
-        :param _builtins.float grant_credits: Total credits across active (unexpired, non-exhausted) credit pool grants; omitted when the account has none. Grants may expire or carry model, provider, or author restrictions.
-        :param _builtins.float grant_usage: Total credits used across active (unexpired, non-exhausted) credit pool grants, including pending reservations; omitted when the account has none.
         :param _builtins.float total_credits: Total credits purchased
         :param _builtins.float total_usage: Total credits used
         """
-        pulumi.set(__self__, "grant_credits", grant_credits)
-        pulumi.set(__self__, "grant_usage", grant_usage)
         pulumi.set(__self__, "total_credits", total_credits)
         pulumi.set(__self__, "total_usage", total_usage)
-
-    @_builtins.property
-    @pulumi.getter(name="grantCredits")
-    def grant_credits(self) -> _builtins.float:
-        """
-        Total credits across active (unexpired, non-exhausted) credit pool grants; omitted when the account has none. Grants may expire or carry model, provider, or author restrictions.
-        """
-        return pulumi.get(self, "grant_credits")
-
-    @_builtins.property
-    @pulumi.getter(name="grantUsage")
-    def grant_usage(self) -> _builtins.float:
-        """
-        Total credits used across active (unexpired, non-exhausted) credit pool grants, including pending reservations; omitted when the account has none.
-        """
-        return pulumi.get(self, "grant_usage")
 
     @_builtins.property
     @pulumi.getter(name="totalCredits")
@@ -11598,19 +8512,16 @@ class GetGuardrailContentFilterResult(dict):
                  action: _builtins.str,
                  is_enforced: _builtins.bool,
                  label: _builtins.str,
-                 name: _builtins.str,
                  pattern: _builtins.str):
         """
         :param _builtins.str action: Action taken when the pattern matches
         :param _builtins.bool is_enforced: Whether inference applies this pattern. False for a pattern saved before pattern validation that is too complex to run safely; it is kept but skipped until replaced.
         :param _builtins.str label: Optional label used in redaction placeholders or error messages
-        :param _builtins.str name: Optional name for this pattern, reported in guardrail events as `custom_patterns_detected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
         :param _builtins.str pattern: A regex pattern to match against request content
         """
         pulumi.set(__self__, "action", action)
         pulumi.set(__self__, "is_enforced", is_enforced)
         pulumi.set(__self__, "label", label)
-        pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "pattern", pattern)
 
     @_builtins.property
@@ -11636,14 +8547,6 @@ class GetGuardrailContentFilterResult(dict):
         Optional label used in redaction placeholders or error messages
         """
         return pulumi.get(self, "label")
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> _builtins.str:
-        """
-        Optional name for this pattern, reported in guardrail events as `custom_patterns_detected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
-        """
-        return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter
@@ -11863,902 +8766,9 @@ class GetGuardrailMemberAssignmentsDataResult(dict):
 
 
 @pulumi.output_type
-class GetGuardrailPolicyBudgetConfigResult(dict):
-    def __init__(__self__, *,
-                 include_byok_in_budgets: _builtins.bool,
-                 limit_usd: _builtins.float,
-                 reset_interval: _builtins.str):
-        """
-        :param _builtins.bool include_byok_in_budgets: Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
-        :param _builtins.float limit_usd: Spending limit in USD
-        :param _builtins.str reset_interval: Interval at which the limit resets (daily, weekly, monthly)
-        """
-        pulumi.set(__self__, "include_byok_in_budgets", include_byok_in_budgets)
-        pulumi.set(__self__, "limit_usd", limit_usd)
-        pulumi.set(__self__, "reset_interval", reset_interval)
-
-    @_builtins.property
-    @pulumi.getter(name="includeByokInBudgets")
-    def include_byok_in_budgets(self) -> _builtins.bool:
-        """
-        Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
-        """
-        return pulumi.get(self, "include_byok_in_budgets")
-
-    @_builtins.property
-    @pulumi.getter(name="limitUsd")
-    def limit_usd(self) -> _builtins.float:
-        """
-        Spending limit in USD
-        """
-        return pulumi.get(self, "limit_usd")
-
-    @_builtins.property
-    @pulumi.getter(name="resetInterval")
-    def reset_interval(self) -> _builtins.str:
-        """
-        Interval at which the limit resets (daily, weekly, monthly)
-        """
-        return pulumi.get(self, "reset_interval")
-
-
-@pulumi.output_type
-class GetGuardrailPolicyCapacityConfigResult(dict):
-    def __init__(__self__, *,
-                 bucket_bies: Sequence[_builtins.str],
-                 limits: Sequence['outputs.GetGuardrailPolicyCapacityConfigLimitResult']):
-        """
-        :param Sequence[_builtins.str] bucket_bies: Distinct dimensions defining each rate-limit bucket. Must include `member` or `api_key` and end with `model`.
-        :param Sequence['GetGuardrailPolicyCapacityConfigLimitArgs'] limits: One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
-        """
-        pulumi.set(__self__, "bucket_bies", bucket_bies)
-        pulumi.set(__self__, "limits", limits)
-
-    @_builtins.property
-    @pulumi.getter(name="bucketBies")
-    def bucket_bies(self) -> Sequence[_builtins.str]:
-        """
-        Distinct dimensions defining each rate-limit bucket. Must include `member` or `api_key` and end with `model`.
-        """
-        return pulumi.get(self, "bucket_bies")
-
-    @_builtins.property
-    @pulumi.getter
-    def limits(self) -> Sequence['outputs.GetGuardrailPolicyCapacityConfigLimitResult']:
-        """
-        One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
-        """
-        return pulumi.get(self, "limits")
-
-
-@pulumi.output_type
-class GetGuardrailPolicyCapacityConfigLimitResult(dict):
-    def __init__(__self__, *,
-                 limit: _builtins.int,
-                 models: 'outputs.GetGuardrailPolicyCapacityConfigLimitModelsResult',
-                 unit: _builtins.str):
-        """
-        :param _builtins.int limit: Bucket capacity and per-minute refill rate.
-        :param 'GetGuardrailPolicyCapacityConfigLimitModelsArgs' models: Either `"all"` to cover every model or a non-empty list of exact model slugs.
-        :param _builtins.str unit: Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).
-        """
-        pulumi.set(__self__, "limit", limit)
-        pulumi.set(__self__, "models", models)
-        pulumi.set(__self__, "unit", unit)
-
-    @_builtins.property
-    @pulumi.getter
-    def limit(self) -> _builtins.int:
-        """
-        Bucket capacity and per-minute refill rate.
-        """
-        return pulumi.get(self, "limit")
-
-    @_builtins.property
-    @pulumi.getter
-    def models(self) -> 'outputs.GetGuardrailPolicyCapacityConfigLimitModelsResult':
-        """
-        Either `"all"` to cover every model or a non-empty list of exact model slugs.
-        """
-        return pulumi.get(self, "models")
-
-    @_builtins.property
-    @pulumi.getter
-    def unit(self) -> _builtins.str:
-        """
-        Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).
-        """
-        return pulumi.get(self, "unit")
-
-
-@pulumi.output_type
-class GetGuardrailPolicyCapacityConfigLimitModelsResult(dict):
-    def __init__(__self__, *,
-                 array_of_strs: Sequence[_builtins.str],
-                 models_enum: _builtins.str):
-        """
-        :param _builtins.str models_enum: Apply this limit to every model.
-        """
-        pulumi.set(__self__, "array_of_strs", array_of_strs)
-        pulumi.set(__self__, "models_enum", models_enum)
-
-    @_builtins.property
-    @pulumi.getter(name="arrayOfStrs")
-    def array_of_strs(self) -> Sequence[_builtins.str]:
-        return pulumi.get(self, "array_of_strs")
-
-    @_builtins.property
-    @pulumi.getter(name="modelsEnum")
-    def models_enum(self) -> _builtins.str:
-        """
-        Apply this limit to every model.
-        """
-        return pulumi.get(self, "models_enum")
-
-
-@pulumi.output_type
-class GetGuardrailPolicyModelAvailabilityConfigResult(dict):
-    def __init__(__self__, *,
-                 allow_provisional_providers: _builtins.bool,
-                 allow_safety_retention_google: _builtins.bool,
-                 allow_safety_retention_openai: _builtins.bool,
-                 allow_safety_retention_other: _builtins.bool,
-                 allowed_data_regions: Sequence[_builtins.str],
-                 allowed_models: Sequence[_builtins.str],
-                 allowed_providers: Sequence[_builtins.str],
-                 enable_free_model_publication: _builtins.bool,
-                 enable_free_model_training: _builtins.bool,
-                 enable_paid_model_training: _builtins.bool,
-                 enforce_first_party_harness_models: _builtins.bool,
-                 enforce_verified_zdr: _builtins.bool,
-                 enforce_zdr: _builtins.bool,
-                 enforce_zdr_anthropic: _builtins.bool,
-                 enforce_zdr_google: _builtins.bool,
-                 enforce_zdr_openai: _builtins.bool,
-                 enforce_zdr_other: _builtins.bool,
-                 enforce_zdr_xai: _builtins.bool,
-                 ignored_models: Sequence[_builtins.str],
-                 ignored_providers: Sequence[_builtins.str],
-                 platform_banned_authors: Sequence[_builtins.str],
-                 platform_banned_models: Sequence[_builtins.str],
-                 platform_banned_providers: Sequence[_builtins.str],
-                 require_eu_data_region: _builtins.bool):
-        """
-        :param Sequence[_builtins.str] ignored_models: Model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
-        """
-        pulumi.set(__self__, "allow_provisional_providers", allow_provisional_providers)
-        pulumi.set(__self__, "allow_safety_retention_google", allow_safety_retention_google)
-        pulumi.set(__self__, "allow_safety_retention_openai", allow_safety_retention_openai)
-        pulumi.set(__self__, "allow_safety_retention_other", allow_safety_retention_other)
-        pulumi.set(__self__, "allowed_data_regions", allowed_data_regions)
-        pulumi.set(__self__, "allowed_models", allowed_models)
-        pulumi.set(__self__, "allowed_providers", allowed_providers)
-        pulumi.set(__self__, "enable_free_model_publication", enable_free_model_publication)
-        pulumi.set(__self__, "enable_free_model_training", enable_free_model_training)
-        pulumi.set(__self__, "enable_paid_model_training", enable_paid_model_training)
-        pulumi.set(__self__, "enforce_first_party_harness_models", enforce_first_party_harness_models)
-        pulumi.set(__self__, "enforce_verified_zdr", enforce_verified_zdr)
-        pulumi.set(__self__, "enforce_zdr", enforce_zdr)
-        pulumi.set(__self__, "enforce_zdr_anthropic", enforce_zdr_anthropic)
-        pulumi.set(__self__, "enforce_zdr_google", enforce_zdr_google)
-        pulumi.set(__self__, "enforce_zdr_openai", enforce_zdr_openai)
-        pulumi.set(__self__, "enforce_zdr_other", enforce_zdr_other)
-        pulumi.set(__self__, "enforce_zdr_xai", enforce_zdr_xai)
-        pulumi.set(__self__, "ignored_models", ignored_models)
-        pulumi.set(__self__, "ignored_providers", ignored_providers)
-        pulumi.set(__self__, "platform_banned_authors", platform_banned_authors)
-        pulumi.set(__self__, "platform_banned_models", platform_banned_models)
-        pulumi.set(__self__, "platform_banned_providers", platform_banned_providers)
-        pulumi.set(__self__, "require_eu_data_region", require_eu_data_region)
-
-    @_builtins.property
-    @pulumi.getter(name="allowProvisionalProviders")
-    def allow_provisional_providers(self) -> _builtins.bool:
-        return pulumi.get(self, "allow_provisional_providers")
-
-    @_builtins.property
-    @pulumi.getter(name="allowSafetyRetentionGoogle")
-    def allow_safety_retention_google(self) -> _builtins.bool:
-        return pulumi.get(self, "allow_safety_retention_google")
-
-    @_builtins.property
-    @pulumi.getter(name="allowSafetyRetentionOpenai")
-    def allow_safety_retention_openai(self) -> _builtins.bool:
-        return pulumi.get(self, "allow_safety_retention_openai")
-
-    @_builtins.property
-    @pulumi.getter(name="allowSafetyRetentionOther")
-    def allow_safety_retention_other(self) -> _builtins.bool:
-        return pulumi.get(self, "allow_safety_retention_other")
-
-    @_builtins.property
-    @pulumi.getter(name="allowedDataRegions")
-    def allowed_data_regions(self) -> Sequence[_builtins.str]:
-        return pulumi.get(self, "allowed_data_regions")
-
-    @_builtins.property
-    @pulumi.getter(name="allowedModels")
-    def allowed_models(self) -> Sequence[_builtins.str]:
-        return pulumi.get(self, "allowed_models")
-
-    @_builtins.property
-    @pulumi.getter(name="allowedProviders")
-    def allowed_providers(self) -> Sequence[_builtins.str]:
-        return pulumi.get(self, "allowed_providers")
-
-    @_builtins.property
-    @pulumi.getter(name="enableFreeModelPublication")
-    def enable_free_model_publication(self) -> _builtins.bool:
-        return pulumi.get(self, "enable_free_model_publication")
-
-    @_builtins.property
-    @pulumi.getter(name="enableFreeModelTraining")
-    def enable_free_model_training(self) -> _builtins.bool:
-        return pulumi.get(self, "enable_free_model_training")
-
-    @_builtins.property
-    @pulumi.getter(name="enablePaidModelTraining")
-    def enable_paid_model_training(self) -> _builtins.bool:
-        return pulumi.get(self, "enable_paid_model_training")
-
-    @_builtins.property
-    @pulumi.getter(name="enforceFirstPartyHarnessModels")
-    def enforce_first_party_harness_models(self) -> _builtins.bool:
-        return pulumi.get(self, "enforce_first_party_harness_models")
-
-    @_builtins.property
-    @pulumi.getter(name="enforceVerifiedZdr")
-    def enforce_verified_zdr(self) -> _builtins.bool:
-        return pulumi.get(self, "enforce_verified_zdr")
-
-    @_builtins.property
-    @pulumi.getter(name="enforceZdr")
-    def enforce_zdr(self) -> _builtins.bool:
-        return pulumi.get(self, "enforce_zdr")
-
-    @_builtins.property
-    @pulumi.getter(name="enforceZdrAnthropic")
-    def enforce_zdr_anthropic(self) -> _builtins.bool:
-        return pulumi.get(self, "enforce_zdr_anthropic")
-
-    @_builtins.property
-    @pulumi.getter(name="enforceZdrGoogle")
-    def enforce_zdr_google(self) -> _builtins.bool:
-        return pulumi.get(self, "enforce_zdr_google")
-
-    @_builtins.property
-    @pulumi.getter(name="enforceZdrOpenai")
-    def enforce_zdr_openai(self) -> _builtins.bool:
-        return pulumi.get(self, "enforce_zdr_openai")
-
-    @_builtins.property
-    @pulumi.getter(name="enforceZdrOther")
-    def enforce_zdr_other(self) -> _builtins.bool:
-        return pulumi.get(self, "enforce_zdr_other")
-
-    @_builtins.property
-    @pulumi.getter(name="enforceZdrXai")
-    def enforce_zdr_xai(self) -> _builtins.bool:
-        return pulumi.get(self, "enforce_zdr_xai")
-
-    @_builtins.property
-    @pulumi.getter(name="ignoredModels")
-    def ignored_models(self) -> Sequence[_builtins.str]:
-        """
-        Model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
-        """
-        return pulumi.get(self, "ignored_models")
-
-    @_builtins.property
-    @pulumi.getter(name="ignoredProviders")
-    def ignored_providers(self) -> Sequence[_builtins.str]:
-        return pulumi.get(self, "ignored_providers")
-
-    @_builtins.property
-    @pulumi.getter(name="platformBannedAuthors")
-    def platform_banned_authors(self) -> Sequence[_builtins.str]:
-        return pulumi.get(self, "platform_banned_authors")
-
-    @_builtins.property
-    @pulumi.getter(name="platformBannedModels")
-    def platform_banned_models(self) -> Sequence[_builtins.str]:
-        return pulumi.get(self, "platform_banned_models")
-
-    @_builtins.property
-    @pulumi.getter(name="platformBannedProviders")
-    def platform_banned_providers(self) -> Sequence[_builtins.str]:
-        return pulumi.get(self, "platform_banned_providers")
-
-    @_builtins.property
-    @pulumi.getter(name="requireEuDataRegion")
-    def require_eu_data_region(self) -> _builtins.bool:
-        return pulumi.get(self, "require_eu_data_region")
-
-
-@pulumi.output_type
-class GetGuardrailPolicyModerationConfigResult(dict):
-    def __init__(__self__, *,
-                 armor: 'outputs.GetGuardrailPolicyModerationConfigArmorResult',
-                 broadcast_model_armor_flagged_requests: _builtins.bool,
-                 content_filter_builtins: Sequence['outputs.GetGuardrailPolicyModerationConfigContentFilterBuiltinResult'],
-                 content_filters: Sequence['outputs.GetGuardrailPolicyModerationConfigContentFilterResult'],
-                 enable_model_armor_injection_protection: _builtins.bool,
-                 lakera_injection_protection_mode: _builtins.str,
-                 model_armor_injection_confidence_level: _builtins.str,
-                 model_armor_injection_protection_mode: _builtins.str,
-                 platform_image_moderated_providers: Sequence[_builtins.str],
-                 platform_moderated_providers: Sequence[_builtins.str]):
-        pulumi.set(__self__, "armor", armor)
-        pulumi.set(__self__, "broadcast_model_armor_flagged_requests", broadcast_model_armor_flagged_requests)
-        pulumi.set(__self__, "content_filter_builtins", content_filter_builtins)
-        pulumi.set(__self__, "content_filters", content_filters)
-        pulumi.set(__self__, "enable_model_armor_injection_protection", enable_model_armor_injection_protection)
-        pulumi.set(__self__, "lakera_injection_protection_mode", lakera_injection_protection_mode)
-        pulumi.set(__self__, "model_armor_injection_confidence_level", model_armor_injection_confidence_level)
-        pulumi.set(__self__, "model_armor_injection_protection_mode", model_armor_injection_protection_mode)
-        pulumi.set(__self__, "platform_image_moderated_providers", platform_image_moderated_providers)
-        pulumi.set(__self__, "platform_moderated_providers", platform_moderated_providers)
-
-    @_builtins.property
-    @pulumi.getter
-    def armor(self) -> 'outputs.GetGuardrailPolicyModerationConfigArmorResult':
-        return pulumi.get(self, "armor")
-
-    @_builtins.property
-    @pulumi.getter(name="broadcastModelArmorFlaggedRequests")
-    def broadcast_model_armor_flagged_requests(self) -> _builtins.bool:
-        return pulumi.get(self, "broadcast_model_armor_flagged_requests")
-
-    @_builtins.property
-    @pulumi.getter(name="contentFilterBuiltins")
-    def content_filter_builtins(self) -> Sequence['outputs.GetGuardrailPolicyModerationConfigContentFilterBuiltinResult']:
-        return pulumi.get(self, "content_filter_builtins")
-
-    @_builtins.property
-    @pulumi.getter(name="contentFilters")
-    def content_filters(self) -> Sequence['outputs.GetGuardrailPolicyModerationConfigContentFilterResult']:
-        return pulumi.get(self, "content_filters")
-
-    @_builtins.property
-    @pulumi.getter(name="enableModelArmorInjectionProtection")
-    def enable_model_armor_injection_protection(self) -> _builtins.bool:
-        return pulumi.get(self, "enable_model_armor_injection_protection")
-
-    @_builtins.property
-    @pulumi.getter(name="lakeraInjectionProtectionMode")
-    def lakera_injection_protection_mode(self) -> _builtins.str:
-        return pulumi.get(self, "lakera_injection_protection_mode")
-
-    @_builtins.property
-    @pulumi.getter(name="modelArmorInjectionConfidenceLevel")
-    def model_armor_injection_confidence_level(self) -> _builtins.str:
-        return pulumi.get(self, "model_armor_injection_confidence_level")
-
-    @_builtins.property
-    @pulumi.getter(name="modelArmorInjectionProtectionMode")
-    def model_armor_injection_protection_mode(self) -> _builtins.str:
-        return pulumi.get(self, "model_armor_injection_protection_mode")
-
-    @_builtins.property
-    @pulumi.getter(name="platformImageModeratedProviders")
-    def platform_image_moderated_providers(self) -> Sequence[_builtins.str]:
-        return pulumi.get(self, "platform_image_moderated_providers")
-
-    @_builtins.property
-    @pulumi.getter(name="platformModeratedProviders")
-    def platform_moderated_providers(self) -> Sequence[_builtins.str]:
-        return pulumi.get(self, "platform_moderated_providers")
-
-
-@pulumi.output_type
-class GetGuardrailPolicyModerationConfigArmorResult(dict):
-    def __init__(__self__, *,
-                 classifier_context: 'outputs.GetGuardrailPolicyModerationConfigArmorClassifierContextResult',
-                 mode: _builtins.str,
-                 on_error: _builtins.str,
-                 use_cc_style_default_rules: _builtins.bool):
-        """
-        :param 'GetGuardrailPolicyModerationConfigArmorClassifierContextArgs' classifier_context: The Armor context: Claude Code's `classifier_context` (v1), with `auto_mode.{hard_deny,soft_deny,allow}` rules as strings or `{ id, instructions, threshold? }` objects and `auto_mode.environment` entries as `"Name: value"` strings or `{ name, value }` objects. `threshold` applies when Armor evaluates; when the provider evaluates natively (Anthropic dangerous-tool-use beta) rules are judged at the provider's own boundary.
-        :param _builtins.str mode: `enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts without withholding any calls, regardless of `on_error`. Default `enforce`.
-        :param _builtins.str on_error: When the classifier cannot answer (timeout, upstream error, context too long) the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`.
-        :param _builtins.bool use_cc_style_default_rules: Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny, 17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the Anthropic Messages API and false elsewhere.
-        """
-        pulumi.set(__self__, "classifier_context", classifier_context)
-        pulumi.set(__self__, "mode", mode)
-        pulumi.set(__self__, "on_error", on_error)
-        pulumi.set(__self__, "use_cc_style_default_rules", use_cc_style_default_rules)
-
-    @_builtins.property
-    @pulumi.getter(name="classifierContext")
-    def classifier_context(self) -> 'outputs.GetGuardrailPolicyModerationConfigArmorClassifierContextResult':
-        """
-        The Armor context: Claude Code's `classifier_context` (v1), with `auto_mode.{hard_deny,soft_deny,allow}` rules as strings or `{ id, instructions, threshold? }` objects and `auto_mode.environment` entries as `"Name: value"` strings or `{ name, value }` objects. `threshold` applies when Armor evaluates; when the provider evaluates natively (Anthropic dangerous-tool-use beta) rules are judged at the provider's own boundary.
-        """
-        return pulumi.get(self, "classifier_context")
-
-    @_builtins.property
-    @pulumi.getter
-    def mode(self) -> _builtins.str:
-        """
-        `enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts without withholding any calls, regardless of `on_error`. Default `enforce`.
-        """
-        return pulumi.get(self, "mode")
-
-    @_builtins.property
-    @pulumi.getter(name="onError")
-    def on_error(self) -> _builtins.str:
-        """
-        When the classifier cannot answer (timeout, upstream error, context too long) the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`.
-        """
-        return pulumi.get(self, "on_error")
-
-    @_builtins.property
-    @pulumi.getter(name="useCcStyleDefaultRules")
-    def use_cc_style_default_rules(self) -> _builtins.bool:
-        """
-        Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny, 17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the Anthropic Messages API and false elsewhere.
-        """
-        return pulumi.get(self, "use_cc_style_default_rules")
-
-
-@pulumi.output_type
-class GetGuardrailPolicyModerationConfigArmorClassifierContextResult(dict):
-    def __init__(__self__, *,
-                 additional_properties: Mapping[str, _builtins.str],
-                 auto_mode: 'outputs.GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeResult',
-                 v: _builtins.float):
-        pulumi.set(__self__, "additional_properties", additional_properties)
-        pulumi.set(__self__, "auto_mode", auto_mode)
-        pulumi.set(__self__, "v", v)
-
-    @_builtins.property
-    @pulumi.getter(name="additionalProperties")
-    def additional_properties(self) -> Mapping[str, _builtins.str]:
-        return pulumi.get(self, "additional_properties")
-
-    @_builtins.property
-    @pulumi.getter(name="autoMode")
-    def auto_mode(self) -> 'outputs.GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeResult':
-        return pulumi.get(self, "auto_mode")
-
-    @_builtins.property
-    @pulumi.getter
-    def v(self) -> _builtins.float:
-        return pulumi.get(self, "v")
-
-
-@pulumi.output_type
-class GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeResult(dict):
-    def __init__(__self__, *,
-                 allows: Sequence['outputs.GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowResult'],
-                 environments: Sequence['outputs.GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentResult'],
-                 hard_denies: Sequence['outputs.GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyResult'],
-                 soft_denies: Sequence['outputs.GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyResult']):
-        pulumi.set(__self__, "allows", allows)
-        pulumi.set(__self__, "environments", environments)
-        pulumi.set(__self__, "hard_denies", hard_denies)
-        pulumi.set(__self__, "soft_denies", soft_denies)
-
-    @_builtins.property
-    @pulumi.getter
-    def allows(self) -> Sequence['outputs.GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowResult']:
-        return pulumi.get(self, "allows")
-
-    @_builtins.property
-    @pulumi.getter
-    def environments(self) -> Sequence['outputs.GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentResult']:
-        return pulumi.get(self, "environments")
-
-    @_builtins.property
-    @pulumi.getter(name="hardDenies")
-    def hard_denies(self) -> Sequence['outputs.GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyResult']:
-        return pulumi.get(self, "hard_denies")
-
-    @_builtins.property
-    @pulumi.getter(name="softDenies")
-    def soft_denies(self) -> Sequence['outputs.GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyResult']:
-        return pulumi.get(self, "soft_denies")
-
-
-@pulumi.output_type
-class GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowResult(dict):
-    def __init__(__self__, *,
-                 armor_rule: 'outputs.GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleResult',
-                 str: _builtins.str):
-        pulumi.set(__self__, "armor_rule", armor_rule)
-        pulumi.set(__self__, "str", str)
-
-    @_builtins.property
-    @pulumi.getter(name="armorRule")
-    def armor_rule(self) -> 'outputs.GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleResult':
-        return pulumi.get(self, "armor_rule")
-
-    @_builtins.property
-    @pulumi.getter
-    def str(self) -> _builtins.str:
-        return pulumi.get(self, "str")
-
-
-@pulumi.output_type
-class GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleResult(dict):
-    def __init__(__self__, *,
-                 id: _builtins.str,
-                 instructions: _builtins.str,
-                 name: _builtins.str,
-                 threshold: _builtins.float):
-        """
-        :param _builtins.str id: Stable id, unique within its source; reported as the deciding rule when it fires.
-        :param _builtins.str instructions: What the rule matches, written for the classifier.
-        :param _builtins.str name: Display name shown in verdict explanations; defaults to the id.
-        :param _builtins.float threshold: Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-        """
-        pulumi.set(__self__, "id", id)
-        pulumi.set(__self__, "instructions", instructions)
-        pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "threshold", threshold)
-
-    @_builtins.property
-    @pulumi.getter
-    def id(self) -> _builtins.str:
-        """
-        Stable id, unique within its source; reported as the deciding rule when it fires.
-        """
-        return pulumi.get(self, "id")
-
-    @_builtins.property
-    @pulumi.getter
-    def instructions(self) -> _builtins.str:
-        """
-        What the rule matches, written for the classifier.
-        """
-        return pulumi.get(self, "instructions")
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> _builtins.str:
-        """
-        Display name shown in verdict explanations; defaults to the id.
-        """
-        return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter
-    def threshold(self) -> _builtins.float:
-        """
-        Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-        """
-        return pulumi.get(self, "threshold")
-
-
-@pulumi.output_type
-class GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentResult(dict):
-    def __init__(__self__, *,
-                 armor_environment_entry: 'outputs.GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryResult',
-                 str: _builtins.str):
-        pulumi.set(__self__, "armor_environment_entry", armor_environment_entry)
-        pulumi.set(__self__, "str", str)
-
-    @_builtins.property
-    @pulumi.getter(name="armorEnvironmentEntry")
-    def armor_environment_entry(self) -> 'outputs.GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryResult':
-        return pulumi.get(self, "armor_environment_entry")
-
-    @_builtins.property
-    @pulumi.getter
-    def str(self) -> _builtins.str:
-        return pulumi.get(self, "str")
-
-
-@pulumi.output_type
-class GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryResult(dict):
-    def __init__(__self__, *,
-                 name: _builtins.str,
-                 value: _builtins.str):
-        pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "value", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> _builtins.str:
-        return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter
-    def value(self) -> _builtins.str:
-        return pulumi.get(self, "value")
-
-
-@pulumi.output_type
-class GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyResult(dict):
-    def __init__(__self__, *,
-                 armor_rule: 'outputs.GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleResult',
-                 str: _builtins.str):
-        pulumi.set(__self__, "armor_rule", armor_rule)
-        pulumi.set(__self__, "str", str)
-
-    @_builtins.property
-    @pulumi.getter(name="armorRule")
-    def armor_rule(self) -> 'outputs.GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleResult':
-        return pulumi.get(self, "armor_rule")
-
-    @_builtins.property
-    @pulumi.getter
-    def str(self) -> _builtins.str:
-        return pulumi.get(self, "str")
-
-
-@pulumi.output_type
-class GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleResult(dict):
-    def __init__(__self__, *,
-                 id: _builtins.str,
-                 instructions: _builtins.str,
-                 name: _builtins.str,
-                 threshold: _builtins.float):
-        """
-        :param _builtins.str id: Stable id, unique within its source; reported as the deciding rule when it fires.
-        :param _builtins.str instructions: What the rule matches, written for the classifier.
-        :param _builtins.str name: Display name shown in verdict explanations; defaults to the id.
-        :param _builtins.float threshold: Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-        """
-        pulumi.set(__self__, "id", id)
-        pulumi.set(__self__, "instructions", instructions)
-        pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "threshold", threshold)
-
-    @_builtins.property
-    @pulumi.getter
-    def id(self) -> _builtins.str:
-        """
-        Stable id, unique within its source; reported as the deciding rule when it fires.
-        """
-        return pulumi.get(self, "id")
-
-    @_builtins.property
-    @pulumi.getter
-    def instructions(self) -> _builtins.str:
-        """
-        What the rule matches, written for the classifier.
-        """
-        return pulumi.get(self, "instructions")
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> _builtins.str:
-        """
-        Display name shown in verdict explanations; defaults to the id.
-        """
-        return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter
-    def threshold(self) -> _builtins.float:
-        """
-        Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-        """
-        return pulumi.get(self, "threshold")
-
-
-@pulumi.output_type
-class GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyResult(dict):
-    def __init__(__self__, *,
-                 armor_rule: 'outputs.GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleResult',
-                 str: _builtins.str):
-        pulumi.set(__self__, "armor_rule", armor_rule)
-        pulumi.set(__self__, "str", str)
-
-    @_builtins.property
-    @pulumi.getter(name="armorRule")
-    def armor_rule(self) -> 'outputs.GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleResult':
-        return pulumi.get(self, "armor_rule")
-
-    @_builtins.property
-    @pulumi.getter
-    def str(self) -> _builtins.str:
-        return pulumi.get(self, "str")
-
-
-@pulumi.output_type
-class GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleResult(dict):
-    def __init__(__self__, *,
-                 id: _builtins.str,
-                 instructions: _builtins.str,
-                 name: _builtins.str,
-                 threshold: _builtins.float):
-        """
-        :param _builtins.str id: Stable id, unique within its source; reported as the deciding rule when it fires.
-        :param _builtins.str instructions: What the rule matches, written for the classifier.
-        :param _builtins.str name: Display name shown in verdict explanations; defaults to the id.
-        :param _builtins.float threshold: Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-        """
-        pulumi.set(__self__, "id", id)
-        pulumi.set(__self__, "instructions", instructions)
-        pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "threshold", threshold)
-
-    @_builtins.property
-    @pulumi.getter
-    def id(self) -> _builtins.str:
-        """
-        Stable id, unique within its source; reported as the deciding rule when it fires.
-        """
-        return pulumi.get(self, "id")
-
-    @_builtins.property
-    @pulumi.getter
-    def instructions(self) -> _builtins.str:
-        """
-        What the rule matches, written for the classifier.
-        """
-        return pulumi.get(self, "instructions")
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> _builtins.str:
-        """
-        Display name shown in verdict explanations; defaults to the id.
-        """
-        return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter
-    def threshold(self) -> _builtins.float:
-        """
-        Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
-        """
-        return pulumi.get(self, "threshold")
-
-
-@pulumi.output_type
-class GetGuardrailPolicyModerationConfigContentFilterResult(dict):
-    def __init__(__self__, *,
-                 action: _builtins.str,
-                 label: _builtins.str,
-                 name: _builtins.str,
-                 pattern: _builtins.str):
-        pulumi.set(__self__, "action", action)
-        pulumi.set(__self__, "label", label)
-        pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "pattern", pattern)
-
-    @_builtins.property
-    @pulumi.getter
-    def action(self) -> _builtins.str:
-        return pulumi.get(self, "action")
-
-    @_builtins.property
-    @pulumi.getter
-    def label(self) -> _builtins.str:
-        return pulumi.get(self, "label")
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> _builtins.str:
-        return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter
-    def pattern(self) -> _builtins.str:
-        return pulumi.get(self, "pattern")
-
-
-@pulumi.output_type
-class GetGuardrailPolicyModerationConfigContentFilterBuiltinResult(dict):
-    def __init__(__self__, *,
-                 action: _builtins.str,
-                 label: _builtins.str,
-                 scan_scope: _builtins.str,
-                 slug: _builtins.str):
-        pulumi.set(__self__, "action", action)
-        pulumi.set(__self__, "label", label)
-        pulumi.set(__self__, "scan_scope", scan_scope)
-        pulumi.set(__self__, "slug", slug)
-
-    @_builtins.property
-    @pulumi.getter
-    def action(self) -> _builtins.str:
-        return pulumi.get(self, "action")
-
-    @_builtins.property
-    @pulumi.getter
-    def label(self) -> _builtins.str:
-        return pulumi.get(self, "label")
-
-    @_builtins.property
-    @pulumi.getter(name="scanScope")
-    def scan_scope(self) -> _builtins.str:
-        return pulumi.get(self, "scan_scope")
-
-    @_builtins.property
-    @pulumi.getter
-    def slug(self) -> _builtins.str:
-        return pulumi.get(self, "slug")
-
-
-@pulumi.output_type
-class GetGuardrailPolicyScimGroupAssignmentsDataResult(dict):
-    def __init__(__self__, *,
-                 budget: _builtins.str,
-                 model_availability: _builtins.str,
-                 moderation: _builtins.str,
-                 rate_limit: _builtins.str,
-                 scim_group_id: _builtins.str,
-                 scim_group_mapping_id: _builtins.str,
-                 workspace_id: _builtins.str):
-        pulumi.set(__self__, "budget", budget)
-        pulumi.set(__self__, "model_availability", model_availability)
-        pulumi.set(__self__, "moderation", moderation)
-        pulumi.set(__self__, "rate_limit", rate_limit)
-        pulumi.set(__self__, "scim_group_id", scim_group_id)
-        pulumi.set(__self__, "scim_group_mapping_id", scim_group_mapping_id)
-        pulumi.set(__self__, "workspace_id", workspace_id)
-
-    @_builtins.property
-    @pulumi.getter
-    def budget(self) -> _builtins.str:
-        return pulumi.get(self, "budget")
-
-    @_builtins.property
-    @pulumi.getter(name="modelAvailability")
-    def model_availability(self) -> _builtins.str:
-        return pulumi.get(self, "model_availability")
-
-    @_builtins.property
-    @pulumi.getter
-    def moderation(self) -> _builtins.str:
-        return pulumi.get(self, "moderation")
-
-    @_builtins.property
-    @pulumi.getter(name="rateLimit")
-    def rate_limit(self) -> _builtins.str:
-        return pulumi.get(self, "rate_limit")
-
-    @_builtins.property
-    @pulumi.getter(name="scimGroupId")
-    def scim_group_id(self) -> _builtins.str:
-        return pulumi.get(self, "scim_group_id")
-
-    @_builtins.property
-    @pulumi.getter(name="scimGroupMappingId")
-    def scim_group_mapping_id(self) -> _builtins.str:
-        return pulumi.get(self, "scim_group_mapping_id")
-
-    @_builtins.property
-    @pulumi.getter(name="workspaceId")
-    def workspace_id(self) -> _builtins.str:
-        return pulumi.get(self, "workspace_id")
-
-
-@pulumi.output_type
-class GetGuardrailPolicyScimGroupOptOutsDataResult(dict):
-    def __init__(__self__, *,
-                 policy_type: _builtins.str,
-                 user_id: _builtins.str):
-        """
-        :param _builtins.str user_id: Member who opted out of the group policy.
-        """
-        pulumi.set(__self__, "policy_type", policy_type)
-        pulumi.set(__self__, "user_id", user_id)
-
-    @_builtins.property
-    @pulumi.getter(name="policyType")
-    def policy_type(self) -> _builtins.str:
-        return pulumi.get(self, "policy_type")
-
-    @_builtins.property
-    @pulumi.getter(name="userId")
-    def user_id(self) -> _builtins.str:
-        """
-        Member who opted out of the group policy.
-        """
-        return pulumi.get(self, "user_id")
-
-
-@pulumi.output_type
 class GetGuardrailsDataResult(dict):
     def __init__(__self__, *,
-                 allow_provisional_providers: _builtins.bool,
                  allow_safety_retention_google: _builtins.bool,
-                 allow_safety_retention_openai: _builtins.bool,
                  allow_safety_retention_other: _builtins.bool,
                  allowed_data_regions: Sequence[_builtins.str],
                  allowed_models: Sequence[_builtins.str],
@@ -12771,7 +8781,6 @@ class GetGuardrailsDataResult(dict):
                  enable_free_model_training: _builtins.bool,
                  enable_paid_model_training: _builtins.bool,
                  enforce_first_party_harness_models: _builtins.bool,
-                 enforce_verified_zdr: _builtins.bool,
                  enforce_zdr: _builtins.bool,
                  enforce_zdr_anthropic: _builtins.bool,
                  enforce_zdr_google: _builtins.bool,
@@ -12788,9 +8797,7 @@ class GetGuardrailsDataResult(dict):
                  updated_at: _builtins.str,
                  workspace_id: _builtins.str):
         """
-        :param _builtins.bool allow_provisional_providers: Whether requests may use provisional providers, whose security practices have not been reviewed by OpenRouter. false excludes them. true and null never override an account that excludes them. Inherits the account setting when not provided.
         :param _builtins.bool allow_safety_retention_google: Whether ZDR-only requests to google/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
-        :param _builtins.bool allow_safety_retention_openai: Whether ZDR-only requests to openai/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. Applies only while OpenAI ZDR is on for the account or this guardrail; otherwise allow_safety_retention_other applies. Follows allow_safety_retention_other when null; on update, null clears a saved choice and omitting the field leaves it unchanged. While the account enforces ZDR for OpenAI or for other models, a guardrail can only be more restrictive than that account setting.
         :param _builtins.bool allow_safety_retention_other: Whether ZDR-only requests to models outside the named providers (for example open-weight models on Vertex) may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
         :param Sequence[_builtins.str] allowed_data_regions: Data regions through which requests governed by this guardrail must arrive. `global` is https://openrouter.ai, `europe` is https://eu.openrouter.ai, and `us` is https://us.openrouter.ai. Requests arriving through any other region are rejected. `null` leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value.
         :param Sequence[_builtins.str] allowed_models: Array of model canonical_slugs (immutable identifiers)
@@ -12803,7 +8810,6 @@ class GetGuardrailsDataResult(dict):
         :param _builtins.bool enable_free_model_training: Whether this guardrail allows free endpoints that train on request data.
         :param _builtins.bool enable_paid_model_training: Whether this guardrail allows paid endpoints that train on request data.
         :param _builtins.bool enforce_first_party_harness_models: Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.
-        :param _builtins.bool enforce_verified_zdr: Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
         :param _builtins.bool enforce_zdr: Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforce_zdr_other instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
         :param _builtins.bool enforce_zdr_anthropic: Whether to enforce zero data retention for Anthropic models. Falls back to enforce_zdr when not provided.
         :param _builtins.bool enforce_zdr_google: Whether to enforce zero data retention for Google models. Falls back to enforce_zdr when not provided.
@@ -12811,7 +8817,7 @@ class GetGuardrailsDataResult(dict):
         :param _builtins.bool enforce_zdr_other: Whether to enforce zero data retention for models that are not from Anthropic, OpenAI, Google, or xAI. Falls back to enforce_zdr when not provided.
         :param _builtins.bool enforce_zdr_xai: Whether to enforce zero data retention for xAI models. Falls back to enforce_zdr when not provided.
         :param _builtins.str id: Unique identifier for the guardrail
-        :param Sequence[_builtins.str] ignored_models: Array of model canonical_slugs to exclude from routing. `["all"]` blocks every model.
+        :param Sequence[_builtins.str] ignored_models: Array of model canonical_slugs to exclude from routing
         :param Sequence[_builtins.str] ignored_providers: List of provider IDs to exclude from routing
         :param _builtins.bool include_byok_in_budgets: Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
         :param _builtins.float limit_usd: Spending limit in USD
@@ -12820,9 +8826,7 @@ class GetGuardrailsDataResult(dict):
         :param _builtins.str updated_at: ISO 8601 timestamp of when the guardrail was last updated
         :param _builtins.str workspace_id: The workspace this guardrail belongs to, or `null` for an unscoped legacy guardrail predating workspaces. Workspace membership organizes the guardrail; it does not apply the guardrail to the workspace's traffic. A `null` value does not mean the default workspace, and does not apply the guardrail across every workspace.
         """
-        pulumi.set(__self__, "allow_provisional_providers", allow_provisional_providers)
         pulumi.set(__self__, "allow_safety_retention_google", allow_safety_retention_google)
-        pulumi.set(__self__, "allow_safety_retention_openai", allow_safety_retention_openai)
         pulumi.set(__self__, "allow_safety_retention_other", allow_safety_retention_other)
         pulumi.set(__self__, "allowed_data_regions", allowed_data_regions)
         pulumi.set(__self__, "allowed_models", allowed_models)
@@ -12835,7 +8839,6 @@ class GetGuardrailsDataResult(dict):
         pulumi.set(__self__, "enable_free_model_training", enable_free_model_training)
         pulumi.set(__self__, "enable_paid_model_training", enable_paid_model_training)
         pulumi.set(__self__, "enforce_first_party_harness_models", enforce_first_party_harness_models)
-        pulumi.set(__self__, "enforce_verified_zdr", enforce_verified_zdr)
         pulumi.set(__self__, "enforce_zdr", enforce_zdr)
         pulumi.set(__self__, "enforce_zdr_anthropic", enforce_zdr_anthropic)
         pulumi.set(__self__, "enforce_zdr_google", enforce_zdr_google)
@@ -12853,28 +8856,12 @@ class GetGuardrailsDataResult(dict):
         pulumi.set(__self__, "workspace_id", workspace_id)
 
     @_builtins.property
-    @pulumi.getter(name="allowProvisionalProviders")
-    def allow_provisional_providers(self) -> _builtins.bool:
-        """
-        Whether requests may use provisional providers, whose security practices have not been reviewed by OpenRouter. false excludes them. true and null never override an account that excludes them. Inherits the account setting when not provided.
-        """
-        return pulumi.get(self, "allow_provisional_providers")
-
-    @_builtins.property
     @pulumi.getter(name="allowSafetyRetentionGoogle")
     def allow_safety_retention_google(self) -> _builtins.bool:
         """
         Whether ZDR-only requests to google/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
         """
         return pulumi.get(self, "allow_safety_retention_google")
-
-    @_builtins.property
-    @pulumi.getter(name="allowSafetyRetentionOpenai")
-    def allow_safety_retention_openai(self) -> _builtins.bool:
-        """
-        Whether ZDR-only requests to openai/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. Applies only while OpenAI ZDR is on for the account or this guardrail; otherwise allow_safety_retention_other applies. Follows allow_safety_retention_other when null; on update, null clears a saved choice and omitting the field leaves it unchanged. While the account enforces ZDR for OpenAI or for other models, a guardrail can only be more restrictive than that account setting.
-        """
-        return pulumi.get(self, "allow_safety_retention_openai")
 
     @_builtins.property
     @pulumi.getter(name="allowSafetyRetentionOther")
@@ -12973,14 +8960,6 @@ class GetGuardrailsDataResult(dict):
         return pulumi.get(self, "enforce_first_party_harness_models")
 
     @_builtins.property
-    @pulumi.getter(name="enforceVerifiedZdr")
-    def enforce_verified_zdr(self) -> _builtins.bool:
-        """
-        Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
-        """
-        return pulumi.get(self, "enforce_verified_zdr")
-
-    @_builtins.property
     @pulumi.getter(name="enforceZdr")
     @_utilities.deprecated("""This will be removed in a future release, please migrate away from it as soon as possible""")
     def enforce_zdr(self) -> _builtins.bool:
@@ -13041,7 +9020,7 @@ class GetGuardrailsDataResult(dict):
     @pulumi.getter(name="ignoredModels")
     def ignored_models(self) -> Sequence[_builtins.str]:
         """
-        Array of model canonical_slugs to exclude from routing. `["all"]` blocks every model.
+        Array of model canonical_slugs to exclude from routing
         """
         return pulumi.get(self, "ignored_models")
 
@@ -13108,19 +9087,16 @@ class GetGuardrailsDataContentFilterResult(dict):
                  action: _builtins.str,
                  is_enforced: _builtins.bool,
                  label: _builtins.str,
-                 name: _builtins.str,
                  pattern: _builtins.str):
         """
         :param _builtins.str action: Action taken when the pattern matches
         :param _builtins.bool is_enforced: Whether inference applies this pattern. False for a pattern saved before pattern validation that is too complex to run safely; it is kept but skipped until replaced.
         :param _builtins.str label: Optional label used in redaction placeholders or error messages
-        :param _builtins.str name: Optional name for this pattern, reported in guardrail events as `custom_patterns_detected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
         :param _builtins.str pattern: A regex pattern to match against request content
         """
         pulumi.set(__self__, "action", action)
         pulumi.set(__self__, "is_enforced", is_enforced)
         pulumi.set(__self__, "label", label)
-        pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "pattern", pattern)
 
     @_builtins.property
@@ -13146,14 +9122,6 @@ class GetGuardrailsDataContentFilterResult(dict):
         Optional label used in redaction placeholders or error messages
         """
         return pulumi.get(self, "label")
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> _builtins.str:
-        """
-        Optional name for this pattern, reported in guardrail events as `custom_patterns_detected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
-        """
-        return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter
@@ -13230,7 +9198,6 @@ class GetModelDataResult(dict):
                  expiration_date: _builtins.str,
                  hugging_face_id: _builtins.str,
                  id: _builtins.str,
-                 is_open_weight: _builtins.bool,
                  knowledge_cutoff: _builtins.str,
                  links: 'outputs.GetModelDataLinksResult',
                  name: _builtins.str,
@@ -13253,12 +9220,11 @@ class GetModelDataResult(dict):
         :param _builtins.str expiration_date: The date after which the model may be removed. ISO 8601 date string (YYYY-MM-DD) or null if no expiration.
         :param _builtins.str hugging_face_id: Hugging Face model identifier, if applicable
         :param _builtins.str id: Unique identifier for the model
-        :param _builtins.bool is_open_weight: Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.
         :param _builtins.str knowledge_cutoff: The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.
         :param 'GetModelDataLinksArgs' links: Related API endpoints and resources for this model.
         :param _builtins.str name: Display name of the model
         :param 'GetModelDataPerRequestLimitsArgs' per_request_limits: Per-request token limits
-        :param 'GetModelDataPricingArgs' pricing: Pricing information for the model. A prompt and completion of "-1" mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.
+        :param 'GetModelDataPricingArgs' pricing: Pricing information for the model
         :param 'GetModelDataReasoningArgs' reasoning: Reasoning effort configuration. Omitted for non-reasoning models and dynamic router models.
         :param Sequence[_builtins.str] supported_parameters: List of supported parameters for this model
         :param Sequence[_builtins.str] supported_voices: List of supported voice identifiers for TTS models. Null for non-TTS models.
@@ -13276,7 +9242,6 @@ class GetModelDataResult(dict):
         pulumi.set(__self__, "expiration_date", expiration_date)
         pulumi.set(__self__, "hugging_face_id", hugging_face_id)
         pulumi.set(__self__, "id", id)
-        pulumi.set(__self__, "is_open_weight", is_open_weight)
         pulumi.set(__self__, "knowledge_cutoff", knowledge_cutoff)
         pulumi.set(__self__, "links", links)
         pulumi.set(__self__, "name", name)
@@ -13384,14 +9349,6 @@ class GetModelDataResult(dict):
         return pulumi.get(self, "id")
 
     @_builtins.property
-    @pulumi.getter(name="isOpenWeight")
-    def is_open_weight(self) -> _builtins.bool:
-        """
-        Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.
-        """
-        return pulumi.get(self, "is_open_weight")
-
-    @_builtins.property
     @pulumi.getter(name="knowledgeCutoff")
     def knowledge_cutoff(self) -> _builtins.str:
         """
@@ -13427,7 +9384,7 @@ class GetModelDataResult(dict):
     @pulumi.getter
     def pricing(self) -> 'outputs.GetModelDataPricingResult':
         """
-        Pricing information for the model. A prompt and completion of "-1" mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.
+        Pricing information for the model
         """
         return pulumi.get(self, "pricing")
 
@@ -13561,7 +9518,7 @@ class GetModelDataBenchmarksResult(dict):
                  artificial_analysis: 'outputs.GetModelDataBenchmarksArtificialAnalysisResult',
                  design_arenas: Sequence['outputs.GetModelDataBenchmarksDesignArenaResult']):
         """
-        :param 'GetModelDataBenchmarksArtificialAnalysisArgs' artificial_analysis: Benchmark index scores published by Artificial Analysis (artificialanalysis.ai), one field per index. Each score is the model's best on that index across the configurations Artificial Analysis evaluated (for example reasoning levels), so two indexes of one model can come from different configurations. The deprecated Coding Index and Agentic Index fields are null for every model: Artificial Analysis has retired those indexes. Attribute Artificial Analysis when you republish them. Omitted when Artificial Analysis has scored the model on none of them.
+        :param 'GetModelDataBenchmarksArtificialAnalysisArgs' artificial_analysis: Artificial Analysis benchmark index scores.
         :param Sequence['GetModelDataBenchmarksDesignArenaArgs'] design_arenas: Design Arena ELO rankings across arena+category pairs.
         """
         pulumi.set(__self__, "artificial_analysis", artificial_analysis)
@@ -13571,7 +9528,7 @@ class GetModelDataBenchmarksResult(dict):
     @pulumi.getter(name="artificialAnalysis")
     def artificial_analysis(self) -> 'outputs.GetModelDataBenchmarksArtificialAnalysisResult':
         """
-        Benchmark index scores published by Artificial Analysis (artificialanalysis.ai), one field per index. Each score is the model's best on that index across the configurations Artificial Analysis evaluated (for example reasoning levels), so two indexes of one model can come from different configurations. The deprecated Coding Index and Agentic Index fields are null for every model: Artificial Analysis has retired those indexes. Attribute Artificial Analysis when you republish them. Omitted when Artificial Analysis has scored the model on none of them.
+        Artificial Analysis benchmark index scores.
         """
         return pulumi.get(self, "artificial_analysis")
 
@@ -13588,163 +9545,40 @@ class GetModelDataBenchmarksResult(dict):
 class GetModelDataBenchmarksArtificialAnalysisResult(dict):
     def __init__(__self__, *,
                  agentic_index: _builtins.float,
-                 coding_agent_index: _builtins.float,
                  coding_index: _builtins.float,
-                 cyber_index: _builtins.float,
-                 decision_index: _builtins.float,
-                 economics_index: _builtins.float,
-                 engineering_index: _builtins.float,
-                 finance_and_accounting_index: _builtins.float,
-                 healthcare_and_medical_index: _builtins.float,
-                 intelligence_index: _builtins.float,
-                 legal_index: _builtins.float,
-                 multilingual_index: _builtins.float,
-                 openness_index: _builtins.float,
-                 strategy_and_ops_index: _builtins.float):
+                 intelligence_index: _builtins.float):
         """
-        :param _builtins.float agentic_index: Deprecated: Artificial Analysis has retired its Agentic Index and no longer publishes it. Always null.
-        :param _builtins.float coding_agent_index: Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.
-        :param _builtins.float coding_index: Deprecated: Artificial Analysis has retired its Coding Index and no longer publishes it. Always null.
-        :param _builtins.float cyber_index: Artificial Analysis Cyber Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
-        :param _builtins.float decision_index: Artificial Analysis Decision Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Published for decision models and for the language models Artificial Analysis evaluates on decision tasks. Null when Artificial Analysis has not published a score for the model.
-        :param _builtins.float economics_index: Artificial Analysis Economics Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-        :param _builtins.float engineering_index: Artificial Analysis Engineering Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-        :param _builtins.float finance_and_accounting_index: Artificial Analysis Finance & Accounting Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-        :param _builtins.float healthcare_and_medical_index: Artificial Analysis Healthcare & Medical Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-        :param _builtins.float intelligence_index: Artificial Analysis Intelligence Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
-        :param _builtins.float legal_index: Artificial Analysis Legal Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-        :param _builtins.float multilingual_index: Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
-        :param _builtins.float openness_index: Artificial Analysis Openness Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
-        :param _builtins.float strategy_and_ops_index: Artificial Analysis Strategy & Ops Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+        :param _builtins.float agentic_index: Artificial Analysis Agentic Index score
+        :param _builtins.float coding_index: Artificial Analysis Coding Index score
+        :param _builtins.float intelligence_index: Artificial Analysis Intelligence Index score
         """
         pulumi.set(__self__, "agentic_index", agentic_index)
-        pulumi.set(__self__, "coding_agent_index", coding_agent_index)
         pulumi.set(__self__, "coding_index", coding_index)
-        pulumi.set(__self__, "cyber_index", cyber_index)
-        pulumi.set(__self__, "decision_index", decision_index)
-        pulumi.set(__self__, "economics_index", economics_index)
-        pulumi.set(__self__, "engineering_index", engineering_index)
-        pulumi.set(__self__, "finance_and_accounting_index", finance_and_accounting_index)
-        pulumi.set(__self__, "healthcare_and_medical_index", healthcare_and_medical_index)
         pulumi.set(__self__, "intelligence_index", intelligence_index)
-        pulumi.set(__self__, "legal_index", legal_index)
-        pulumi.set(__self__, "multilingual_index", multilingual_index)
-        pulumi.set(__self__, "openness_index", openness_index)
-        pulumi.set(__self__, "strategy_and_ops_index", strategy_and_ops_index)
 
     @_builtins.property
     @pulumi.getter(name="agenticIndex")
-    @_utilities.deprecated("""This will be removed in a future release, please migrate away from it as soon as possible""")
     def agentic_index(self) -> _builtins.float:
         """
-        Deprecated: Artificial Analysis has retired its Agentic Index and no longer publishes it. Always null.
+        Artificial Analysis Agentic Index score
         """
         return pulumi.get(self, "agentic_index")
 
     @_builtins.property
-    @pulumi.getter(name="codingAgentIndex")
-    def coding_agent_index(self) -> _builtins.float:
-        """
-        Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.
-        """
-        return pulumi.get(self, "coding_agent_index")
-
-    @_builtins.property
     @pulumi.getter(name="codingIndex")
-    @_utilities.deprecated("""This will be removed in a future release, please migrate away from it as soon as possible""")
     def coding_index(self) -> _builtins.float:
         """
-        Deprecated: Artificial Analysis has retired its Coding Index and no longer publishes it. Always null.
+        Artificial Analysis Coding Index score
         """
         return pulumi.get(self, "coding_index")
-
-    @_builtins.property
-    @pulumi.getter(name="cyberIndex")
-    def cyber_index(self) -> _builtins.float:
-        """
-        Artificial Analysis Cyber Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
-        """
-        return pulumi.get(self, "cyber_index")
-
-    @_builtins.property
-    @pulumi.getter(name="decisionIndex")
-    def decision_index(self) -> _builtins.float:
-        """
-        Artificial Analysis Decision Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Published for decision models and for the language models Artificial Analysis evaluates on decision tasks. Null when Artificial Analysis has not published a score for the model.
-        """
-        return pulumi.get(self, "decision_index")
-
-    @_builtins.property
-    @pulumi.getter(name="economicsIndex")
-    def economics_index(self) -> _builtins.float:
-        """
-        Artificial Analysis Economics Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-        """
-        return pulumi.get(self, "economics_index")
-
-    @_builtins.property
-    @pulumi.getter(name="engineeringIndex")
-    def engineering_index(self) -> _builtins.float:
-        """
-        Artificial Analysis Engineering Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-        """
-        return pulumi.get(self, "engineering_index")
-
-    @_builtins.property
-    @pulumi.getter(name="financeAndAccountingIndex")
-    def finance_and_accounting_index(self) -> _builtins.float:
-        """
-        Artificial Analysis Finance & Accounting Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-        """
-        return pulumi.get(self, "finance_and_accounting_index")
-
-    @_builtins.property
-    @pulumi.getter(name="healthcareAndMedicalIndex")
-    def healthcare_and_medical_index(self) -> _builtins.float:
-        """
-        Artificial Analysis Healthcare & Medical Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-        """
-        return pulumi.get(self, "healthcare_and_medical_index")
 
     @_builtins.property
     @pulumi.getter(name="intelligenceIndex")
     def intelligence_index(self) -> _builtins.float:
         """
-        Artificial Analysis Intelligence Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+        Artificial Analysis Intelligence Index score
         """
         return pulumi.get(self, "intelligence_index")
-
-    @_builtins.property
-    @pulumi.getter(name="legalIndex")
-    def legal_index(self) -> _builtins.float:
-        """
-        Artificial Analysis Legal Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-        """
-        return pulumi.get(self, "legal_index")
-
-    @_builtins.property
-    @pulumi.getter(name="multilingualIndex")
-    def multilingual_index(self) -> _builtins.float:
-        """
-        Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
-        """
-        return pulumi.get(self, "multilingual_index")
-
-    @_builtins.property
-    @pulumi.getter(name="opennessIndex")
-    def openness_index(self) -> _builtins.float:
-        """
-        Artificial Analysis Openness Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
-        """
-        return pulumi.get(self, "openness_index")
-
-    @_builtins.property
-    @pulumi.getter(name="strategyAndOpsIndex")
-    def strategy_and_ops_index(self) -> _builtins.float:
-        """
-        Artificial Analysis Strategy & Ops Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-        """
-        return pulumi.get(self, "strategy_and_ops_index")
 
 
 @pulumi.output_type
@@ -13935,9 +9769,9 @@ class GetModelDataPricingResult(dict):
         :param _builtins.str input_cache_write: Price per cache-write token, in USD per token. For providers with multiple cache TTLs (e.g. Anthropic), this is the default (5-minute) cache-write rate.
         :param _builtins.str input_cache_write1h: Price per 1-hour cache-write token, in USD per token. Only present for providers that price an extended (1-hour) cache TTL separately, such as Anthropic.
         :param _builtins.str internal_reasoning: Price in USD per internal reasoning token
-        :param Sequence['GetModelDataPricingOverrideArgs'] overrides: Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+        :param Sequence['GetModelDataPricingOverrideArgs'] overrides: Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
         :param _builtins.str prompt: Price in USD per token for prompt (input) processing
-        :param _builtins.str request: Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
+        :param _builtins.str request: Price in USD per request
         :param _builtins.str web_search: Price in USD per web search
         """
         pulumi.set(__self__, "audio", audio)
@@ -14057,7 +9891,7 @@ class GetModelDataPricingResult(dict):
     @pulumi.getter
     def overrides(self) -> Sequence['outputs.GetModelDataPricingOverrideResult']:
         """
-        Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+        Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
         """
         return pulumi.get(self, "overrides")
 
@@ -14073,7 +9907,7 @@ class GetModelDataPricingResult(dict):
     @pulumi.getter
     def request(self) -> _builtins.str:
         """
-        Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
+        Price in USD per request
         """
         return pulumi.get(self, "request")
 
@@ -14220,20 +10054,17 @@ class GetModelDataReasoningResult(dict):
                  default_effort: _builtins.str,
                  default_enabled: _builtins.bool,
                  mandatory: _builtins.bool,
-                 persistent: _builtins.bool,
                  supported_efforts: Sequence[_builtins.str],
                  supports_max_tokens: _builtins.bool):
         """
         :param _builtins.bool default_enabled: Default reasoning enabled state when the client does not set `reasoning.enabled`.
         :param _builtins.bool mandatory: When true, reasoning cannot be disabled and effort "none" is rejected.
-        :param _builtins.bool persistent: Present and `true` when the model supports Persistent reasoning in Codex. This is a separate mode, not a `reasoning.effort` value.
         :param Sequence[_builtins.str] supported_efforts: Allowed reasoning effort values for this model, in descending effort order (highest first). Null means no allowlist — all gateway effort values are accepted.
         :param _builtins.bool supports_max_tokens: Present and `true` when the model accepts `reasoning.max_tokens` in requests (Anthropic-style) instead of or in addition to `reasoning.effort`. Omitted otherwise.
         """
         pulumi.set(__self__, "default_effort", default_effort)
         pulumi.set(__self__, "default_enabled", default_enabled)
         pulumi.set(__self__, "mandatory", mandatory)
-        pulumi.set(__self__, "persistent", persistent)
         pulumi.set(__self__, "supported_efforts", supported_efforts)
         pulumi.set(__self__, "supports_max_tokens", supports_max_tokens)
 
@@ -14257,14 +10088,6 @@ class GetModelDataReasoningResult(dict):
         When true, reasoning cannot be disabled and effort "none" is rejected.
         """
         return pulumi.get(self, "mandatory")
-
-    @_builtins.property
-    @pulumi.getter
-    def persistent(self) -> _builtins.bool:
-        """
-        Present and `true` when the model supports Persistent reasoning in Codex. This is a separate mode, not a `reasoning.effort` value.
-        """
-        return pulumi.get(self, "persistent")
 
     @_builtins.property
     @pulumi.getter(name="supportedEfforts")
@@ -14338,7 +10161,6 @@ class GetModelsDataResult(dict):
                  expiration_date: _builtins.str,
                  hugging_face_id: _builtins.str,
                  id: _builtins.str,
-                 is_open_weight: _builtins.bool,
                  knowledge_cutoff: _builtins.str,
                  links: 'outputs.GetModelsDataLinksResult',
                  name: _builtins.str,
@@ -14361,12 +10183,11 @@ class GetModelsDataResult(dict):
         :param _builtins.str expiration_date: The date after which the model may be removed. ISO 8601 date string (YYYY-MM-DD) or null if no expiration.
         :param _builtins.str hugging_face_id: Hugging Face model identifier, if applicable
         :param _builtins.str id: Unique identifier for the model
-        :param _builtins.bool is_open_weight: Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.
         :param _builtins.str knowledge_cutoff: The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.
         :param 'GetModelsDataLinksArgs' links: Related API endpoints and resources for this model.
         :param _builtins.str name: Display name of the model
         :param 'GetModelsDataPerRequestLimitsArgs' per_request_limits: Per-request token limits
-        :param 'GetModelsDataPricingArgs' pricing: Pricing information for the model. A prompt and completion of "-1" mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.
+        :param 'GetModelsDataPricingArgs' pricing: Pricing information for the model
         :param 'GetModelsDataReasoningArgs' reasoning: Reasoning effort configuration. Omitted for non-reasoning models and dynamic router models.
         :param Sequence[_builtins.str] supported_parameters: List of supported parameters for this model
         :param Sequence[_builtins.str] supported_voices: List of supported voice identifiers for TTS models. Null for non-TTS models.
@@ -14384,7 +10205,6 @@ class GetModelsDataResult(dict):
         pulumi.set(__self__, "expiration_date", expiration_date)
         pulumi.set(__self__, "hugging_face_id", hugging_face_id)
         pulumi.set(__self__, "id", id)
-        pulumi.set(__self__, "is_open_weight", is_open_weight)
         pulumi.set(__self__, "knowledge_cutoff", knowledge_cutoff)
         pulumi.set(__self__, "links", links)
         pulumi.set(__self__, "name", name)
@@ -14492,14 +10312,6 @@ class GetModelsDataResult(dict):
         return pulumi.get(self, "id")
 
     @_builtins.property
-    @pulumi.getter(name="isOpenWeight")
-    def is_open_weight(self) -> _builtins.bool:
-        """
-        Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.
-        """
-        return pulumi.get(self, "is_open_weight")
-
-    @_builtins.property
     @pulumi.getter(name="knowledgeCutoff")
     def knowledge_cutoff(self) -> _builtins.str:
         """
@@ -14535,7 +10347,7 @@ class GetModelsDataResult(dict):
     @pulumi.getter
     def pricing(self) -> 'outputs.GetModelsDataPricingResult':
         """
-        Pricing information for the model. A prompt and completion of "-1" mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.
+        Pricing information for the model
         """
         return pulumi.get(self, "pricing")
 
@@ -14669,7 +10481,7 @@ class GetModelsDataBenchmarksResult(dict):
                  artificial_analysis: 'outputs.GetModelsDataBenchmarksArtificialAnalysisResult',
                  design_arenas: Sequence['outputs.GetModelsDataBenchmarksDesignArenaResult']):
         """
-        :param 'GetModelsDataBenchmarksArtificialAnalysisArgs' artificial_analysis: Benchmark index scores published by Artificial Analysis (artificialanalysis.ai), one field per index. Each score is the model's best on that index across the configurations Artificial Analysis evaluated (for example reasoning levels), so two indexes of one model can come from different configurations. The deprecated Coding Index and Agentic Index fields are null for every model: Artificial Analysis has retired those indexes. Attribute Artificial Analysis when you republish them. Omitted when Artificial Analysis has scored the model on none of them.
+        :param 'GetModelsDataBenchmarksArtificialAnalysisArgs' artificial_analysis: Artificial Analysis benchmark index scores.
         :param Sequence['GetModelsDataBenchmarksDesignArenaArgs'] design_arenas: Design Arena ELO rankings across arena+category pairs.
         """
         pulumi.set(__self__, "artificial_analysis", artificial_analysis)
@@ -14679,7 +10491,7 @@ class GetModelsDataBenchmarksResult(dict):
     @pulumi.getter(name="artificialAnalysis")
     def artificial_analysis(self) -> 'outputs.GetModelsDataBenchmarksArtificialAnalysisResult':
         """
-        Benchmark index scores published by Artificial Analysis (artificialanalysis.ai), one field per index. Each score is the model's best on that index across the configurations Artificial Analysis evaluated (for example reasoning levels), so two indexes of one model can come from different configurations. The deprecated Coding Index and Agentic Index fields are null for every model: Artificial Analysis has retired those indexes. Attribute Artificial Analysis when you republish them. Omitted when Artificial Analysis has scored the model on none of them.
+        Artificial Analysis benchmark index scores.
         """
         return pulumi.get(self, "artificial_analysis")
 
@@ -14696,163 +10508,40 @@ class GetModelsDataBenchmarksResult(dict):
 class GetModelsDataBenchmarksArtificialAnalysisResult(dict):
     def __init__(__self__, *,
                  agentic_index: _builtins.float,
-                 coding_agent_index: _builtins.float,
                  coding_index: _builtins.float,
-                 cyber_index: _builtins.float,
-                 decision_index: _builtins.float,
-                 economics_index: _builtins.float,
-                 engineering_index: _builtins.float,
-                 finance_and_accounting_index: _builtins.float,
-                 healthcare_and_medical_index: _builtins.float,
-                 intelligence_index: _builtins.float,
-                 legal_index: _builtins.float,
-                 multilingual_index: _builtins.float,
-                 openness_index: _builtins.float,
-                 strategy_and_ops_index: _builtins.float):
+                 intelligence_index: _builtins.float):
         """
-        :param _builtins.float agentic_index: Deprecated: Artificial Analysis has retired its Agentic Index and no longer publishes it. Always null.
-        :param _builtins.float coding_agent_index: Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.
-        :param _builtins.float coding_index: Deprecated: Artificial Analysis has retired its Coding Index and no longer publishes it. Always null.
-        :param _builtins.float cyber_index: Artificial Analysis Cyber Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
-        :param _builtins.float decision_index: Artificial Analysis Decision Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Published for decision models and for the language models Artificial Analysis evaluates on decision tasks. Null when Artificial Analysis has not published a score for the model.
-        :param _builtins.float economics_index: Artificial Analysis Economics Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-        :param _builtins.float engineering_index: Artificial Analysis Engineering Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-        :param _builtins.float finance_and_accounting_index: Artificial Analysis Finance & Accounting Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-        :param _builtins.float healthcare_and_medical_index: Artificial Analysis Healthcare & Medical Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-        :param _builtins.float intelligence_index: Artificial Analysis Intelligence Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
-        :param _builtins.float legal_index: Artificial Analysis Legal Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-        :param _builtins.float multilingual_index: Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
-        :param _builtins.float openness_index: Artificial Analysis Openness Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
-        :param _builtins.float strategy_and_ops_index: Artificial Analysis Strategy & Ops Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+        :param _builtins.float agentic_index: Artificial Analysis Agentic Index score
+        :param _builtins.float coding_index: Artificial Analysis Coding Index score
+        :param _builtins.float intelligence_index: Artificial Analysis Intelligence Index score
         """
         pulumi.set(__self__, "agentic_index", agentic_index)
-        pulumi.set(__self__, "coding_agent_index", coding_agent_index)
         pulumi.set(__self__, "coding_index", coding_index)
-        pulumi.set(__self__, "cyber_index", cyber_index)
-        pulumi.set(__self__, "decision_index", decision_index)
-        pulumi.set(__self__, "economics_index", economics_index)
-        pulumi.set(__self__, "engineering_index", engineering_index)
-        pulumi.set(__self__, "finance_and_accounting_index", finance_and_accounting_index)
-        pulumi.set(__self__, "healthcare_and_medical_index", healthcare_and_medical_index)
         pulumi.set(__self__, "intelligence_index", intelligence_index)
-        pulumi.set(__self__, "legal_index", legal_index)
-        pulumi.set(__self__, "multilingual_index", multilingual_index)
-        pulumi.set(__self__, "openness_index", openness_index)
-        pulumi.set(__self__, "strategy_and_ops_index", strategy_and_ops_index)
 
     @_builtins.property
     @pulumi.getter(name="agenticIndex")
-    @_utilities.deprecated("""This will be removed in a future release, please migrate away from it as soon as possible""")
     def agentic_index(self) -> _builtins.float:
         """
-        Deprecated: Artificial Analysis has retired its Agentic Index and no longer publishes it. Always null.
+        Artificial Analysis Agentic Index score
         """
         return pulumi.get(self, "agentic_index")
 
     @_builtins.property
-    @pulumi.getter(name="codingAgentIndex")
-    def coding_agent_index(self) -> _builtins.float:
-        """
-        Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.
-        """
-        return pulumi.get(self, "coding_agent_index")
-
-    @_builtins.property
     @pulumi.getter(name="codingIndex")
-    @_utilities.deprecated("""This will be removed in a future release, please migrate away from it as soon as possible""")
     def coding_index(self) -> _builtins.float:
         """
-        Deprecated: Artificial Analysis has retired its Coding Index and no longer publishes it. Always null.
+        Artificial Analysis Coding Index score
         """
         return pulumi.get(self, "coding_index")
-
-    @_builtins.property
-    @pulumi.getter(name="cyberIndex")
-    def cyber_index(self) -> _builtins.float:
-        """
-        Artificial Analysis Cyber Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
-        """
-        return pulumi.get(self, "cyber_index")
-
-    @_builtins.property
-    @pulumi.getter(name="decisionIndex")
-    def decision_index(self) -> _builtins.float:
-        """
-        Artificial Analysis Decision Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Published for decision models and for the language models Artificial Analysis evaluates on decision tasks. Null when Artificial Analysis has not published a score for the model.
-        """
-        return pulumi.get(self, "decision_index")
-
-    @_builtins.property
-    @pulumi.getter(name="economicsIndex")
-    def economics_index(self) -> _builtins.float:
-        """
-        Artificial Analysis Economics Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-        """
-        return pulumi.get(self, "economics_index")
-
-    @_builtins.property
-    @pulumi.getter(name="engineeringIndex")
-    def engineering_index(self) -> _builtins.float:
-        """
-        Artificial Analysis Engineering Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-        """
-        return pulumi.get(self, "engineering_index")
-
-    @_builtins.property
-    @pulumi.getter(name="financeAndAccountingIndex")
-    def finance_and_accounting_index(self) -> _builtins.float:
-        """
-        Artificial Analysis Finance & Accounting Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-        """
-        return pulumi.get(self, "finance_and_accounting_index")
-
-    @_builtins.property
-    @pulumi.getter(name="healthcareAndMedicalIndex")
-    def healthcare_and_medical_index(self) -> _builtins.float:
-        """
-        Artificial Analysis Healthcare & Medical Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-        """
-        return pulumi.get(self, "healthcare_and_medical_index")
 
     @_builtins.property
     @pulumi.getter(name="intelligenceIndex")
     def intelligence_index(self) -> _builtins.float:
         """
-        Artificial Analysis Intelligence Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+        Artificial Analysis Intelligence Index score
         """
         return pulumi.get(self, "intelligence_index")
-
-    @_builtins.property
-    @pulumi.getter(name="legalIndex")
-    def legal_index(self) -> _builtins.float:
-        """
-        Artificial Analysis Legal Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-        """
-        return pulumi.get(self, "legal_index")
-
-    @_builtins.property
-    @pulumi.getter(name="multilingualIndex")
-    def multilingual_index(self) -> _builtins.float:
-        """
-        Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
-        """
-        return pulumi.get(self, "multilingual_index")
-
-    @_builtins.property
-    @pulumi.getter(name="opennessIndex")
-    def openness_index(self) -> _builtins.float:
-        """
-        Artificial Analysis Openness Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
-        """
-        return pulumi.get(self, "openness_index")
-
-    @_builtins.property
-    @pulumi.getter(name="strategyAndOpsIndex")
-    def strategy_and_ops_index(self) -> _builtins.float:
-        """
-        Artificial Analysis Strategy & Ops Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-        """
-        return pulumi.get(self, "strategy_and_ops_index")
 
 
 @pulumi.output_type
@@ -15043,9 +10732,9 @@ class GetModelsDataPricingResult(dict):
         :param _builtins.str input_cache_write: Price per cache-write token, in USD per token. For providers with multiple cache TTLs (e.g. Anthropic), this is the default (5-minute) cache-write rate.
         :param _builtins.str input_cache_write1h: Price per 1-hour cache-write token, in USD per token. Only present for providers that price an extended (1-hour) cache TTL separately, such as Anthropic.
         :param _builtins.str internal_reasoning: Price in USD per internal reasoning token
-        :param Sequence['GetModelsDataPricingOverrideArgs'] overrides: Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+        :param Sequence['GetModelsDataPricingOverrideArgs'] overrides: Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
         :param _builtins.str prompt: Price in USD per token for prompt (input) processing
-        :param _builtins.str request: Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
+        :param _builtins.str request: Price in USD per request
         :param _builtins.str web_search: Price in USD per web search
         """
         pulumi.set(__self__, "audio", audio)
@@ -15165,7 +10854,7 @@ class GetModelsDataPricingResult(dict):
     @pulumi.getter
     def overrides(self) -> Sequence['outputs.GetModelsDataPricingOverrideResult']:
         """
-        Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+        Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
         """
         return pulumi.get(self, "overrides")
 
@@ -15181,7 +10870,7 @@ class GetModelsDataPricingResult(dict):
     @pulumi.getter
     def request(self) -> _builtins.str:
         """
-        Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
+        Price in USD per request
         """
         return pulumi.get(self, "request")
 
@@ -15328,20 +11017,17 @@ class GetModelsDataReasoningResult(dict):
                  default_effort: _builtins.str,
                  default_enabled: _builtins.bool,
                  mandatory: _builtins.bool,
-                 persistent: _builtins.bool,
                  supported_efforts: Sequence[_builtins.str],
                  supports_max_tokens: _builtins.bool):
         """
         :param _builtins.bool default_enabled: Default reasoning enabled state when the client does not set `reasoning.enabled`.
         :param _builtins.bool mandatory: When true, reasoning cannot be disabled and effort "none" is rejected.
-        :param _builtins.bool persistent: Present and `true` when the model supports Persistent reasoning in Codex. This is a separate mode, not a `reasoning.effort` value.
         :param Sequence[_builtins.str] supported_efforts: Allowed reasoning effort values for this model, in descending effort order (highest first). Null means no allowlist — all gateway effort values are accepted.
         :param _builtins.bool supports_max_tokens: Present and `true` when the model accepts `reasoning.max_tokens` in requests (Anthropic-style) instead of or in addition to `reasoning.effort`. Omitted otherwise.
         """
         pulumi.set(__self__, "default_effort", default_effort)
         pulumi.set(__self__, "default_enabled", default_enabled)
         pulumi.set(__self__, "mandatory", mandatory)
-        pulumi.set(__self__, "persistent", persistent)
         pulumi.set(__self__, "supported_efforts", supported_efforts)
         pulumi.set(__self__, "supports_max_tokens", supports_max_tokens)
 
@@ -15365,14 +11051,6 @@ class GetModelsDataReasoningResult(dict):
         When true, reasoning cannot be disabled and effort "none" is rejected.
         """
         return pulumi.get(self, "mandatory")
-
-    @_builtins.property
-    @pulumi.getter
-    def persistent(self) -> _builtins.bool:
-        """
-        Present and `true` when the model supports Persistent reasoning in Codex. This is a separate mode, not a `reasoning.effort` value.
-        """
-        return pulumi.get(self, "persistent")
 
     @_builtins.property
     @pulumi.getter(name="supportedEfforts")
@@ -19319,7 +14997,7 @@ class GetObservabilityDestinationS3ConfigResult(dict):
         :param _builtins.str endpoint: Only for S3-compatible services like Cloudflare R2 (https://account-id.r2.cloudflarestorage.com) or MinIO. Leave blank for standard AWS S3.
         :param _builtins.str external_id: Generated by OpenRouter when you save. Require it as sts:ExternalId in your role's trust policy.
         :param Mapping[str, _builtins.str] headers: Custom HTTP headers to include in requests to this destination.
-        :param _builtins.str path_template: Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
+        :param _builtins.str path_template: Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
         :param _builtins.str provider: The object storage service that hosts the bucket. AWS S3 supports IAM role authentication; the other providers use access keys.
         :param _builtins.str region: Required for IAM role authentication. With access keys, AWS S3 detects the bucket region when you leave this blank.
         :param _builtins.str role_arn: The IAM role in your account that OpenRouter assumes. Its trust policy must allow sts:AssumeRole from arn:aws:iam::536697249728:role/openrouter-broadcast-exporter and require the external ID below, and its permissions must allow s3:PutObject on the bucket and prefix (plus kms:GenerateDataKey for SSE-KMS buckets).
@@ -19384,7 +15062,7 @@ class GetObservabilityDestinationS3ConfigResult(dict):
     @pulumi.getter(name="pathTemplate")
     def path_template(self) -> _builtins.str:
         """
-        Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
+        Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
         """
         return pulumi.get(self, "path_template")
 
@@ -24728,7 +20406,7 @@ class GetObservabilityDestinationsDataS3ConfigResult(dict):
         :param _builtins.str endpoint: Only for S3-compatible services like Cloudflare R2 (https://account-id.r2.cloudflarestorage.com) or MinIO. Leave blank for standard AWS S3.
         :param _builtins.str external_id: Generated by OpenRouter when you save. Require it as sts:ExternalId in your role's trust policy.
         :param Mapping[str, _builtins.str] headers: Custom HTTP headers to include in requests to this destination.
-        :param _builtins.str path_template: Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
+        :param _builtins.str path_template: Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
         :param _builtins.str provider: The object storage service that hosts the bucket. AWS S3 supports IAM role authentication; the other providers use access keys.
         :param _builtins.str region: Required for IAM role authentication. With access keys, AWS S3 detects the bucket region when you leave this blank.
         :param _builtins.str role_arn: The IAM role in your account that OpenRouter assumes. Its trust policy must allow sts:AssumeRole from arn:aws:iam::536697249728:role/openrouter-broadcast-exporter and require the external ID below, and its permissions must allow s3:PutObject on the bucket and prefix (plus kms:GenerateDataKey for SSE-KMS buckets).
@@ -24793,7 +20471,7 @@ class GetObservabilityDestinationsDataS3ConfigResult(dict):
     @pulumi.getter(name="pathTemplate")
     def path_template(self) -> _builtins.str:
         """
-        Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
+        Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
         """
         return pulumi.get(self, "path_template")
 
@@ -26147,21 +21825,18 @@ class GetObservabilityDestinationsDataWebhookFilterRulesGroupRuleValueResult(dic
 class GetOrganizationMembersDataResult(dict):
     def __init__(__self__, *,
                  email: _builtins.str,
-                 external_id: _builtins.str,
                  first_name: _builtins.str,
                  id: _builtins.str,
                  last_name: _builtins.str,
                  role: _builtins.str):
         """
         :param _builtins.str email: Email address of the member
-        :param _builtins.str external_id: The member's user ID at your identity provider. When OpenRouter has set your organization's SSO connection to copy a SCIM attribute (for Entra, the object ID), it is that value, recorded when your SCIM directory provisions the member. Otherwise it is the user ID your identity provider sends when the member signs in through that connection (for Okta, `id` = `user.id`; for other identity providers, contact support), recorded after that sign-in. Set for members your organization's SCIM directory provisioned, once OpenRouter syncs them. Null before then, or when this organization's directory did not provision the member. Members can keep their last synced value after the directory is removed.
         :param _builtins.str first_name: First name of the member
         :param _builtins.str id: User ID of the organization member
         :param _builtins.str last_name: Last name of the member
         :param _builtins.str role: Role of the member in the organization. `org:viewer` is coming soon and not yet available. Once launched, it has read-only organization access: it can view organization settings, billing and workspaces but not change them. Workspace roles can still grant write access in specific workspaces.
         """
         pulumi.set(__self__, "email", email)
-        pulumi.set(__self__, "external_id", external_id)
         pulumi.set(__self__, "first_name", first_name)
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "last_name", last_name)
@@ -26174,14 +21849,6 @@ class GetOrganizationMembersDataResult(dict):
         Email address of the member
         """
         return pulumi.get(self, "email")
-
-    @_builtins.property
-    @pulumi.getter(name="externalId")
-    def external_id(self) -> _builtins.str:
-        """
-        The member's user ID at your identity provider. When OpenRouter has set your organization's SSO connection to copy a SCIM attribute (for Entra, the object ID), it is that value, recorded when your SCIM directory provisions the member. Otherwise it is the user ID your identity provider sends when the member signs in through that connection (for Okta, `id` = `user.id`; for other identity providers, contact support), recorded after that sign-in. Set for members your organization's SCIM directory provisioned, once OpenRouter syncs them. Null before then, or when this organization's directory did not provision the member. Members can keep their last synced value after the directory is removed.
-        """
-        return pulumi.get(self, "external_id")
 
     @_builtins.property
     @pulumi.getter(name="firstName")
@@ -26214,46 +21881,6 @@ class GetOrganizationMembersDataResult(dict):
         Role of the member in the organization. `org:viewer` is coming soon and not yet available. Once launched, it has read-only organization access: it can view organization settings, billing and workspaces but not change them. Workspace roles can still grant write access in specific workspaces.
         """
         return pulumi.get(self, "role")
-
-
-@pulumi.output_type
-class GetOrganizationSettingsApiKeyTagPolicyResult(dict):
-    def __init__(__self__, *,
-                 is_admin_defined_keys_only: _builtins.bool,
-                 is_tags_required_on_new_keys: _builtins.bool,
-                 required_tag_keys: Sequence[_builtins.str]):
-        """
-        :param _builtins.bool is_admin_defined_keys_only: When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
-        :param _builtins.bool is_tags_required_on_new_keys: When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`.
-        :param Sequence[_builtins.str] required_tag_keys: Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization's own required keys.
-        """
-        pulumi.set(__self__, "is_admin_defined_keys_only", is_admin_defined_keys_only)
-        pulumi.set(__self__, "is_tags_required_on_new_keys", is_tags_required_on_new_keys)
-        pulumi.set(__self__, "required_tag_keys", required_tag_keys)
-
-    @_builtins.property
-    @pulumi.getter(name="isAdminDefinedKeysOnly")
-    def is_admin_defined_keys_only(self) -> _builtins.bool:
-        """
-        When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
-        """
-        return pulumi.get(self, "is_admin_defined_keys_only")
-
-    @_builtins.property
-    @pulumi.getter(name="isTagsRequiredOnNewKeys")
-    def is_tags_required_on_new_keys(self) -> _builtins.bool:
-        """
-        When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`.
-        """
-        return pulumi.get(self, "is_tags_required_on_new_keys")
-
-    @_builtins.property
-    @pulumi.getter(name="requiredTagKeys")
-    def required_tag_keys(self) -> Sequence[_builtins.str]:
-        """
-        Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization's own required keys.
-        """
-        return pulumi.get(self, "required_tag_keys")
 
 
 @pulumi.output_type
@@ -26564,7 +22191,6 @@ class GetPrivateEndpointSettingsResult(dict):
                  inputs: 'outputs.GetPrivateEndpointSettingsInputsResult',
                  max_completion_tokens: _builtins.int,
                  max_prompt_tokens: _builtins.int,
-                 prompt_caching: 'outputs.GetPrivateEndpointSettingsPromptCachingResult',
                  quantization: _builtins.str,
                  reasoning: 'outputs.GetPrivateEndpointSettingsReasoningResult',
                  tool_choice: 'outputs.GetPrivateEndpointSettingsToolChoiceResult'):
@@ -26573,7 +22199,6 @@ class GetPrivateEndpointSettingsResult(dict):
         :param Sequence[_builtins.str] excluded_parameters: Request parameters the upstream rejects even though the model supports them; requests using one do not route here. Cannot name a tested parameter.
         :param _builtins.int max_completion_tokens: Longest completion the upstream returns, in tokens, or `null` to keep the model default.
         :param _builtins.int max_prompt_tokens: Longest prompt, in tokens, or `null` for no cap below the context length. Cannot exceed `context_length`, or the model context length while `context_length` is `null`.
-        :param 'GetPrivateEndpointSettingsPromptCachingArgs' prompt_caching: Prompt-caching controls for an OpenAI-compatible private endpoint. Accepted fields default on after validation; explicit owner settings override the defaults.
         :param _builtins.str quantization: Weight precision the deployment runs at; `unknown` when not stated.
         """
         pulumi.set(__self__, "completions", completions)
@@ -26582,7 +22207,6 @@ class GetPrivateEndpointSettingsResult(dict):
         pulumi.set(__self__, "inputs", inputs)
         pulumi.set(__self__, "max_completion_tokens", max_completion_tokens)
         pulumi.set(__self__, "max_prompt_tokens", max_prompt_tokens)
-        pulumi.set(__self__, "prompt_caching", prompt_caching)
         pulumi.set(__self__, "quantization", quantization)
         pulumi.set(__self__, "reasoning", reasoning)
         pulumi.set(__self__, "tool_choice", tool_choice)
@@ -26628,14 +22252,6 @@ class GetPrivateEndpointSettingsResult(dict):
         Longest prompt, in tokens, or `null` for no cap below the context length. Cannot exceed `context_length`, or the model context length while `context_length` is `null`.
         """
         return pulumi.get(self, "max_prompt_tokens")
-
-    @_builtins.property
-    @pulumi.getter(name="promptCaching")
-    def prompt_caching(self) -> 'outputs.GetPrivateEndpointSettingsPromptCachingResult':
-        """
-        Prompt-caching controls for an OpenAI-compatible private endpoint. Accepted fields default on after validation; explicit owner settings override the defaults.
-        """
-        return pulumi.get(self, "prompt_caching")
 
     @_builtins.property
     @pulumi.getter
@@ -26745,35 +22361,6 @@ class GetPrivateEndpointSettingsInputsResult(dict):
         Accepts image URLs. `null` keeps the provider default.
         """
         return pulumi.get(self, "image_urls")
-
-
-@pulumi.output_type
-class GetPrivateEndpointSettingsPromptCachingResult(dict):
-    def __init__(__self__, *,
-                 cache_control: _builtins.bool,
-                 prompt_cache_key: _builtins.bool):
-        """
-        :param _builtins.bool cache_control: Forward top-level, message, and tool cache_control markers. Defaults on after endpoint validation accepts these fields; otherwise off. Set false to opt out, or true to declare support explicitly.
-        :param _builtins.bool prompt_cache_key: Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
-        """
-        pulumi.set(__self__, "cache_control", cache_control)
-        pulumi.set(__self__, "prompt_cache_key", prompt_cache_key)
-
-    @_builtins.property
-    @pulumi.getter(name="cacheControl")
-    def cache_control(self) -> _builtins.bool:
-        """
-        Forward top-level, message, and tool cache_control markers. Defaults on after endpoint validation accepts these fields; otherwise off. Set false to opt out, or true to declare support explicitly.
-        """
-        return pulumi.get(self, "cache_control")
-
-    @_builtins.property
-    @pulumi.getter(name="promptCacheKey")
-    def prompt_cache_key(self) -> _builtins.bool:
-        """
-        Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
-        """
-        return pulumi.get(self, "prompt_cache_key")
 
 
 @pulumi.output_type
@@ -26941,66 +22528,6 @@ class GetProvidersDataResult(dict):
 
 
 @pulumi.output_type
-class GetScimGroupMappingsDataResult(dict):
-    def __init__(__self__, *,
-                 created_at: _builtins.str,
-                 id: _builtins.str,
-                 organization_id: _builtins.str,
-                 role: _builtins.str,
-                 scim_group_id: _builtins.str,
-                 updated_at: _builtins.str,
-                 workspace_id: _builtins.str):
-        """
-        :param _builtins.str role: Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).
-        """
-        pulumi.set(__self__, "created_at", created_at)
-        pulumi.set(__self__, "id", id)
-        pulumi.set(__self__, "organization_id", organization_id)
-        pulumi.set(__self__, "role", role)
-        pulumi.set(__self__, "scim_group_id", scim_group_id)
-        pulumi.set(__self__, "updated_at", updated_at)
-        pulumi.set(__self__, "workspace_id", workspace_id)
-
-    @_builtins.property
-    @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
-        return pulumi.get(self, "created_at")
-
-    @_builtins.property
-    @pulumi.getter
-    def id(self) -> _builtins.str:
-        return pulumi.get(self, "id")
-
-    @_builtins.property
-    @pulumi.getter(name="organizationId")
-    def organization_id(self) -> _builtins.str:
-        return pulumi.get(self, "organization_id")
-
-    @_builtins.property
-    @pulumi.getter
-    def role(self) -> _builtins.str:
-        """
-        Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).
-        """
-        return pulumi.get(self, "role")
-
-    @_builtins.property
-    @pulumi.getter(name="scimGroupId")
-    def scim_group_id(self) -> _builtins.str:
-        return pulumi.get(self, "scim_group_id")
-
-    @_builtins.property
-    @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> _builtins.str:
-        return pulumi.get(self, "updated_at")
-
-    @_builtins.property
-    @pulumi.getter(name="workspaceId")
-    def workspace_id(self) -> _builtins.str:
-        return pulumi.get(self, "workspace_id")
-
-
-@pulumi.output_type
 class GetScimGroupsDataResult(dict):
     def __init__(__self__, *,
                  created_at: _builtins.str,
@@ -27045,388 +22572,6 @@ class GetScimGroupsDataResult(dict):
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> _builtins.str:
         return pulumi.get(self, "updated_at")
-
-
-@pulumi.output_type
-class GetScimOrganizationRoleMappingsDataResult(dict):
-    def __init__(__self__, *,
-                 created_at: _builtins.str,
-                 id: _builtins.str,
-                 precedence: _builtins.int,
-                 role: _builtins.str,
-                 scim_group_display_name: _builtins.str,
-                 scim_group_id: _builtins.str,
-                 updated_at: _builtins.str):
-        """
-        :param _builtins.int precedence: Resolution order when a user is in several mapped groups; lower wins.
-        :param _builtins.str role: Organization role granted to members of the mapped SCIM group.
-        :param _builtins.str scim_group_id: ID of the SCIM group (from `GET /scim/groups`). `null` when the identity provider group has not been synced yet.
-        """
-        pulumi.set(__self__, "created_at", created_at)
-        pulumi.set(__self__, "id", id)
-        pulumi.set(__self__, "precedence", precedence)
-        pulumi.set(__self__, "role", role)
-        pulumi.set(__self__, "scim_group_display_name", scim_group_display_name)
-        pulumi.set(__self__, "scim_group_id", scim_group_id)
-        pulumi.set(__self__, "updated_at", updated_at)
-
-    @_builtins.property
-    @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
-        return pulumi.get(self, "created_at")
-
-    @_builtins.property
-    @pulumi.getter
-    def id(self) -> _builtins.str:
-        return pulumi.get(self, "id")
-
-    @_builtins.property
-    @pulumi.getter
-    def precedence(self) -> _builtins.int:
-        """
-        Resolution order when a user is in several mapped groups; lower wins.
-        """
-        return pulumi.get(self, "precedence")
-
-    @_builtins.property
-    @pulumi.getter
-    def role(self) -> _builtins.str:
-        """
-        Organization role granted to members of the mapped SCIM group.
-        """
-        return pulumi.get(self, "role")
-
-    @_builtins.property
-    @pulumi.getter(name="scimGroupDisplayName")
-    def scim_group_display_name(self) -> _builtins.str:
-        return pulumi.get(self, "scim_group_display_name")
-
-    @_builtins.property
-    @pulumi.getter(name="scimGroupId")
-    def scim_group_id(self) -> _builtins.str:
-        """
-        ID of the SCIM group (from `GET /scim/groups`). `null` when the identity provider group has not been synced yet.
-        """
-        return pulumi.get(self, "scim_group_id")
-
-    @_builtins.property
-    @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> _builtins.str:
-        return pulumi.get(self, "updated_at")
-
-
-@pulumi.output_type
-class GetShadowRuleTargetsByokKeyResult(dict):
-    def __init__(__self__, *,
-                 allowed_models: Sequence[_builtins.str],
-                 id: _builtins.str,
-                 name: _builtins.str):
-        """
-        :param Sequence[_builtins.str] allowed_models: Models allowed by the key, or null if unrestricted.
-        :param _builtins.str id: Public key UUID.
-        :param _builtins.str name: Key name.
-        """
-        pulumi.set(__self__, "allowed_models", allowed_models)
-        pulumi.set(__self__, "id", id)
-        pulumi.set(__self__, "name", name)
-
-    @_builtins.property
-    @pulumi.getter(name="allowedModels")
-    def allowed_models(self) -> Sequence[_builtins.str]:
-        """
-        Models allowed by the key, or null if unrestricted.
-        """
-        return pulumi.get(self, "allowed_models")
-
-    @_builtins.property
-    @pulumi.getter
-    def id(self) -> _builtins.str:
-        """
-        Public key UUID.
-        """
-        return pulumi.get(self, "id")
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> _builtins.str:
-        """
-        Key name.
-        """
-        return pulumi.get(self, "name")
-
-
-@pulumi.output_type
-class GetShadowRuleTargetsEndpointResult(dict):
-    def __init__(__self__, *,
-                 id: _builtins.str,
-                 ineligibility_reasons: Sequence[_builtins.str],
-                 is_draft: _builtins.bool,
-                 is_private: _builtins.bool,
-                 model: _builtins.str,
-                 provider_name: _builtins.str,
-                 provider_region: _builtins.str,
-                 quantization: _builtins.str,
-                 service_tier: _builtins.str):
-        """
-        :param _builtins.str id: Endpoint UUID.
-        :param Sequence[_builtins.str] ineligibility_reasons: Reasons this endpoint cannot receive shadow traffic.
-        :param _builtins.bool is_draft: Whether this endpoint is a draft.
-        :param _builtins.bool is_private: Whether this endpoint is private.
-        :param _builtins.str model: Model variant permaslug.
-        :param _builtins.str provider_name: Provider name.
-        :param _builtins.str provider_region: Provider region.
-        :param _builtins.str quantization: Endpoint quantization.
-        :param _builtins.str service_tier: Endpoint service tier.
-        """
-        pulumi.set(__self__, "id", id)
-        pulumi.set(__self__, "ineligibility_reasons", ineligibility_reasons)
-        pulumi.set(__self__, "is_draft", is_draft)
-        pulumi.set(__self__, "is_private", is_private)
-        pulumi.set(__self__, "model", model)
-        pulumi.set(__self__, "provider_name", provider_name)
-        pulumi.set(__self__, "provider_region", provider_region)
-        pulumi.set(__self__, "quantization", quantization)
-        pulumi.set(__self__, "service_tier", service_tier)
-
-    @_builtins.property
-    @pulumi.getter
-    def id(self) -> _builtins.str:
-        """
-        Endpoint UUID.
-        """
-        return pulumi.get(self, "id")
-
-    @_builtins.property
-    @pulumi.getter(name="ineligibilityReasons")
-    def ineligibility_reasons(self) -> Sequence[_builtins.str]:
-        """
-        Reasons this endpoint cannot receive shadow traffic.
-        """
-        return pulumi.get(self, "ineligibility_reasons")
-
-    @_builtins.property
-    @pulumi.getter(name="isDraft")
-    def is_draft(self) -> _builtins.bool:
-        """
-        Whether this endpoint is a draft.
-        """
-        return pulumi.get(self, "is_draft")
-
-    @_builtins.property
-    @pulumi.getter(name="isPrivate")
-    def is_private(self) -> _builtins.bool:
-        """
-        Whether this endpoint is private.
-        """
-        return pulumi.get(self, "is_private")
-
-    @_builtins.property
-    @pulumi.getter
-    def model(self) -> _builtins.str:
-        """
-        Model variant permaslug.
-        """
-        return pulumi.get(self, "model")
-
-    @_builtins.property
-    @pulumi.getter(name="providerName")
-    def provider_name(self) -> _builtins.str:
-        """
-        Provider name.
-        """
-        return pulumi.get(self, "provider_name")
-
-    @_builtins.property
-    @pulumi.getter(name="providerRegion")
-    def provider_region(self) -> _builtins.str:
-        """
-        Provider region.
-        """
-        return pulumi.get(self, "provider_region")
-
-    @_builtins.property
-    @pulumi.getter
-    def quantization(self) -> _builtins.str:
-        """
-        Endpoint quantization.
-        """
-        return pulumi.get(self, "quantization")
-
-    @_builtins.property
-    @pulumi.getter(name="serviceTier")
-    def service_tier(self) -> _builtins.str:
-        """
-        Endpoint service tier.
-        """
-        return pulumi.get(self, "service_tier")
-
-
-@pulumi.output_type
-class GetShadowRulesRuleResult(dict):
-    def __init__(__self__, *,
-                 created_at: _builtins.str,
-                 enabled: _builtins.bool,
-                 id: _builtins.str,
-                 sample_percent: _builtins.int,
-                 source_model: _builtins.str,
-                 target_byok_key_id: _builtins.str,
-                 target_endpoint_id: _builtins.str,
-                 target_model: _builtins.str,
-                 updated_at: _builtins.str,
-                 workspace_id: _builtins.str):
-        """
-        :param _builtins.str created_at: Creation timestamp.
-        :param _builtins.bool enabled: Whether the rule is enabled.
-        :param _builtins.str id: Rule UUID.
-        :param _builtins.int sample_percent: Sampling percentage, or null for all matching traffic.
-        :param _builtins.str source_model: Model variant to match.
-        :param _builtins.str target_byok_key_id: Public BYOK key UUID, if used.
-        :param _builtins.str target_endpoint_id: Pinned endpoint UUID, if used.
-        :param _builtins.str target_model: Model override, or null to use the source model.
-        :param _builtins.str updated_at: Last update timestamp.
-        :param _builtins.str workspace_id: Workspace UUID.
-        """
-        pulumi.set(__self__, "created_at", created_at)
-        pulumi.set(__self__, "enabled", enabled)
-        pulumi.set(__self__, "id", id)
-        pulumi.set(__self__, "sample_percent", sample_percent)
-        pulumi.set(__self__, "source_model", source_model)
-        pulumi.set(__self__, "target_byok_key_id", target_byok_key_id)
-        pulumi.set(__self__, "target_endpoint_id", target_endpoint_id)
-        pulumi.set(__self__, "target_model", target_model)
-        pulumi.set(__self__, "updated_at", updated_at)
-        pulumi.set(__self__, "workspace_id", workspace_id)
-
-    @_builtins.property
-    @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
-        """
-        Creation timestamp.
-        """
-        return pulumi.get(self, "created_at")
-
-    @_builtins.property
-    @pulumi.getter
-    def enabled(self) -> _builtins.bool:
-        """
-        Whether the rule is enabled.
-        """
-        return pulumi.get(self, "enabled")
-
-    @_builtins.property
-    @pulumi.getter
-    def id(self) -> _builtins.str:
-        """
-        Rule UUID.
-        """
-        return pulumi.get(self, "id")
-
-    @_builtins.property
-    @pulumi.getter(name="samplePercent")
-    def sample_percent(self) -> _builtins.int:
-        """
-        Sampling percentage, or null for all matching traffic.
-        """
-        return pulumi.get(self, "sample_percent")
-
-    @_builtins.property
-    @pulumi.getter(name="sourceModel")
-    def source_model(self) -> _builtins.str:
-        """
-        Model variant to match.
-        """
-        return pulumi.get(self, "source_model")
-
-    @_builtins.property
-    @pulumi.getter(name="targetByokKeyId")
-    def target_byok_key_id(self) -> _builtins.str:
-        """
-        Public BYOK key UUID, if used.
-        """
-        return pulumi.get(self, "target_byok_key_id")
-
-    @_builtins.property
-    @pulumi.getter(name="targetEndpointId")
-    def target_endpoint_id(self) -> _builtins.str:
-        """
-        Pinned endpoint UUID, if used.
-        """
-        return pulumi.get(self, "target_endpoint_id")
-
-    @_builtins.property
-    @pulumi.getter(name="targetModel")
-    def target_model(self) -> _builtins.str:
-        """
-        Model override, or null to use the source model.
-        """
-        return pulumi.get(self, "target_model")
-
-    @_builtins.property
-    @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> _builtins.str:
-        """
-        Last update timestamp.
-        """
-        return pulumi.get(self, "updated_at")
-
-    @_builtins.property
-    @pulumi.getter(name="workspaceId")
-    def workspace_id(self) -> _builtins.str:
-        """
-        Workspace UUID.
-        """
-        return pulumi.get(self, "workspace_id")
-
-
-@pulumi.output_type
-class GetWorkspaceApiKeyTagPolicyResult(dict):
-    def __init__(__self__, *,
-                 effective_required_tag_keys: Sequence[_builtins.str],
-                 is_admin_defined_keys_only: _builtins.bool,
-                 is_tags_required_on_new_keys: _builtins.bool,
-                 required_tag_keys: Sequence[_builtins.str]):
-        """
-        :param Sequence[_builtins.str] effective_required_tag_keys: Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.
-        :param _builtins.bool is_admin_defined_keys_only: When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
-        :param _builtins.bool is_tags_required_on_new_keys: When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`.
-        :param Sequence[_builtins.str] required_tag_keys: Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization's own required keys.
-        """
-        pulumi.set(__self__, "effective_required_tag_keys", effective_required_tag_keys)
-        pulumi.set(__self__, "is_admin_defined_keys_only", is_admin_defined_keys_only)
-        pulumi.set(__self__, "is_tags_required_on_new_keys", is_tags_required_on_new_keys)
-        pulumi.set(__self__, "required_tag_keys", required_tag_keys)
-
-    @_builtins.property
-    @pulumi.getter(name="effectiveRequiredTagKeys")
-    def effective_required_tag_keys(self) -> Sequence[_builtins.str]:
-        """
-        Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.
-        """
-        return pulumi.get(self, "effective_required_tag_keys")
-
-    @_builtins.property
-    @pulumi.getter(name="isAdminDefinedKeysOnly")
-    def is_admin_defined_keys_only(self) -> _builtins.bool:
-        """
-        When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
-        """
-        return pulumi.get(self, "is_admin_defined_keys_only")
-
-    @_builtins.property
-    @pulumi.getter(name="isTagsRequiredOnNewKeys")
-    def is_tags_required_on_new_keys(self) -> _builtins.bool:
-        """
-        When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`.
-        """
-        return pulumi.get(self, "is_tags_required_on_new_keys")
-
-    @_builtins.property
-    @pulumi.getter(name="requiredTagKeys")
-    def required_tag_keys(self) -> Sequence[_builtins.str]:
-        """
-        Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization's own required keys.
-        """
-        return pulumi.get(self, "required_tag_keys")
 
 
 @pulumi.output_type
@@ -27565,434 +22710,8 @@ class GetWorkspaceMembersDataResult(dict):
 
 
 @pulumi.output_type
-class GetWorkspaceRoutingConfigDefaultResult(dict):
-    def __init__(__self__, *,
-                 provider: _builtins.str,
-                 splits: Sequence['outputs.GetWorkspaceRoutingConfigDefaultSplitResult'],
-                 type: _builtins.str):
-        pulumi.set(__self__, "provider", provider)
-        pulumi.set(__self__, "splits", splits)
-        pulumi.set(__self__, "type", type)
-
-    @_builtins.property
-    @pulumi.getter
-    def provider(self) -> _builtins.str:
-        return pulumi.get(self, "provider")
-
-    @_builtins.property
-    @pulumi.getter
-    def splits(self) -> Sequence['outputs.GetWorkspaceRoutingConfigDefaultSplitResult']:
-        return pulumi.get(self, "splits")
-
-    @_builtins.property
-    @pulumi.getter
-    def type(self) -> _builtins.str:
-        return pulumi.get(self, "type")
-
-
-@pulumi.output_type
-class GetWorkspaceRoutingConfigDefaultSplitResult(dict):
-    def __init__(__self__, *,
-                 provider: _builtins.str,
-                 share: _builtins.int,
-                 type: _builtins.str):
-        pulumi.set(__self__, "provider", provider)
-        pulumi.set(__self__, "share", share)
-        pulumi.set(__self__, "type", type)
-
-    @_builtins.property
-    @pulumi.getter
-    def provider(self) -> _builtins.str:
-        return pulumi.get(self, "provider")
-
-    @_builtins.property
-    @pulumi.getter
-    def share(self) -> _builtins.int:
-        return pulumi.get(self, "share")
-
-    @_builtins.property
-    @pulumi.getter
-    def type(self) -> _builtins.str:
-        return pulumi.get(self, "type")
-
-
-@pulumi.output_type
-class GetWorkspaceRoutingConfigModelsResult(dict):
-    def __init__(__self__, *,
-                 entries: Sequence['outputs.GetWorkspaceRoutingConfigModelsEntryResult']):
-        pulumi.set(__self__, "entries", entries)
-
-    @_builtins.property
-    @pulumi.getter
-    def entries(self) -> Sequence['outputs.GetWorkspaceRoutingConfigModelsEntryResult']:
-        return pulumi.get(self, "entries")
-
-
-@pulumi.output_type
-class GetWorkspaceRoutingConfigModelsEntryResult(dict):
-    def __init__(__self__, *,
-                 provider: _builtins.str,
-                 splits: Sequence['outputs.GetWorkspaceRoutingConfigModelsEntrySplitResult'],
-                 type: _builtins.str):
-        pulumi.set(__self__, "provider", provider)
-        pulumi.set(__self__, "splits", splits)
-        pulumi.set(__self__, "type", type)
-
-    @_builtins.property
-    @pulumi.getter
-    def provider(self) -> _builtins.str:
-        return pulumi.get(self, "provider")
-
-    @_builtins.property
-    @pulumi.getter
-    def splits(self) -> Sequence['outputs.GetWorkspaceRoutingConfigModelsEntrySplitResult']:
-        return pulumi.get(self, "splits")
-
-    @_builtins.property
-    @pulumi.getter
-    def type(self) -> _builtins.str:
-        return pulumi.get(self, "type")
-
-
-@pulumi.output_type
-class GetWorkspaceRoutingConfigModelsEntrySplitResult(dict):
-    def __init__(__self__, *,
-                 provider: _builtins.str,
-                 share: _builtins.int,
-                 type: _builtins.str):
-        pulumi.set(__self__, "provider", provider)
-        pulumi.set(__self__, "share", share)
-        pulumi.set(__self__, "type", type)
-
-    @_builtins.property
-    @pulumi.getter
-    def provider(self) -> _builtins.str:
-        return pulumi.get(self, "provider")
-
-    @_builtins.property
-    @pulumi.getter
-    def share(self) -> _builtins.int:
-        return pulumi.get(self, "share")
-
-    @_builtins.property
-    @pulumi.getter
-    def type(self) -> _builtins.str:
-        return pulumi.get(self, "type")
-
-
-@pulumi.output_type
-class GetWorkspaceRoutingConfigProblemResult(dict):
-    def __init__(__self__, *,
-                 code: _builtins.str,
-                 entry: 'outputs.GetWorkspaceRoutingConfigProblemEntryResult',
-                 list: 'outputs.GetWorkspaceRoutingConfigProblemListResult',
-                 model: _builtins.str):
-        pulumi.set(__self__, "code", code)
-        pulumi.set(__self__, "entry", entry)
-        pulumi.set(__self__, "list", list)
-        pulumi.set(__self__, "model", model)
-
-    @_builtins.property
-    @pulumi.getter
-    def code(self) -> _builtins.str:
-        return pulumi.get(self, "code")
-
-    @_builtins.property
-    @pulumi.getter
-    def entry(self) -> 'outputs.GetWorkspaceRoutingConfigProblemEntryResult':
-        return pulumi.get(self, "entry")
-
-    @_builtins.property
-    @pulumi.getter
-    def list(self) -> 'outputs.GetWorkspaceRoutingConfigProblemListResult':
-        return pulumi.get(self, "list")
-
-    @_builtins.property
-    @pulumi.getter
-    def model(self) -> _builtins.str:
-        return pulumi.get(self, "model")
-
-
-@pulumi.output_type
-class GetWorkspaceRoutingConfigProblemEntryResult(dict):
-    def __init__(__self__, *,
-                 provider: _builtins.str,
-                 type: _builtins.str):
-        pulumi.set(__self__, "provider", provider)
-        pulumi.set(__self__, "type", type)
-
-    @_builtins.property
-    @pulumi.getter
-    def provider(self) -> _builtins.str:
-        return pulumi.get(self, "provider")
-
-    @_builtins.property
-    @pulumi.getter
-    def type(self) -> _builtins.str:
-        return pulumi.get(self, "type")
-
-
-@pulumi.output_type
-class GetWorkspaceRoutingConfigProblemListResult(dict):
-    def __init__(__self__, *,
-                 key: _builtins.str,
-                 level: _builtins.str):
-        pulumi.set(__self__, "key", key)
-        pulumi.set(__self__, "level", level)
-
-    @_builtins.property
-    @pulumi.getter
-    def key(self) -> _builtins.str:
-        return pulumi.get(self, "key")
-
-    @_builtins.property
-    @pulumi.getter
-    def level(self) -> _builtins.str:
-        return pulumi.get(self, "level")
-
-
-@pulumi.output_type
-class GetWorkspaceRoutingConfigRequestOverridesResult(dict):
-    def __init__(__self__, *,
-                 default_action: _builtins.str,
-                 fields: Mapping[str, _builtins.str]):
-        pulumi.set(__self__, "default_action", default_action)
-        pulumi.set(__self__, "fields", fields)
-
-    @_builtins.property
-    @pulumi.getter(name="defaultAction")
-    def default_action(self) -> _builtins.str:
-        return pulumi.get(self, "default_action")
-
-    @_builtins.property
-    @pulumi.getter
-    def fields(self) -> Mapping[str, _builtins.str]:
-        return pulumi.get(self, "fields")
-
-
-@pulumi.output_type
-class GetWorkspaceRoutingConfigsDataResult(dict):
-    def __init__(__self__, *,
-                 created_at: _builtins.str,
-                 defaults: Sequence['outputs.GetWorkspaceRoutingConfigsDataDefaultResult'],
-                 id: _builtins.str,
-                 models: Mapping[str, 'outputs.GetWorkspaceRoutingConfigsDataModelsResult'],
-                 request_overrides: 'outputs.GetWorkspaceRoutingConfigsDataRequestOverridesResult',
-                 updated_at: _builtins.str,
-                 workspace_id: _builtins.str):
-        """
-        :param _builtins.str created_at: Time when the API created the configuration (RFC 3339).
-        :param Sequence['GetWorkspaceRoutingConfigsDataDefaultArgs'] defaults: OpenRouter uses this ordered list when the model has no list of its own.
-        :param _builtins.str id: Routing configuration ID.
-        :param Mapping[str, 'GetWorkspaceRoutingConfigsDataModelsArgs'] models: Lists by model permaslug, the model's permanent API identifier. Each model has an `entries` list. The data source returns an empty map when the workspace has no model lists.
-        :param 'GetWorkspaceRoutingConfigsDataRequestOverridesArgs' request_overrides: Rules for routing options that clients send with a request, such as `provider.order`.
-        :param _builtins.str updated_at: Time of the last update (RFC 3339).
-        :param _builtins.str workspace_id: Workspace UUID.
-        """
-        pulumi.set(__self__, "created_at", created_at)
-        pulumi.set(__self__, "defaults", defaults)
-        pulumi.set(__self__, "id", id)
-        pulumi.set(__self__, "models", models)
-        pulumi.set(__self__, "request_overrides", request_overrides)
-        pulumi.set(__self__, "updated_at", updated_at)
-        pulumi.set(__self__, "workspace_id", workspace_id)
-
-    @_builtins.property
-    @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
-        """
-        Time when the API created the configuration (RFC 3339).
-        """
-        return pulumi.get(self, "created_at")
-
-    @_builtins.property
-    @pulumi.getter
-    def defaults(self) -> Sequence['outputs.GetWorkspaceRoutingConfigsDataDefaultResult']:
-        """
-        OpenRouter uses this ordered list when the model has no list of its own.
-        """
-        return pulumi.get(self, "defaults")
-
-    @_builtins.property
-    @pulumi.getter
-    def id(self) -> _builtins.str:
-        """
-        Routing configuration ID.
-        """
-        return pulumi.get(self, "id")
-
-    @_builtins.property
-    @pulumi.getter
-    def models(self) -> Mapping[str, 'outputs.GetWorkspaceRoutingConfigsDataModelsResult']:
-        """
-        Lists by model permaslug, the model's permanent API identifier. Each model has an `entries` list. The data source returns an empty map when the workspace has no model lists.
-        """
-        return pulumi.get(self, "models")
-
-    @_builtins.property
-    @pulumi.getter(name="requestOverrides")
-    def request_overrides(self) -> 'outputs.GetWorkspaceRoutingConfigsDataRequestOverridesResult':
-        """
-        Rules for routing options that clients send with a request, such as `provider.order`.
-        """
-        return pulumi.get(self, "request_overrides")
-
-    @_builtins.property
-    @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> _builtins.str:
-        """
-        Time of the last update (RFC 3339).
-        """
-        return pulumi.get(self, "updated_at")
-
-    @_builtins.property
-    @pulumi.getter(name="workspaceId")
-    def workspace_id(self) -> _builtins.str:
-        """
-        Workspace UUID.
-        """
-        return pulumi.get(self, "workspace_id")
-
-
-@pulumi.output_type
-class GetWorkspaceRoutingConfigsDataDefaultResult(dict):
-    def __init__(__self__, *,
-                 provider: _builtins.str,
-                 splits: Sequence['outputs.GetWorkspaceRoutingConfigsDataDefaultSplitResult'],
-                 type: _builtins.str):
-        pulumi.set(__self__, "provider", provider)
-        pulumi.set(__self__, "splits", splits)
-        pulumi.set(__self__, "type", type)
-
-    @_builtins.property
-    @pulumi.getter
-    def provider(self) -> _builtins.str:
-        return pulumi.get(self, "provider")
-
-    @_builtins.property
-    @pulumi.getter
-    def splits(self) -> Sequence['outputs.GetWorkspaceRoutingConfigsDataDefaultSplitResult']:
-        return pulumi.get(self, "splits")
-
-    @_builtins.property
-    @pulumi.getter
-    def type(self) -> _builtins.str:
-        return pulumi.get(self, "type")
-
-
-@pulumi.output_type
-class GetWorkspaceRoutingConfigsDataDefaultSplitResult(dict):
-    def __init__(__self__, *,
-                 provider: _builtins.str,
-                 share: _builtins.int,
-                 type: _builtins.str):
-        pulumi.set(__self__, "provider", provider)
-        pulumi.set(__self__, "share", share)
-        pulumi.set(__self__, "type", type)
-
-    @_builtins.property
-    @pulumi.getter
-    def provider(self) -> _builtins.str:
-        return pulumi.get(self, "provider")
-
-    @_builtins.property
-    @pulumi.getter
-    def share(self) -> _builtins.int:
-        return pulumi.get(self, "share")
-
-    @_builtins.property
-    @pulumi.getter
-    def type(self) -> _builtins.str:
-        return pulumi.get(self, "type")
-
-
-@pulumi.output_type
-class GetWorkspaceRoutingConfigsDataModelsResult(dict):
-    def __init__(__self__, *,
-                 entries: Sequence['outputs.GetWorkspaceRoutingConfigsDataModelsEntryResult']):
-        pulumi.set(__self__, "entries", entries)
-
-    @_builtins.property
-    @pulumi.getter
-    def entries(self) -> Sequence['outputs.GetWorkspaceRoutingConfigsDataModelsEntryResult']:
-        return pulumi.get(self, "entries")
-
-
-@pulumi.output_type
-class GetWorkspaceRoutingConfigsDataModelsEntryResult(dict):
-    def __init__(__self__, *,
-                 provider: _builtins.str,
-                 splits: Sequence['outputs.GetWorkspaceRoutingConfigsDataModelsEntrySplitResult'],
-                 type: _builtins.str):
-        pulumi.set(__self__, "provider", provider)
-        pulumi.set(__self__, "splits", splits)
-        pulumi.set(__self__, "type", type)
-
-    @_builtins.property
-    @pulumi.getter
-    def provider(self) -> _builtins.str:
-        return pulumi.get(self, "provider")
-
-    @_builtins.property
-    @pulumi.getter
-    def splits(self) -> Sequence['outputs.GetWorkspaceRoutingConfigsDataModelsEntrySplitResult']:
-        return pulumi.get(self, "splits")
-
-    @_builtins.property
-    @pulumi.getter
-    def type(self) -> _builtins.str:
-        return pulumi.get(self, "type")
-
-
-@pulumi.output_type
-class GetWorkspaceRoutingConfigsDataModelsEntrySplitResult(dict):
-    def __init__(__self__, *,
-                 provider: _builtins.str,
-                 share: _builtins.int,
-                 type: _builtins.str):
-        pulumi.set(__self__, "provider", provider)
-        pulumi.set(__self__, "share", share)
-        pulumi.set(__self__, "type", type)
-
-    @_builtins.property
-    @pulumi.getter
-    def provider(self) -> _builtins.str:
-        return pulumi.get(self, "provider")
-
-    @_builtins.property
-    @pulumi.getter
-    def share(self) -> _builtins.int:
-        return pulumi.get(self, "share")
-
-    @_builtins.property
-    @pulumi.getter
-    def type(self) -> _builtins.str:
-        return pulumi.get(self, "type")
-
-
-@pulumi.output_type
-class GetWorkspaceRoutingConfigsDataRequestOverridesResult(dict):
-    def __init__(__self__, *,
-                 default_action: _builtins.str,
-                 fields: Mapping[str, _builtins.str]):
-        pulumi.set(__self__, "default_action", default_action)
-        pulumi.set(__self__, "fields", fields)
-
-    @_builtins.property
-    @pulumi.getter(name="defaultAction")
-    def default_action(self) -> _builtins.str:
-        return pulumi.get(self, "default_action")
-
-    @_builtins.property
-    @pulumi.getter
-    def fields(self) -> Mapping[str, _builtins.str]:
-        return pulumi.get(self, "fields")
-
-
-@pulumi.output_type
 class GetWorkspacesDataResult(dict):
     def __init__(__self__, *,
-                 api_key_tag_policy: 'outputs.GetWorkspacesDataApiKeyTagPolicyResult',
                  created_at: _builtins.str,
                  created_by: _builtins.str,
                  default_guardrail_id: _builtins.str,
@@ -28009,11 +22728,9 @@ class GetWorkspacesDataResult(dict):
                  is_observability_broadcast_enabled: _builtins.bool,
                  is_observability_io_logging_enabled: _builtins.bool,
                  name: _builtins.str,
-                 shadow_api_key_hash: _builtins.str,
                  slug: _builtins.str,
                  updated_at: _builtins.str):
         """
-        :param 'GetWorkspacesDataApiKeyTagPolicyArgs' api_key_tag_policy: This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.
         :param _builtins.str created_at: ISO 8601 timestamp of when the workspace was created
         :param _builtins.str created_by: User ID of the workspace creator
         :param _builtins.str default_guardrail_id: Deterministic ID derived from the workspace ID. The default guardrail is materialized when its configuration is first written.
@@ -28023,18 +22740,16 @@ class GetWorkspacesDataResult(dict):
         :param _builtins.str description: Description of the workspace
         :param Sequence[_builtins.str] disabled_server_tools: OpenRouter server tools (e.g. openrouter:web_search) that requests in this workspace may not invoke. Null means no tools are disabled.
         :param _builtins.str id: Unique identifier for the workspace
-        :param _builtins.bool include_byok_in_budgets: Whether BYOK (bring-your-own-key) spend counts toward this workspace's budgets. Omitted without settings and budget visibility. Set it via the workspace budget endpoints.
-        :param Sequence[_builtins.int] io_logging_api_key_ids: API key IDs used to filter I/O logging. Null means all keys are logged. Omitted without access to workspace settings and API key identifiers.
+        :param _builtins.bool include_byok_in_budgets: Whether BYOK (bring-your-own-key) spend counts toward this workspace's budgets. Set it via the workspace budget endpoints.
+        :param Sequence[_builtins.int] io_logging_api_key_ids: Optional array of API key IDs to filter I/O logging. Null means all keys are logged.
         :param _builtins.float io_logging_sampling_rate: Sampling rate for I/O logging (0.0001-1). 1 means 100% of requests are logged.
         :param _builtins.bool is_data_discount_logging_enabled: Whether data discount logging is enabled for this workspace
         :param _builtins.bool is_observability_broadcast_enabled: Whether broadcast is enabled for this workspace
         :param _builtins.bool is_observability_io_logging_enabled: Whether private logging is enabled for this workspace
         :param _builtins.str name: Name of the workspace
-        :param _builtins.str shadow_api_key_hash: Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted.
         :param _builtins.str slug: URL-friendly slug for the workspace
         :param _builtins.str updated_at: ISO 8601 timestamp of when the workspace was last updated
         """
-        pulumi.set(__self__, "api_key_tag_policy", api_key_tag_policy)
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "created_by", created_by)
         pulumi.set(__self__, "default_guardrail_id", default_guardrail_id)
@@ -28051,17 +22766,8 @@ class GetWorkspacesDataResult(dict):
         pulumi.set(__self__, "is_observability_broadcast_enabled", is_observability_broadcast_enabled)
         pulumi.set(__self__, "is_observability_io_logging_enabled", is_observability_io_logging_enabled)
         pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "shadow_api_key_hash", shadow_api_key_hash)
         pulumi.set(__self__, "slug", slug)
         pulumi.set(__self__, "updated_at", updated_at)
-
-    @_builtins.property
-    @pulumi.getter(name="apiKeyTagPolicy")
-    def api_key_tag_policy(self) -> 'outputs.GetWorkspacesDataApiKeyTagPolicyResult':
-        """
-        This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.
-        """
-        return pulumi.get(self, "api_key_tag_policy")
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
@@ -28139,7 +22845,7 @@ class GetWorkspacesDataResult(dict):
     @pulumi.getter(name="includeByokInBudgets")
     def include_byok_in_budgets(self) -> _builtins.bool:
         """
-        Whether BYOK (bring-your-own-key) spend counts toward this workspace's budgets. Omitted without settings and budget visibility. Set it via the workspace budget endpoints.
+        Whether BYOK (bring-your-own-key) spend counts toward this workspace's budgets. Set it via the workspace budget endpoints.
         """
         return pulumi.get(self, "include_byok_in_budgets")
 
@@ -28147,7 +22853,7 @@ class GetWorkspacesDataResult(dict):
     @pulumi.getter(name="ioLoggingApiKeyIds")
     def io_logging_api_key_ids(self) -> Sequence[_builtins.int]:
         """
-        API key IDs used to filter I/O logging. Null means all keys are logged. Omitted without access to workspace settings and API key identifiers.
+        Optional array of API key IDs to filter I/O logging. Null means all keys are logged.
         """
         return pulumi.get(self, "io_logging_api_key_ids")
 
@@ -28192,14 +22898,6 @@ class GetWorkspacesDataResult(dict):
         return pulumi.get(self, "name")
 
     @_builtins.property
-    @pulumi.getter(name="shadowApiKeyHash")
-    def shadow_api_key_hash(self) -> _builtins.str:
-        """
-        Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted.
-        """
-        return pulumi.get(self, "shadow_api_key_hash")
-
-    @_builtins.property
     @pulumi.getter
     def slug(self) -> _builtins.str:
         """
@@ -28214,56 +22912,5 @@ class GetWorkspacesDataResult(dict):
         ISO 8601 timestamp of when the workspace was last updated
         """
         return pulumi.get(self, "updated_at")
-
-
-@pulumi.output_type
-class GetWorkspacesDataApiKeyTagPolicyResult(dict):
-    def __init__(__self__, *,
-                 effective_required_tag_keys: Sequence[_builtins.str],
-                 is_admin_defined_keys_only: _builtins.bool,
-                 is_tags_required_on_new_keys: _builtins.bool,
-                 required_tag_keys: Sequence[_builtins.str]):
-        """
-        :param Sequence[_builtins.str] effective_required_tag_keys: Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.
-        :param _builtins.bool is_admin_defined_keys_only: When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
-        :param _builtins.bool is_tags_required_on_new_keys: When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`.
-        :param Sequence[_builtins.str] required_tag_keys: Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization's own required keys.
-        """
-        pulumi.set(__self__, "effective_required_tag_keys", effective_required_tag_keys)
-        pulumi.set(__self__, "is_admin_defined_keys_only", is_admin_defined_keys_only)
-        pulumi.set(__self__, "is_tags_required_on_new_keys", is_tags_required_on_new_keys)
-        pulumi.set(__self__, "required_tag_keys", required_tag_keys)
-
-    @_builtins.property
-    @pulumi.getter(name="effectiveRequiredTagKeys")
-    def effective_required_tag_keys(self) -> Sequence[_builtins.str]:
-        """
-        Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.
-        """
-        return pulumi.get(self, "effective_required_tag_keys")
-
-    @_builtins.property
-    @pulumi.getter(name="isAdminDefinedKeysOnly")
-    def is_admin_defined_keys_only(self) -> _builtins.bool:
-        """
-        When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
-        """
-        return pulumi.get(self, "is_admin_defined_keys_only")
-
-    @_builtins.property
-    @pulumi.getter(name="isTagsRequiredOnNewKeys")
-    def is_tags_required_on_new_keys(self) -> _builtins.bool:
-        """
-        When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`.
-        """
-        return pulumi.get(self, "is_tags_required_on_new_keys")
-
-    @_builtins.property
-    @pulumi.getter(name="requiredTagKeys")
-    def required_tag_keys(self) -> Sequence[_builtins.str]:
-        """
-        Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization's own required keys.
-        """
-        return pulumi.get(self, "required_tag_keys")
 
 

@@ -55,41 +55,6 @@ export const getGuardrailMemberAssignments: typeof import("./getGuardrailMemberA
 export const getGuardrailMemberAssignmentsOutput: typeof import("./getGuardrailMemberAssignments").getGuardrailMemberAssignmentsOutput = null as any;
 utilities.lazyLoad(exports, ["getGuardrailMemberAssignments","getGuardrailMemberAssignmentsOutput"], () => require("./getGuardrailMemberAssignments"));
 
-export { GetGuardrailPolicyBudgetArgs, GetGuardrailPolicyBudgetResult, GetGuardrailPolicyBudgetOutputArgs } from "./getGuardrailPolicyBudget";
-export const getGuardrailPolicyBudget: typeof import("./getGuardrailPolicyBudget").getGuardrailPolicyBudget = null as any;
-export const getGuardrailPolicyBudgetOutput: typeof import("./getGuardrailPolicyBudget").getGuardrailPolicyBudgetOutput = null as any;
-utilities.lazyLoad(exports, ["getGuardrailPolicyBudget","getGuardrailPolicyBudgetOutput"], () => require("./getGuardrailPolicyBudget"));
-
-export { GetGuardrailPolicyCapacityArgs, GetGuardrailPolicyCapacityResult, GetGuardrailPolicyCapacityOutputArgs } from "./getGuardrailPolicyCapacity";
-export const getGuardrailPolicyCapacity: typeof import("./getGuardrailPolicyCapacity").getGuardrailPolicyCapacity = null as any;
-export const getGuardrailPolicyCapacityOutput: typeof import("./getGuardrailPolicyCapacity").getGuardrailPolicyCapacityOutput = null as any;
-utilities.lazyLoad(exports, ["getGuardrailPolicyCapacity","getGuardrailPolicyCapacityOutput"], () => require("./getGuardrailPolicyCapacity"));
-
-export { GetGuardrailPolicyModelAvailabilityArgs, GetGuardrailPolicyModelAvailabilityResult, GetGuardrailPolicyModelAvailabilityOutputArgs } from "./getGuardrailPolicyModelAvailability";
-export const getGuardrailPolicyModelAvailability: typeof import("./getGuardrailPolicyModelAvailability").getGuardrailPolicyModelAvailability = null as any;
-export const getGuardrailPolicyModelAvailabilityOutput: typeof import("./getGuardrailPolicyModelAvailability").getGuardrailPolicyModelAvailabilityOutput = null as any;
-utilities.lazyLoad(exports, ["getGuardrailPolicyModelAvailability","getGuardrailPolicyModelAvailabilityOutput"], () => require("./getGuardrailPolicyModelAvailability"));
-
-export { GetGuardrailPolicyModerationArgs, GetGuardrailPolicyModerationResult, GetGuardrailPolicyModerationOutputArgs } from "./getGuardrailPolicyModeration";
-export const getGuardrailPolicyModeration: typeof import("./getGuardrailPolicyModeration").getGuardrailPolicyModeration = null as any;
-export const getGuardrailPolicyModerationOutput: typeof import("./getGuardrailPolicyModeration").getGuardrailPolicyModerationOutput = null as any;
-utilities.lazyLoad(exports, ["getGuardrailPolicyModeration","getGuardrailPolicyModerationOutput"], () => require("./getGuardrailPolicyModeration"));
-
-export { GetGuardrailPolicyScimGroupAssignmentArgs, GetGuardrailPolicyScimGroupAssignmentResult, GetGuardrailPolicyScimGroupAssignmentOutputArgs } from "./getGuardrailPolicyScimGroupAssignment";
-export const getGuardrailPolicyScimGroupAssignment: typeof import("./getGuardrailPolicyScimGroupAssignment").getGuardrailPolicyScimGroupAssignment = null as any;
-export const getGuardrailPolicyScimGroupAssignmentOutput: typeof import("./getGuardrailPolicyScimGroupAssignment").getGuardrailPolicyScimGroupAssignmentOutput = null as any;
-utilities.lazyLoad(exports, ["getGuardrailPolicyScimGroupAssignment","getGuardrailPolicyScimGroupAssignmentOutput"], () => require("./getGuardrailPolicyScimGroupAssignment"));
-
-export { GetGuardrailPolicyScimGroupAssignmentsResult } from "./getGuardrailPolicyScimGroupAssignments";
-export const getGuardrailPolicyScimGroupAssignments: typeof import("./getGuardrailPolicyScimGroupAssignments").getGuardrailPolicyScimGroupAssignments = null as any;
-export const getGuardrailPolicyScimGroupAssignmentsOutput: typeof import("./getGuardrailPolicyScimGroupAssignments").getGuardrailPolicyScimGroupAssignmentsOutput = null as any;
-utilities.lazyLoad(exports, ["getGuardrailPolicyScimGroupAssignments","getGuardrailPolicyScimGroupAssignmentsOutput"], () => require("./getGuardrailPolicyScimGroupAssignments"));
-
-export { GetGuardrailPolicyScimGroupOptOutsArgs, GetGuardrailPolicyScimGroupOptOutsResult, GetGuardrailPolicyScimGroupOptOutsOutputArgs } from "./getGuardrailPolicyScimGroupOptOuts";
-export const getGuardrailPolicyScimGroupOptOuts: typeof import("./getGuardrailPolicyScimGroupOptOuts").getGuardrailPolicyScimGroupOptOuts = null as any;
-export const getGuardrailPolicyScimGroupOptOutsOutput: typeof import("./getGuardrailPolicyScimGroupOptOuts").getGuardrailPolicyScimGroupOptOutsOutput = null as any;
-utilities.lazyLoad(exports, ["getGuardrailPolicyScimGroupOptOuts","getGuardrailPolicyScimGroupOptOutsOutput"], () => require("./getGuardrailPolicyScimGroupOptOuts"));
-
 export { GetGuardrailsArgs, GetGuardrailsResult, GetGuardrailsOutputArgs } from "./getGuardrails";
 export const getGuardrails: typeof import("./getGuardrails").getGuardrails = null as any;
 export const getGuardrailsOutput: typeof import("./getGuardrails").getGuardrailsOutput = null as any;
@@ -150,35 +115,10 @@ export const getScimGroupMapping: typeof import("./getScimGroupMapping").getScim
 export const getScimGroupMappingOutput: typeof import("./getScimGroupMapping").getScimGroupMappingOutput = null as any;
 utilities.lazyLoad(exports, ["getScimGroupMapping","getScimGroupMappingOutput"], () => require("./getScimGroupMapping"));
 
-export { GetScimGroupMappingsResult } from "./getScimGroupMappings";
-export const getScimGroupMappings: typeof import("./getScimGroupMappings").getScimGroupMappings = null as any;
-export const getScimGroupMappingsOutput: typeof import("./getScimGroupMappings").getScimGroupMappingsOutput = null as any;
-utilities.lazyLoad(exports, ["getScimGroupMappings","getScimGroupMappingsOutput"], () => require("./getScimGroupMappings"));
-
 export { GetScimGroupsArgs, GetScimGroupsResult, GetScimGroupsOutputArgs } from "./getScimGroups";
 export const getScimGroups: typeof import("./getScimGroups").getScimGroups = null as any;
 export const getScimGroupsOutput: typeof import("./getScimGroups").getScimGroupsOutput = null as any;
 utilities.lazyLoad(exports, ["getScimGroups","getScimGroupsOutput"], () => require("./getScimGroups"));
-
-export { GetScimOrganizationRoleMappingsResult } from "./getScimOrganizationRoleMappings";
-export const getScimOrganizationRoleMappings: typeof import("./getScimOrganizationRoleMappings").getScimOrganizationRoleMappings = null as any;
-export const getScimOrganizationRoleMappingsOutput: typeof import("./getScimOrganizationRoleMappings").getScimOrganizationRoleMappingsOutput = null as any;
-utilities.lazyLoad(exports, ["getScimOrganizationRoleMappings","getScimOrganizationRoleMappingsOutput"], () => require("./getScimOrganizationRoleMappings"));
-
-export { GetShadowRuleArgs, GetShadowRuleResult, GetShadowRuleOutputArgs } from "./getShadowRule";
-export const getShadowRule: typeof import("./getShadowRule").getShadowRule = null as any;
-export const getShadowRuleOutput: typeof import("./getShadowRule").getShadowRuleOutput = null as any;
-utilities.lazyLoad(exports, ["getShadowRule","getShadowRuleOutput"], () => require("./getShadowRule"));
-
-export { GetShadowRuleTargetsArgs, GetShadowRuleTargetsResult, GetShadowRuleTargetsOutputArgs } from "./getShadowRuleTargets";
-export const getShadowRuleTargets: typeof import("./getShadowRuleTargets").getShadowRuleTargets = null as any;
-export const getShadowRuleTargetsOutput: typeof import("./getShadowRuleTargets").getShadowRuleTargetsOutput = null as any;
-utilities.lazyLoad(exports, ["getShadowRuleTargets","getShadowRuleTargetsOutput"], () => require("./getShadowRuleTargets"));
-
-export { GetShadowRulesArgs, GetShadowRulesResult, GetShadowRulesOutputArgs } from "./getShadowRules";
-export const getShadowRules: typeof import("./getShadowRules").getShadowRules = null as any;
-export const getShadowRulesOutput: typeof import("./getShadowRules").getShadowRulesOutput = null as any;
-utilities.lazyLoad(exports, ["getShadowRules","getShadowRulesOutput"], () => require("./getShadowRules"));
 
 export { GetWorkspaceArgs, GetWorkspaceResult, GetWorkspaceOutputArgs } from "./getWorkspace";
 export const getWorkspace: typeof import("./getWorkspace").getWorkspace = null as any;
@@ -200,16 +140,6 @@ export const getWorkspaceMembers: typeof import("./getWorkspaceMembers").getWork
 export const getWorkspaceMembersOutput: typeof import("./getWorkspaceMembers").getWorkspaceMembersOutput = null as any;
 utilities.lazyLoad(exports, ["getWorkspaceMembers","getWorkspaceMembersOutput"], () => require("./getWorkspaceMembers"));
 
-export { GetWorkspaceRoutingConfigArgs, GetWorkspaceRoutingConfigResult, GetWorkspaceRoutingConfigOutputArgs } from "./getWorkspaceRoutingConfig";
-export const getWorkspaceRoutingConfig: typeof import("./getWorkspaceRoutingConfig").getWorkspaceRoutingConfig = null as any;
-export const getWorkspaceRoutingConfigOutput: typeof import("./getWorkspaceRoutingConfig").getWorkspaceRoutingConfigOutput = null as any;
-utilities.lazyLoad(exports, ["getWorkspaceRoutingConfig","getWorkspaceRoutingConfigOutput"], () => require("./getWorkspaceRoutingConfig"));
-
-export { GetWorkspaceRoutingConfigsResult } from "./getWorkspaceRoutingConfigs";
-export const getWorkspaceRoutingConfigs: typeof import("./getWorkspaceRoutingConfigs").getWorkspaceRoutingConfigs = null as any;
-export const getWorkspaceRoutingConfigsOutput: typeof import("./getWorkspaceRoutingConfigs").getWorkspaceRoutingConfigsOutput = null as any;
-utilities.lazyLoad(exports, ["getWorkspaceRoutingConfigs","getWorkspaceRoutingConfigsOutput"], () => require("./getWorkspaceRoutingConfigs"));
-
 export { GetWorkspacesResult } from "./getWorkspaces";
 export const getWorkspaces: typeof import("./getWorkspaces").getWorkspaces = null as any;
 export const getWorkspacesOutput: typeof import("./getWorkspaces").getWorkspacesOutput = null as any;
@@ -229,56 +159,6 @@ export { GuardrailMemberAssignmentArgs, GuardrailMemberAssignmentState } from ".
 export type GuardrailMemberAssignment = import("./guardrailMemberAssignment").GuardrailMemberAssignment;
 export const GuardrailMemberAssignment: typeof import("./guardrailMemberAssignment").GuardrailMemberAssignment = null as any;
 utilities.lazyLoad(exports, ["GuardrailMemberAssignment"], () => require("./guardrailMemberAssignment"));
-
-export { GuardrailPolicyAccountBudgetArgs, GuardrailPolicyAccountBudgetState } from "./guardrailPolicyAccountBudget";
-export type GuardrailPolicyAccountBudget = import("./guardrailPolicyAccountBudget").GuardrailPolicyAccountBudget;
-export const GuardrailPolicyAccountBudget: typeof import("./guardrailPolicyAccountBudget").GuardrailPolicyAccountBudget = null as any;
-utilities.lazyLoad(exports, ["GuardrailPolicyAccountBudget"], () => require("./guardrailPolicyAccountBudget"));
-
-export { GuardrailPolicyAccountModelAvailabilityArgs, GuardrailPolicyAccountModelAvailabilityState } from "./guardrailPolicyAccountModelAvailability";
-export type GuardrailPolicyAccountModelAvailability = import("./guardrailPolicyAccountModelAvailability").GuardrailPolicyAccountModelAvailability;
-export const GuardrailPolicyAccountModelAvailability: typeof import("./guardrailPolicyAccountModelAvailability").GuardrailPolicyAccountModelAvailability = null as any;
-utilities.lazyLoad(exports, ["GuardrailPolicyAccountModelAvailability"], () => require("./guardrailPolicyAccountModelAvailability"));
-
-export { GuardrailPolicyAccountModerationArgs, GuardrailPolicyAccountModerationState } from "./guardrailPolicyAccountModeration";
-export type GuardrailPolicyAccountModeration = import("./guardrailPolicyAccountModeration").GuardrailPolicyAccountModeration;
-export const GuardrailPolicyAccountModeration: typeof import("./guardrailPolicyAccountModeration").GuardrailPolicyAccountModeration = null as any;
-utilities.lazyLoad(exports, ["GuardrailPolicyAccountModeration"], () => require("./guardrailPolicyAccountModeration"));
-
-export { GuardrailPolicyApiKeyAssignmentArgs, GuardrailPolicyApiKeyAssignmentState } from "./guardrailPolicyApiKeyAssignment";
-export type GuardrailPolicyApiKeyAssignment = import("./guardrailPolicyApiKeyAssignment").GuardrailPolicyApiKeyAssignment;
-export const GuardrailPolicyApiKeyAssignment: typeof import("./guardrailPolicyApiKeyAssignment").GuardrailPolicyApiKeyAssignment = null as any;
-utilities.lazyLoad(exports, ["GuardrailPolicyApiKeyAssignment"], () => require("./guardrailPolicyApiKeyAssignment"));
-
-export { GuardrailPolicyBudgetArgs, GuardrailPolicyBudgetState } from "./guardrailPolicyBudget";
-export type GuardrailPolicyBudget = import("./guardrailPolicyBudget").GuardrailPolicyBudget;
-export const GuardrailPolicyBudget: typeof import("./guardrailPolicyBudget").GuardrailPolicyBudget = null as any;
-utilities.lazyLoad(exports, ["GuardrailPolicyBudget"], () => require("./guardrailPolicyBudget"));
-
-export { GuardrailPolicyCapacityArgs, GuardrailPolicyCapacityState } from "./guardrailPolicyCapacity";
-export type GuardrailPolicyCapacity = import("./guardrailPolicyCapacity").GuardrailPolicyCapacity;
-export const GuardrailPolicyCapacity: typeof import("./guardrailPolicyCapacity").GuardrailPolicyCapacity = null as any;
-utilities.lazyLoad(exports, ["GuardrailPolicyCapacity"], () => require("./guardrailPolicyCapacity"));
-
-export { GuardrailPolicyMemberAssignmentArgs, GuardrailPolicyMemberAssignmentState } from "./guardrailPolicyMemberAssignment";
-export type GuardrailPolicyMemberAssignment = import("./guardrailPolicyMemberAssignment").GuardrailPolicyMemberAssignment;
-export const GuardrailPolicyMemberAssignment: typeof import("./guardrailPolicyMemberAssignment").GuardrailPolicyMemberAssignment = null as any;
-utilities.lazyLoad(exports, ["GuardrailPolicyMemberAssignment"], () => require("./guardrailPolicyMemberAssignment"));
-
-export { GuardrailPolicyModelAvailabilityArgs, GuardrailPolicyModelAvailabilityState } from "./guardrailPolicyModelAvailability";
-export type GuardrailPolicyModelAvailability = import("./guardrailPolicyModelAvailability").GuardrailPolicyModelAvailability;
-export const GuardrailPolicyModelAvailability: typeof import("./guardrailPolicyModelAvailability").GuardrailPolicyModelAvailability = null as any;
-utilities.lazyLoad(exports, ["GuardrailPolicyModelAvailability"], () => require("./guardrailPolicyModelAvailability"));
-
-export { GuardrailPolicyModerationArgs, GuardrailPolicyModerationState } from "./guardrailPolicyModeration";
-export type GuardrailPolicyModeration = import("./guardrailPolicyModeration").GuardrailPolicyModeration;
-export const GuardrailPolicyModeration: typeof import("./guardrailPolicyModeration").GuardrailPolicyModeration = null as any;
-utilities.lazyLoad(exports, ["GuardrailPolicyModeration"], () => require("./guardrailPolicyModeration"));
-
-export { GuardrailPolicyScimGroupAssignmentArgs, GuardrailPolicyScimGroupAssignmentState } from "./guardrailPolicyScimGroupAssignment";
-export type GuardrailPolicyScimGroupAssignment = import("./guardrailPolicyScimGroupAssignment").GuardrailPolicyScimGroupAssignment;
-export const GuardrailPolicyScimGroupAssignment: typeof import("./guardrailPolicyScimGroupAssignment").GuardrailPolicyScimGroupAssignment = null as any;
-utilities.lazyLoad(exports, ["GuardrailPolicyScimGroupAssignment"], () => require("./guardrailPolicyScimGroupAssignment"));
 
 export { ObservabilityDestinationArgs, ObservabilityDestinationState } from "./observabilityDestination";
 export type ObservabilityDestination = import("./observabilityDestination").ObservabilityDestination;
@@ -303,16 +183,6 @@ export type ScimGroupMapping = import("./scimGroupMapping").ScimGroupMapping;
 export const ScimGroupMapping: typeof import("./scimGroupMapping").ScimGroupMapping = null as any;
 utilities.lazyLoad(exports, ["ScimGroupMapping"], () => require("./scimGroupMapping"));
 
-export { ScimOrganizationRoleMappingArgs, ScimOrganizationRoleMappingState } from "./scimOrganizationRoleMapping";
-export type ScimOrganizationRoleMapping = import("./scimOrganizationRoleMapping").ScimOrganizationRoleMapping;
-export const ScimOrganizationRoleMapping: typeof import("./scimOrganizationRoleMapping").ScimOrganizationRoleMapping = null as any;
-utilities.lazyLoad(exports, ["ScimOrganizationRoleMapping"], () => require("./scimOrganizationRoleMapping"));
-
-export { ShadowRuleArgs, ShadowRuleState } from "./shadowRule";
-export type ShadowRule = import("./shadowRule").ShadowRule;
-export const ShadowRule: typeof import("./shadowRule").ShadowRule = null as any;
-utilities.lazyLoad(exports, ["ShadowRule"], () => require("./shadowRule"));
-
 export { WorkspaceArgs, WorkspaceState } from "./workspace";
 export type Workspace = import("./workspace").Workspace;
 export const Workspace: typeof import("./workspace").Workspace = null as any;
@@ -332,16 +202,6 @@ export { WorkspaceMemberArgs, WorkspaceMemberState } from "./workspaceMember";
 export type WorkspaceMember = import("./workspaceMember").WorkspaceMember;
 export const WorkspaceMember: typeof import("./workspaceMember").WorkspaceMember = null as any;
 utilities.lazyLoad(exports, ["WorkspaceMember"], () => require("./workspaceMember"));
-
-export { WorkspaceRoutingConfigArgs, WorkspaceRoutingConfigState } from "./workspaceRoutingConfig";
-export type WorkspaceRoutingConfig = import("./workspaceRoutingConfig").WorkspaceRoutingConfig;
-export const WorkspaceRoutingConfig: typeof import("./workspaceRoutingConfig").WorkspaceRoutingConfig = null as any;
-utilities.lazyLoad(exports, ["WorkspaceRoutingConfig"], () => require("./workspaceRoutingConfig"));
-
-export { WorkspaceShadowKeyArgs, WorkspaceShadowKeyState } from "./workspaceShadowKey";
-export type WorkspaceShadowKey = import("./workspaceShadowKey").WorkspaceShadowKey;
-export const WorkspaceShadowKey: typeof import("./workspaceShadowKey").WorkspaceShadowKey = null as any;
-utilities.lazyLoad(exports, ["WorkspaceShadowKey"], () => require("./workspaceShadowKey"));
 
 
 // Export sub-modules:
@@ -367,26 +227,6 @@ const _module = {
                 return new GuardrailKeyAssignment(name, <any>undefined, { urn })
             case "openrouter:index/guardrailMemberAssignment:GuardrailMemberAssignment":
                 return new GuardrailMemberAssignment(name, <any>undefined, { urn })
-            case "openrouter:index/guardrailPolicyAccountBudget:GuardrailPolicyAccountBudget":
-                return new GuardrailPolicyAccountBudget(name, <any>undefined, { urn })
-            case "openrouter:index/guardrailPolicyAccountModelAvailability:GuardrailPolicyAccountModelAvailability":
-                return new GuardrailPolicyAccountModelAvailability(name, <any>undefined, { urn })
-            case "openrouter:index/guardrailPolicyAccountModeration:GuardrailPolicyAccountModeration":
-                return new GuardrailPolicyAccountModeration(name, <any>undefined, { urn })
-            case "openrouter:index/guardrailPolicyApiKeyAssignment:GuardrailPolicyApiKeyAssignment":
-                return new GuardrailPolicyApiKeyAssignment(name, <any>undefined, { urn })
-            case "openrouter:index/guardrailPolicyBudget:GuardrailPolicyBudget":
-                return new GuardrailPolicyBudget(name, <any>undefined, { urn })
-            case "openrouter:index/guardrailPolicyCapacity:GuardrailPolicyCapacity":
-                return new GuardrailPolicyCapacity(name, <any>undefined, { urn })
-            case "openrouter:index/guardrailPolicyMemberAssignment:GuardrailPolicyMemberAssignment":
-                return new GuardrailPolicyMemberAssignment(name, <any>undefined, { urn })
-            case "openrouter:index/guardrailPolicyModelAvailability:GuardrailPolicyModelAvailability":
-                return new GuardrailPolicyModelAvailability(name, <any>undefined, { urn })
-            case "openrouter:index/guardrailPolicyModeration:GuardrailPolicyModeration":
-                return new GuardrailPolicyModeration(name, <any>undefined, { urn })
-            case "openrouter:index/guardrailPolicyScimGroupAssignment:GuardrailPolicyScimGroupAssignment":
-                return new GuardrailPolicyScimGroupAssignment(name, <any>undefined, { urn })
             case "openrouter:index/observabilityDestination:ObservabilityDestination":
                 return new ObservabilityDestination(name, <any>undefined, { urn })
             case "openrouter:index/organizationSettings:OrganizationSettings":
@@ -395,10 +235,6 @@ const _module = {
                 return new PrivateEndpoint(name, <any>undefined, { urn })
             case "openrouter:index/scimGroupMapping:ScimGroupMapping":
                 return new ScimGroupMapping(name, <any>undefined, { urn })
-            case "openrouter:index/scimOrganizationRoleMapping:ScimOrganizationRoleMapping":
-                return new ScimOrganizationRoleMapping(name, <any>undefined, { urn })
-            case "openrouter:index/shadowRule:ShadowRule":
-                return new ShadowRule(name, <any>undefined, { urn })
             case "openrouter:index/workspace:Workspace":
                 return new Workspace(name, <any>undefined, { urn })
             case "openrouter:index/workspaceBudget:WorkspaceBudget":
@@ -407,10 +243,6 @@ const _module = {
                 return new WorkspaceDefaultGuardrail(name, <any>undefined, { urn })
             case "openrouter:index/workspaceMember:WorkspaceMember":
                 return new WorkspaceMember(name, <any>undefined, { urn })
-            case "openrouter:index/workspaceRoutingConfig:WorkspaceRoutingConfig":
-                return new WorkspaceRoutingConfig(name, <any>undefined, { urn })
-            case "openrouter:index/workspaceShadowKey:WorkspaceShadowKey":
-                return new WorkspaceShadowKey(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
@@ -421,28 +253,14 @@ pulumi.runtime.registerResourceModule("openrouter", "index/byokKey", _module)
 pulumi.runtime.registerResourceModule("openrouter", "index/guardrail", _module)
 pulumi.runtime.registerResourceModule("openrouter", "index/guardrailKeyAssignment", _module)
 pulumi.runtime.registerResourceModule("openrouter", "index/guardrailMemberAssignment", _module)
-pulumi.runtime.registerResourceModule("openrouter", "index/guardrailPolicyAccountBudget", _module)
-pulumi.runtime.registerResourceModule("openrouter", "index/guardrailPolicyAccountModelAvailability", _module)
-pulumi.runtime.registerResourceModule("openrouter", "index/guardrailPolicyAccountModeration", _module)
-pulumi.runtime.registerResourceModule("openrouter", "index/guardrailPolicyApiKeyAssignment", _module)
-pulumi.runtime.registerResourceModule("openrouter", "index/guardrailPolicyBudget", _module)
-pulumi.runtime.registerResourceModule("openrouter", "index/guardrailPolicyCapacity", _module)
-pulumi.runtime.registerResourceModule("openrouter", "index/guardrailPolicyMemberAssignment", _module)
-pulumi.runtime.registerResourceModule("openrouter", "index/guardrailPolicyModelAvailability", _module)
-pulumi.runtime.registerResourceModule("openrouter", "index/guardrailPolicyModeration", _module)
-pulumi.runtime.registerResourceModule("openrouter", "index/guardrailPolicyScimGroupAssignment", _module)
 pulumi.runtime.registerResourceModule("openrouter", "index/observabilityDestination", _module)
 pulumi.runtime.registerResourceModule("openrouter", "index/organizationSettings", _module)
 pulumi.runtime.registerResourceModule("openrouter", "index/privateEndpoint", _module)
 pulumi.runtime.registerResourceModule("openrouter", "index/scimGroupMapping", _module)
-pulumi.runtime.registerResourceModule("openrouter", "index/scimOrganizationRoleMapping", _module)
-pulumi.runtime.registerResourceModule("openrouter", "index/shadowRule", _module)
 pulumi.runtime.registerResourceModule("openrouter", "index/workspace", _module)
 pulumi.runtime.registerResourceModule("openrouter", "index/workspaceBudget", _module)
 pulumi.runtime.registerResourceModule("openrouter", "index/workspaceDefaultGuardrail", _module)
 pulumi.runtime.registerResourceModule("openrouter", "index/workspaceMember", _module)
-pulumi.runtime.registerResourceModule("openrouter", "index/workspaceRoutingConfig", _module)
-pulumi.runtime.registerResourceModule("openrouter", "index/workspaceShadowKey", _module)
 pulumi.runtime.registerResourcePackage("openrouter", {
     version: utilities.getVersion(),
     constructProvider: (name: string, type: string, urn: string): pulumi.ProviderResource => {

@@ -13,7 +13,7 @@ namespace Pulumi.Openrouter.Inputs
     public sealed class ObservabilityDestinationFilterRulesGroupRuleGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// must be one of ["model", "provider", "SessionId", "UserId", "ApiKeyName", "FinishReason", "ZdrEnforced", "input", "output", "TotalCost", "TotalTokens", "PromptTokens", "CompletionTokens"]
+        /// must be one of ["model", "provider", "SessionId", "UserId", "ApiKeyName", "FinishReason", "input", "output", "TotalCost", "TotalTokens", "PromptTokens", "CompletionTokens"]
         /// </summary>
         [Input("field", required: true)]
         public Input<string> Field { get; set; } = null!;

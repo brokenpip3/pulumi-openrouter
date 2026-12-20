@@ -27,7 +27,7 @@ class ScimGroupMappingArgs:
         """
         The set of arguments for constructing a ScimGroupMapping resource.
 
-        :param pulumi.Input[_builtins.str] role: Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity). must be one of ["admin", "member", "viewer", "restricted_viewer"]
+        :param pulumi.Input[_builtins.str] role: must be one of ["admin", "member"]
         :param pulumi.Input[_builtins.str] scim_group_id: Requires replacement if changed.
         :param pulumi.Input[_builtins.str] workspace_id: Requires replacement if changed.
         :param pulumi.Input[_builtins.bool] boolean: Only takes effect when the mapping is destroyed or replaced: sent to DELETE /scim/group-mappings/{id} as keep_members. `true` deletes the mapping and leaves workspace membership intact as manually-managed; `false` also removes the members the mapping granted. If neither this attribute nor `keep_members_enum` is set, the provider sends `true`. Setting it does not change membership until then. Conflicts with `keep_members_enum`.
@@ -45,7 +45,7 @@ class ScimGroupMappingArgs:
     @pulumi.getter
     def role(self) -> pulumi.Input[_builtins.str]:
         """
-        Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity). must be one of ["admin", "member", "viewer", "restricted_viewer"]
+        must be one of ["admin", "member"]
         """
         return pulumi.get(self, "role")
 
@@ -118,7 +118,7 @@ class _ScimGroupMappingState:
 
         :param pulumi.Input[_builtins.bool] boolean: Only takes effect when the mapping is destroyed or replaced: sent to DELETE /scim/group-mappings/{id} as keep_members. `true` deletes the mapping and leaves workspace membership intact as manually-managed; `false` also removes the members the mapping granted. If neither this attribute nor `keep_members_enum` is set, the provider sends `true`. Setting it does not change membership until then. Conflicts with `keep_members_enum`.
         :param pulumi.Input[_builtins.str] keep_members_enum: String form of `boolean`, must be one of ["true", "false"]. Only takes effect when the mapping is destroyed or replaced: sent to DELETE /scim/group-mappings/{id} as keep_members. If neither this attribute nor `boolean` is set, the provider sends `true`. Conflicts with `boolean`.
-        :param pulumi.Input[_builtins.str] role: Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity). must be one of ["admin", "member", "viewer", "restricted_viewer"]
+        :param pulumi.Input[_builtins.str] role: must be one of ["admin", "member"]
         :param pulumi.Input[_builtins.str] scim_group_id: Requires replacement if changed.
         :param pulumi.Input[_builtins.str] workspace_id: Requires replacement if changed.
         """
@@ -185,7 +185,7 @@ class _ScimGroupMappingState:
     @pulumi.getter
     def role(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity). must be one of ["admin", "member", "viewer", "restricted_viewer"]
+        must be one of ["admin", "member"]
         """
         return pulumi.get(self, "role")
 
@@ -246,7 +246,7 @@ class ScimGroupMapping(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] boolean: Only takes effect when the mapping is destroyed or replaced: sent to DELETE /scim/group-mappings/{id} as keep_members. `true` deletes the mapping and leaves workspace membership intact as manually-managed; `false` also removes the members the mapping granted. If neither this attribute nor `keep_members_enum` is set, the provider sends `true`. Setting it does not change membership until then. Conflicts with `keep_members_enum`.
         :param pulumi.Input[_builtins.str] keep_members_enum: String form of `boolean`, must be one of ["true", "false"]. Only takes effect when the mapping is destroyed or replaced: sent to DELETE /scim/group-mappings/{id} as keep_members. If neither this attribute nor `boolean` is set, the provider sends `true`. Conflicts with `boolean`.
-        :param pulumi.Input[_builtins.str] role: Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity). must be one of ["admin", "member", "viewer", "restricted_viewer"]
+        :param pulumi.Input[_builtins.str] role: must be one of ["admin", "member"]
         :param pulumi.Input[_builtins.str] scim_group_id: Requires replacement if changed.
         :param pulumi.Input[_builtins.str] workspace_id: Requires replacement if changed.
         """
@@ -329,7 +329,7 @@ class ScimGroupMapping(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] boolean: Only takes effect when the mapping is destroyed or replaced: sent to DELETE /scim/group-mappings/{id} as keep_members. `true` deletes the mapping and leaves workspace membership intact as manually-managed; `false` also removes the members the mapping granted. If neither this attribute nor `keep_members_enum` is set, the provider sends `true`. Setting it does not change membership until then. Conflicts with `keep_members_enum`.
         :param pulumi.Input[_builtins.str] keep_members_enum: String form of `boolean`, must be one of ["true", "false"]. Only takes effect when the mapping is destroyed or replaced: sent to DELETE /scim/group-mappings/{id} as keep_members. If neither this attribute nor `boolean` is set, the provider sends `true`. Conflicts with `boolean`.
-        :param pulumi.Input[_builtins.str] role: Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity). must be one of ["admin", "member", "viewer", "restricted_viewer"]
+        :param pulumi.Input[_builtins.str] role: must be one of ["admin", "member"]
         :param pulumi.Input[_builtins.str] scim_group_id: Requires replacement if changed.
         :param pulumi.Input[_builtins.str] workspace_id: Requires replacement if changed.
         """
@@ -399,7 +399,7 @@ class ScimGroupMapping(pulumi.CustomResource):
     @pulumi.getter
     def role(self) -> pulumi.Output[_builtins.str]:
         """
-        Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity). must be one of ["admin", "member", "viewer", "restricted_viewer"]
+        must be one of ["admin", "member"]
         """
         return pulumi.get(self, "role")
 

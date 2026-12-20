@@ -13,12 +13,6 @@ namespace Pulumi.Openrouter
     public partial class OrganizationSettings : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Rules for the tags on every API key in the organization. Each workspace's own rules apply on top. Present only when the management key can view organization settings. Replaced as a whole: send every field. A policy that some workspace could not meet returns 400.
-        /// </summary>
-        [Output("apiKeyTagPolicy")]
-        public Output<Outputs.OrganizationSettingsApiKeyTagPolicy> ApiKeyTagPolicy { get; private set; } = null!;
-
-        /// <summary>
         /// When true, the signed-in dashboard lists only the models the organization can use. `GET /api/v1/models` called with an API key always returns only the models that key can use, whatever this setting says; anonymous requests receive the public catalog.
         /// </summary>
         [Output("isFilteredModelCatalogEnabled")]
@@ -32,7 +26,7 @@ namespace Pulumi.Openrouter
         /// <param name="name">The unique name of the resource</param>
         /// <param name="args">The arguments used to populate this resource's properties</param>
         /// <param name="options">A bag of options that control this resource's behavior</param>
-        public OrganizationSettings(string name, OrganizationSettingsArgs? args = null, CustomResourceOptions? options = null)
+        public OrganizationSettings(string name, OrganizationSettingsArgs args, CustomResourceOptions? options = null)
             : base("openrouter:index/organizationSettings:OrganizationSettings", name, args ?? new OrganizationSettingsArgs(), MakeResourceOptions(options, ""))
         {
         }
@@ -72,16 +66,10 @@ namespace Pulumi.Openrouter
     public sealed class OrganizationSettingsArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Rules for the tags on every API key in the organization. Each workspace's own rules apply on top. Present only when the management key can view organization settings. Replaced as a whole: send every field. A policy that some workspace could not meet returns 400.
-        /// </summary>
-        [Input("apiKeyTagPolicy")]
-        public Input<Inputs.OrganizationSettingsApiKeyTagPolicyArgs>? ApiKeyTagPolicy { get; set; }
-
-        /// <summary>
         /// When true, the signed-in dashboard lists only the models the organization can use. `GET /api/v1/models` called with an API key always returns only the models that key can use, whatever this setting says; anonymous requests receive the public catalog.
         /// </summary>
-        [Input("isFilteredModelCatalogEnabled")]
-        public Input<bool>? IsFilteredModelCatalogEnabled { get; set; }
+        [Input("isFilteredModelCatalogEnabled", required: true)]
+        public Input<bool> IsFilteredModelCatalogEnabled { get; set; } = null!;
 
         public OrganizationSettingsArgs()
         {
@@ -91,12 +79,6 @@ namespace Pulumi.Openrouter
 
     public sealed class OrganizationSettingsState : global::Pulumi.ResourceArgs
     {
-        /// <summary>
-        /// Rules for the tags on every API key in the organization. Each workspace's own rules apply on top. Present only when the management key can view organization settings. Replaced as a whole: send every field. A policy that some workspace could not meet returns 400.
-        /// </summary>
-        [Input("apiKeyTagPolicy")]
-        public Input<Inputs.OrganizationSettingsApiKeyTagPolicyGetArgs>? ApiKeyTagPolicy { get; set; }
-
         /// <summary>
         /// When true, the signed-in dashboard lists only the models the organization can use. `GET /api/v1/models` called with an API key always returns only the models that key can use, whatever this setting says; anonymous requests receive the public catalog.
         /// </summary>

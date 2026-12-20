@@ -14,17 +14,9 @@ namespace Pulumi.Openrouter.Outputs
     public sealed class GetGuardrailsDataResult
     {
         /// <summary>
-        /// Whether requests may use provisional providers, whose security practices have not been reviewed by OpenRouter. false excludes them. true and null never override an account that excludes them. Inherits the account setting when not provided.
-        /// </summary>
-        public readonly bool AllowProvisionalProviders;
-        /// <summary>
         /// Whether ZDR-only requests to google/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
         /// </summary>
         public readonly bool AllowSafetyRetentionGoogle;
-        /// <summary>
-        /// Whether ZDR-only requests to openai/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. Applies only while OpenAI ZDR is on for the account or this guardrail; otherwise AllowSafetyRetentionOther applies. Follows AllowSafetyRetentionOther when null; on update, null clears a saved choice and omitting the field leaves it unchanged. While the account enforces ZDR for OpenAI or for other models, a guardrail can only be more restrictive than that account setting.
-        /// </summary>
-        public readonly bool AllowSafetyRetentionOpenai;
         /// <summary>
         /// Whether ZDR-only requests to models outside the named providers (for example open-weight models on Vertex) may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
         /// </summary>
@@ -74,10 +66,6 @@ namespace Pulumi.Openrouter.Outputs
         /// </summary>
         public readonly bool EnforceFirstPartyHarnessModels;
         /// <summary>
-        /// Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
-        /// </summary>
-        public readonly bool EnforceVerifiedZdr;
-        /// <summary>
         /// Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and EnforceZdrOther instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
         /// </summary>
         public readonly bool EnforceZdr;
@@ -106,7 +94,7 @@ namespace Pulumi.Openrouter.Outputs
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Array of model CanonicalSlugs to exclude from routing. `["all"]` blocks every model.
+        /// Array of model CanonicalSlugs to exclude from routing
         /// </summary>
         public readonly ImmutableArray<string> IgnoredModels;
         /// <summary>
@@ -140,11 +128,7 @@ namespace Pulumi.Openrouter.Outputs
 
         [OutputConstructor]
         private GetGuardrailsDataResult(
-            bool allowProvisionalProviders,
-
             bool allowSafetyRetentionGoogle,
-
-            bool allowSafetyRetentionOpenai,
 
             bool allowSafetyRetentionOther,
 
@@ -169,8 +153,6 @@ namespace Pulumi.Openrouter.Outputs
             bool enablePaidModelTraining,
 
             bool enforceFirstPartyHarnessModels,
-
-            bool enforceVerifiedZdr,
 
             bool enforceZdr,
 
@@ -202,9 +184,7 @@ namespace Pulumi.Openrouter.Outputs
 
             string workspaceId)
         {
-            AllowProvisionalProviders = allowProvisionalProviders;
             AllowSafetyRetentionGoogle = allowSafetyRetentionGoogle;
-            AllowSafetyRetentionOpenai = allowSafetyRetentionOpenai;
             AllowSafetyRetentionOther = allowSafetyRetentionOther;
             AllowedDataRegions = allowedDataRegions;
             AllowedModels = allowedModels;
@@ -217,7 +197,6 @@ namespace Pulumi.Openrouter.Outputs
             EnableFreeModelTraining = enableFreeModelTraining;
             EnablePaidModelTraining = enablePaidModelTraining;
             EnforceFirstPartyHarnessModels = enforceFirstPartyHarnessModels;
-            EnforceVerifiedZdr = enforceVerifiedZdr;
             EnforceZdr = enforceZdr;
             EnforceZdrAnthropic = enforceZdrAnthropic;
             EnforceZdrGoogle = enforceZdrGoogle;

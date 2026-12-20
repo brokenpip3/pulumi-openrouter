@@ -14,7 +14,7 @@ namespace Pulumi.Openrouter.Outputs
     public sealed class ObservabilityDestinationFilterRulesGroupRule
     {
         /// <summary>
-        /// must be one of ["model", "provider", "SessionId", "UserId", "ApiKeyName", "FinishReason", "ZdrEnforced", "input", "output", "TotalCost", "TotalTokens", "PromptTokens", "CompletionTokens"]
+        /// must be one of ["model", "provider", "SessionId", "UserId", "ApiKeyName", "FinishReason", "input", "output", "TotalCost", "TotalTokens", "PromptTokens", "CompletionTokens"]
         /// </summary>
         public readonly string Field;
         /// <summary>
