@@ -13,6 +13,7 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
+from . import outputs
 
 __all__ = [
     'GetOrganizationSettingsResult',
@@ -26,13 +27,21 @@ class GetOrganizationSettingsResult:
     """
     A collection of values returned by getOrganizationSettings.
     """
-    def __init__(__self__, id=None, is_filtered_model_catalog_enabled=None):
+    def __init__(__self__, api_key_tag_policy=None, id=None, is_filtered_model_catalog_enabled=None):
+        if api_key_tag_policy and not isinstance(api_key_tag_policy, dict):
+            raise TypeError("Expected argument 'api_key_tag_policy' to be a dict")
+        pulumi.set(__self__, "api_key_tag_policy", api_key_tag_policy)
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
         if is_filtered_model_catalog_enabled and not isinstance(is_filtered_model_catalog_enabled, bool):
             raise TypeError("Expected argument 'is_filtered_model_catalog_enabled' to be a bool")
         pulumi.set(__self__, "is_filtered_model_catalog_enabled", is_filtered_model_catalog_enabled)
+
+    @_builtins.property
+    @pulumi.getter(name="apiKeyTagPolicy")
+    def api_key_tag_policy(self) -> 'outputs.GetOrganizationSettingsApiKeyTagPolicyResult':
+        return pulumi.get(self, "api_key_tag_policy")
 
     @_builtins.property
     @pulumi.getter
@@ -51,6 +60,7 @@ class AwaitableGetOrganizationSettingsResult(GetOrganizationSettingsResult):
         if False:
             yield self
         return GetOrganizationSettingsResult(
+            api_key_tag_policy=self.api_key_tag_policy,
             id=self.id,
             is_filtered_model_catalog_enabled=self.is_filtered_model_catalog_enabled)
 
@@ -64,6 +74,7 @@ def get_organization_settings(opts: Optional[pulumi.InvokeOptions] = None) -> Aw
     __ret__ = pulumi.runtime.invoke('openrouter:index/getOrganizationSettings:getOrganizationSettings', __args__, opts=opts, typ=GetOrganizationSettingsResult).value
 
     return AwaitableGetOrganizationSettingsResult(
+        api_key_tag_policy=pulumi.get(__ret__, 'api_key_tag_policy'),
         id=pulumi.get(__ret__, 'id'),
         is_filtered_model_catalog_enabled=pulumi.get(__ret__, 'is_filtered_model_catalog_enabled'))
 def get_organization_settings_output(opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrganizationSettingsResult]:
@@ -74,5 +85,6 @@ def get_organization_settings_output(opts: Optional[Union[pulumi.InvokeOptions, 
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('openrouter:index/getOrganizationSettings:getOrganizationSettings', __args__, opts=opts, typ=GetOrganizationSettingsResult)
     return __ret__.apply(lambda __response__: GetOrganizationSettingsResult(
+        api_key_tag_policy=pulumi.get(__response__, 'api_key_tag_policy'),
         id=pulumi.get(__response__, 'id'),
         is_filtered_model_catalog_enabled=pulumi.get(__response__, 'is_filtered_model_catalog_enabled')))

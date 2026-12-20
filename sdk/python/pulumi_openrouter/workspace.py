@@ -13,6 +13,8 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
+from . import outputs
+from ._inputs import *
 
 __all__ = ['WorkspaceArgs', 'Workspace']
 
@@ -235,6 +237,7 @@ class WorkspaceArgs:
 @pulumi.input_type
 class _WorkspaceState:
     def __init__(__self__, *,
+                 api_key_tag_policy: pulumi.Input[Optional['WorkspaceApiKeyTagPolicyArgs']] = None,
                  confirm_default_workspace_deletion: pulumi.Input[Optional[_builtins.str]] = None,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  created_by: pulumi.Input[Optional[_builtins.str]] = None,
@@ -251,11 +254,13 @@ class _WorkspaceState:
                  is_observability_broadcast_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_observability_io_logging_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 shadow_api_key_hash: pulumi.Input[Optional[_builtins.str]] = None,
                  slug: pulumi.Input[Optional[_builtins.str]] = None,
                  updated_at: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Workspace resources.
 
+        :param pulumi.Input['WorkspaceApiKeyTagPolicyArgs'] api_key_tag_policy: This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.
         :param pulumi.Input[_builtins.str] confirm_default_workspace_deletion: Required to delete the default workspace. Deleting it permanently disables the account’s unscoped inference API keys (management/provisioning keys are retained) and its budgets, guardrails, classifiers, and broadcast destinations. Ignored for non-default workspaces. must be one of ["true", "false"]
         :param pulumi.Input[_builtins.str] created_at: ISO 8601 timestamp of when the workspace was created
         :param pulumi.Input[_builtins.str] created_by: User ID of the workspace creator
@@ -272,9 +277,12 @@ class _WorkspaceState:
         :param pulumi.Input[_builtins.bool] is_observability_broadcast_enabled: Whether broadcast is enabled
         :param pulumi.Input[_builtins.bool] is_observability_io_logging_enabled: Whether private logging is enabled. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
         :param pulumi.Input[_builtins.str] name: Name for the new workspace
+        :param pulumi.Input[_builtins.str] shadow_api_key_hash: Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted. Omit to keep it; `null` clears it. Changing it needs a management key granted `shadow_rules:write`. Setting one is refused in a workspace whose mode removes shadow traffic, such as HIPAA.
         :param pulumi.Input[_builtins.str] slug: URL-friendly slug (lowercase alphanumeric segments separated by single hyphens, no leading/trailing hyphens)
         :param pulumi.Input[_builtins.str] updated_at: ISO 8601 timestamp of when the workspace was last updated
         """
+        if api_key_tag_policy is not None:
+            pulumi.set(__self__, "api_key_tag_policy", api_key_tag_policy)
         if confirm_default_workspace_deletion is not None:
             pulumi.set(__self__, "confirm_default_workspace_deletion", confirm_default_workspace_deletion)
         if created_at is not None:
@@ -307,10 +315,24 @@ class _WorkspaceState:
             pulumi.set(__self__, "is_observability_io_logging_enabled", is_observability_io_logging_enabled)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if shadow_api_key_hash is not None:
+            pulumi.set(__self__, "shadow_api_key_hash", shadow_api_key_hash)
         if slug is not None:
             pulumi.set(__self__, "slug", slug)
         if updated_at is not None:
             pulumi.set(__self__, "updated_at", updated_at)
+
+    @_builtins.property
+    @pulumi.getter(name="apiKeyTagPolicy")
+    def api_key_tag_policy(self) -> pulumi.Input[Optional['WorkspaceApiKeyTagPolicyArgs']]:
+        """
+        This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.
+        """
+        return pulumi.get(self, "api_key_tag_policy")
+
+    @api_key_tag_policy.setter
+    def api_key_tag_policy(self, value: pulumi.Input[Optional['WorkspaceApiKeyTagPolicyArgs']]):
+        pulumi.set(self, "api_key_tag_policy", value)
 
     @_builtins.property
     @pulumi.getter(name="confirmDefaultWorkspaceDeletion")
@@ -505,6 +527,18 @@ class _WorkspaceState:
         pulumi.set(self, "name", value)
 
     @_builtins.property
+    @pulumi.getter(name="shadowApiKeyHash")
+    def shadow_api_key_hash(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted. Omit to keep it; `null` clears it. Changing it needs a management key granted `shadow_rules:write`. Setting one is refused in a workspace whose mode removes shadow traffic, such as HIPAA.
+        """
+        return pulumi.get(self, "shadow_api_key_hash")
+
+    @shadow_api_key_hash.setter
+    def shadow_api_key_hash(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "shadow_api_key_hash", value)
+
+    @_builtins.property
     @pulumi.getter
     def slug(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -629,10 +663,12 @@ class Workspace(pulumi.CustomResource):
             if slug is None and not opts.urn:
                 raise TypeError("Missing required property 'slug'")
             __props__.__dict__["slug"] = slug
+            __props__.__dict__["api_key_tag_policy"] = None
             __props__.__dict__["created_at"] = None
             __props__.__dict__["created_by"] = None
             __props__.__dict__["default_guardrail_id"] = None
             __props__.__dict__["include_byok_in_budgets"] = None
+            __props__.__dict__["shadow_api_key_hash"] = None
             __props__.__dict__["updated_at"] = None
         super(Workspace, __self__).__init__(
             'openrouter:index/workspace:Workspace',
@@ -644,6 +680,7 @@ class Workspace(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            api_key_tag_policy: pulumi.Input[Optional[Union['WorkspaceApiKeyTagPolicyArgs', 'WorkspaceApiKeyTagPolicyArgsDict', 'outputs.WorkspaceApiKeyTagPolicy']]] = None,
             confirm_default_workspace_deletion: pulumi.Input[Optional[_builtins.str]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             created_by: pulumi.Input[Optional[_builtins.str]] = None,
@@ -660,6 +697,7 @@ class Workspace(pulumi.CustomResource):
             is_observability_broadcast_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             is_observability_io_logging_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            shadow_api_key_hash: pulumi.Input[Optional[_builtins.str]] = None,
             slug: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> 'Workspace':
         """
@@ -669,6 +707,7 @@ class Workspace(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Union['WorkspaceApiKeyTagPolicyArgs', 'WorkspaceApiKeyTagPolicyArgsDict', 'outputs.WorkspaceApiKeyTagPolicy']] api_key_tag_policy: This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.
         :param pulumi.Input[_builtins.str] confirm_default_workspace_deletion: Required to delete the default workspace. Deleting it permanently disables the account’s unscoped inference API keys (management/provisioning keys are retained) and its budgets, guardrails, classifiers, and broadcast destinations. Ignored for non-default workspaces. must be one of ["true", "false"]
         :param pulumi.Input[_builtins.str] created_at: ISO 8601 timestamp of when the workspace was created
         :param pulumi.Input[_builtins.str] created_by: User ID of the workspace creator
@@ -685,6 +724,7 @@ class Workspace(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] is_observability_broadcast_enabled: Whether broadcast is enabled
         :param pulumi.Input[_builtins.bool] is_observability_io_logging_enabled: Whether private logging is enabled. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
         :param pulumi.Input[_builtins.str] name: Name for the new workspace
+        :param pulumi.Input[_builtins.str] shadow_api_key_hash: Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted. Omit to keep it; `null` clears it. Changing it needs a management key granted `shadow_rules:write`. Setting one is refused in a workspace whose mode removes shadow traffic, such as HIPAA.
         :param pulumi.Input[_builtins.str] slug: URL-friendly slug (lowercase alphanumeric segments separated by single hyphens, no leading/trailing hyphens)
         :param pulumi.Input[_builtins.str] updated_at: ISO 8601 timestamp of when the workspace was last updated
         """
@@ -692,6 +732,7 @@ class Workspace(pulumi.CustomResource):
 
         __props__ = _WorkspaceState.__new__(_WorkspaceState)
 
+        __props__.__dict__["api_key_tag_policy"] = api_key_tag_policy
         __props__.__dict__["confirm_default_workspace_deletion"] = confirm_default_workspace_deletion
         __props__.__dict__["created_at"] = created_at
         __props__.__dict__["created_by"] = created_by
@@ -708,6 +749,7 @@ class Workspace(pulumi.CustomResource):
         __props__.__dict__["is_observability_broadcast_enabled"] = is_observability_broadcast_enabled
         __props__.__dict__["is_observability_io_logging_enabled"] = is_observability_io_logging_enabled
         __props__.__dict__["name"] = name
+        __props__.__dict__["shadow_api_key_hash"] = shadow_api_key_hash
         __props__.__dict__["slug"] = slug
         __props__.__dict__["updated_at"] = updated_at
         return Workspace(resource_name, opts=opts, __props__=__props__)
@@ -715,6 +757,7 @@ class Workspace(pulumi.CustomResource):
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            api_key_tag_policy: pulumi.Input[Optional[Union['WorkspaceApiKeyTagPolicyArgs', 'WorkspaceApiKeyTagPolicyArgsDict', 'outputs.WorkspaceApiKeyTagPolicy']]] = None,
             confirm_default_workspace_deletion: pulumi.Input[Optional[_builtins.str]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             created_by: pulumi.Input[Optional[_builtins.str]] = None,
@@ -731,9 +774,11 @@ class Workspace(pulumi.CustomResource):
             is_observability_broadcast_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             is_observability_io_logging_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            shadow_api_key_hash: pulumi.Input[Optional[_builtins.str]] = None,
             slug: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
+        __props__["apiKeyTagPolicy"] = api_key_tag_policy
         __props__["confirmDefaultWorkspaceDeletion"] = confirm_default_workspace_deletion
         __props__["createdAt"] = created_at
         __props__["createdBy"] = created_by
@@ -750,9 +795,18 @@ class Workspace(pulumi.CustomResource):
         __props__["isObservabilityBroadcastEnabled"] = is_observability_broadcast_enabled
         __props__["isObservabilityIoLoggingEnabled"] = is_observability_io_logging_enabled
         __props__["name"] = name
+        __props__["shadowApiKeyHash"] = shadow_api_key_hash
         __props__["slug"] = slug
         __props__["updatedAt"] = updated_at
         return pulumi.runtime.exists_resource(None, 'openrouter:index/workspace:Workspace', id, __props__, opts or pulumi.ResourceOptions())
+
+    @_builtins.property
+    @pulumi.getter(name="apiKeyTagPolicy")
+    def api_key_tag_policy(self) -> pulumi.Output['outputs.WorkspaceApiKeyTagPolicy']:
+        """
+        This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.
+        """
+        return pulumi.get(self, "api_key_tag_policy")
 
     @_builtins.property
     @pulumi.getter(name="confirmDefaultWorkspaceDeletion")
@@ -881,6 +935,14 @@ class Workspace(pulumi.CustomResource):
         Name for the new workspace
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="shadowApiKeyHash")
+    def shadow_api_key_hash(self) -> pulumi.Output[_builtins.str]:
+        """
+        Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted. Omit to keep it; `null` clears it. Changing it needs a management key granted `shadow_rules:write`. Setting one is refused in a workspace whose mode removes shadow traffic, such as HIPAA.
+        """
+        return pulumi.get(self, "shadow_api_key_hash")
 
     @_builtins.property
     @pulumi.getter

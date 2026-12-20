@@ -27,7 +27,7 @@ class WorkspaceBudgetArgs:
         The set of arguments for constructing a WorkspaceBudget resource.
 
         :param pulumi.Input[_builtins.str] interval: Budget reset interval. Use "lifetime" for a one-time budget that never resets. must be one of ["daily", "weekly", "monthly", "lifetime"]
-        :param pulumi.Input[_builtins.float] limit_usd: Spending limit in USD. Must be greater than 0.
+        :param pulumi.Input[_builtins.float] limit_usd: Spending limit in USD. Must be at least 0.000001 and less than 1000000.
         :param pulumi.Input[_builtins.str] workspace_ref: The workspace ID (UUID) or slug
         :param pulumi.Input[_builtins.bool] include_byok_in_budgets: Whether to include BYOK (bring-your-own-key) spend when enforcing the workspace's budgets. This is a workspace-wide setting: it applies to every budget interval (daily, weekly, monthly, and lifetime), not just the interval being upserted in this request. Omit to leave the current setting unchanged.
         """
@@ -53,7 +53,7 @@ class WorkspaceBudgetArgs:
     @pulumi.getter(name="limitUsd")
     def limit_usd(self) -> pulumi.Input[_builtins.float]:
         """
-        Spending limit in USD. Must be greater than 0.
+        Spending limit in USD. Must be at least 0.000001 and less than 1000000.
         """
         return pulumi.get(self, "limit_usd")
 
@@ -103,7 +103,7 @@ class _WorkspaceBudgetState:
         :param pulumi.Input[_builtins.str] created_at: ISO 8601 timestamp of when the budget was created
         :param pulumi.Input[_builtins.bool] include_byok_in_budgets: Whether to include BYOK (bring-your-own-key) spend when enforcing the workspace's budgets. This is a workspace-wide setting: it applies to every budget interval (daily, weekly, monthly, and lifetime), not just the interval being upserted in this request. Omit to leave the current setting unchanged.
         :param pulumi.Input[_builtins.str] interval: Budget reset interval. Use "lifetime" for a one-time budget that never resets. must be one of ["daily", "weekly", "monthly", "lifetime"]
-        :param pulumi.Input[_builtins.float] limit_usd: Spending limit in USD. Must be greater than 0.
+        :param pulumi.Input[_builtins.float] limit_usd: Spending limit in USD. Must be at least 0.000001 and less than 1000000.
         :param pulumi.Input[_builtins.str] reset_interval: Interval at which spend resets. Null means a lifetime (one-time) budget.
         :param pulumi.Input[_builtins.str] updated_at: ISO 8601 timestamp of when the budget was last updated
         :param pulumi.Input[_builtins.str] workspace_id: ID of the workspace the budget belongs to
@@ -166,7 +166,7 @@ class _WorkspaceBudgetState:
     @pulumi.getter(name="limitUsd")
     def limit_usd(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        Spending limit in USD. Must be greater than 0.
+        Spending limit in USD. Must be at least 0.000001 and less than 1000000.
         """
         return pulumi.get(self, "limit_usd")
 
@@ -241,7 +241,7 @@ class WorkspaceBudget(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] include_byok_in_budgets: Whether to include BYOK (bring-your-own-key) spend when enforcing the workspace's budgets. This is a workspace-wide setting: it applies to every budget interval (daily, weekly, monthly, and lifetime), not just the interval being upserted in this request. Omit to leave the current setting unchanged.
         :param pulumi.Input[_builtins.str] interval: Budget reset interval. Use "lifetime" for a one-time budget that never resets. must be one of ["daily", "weekly", "monthly", "lifetime"]
-        :param pulumi.Input[_builtins.float] limit_usd: Spending limit in USD. Must be greater than 0.
+        :param pulumi.Input[_builtins.float] limit_usd: Spending limit in USD. Must be at least 0.000001 and less than 1000000.
         :param pulumi.Input[_builtins.str] workspace_ref: The workspace ID (UUID) or slug
         """
         ...
@@ -323,7 +323,7 @@ class WorkspaceBudget(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] created_at: ISO 8601 timestamp of when the budget was created
         :param pulumi.Input[_builtins.bool] include_byok_in_budgets: Whether to include BYOK (bring-your-own-key) spend when enforcing the workspace's budgets. This is a workspace-wide setting: it applies to every budget interval (daily, weekly, monthly, and lifetime), not just the interval being upserted in this request. Omit to leave the current setting unchanged.
         :param pulumi.Input[_builtins.str] interval: Budget reset interval. Use "lifetime" for a one-time budget that never resets. must be one of ["daily", "weekly", "monthly", "lifetime"]
-        :param pulumi.Input[_builtins.float] limit_usd: Spending limit in USD. Must be greater than 0.
+        :param pulumi.Input[_builtins.float] limit_usd: Spending limit in USD. Must be at least 0.000001 and less than 1000000.
         :param pulumi.Input[_builtins.str] reset_interval: Interval at which spend resets. Null means a lifetime (one-time) budget.
         :param pulumi.Input[_builtins.str] updated_at: ISO 8601 timestamp of when the budget was last updated
         :param pulumi.Input[_builtins.str] workspace_id: ID of the workspace the budget belongs to
@@ -393,7 +393,7 @@ class WorkspaceBudget(pulumi.CustomResource):
     @pulumi.getter(name="limitUsd")
     def limit_usd(self) -> pulumi.Output[_builtins.float]:
         """
-        Spending limit in USD. Must be greater than 0.
+        Spending limit in USD. Must be at least 0.000001 and less than 1000000.
         """
         return pulumi.get(self, "limit_usd")
 

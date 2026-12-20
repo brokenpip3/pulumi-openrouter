@@ -43,6 +43,7 @@ type LookupGuardrailResult struct {
 	EnableFreeModelTraining        bool                               `pulumi:"enableFreeModelTraining"`
 	EnablePaidModelTraining        bool                               `pulumi:"enablePaidModelTraining"`
 	EnforceFirstPartyHarnessModels bool                               `pulumi:"enforceFirstPartyHarnessModels"`
+	EnforceVerifiedZdr             bool                               `pulumi:"enforceVerifiedZdr"`
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
 	EnforceZdr           bool     `pulumi:"enforceZdr"`
 	EnforceZdrAnthropic  bool     `pulumi:"enforceZdrAnthropic"`
@@ -148,6 +149,10 @@ func (o LookupGuardrailResultOutput) EnablePaidModelTraining() pulumi.BoolOutput
 
 func (o LookupGuardrailResultOutput) EnforceFirstPartyHarnessModels() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupGuardrailResult) bool { return v.EnforceFirstPartyHarnessModels }).(pulumi.BoolOutput)
+}
+
+func (o LookupGuardrailResultOutput) EnforceVerifiedZdr() pulumi.BoolOutput {
+	return o.ApplyT(func(v LookupGuardrailResult) bool { return v.EnforceVerifiedZdr }).(pulumi.BoolOutput)
 }
 
 // Deprecated: This will be removed in a future release, please migrate away from it as soon as possible

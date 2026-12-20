@@ -38,10 +38,15 @@ from .get_scim_group_mapping import *
 from .get_scim_group_mappings import *
 from .get_scim_groups import *
 from .get_scim_organization_role_mappings import *
+from .get_shadow_rule import *
+from .get_shadow_rule_targets import *
+from .get_shadow_rules import *
 from .get_workspace import *
 from .get_workspace_budget import *
 from .get_workspace_budgets import *
 from .get_workspace_members import *
+from .get_workspace_routing_config import *
+from .get_workspace_routing_configs import *
 from .get_workspaces import *
 from .guardrail import *
 from .guardrail_key_assignment import *
@@ -62,10 +67,13 @@ from .private_endpoint import *
 from .provider import *
 from .scim_group_mapping import *
 from .scim_organization_role_mapping import *
+from .shadow_rule import *
 from .workspace import *
 from .workspace_budget import *
 from .workspace_default_guardrail import *
 from .workspace_member import *
+from .workspace_routing_config import *
+from .workspace_shadow_key import *
 from ._inputs import *
 from . import outputs
 
@@ -241,6 +249,14 @@ _utilities.register(
  },
  {
   "pkg": "openrouter",
+  "mod": "index/shadowRule",
+  "fqn": "pulumi_openrouter",
+  "classes": {
+   "openrouter:index/shadowRule:ShadowRule": "ShadowRule"
+  }
+ },
+ {
+  "pkg": "openrouter",
   "mod": "index/workspace",
   "fqn": "pulumi_openrouter",
   "classes": {
@@ -269,6 +285,22 @@ _utilities.register(
   "fqn": "pulumi_openrouter",
   "classes": {
    "openrouter:index/workspaceMember:WorkspaceMember": "WorkspaceMember"
+  }
+ },
+ {
+  "pkg": "openrouter",
+  "mod": "index/workspaceRoutingConfig",
+  "fqn": "pulumi_openrouter",
+  "classes": {
+   "openrouter:index/workspaceRoutingConfig:WorkspaceRoutingConfig": "WorkspaceRoutingConfig"
+  }
+ },
+ {
+  "pkg": "openrouter",
+  "mod": "index/workspaceShadowKey",
+  "fqn": "pulumi_openrouter",
+  "classes": {
+   "openrouter:index/workspaceShadowKey:WorkspaceShadowKey": "WorkspaceShadowKey"
   }
  }
 ]

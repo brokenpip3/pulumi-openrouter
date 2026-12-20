@@ -18,7 +18,7 @@ namespace Pulumi.Openrouter.Outputs
         /// </summary>
         public readonly bool IncludeByokInBudgets;
         /// <summary>
-        /// Spending limit in USD. Must be provided together with `ResetInterval`: a request that sets only one of the two is rejected with a 400.
+        /// Spending limit in USD
         /// </summary>
         public readonly double? LimitUsd;
         /// <summary>

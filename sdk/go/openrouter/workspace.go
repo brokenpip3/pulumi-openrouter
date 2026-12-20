@@ -15,6 +15,8 @@ import (
 type Workspace struct {
 	pulumi.CustomResourceState
 
+	// This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.
+	ApiKeyTagPolicy WorkspaceApiKeyTagPolicyOutput `pulumi:"apiKeyTagPolicy"`
 	// Required to delete the default workspace. Deleting it permanently disables the account’s unscoped inference API keys (management/provisioning keys are retained) and its budgets, guardrails, classifiers, and broadcast destinations. Ignored for non-default workspaces. must be one of ["true", "false"]
 	ConfirmDefaultWorkspaceDeletion pulumi.StringPtrOutput `pulumi:"confirmDefaultWorkspaceDeletion"`
 	// ISO 8601 timestamp of when the workspace was created
@@ -47,6 +49,8 @@ type Workspace struct {
 	IsObservabilityIoLoggingEnabled pulumi.BoolOutput `pulumi:"isObservabilityIoLoggingEnabled"`
 	// Name for the new workspace
 	Name pulumi.StringOutput `pulumi:"name"`
+	// Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted. Omit to keep it; `null` clears it. Changing it needs a management key granted `shadow_rules:write`. Setting one is refused in a workspace whose mode removes shadow traffic, such as HIPAA.
+	ShadowApiKeyHash pulumi.StringOutput `pulumi:"shadowApiKeyHash"`
 	// URL-friendly slug (lowercase alphanumeric segments separated by single hyphens, no leading/trailing hyphens)
 	Slug pulumi.StringOutput `pulumi:"slug"`
 	// ISO 8601 timestamp of when the workspace was last updated
@@ -86,6 +90,8 @@ func GetWorkspace(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Workspace resources.
 type workspaceState struct {
+	// This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.
+	ApiKeyTagPolicy *WorkspaceApiKeyTagPolicy `pulumi:"apiKeyTagPolicy"`
 	// Required to delete the default workspace. Deleting it permanently disables the account’s unscoped inference API keys (management/provisioning keys are retained) and its budgets, guardrails, classifiers, and broadcast destinations. Ignored for non-default workspaces. must be one of ["true", "false"]
 	ConfirmDefaultWorkspaceDeletion *string `pulumi:"confirmDefaultWorkspaceDeletion"`
 	// ISO 8601 timestamp of when the workspace was created
@@ -118,6 +124,8 @@ type workspaceState struct {
 	IsObservabilityIoLoggingEnabled *bool `pulumi:"isObservabilityIoLoggingEnabled"`
 	// Name for the new workspace
 	Name *string `pulumi:"name"`
+	// Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted. Omit to keep it; `null` clears it. Changing it needs a management key granted `shadow_rules:write`. Setting one is refused in a workspace whose mode removes shadow traffic, such as HIPAA.
+	ShadowApiKeyHash *string `pulumi:"shadowApiKeyHash"`
 	// URL-friendly slug (lowercase alphanumeric segments separated by single hyphens, no leading/trailing hyphens)
 	Slug *string `pulumi:"slug"`
 	// ISO 8601 timestamp of when the workspace was last updated
@@ -125,6 +133,8 @@ type workspaceState struct {
 }
 
 type WorkspaceState struct {
+	// This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.
+	ApiKeyTagPolicy WorkspaceApiKeyTagPolicyPtrInput
 	// Required to delete the default workspace. Deleting it permanently disables the account’s unscoped inference API keys (management/provisioning keys are retained) and its budgets, guardrails, classifiers, and broadcast destinations. Ignored for non-default workspaces. must be one of ["true", "false"]
 	ConfirmDefaultWorkspaceDeletion pulumi.StringPtrInput
 	// ISO 8601 timestamp of when the workspace was created
@@ -157,6 +167,8 @@ type WorkspaceState struct {
 	IsObservabilityIoLoggingEnabled pulumi.BoolPtrInput
 	// Name for the new workspace
 	Name pulumi.StringPtrInput
+	// Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted. Omit to keep it; `null` clears it. Changing it needs a management key granted `shadow_rules:write`. Setting one is refused in a workspace whose mode removes shadow traffic, such as HIPAA.
+	ShadowApiKeyHash pulumi.StringPtrInput
 	// URL-friendly slug (lowercase alphanumeric segments separated by single hyphens, no leading/trailing hyphens)
 	Slug pulumi.StringPtrInput
 	// ISO 8601 timestamp of when the workspace was last updated
@@ -319,6 +331,11 @@ func (o WorkspaceOutput) ToWorkspaceOutputWithContext(ctx context.Context) Works
 	return o
 }
 
+// This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.
+func (o WorkspaceOutput) ApiKeyTagPolicy() WorkspaceApiKeyTagPolicyOutput {
+	return o.ApplyT(func(v *Workspace) WorkspaceApiKeyTagPolicyOutput { return v.ApiKeyTagPolicy }).(WorkspaceApiKeyTagPolicyOutput)
+}
+
 // Required to delete the default workspace. Deleting it permanently disables the account’s unscoped inference API keys (management/provisioning keys are retained) and its budgets, guardrails, classifiers, and broadcast destinations. Ignored for non-default workspaces. must be one of ["true", "false"]
 func (o WorkspaceOutput) ConfirmDefaultWorkspaceDeletion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Workspace) pulumi.StringPtrOutput { return v.ConfirmDefaultWorkspaceDeletion }).(pulumi.StringPtrOutput)
@@ -397,6 +414,11 @@ func (o WorkspaceOutput) IsObservabilityIoLoggingEnabled() pulumi.BoolOutput {
 // Name for the new workspace
 func (o WorkspaceOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Workspace) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
+}
+
+// Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted. Omit to keep it; `null` clears it. Changing it needs a management key granted `shadow_rules:write`. Setting one is refused in a workspace whose mode removes shadow traffic, such as HIPAA.
+func (o WorkspaceOutput) ShadowApiKeyHash() pulumi.StringOutput {
+	return o.ApplyT(func(v *Workspace) pulumi.StringOutput { return v.ShadowApiKeyHash }).(pulumi.StringOutput)
 }
 
 // URL-friendly slug (lowercase alphanumeric segments separated by single hyphens, no leading/trailing hyphens)

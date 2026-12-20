@@ -18,6 +18,10 @@ namespace Pulumi.Openrouter.Outputs
         /// </summary>
         public readonly double AgenticIndex;
         /// <summary>
+        /// Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.
+        /// </summary>
+        public readonly double CodingAgentIndex;
+        /// <summary>
         /// Deprecated: Artificial Analysis has retired its Coding Index and no longer publishes it. Always null.
         /// </summary>
         public readonly double CodingIndex;
@@ -70,6 +74,8 @@ namespace Pulumi.Openrouter.Outputs
         private GetModelDataBenchmarksArtificialAnalysisResult(
             double agenticIndex,
 
+            double codingAgentIndex,
+
             double codingIndex,
 
             double cyberIndex,
@@ -95,6 +101,7 @@ namespace Pulumi.Openrouter.Outputs
             double strategyAndOpsIndex)
         {
             AgenticIndex = agenticIndex;
+            CodingAgentIndex = codingAgentIndex;
             CodingIndex = codingIndex;
             CyberIndex = cyberIndex;
             DecisionIndex = decisionIndex;
