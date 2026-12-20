@@ -14,8 +14,6 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type ApiKeyExternal struct {
-	// Optional partner-supplied API key with a minimum length of 32 characters and sufficient entropy. Stored as a SHA-256 hash and never returned. Requires replacement if changed.
-	ApiKey *string `pulumi:"apiKey"`
 	// Partner's external user identifier for attribution: 1 to 512 characters after surrounding whitespace is trimmed, well-formed Unicode, no NUL. For organization keys outside HIPAA workspaces, the value is registered as an external user if it does not exist yet, and the key is linked to it. Requires replacement if changed.
 	User string `pulumi:"user"`
 }
@@ -32,8 +30,6 @@ type ApiKeyExternalInput interface {
 }
 
 type ApiKeyExternalArgs struct {
-	// Optional partner-supplied API key with a minimum length of 32 characters and sufficient entropy. Stored as a SHA-256 hash and never returned. Requires replacement if changed.
-	ApiKey pulumi.StringPtrInput `pulumi:"apiKey"`
 	// Partner's external user identifier for attribution: 1 to 512 characters after surrounding whitespace is trimmed, well-formed Unicode, no NUL. For organization keys outside HIPAA workspaces, the value is registered as an external user if it does not exist yet, and the key is linked to it. Requires replacement if changed.
 	User pulumi.StringInput `pulumi:"user"`
 }
@@ -115,11 +111,6 @@ func (o ApiKeyExternalOutput) ToApiKeyExternalPtrOutputWithContext(ctx context.C
 	}).(ApiKeyExternalPtrOutput)
 }
 
-// Optional partner-supplied API key with a minimum length of 32 characters and sufficient entropy. Stored as a SHA-256 hash and never returned. Requires replacement if changed.
-func (o ApiKeyExternalOutput) ApiKey() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ApiKeyExternal) *string { return v.ApiKey }).(pulumi.StringPtrOutput)
-}
-
 // Partner's external user identifier for attribution: 1 to 512 characters after surrounding whitespace is trimmed, well-formed Unicode, no NUL. For organization keys outside HIPAA workspaces, the value is registered as an external user if it does not exist yet, and the key is linked to it. Requires replacement if changed.
 func (o ApiKeyExternalOutput) User() pulumi.StringOutput {
 	return o.ApplyT(func(v ApiKeyExternal) string { return v.User }).(pulumi.StringOutput)
@@ -149,16 +140,6 @@ func (o ApiKeyExternalPtrOutput) Elem() ApiKeyExternalOutput {
 	}).(ApiKeyExternalOutput)
 }
 
-// Optional partner-supplied API key with a minimum length of 32 characters and sufficient entropy. Stored as a SHA-256 hash and never returned. Requires replacement if changed.
-func (o ApiKeyExternalPtrOutput) ApiKey() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *ApiKeyExternal) *string {
-		if v == nil {
-			return nil
-		}
-		return v.ApiKey
-	}).(pulumi.StringPtrOutput)
-}
-
 // Partner's external user identifier for attribution: 1 to 512 characters after surrounding whitespace is trimmed, well-formed Unicode, no NUL. For organization keys outside HIPAA workspaces, the value is registered as an external user if it does not exist yet, and the key is linked to it. Requires replacement if changed.
 func (o ApiKeyExternalPtrOutput) User() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApiKeyExternal) *string {
@@ -169,6 +150,112 @@ func (o ApiKeyExternalPtrOutput) User() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+type ApiKeyTag struct {
+	// Tag key, as it was entered. Not Null
+	Key *string `pulumi:"key"`
+	// Tag value, as it was entered, or null when the tag is just a key.
+	Value *string `pulumi:"value"`
+}
+
+// ApiKeyTagInput is an input type that accepts ApiKeyTagArgs and ApiKeyTagOutput values.
+// You can construct a concrete instance of `ApiKeyTagInput` via:
+//
+//	ApiKeyTagArgs{...}
+type ApiKeyTagInput interface {
+	pulumi.Input
+
+	ToApiKeyTagOutput() ApiKeyTagOutput
+	ToApiKeyTagOutputWithContext(context.Context) ApiKeyTagOutput
+}
+
+type ApiKeyTagArgs struct {
+	// Tag key, as it was entered. Not Null
+	Key pulumi.StringPtrInput `pulumi:"key"`
+	// Tag value, as it was entered, or null when the tag is just a key.
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (ApiKeyTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ApiKeyTag)(nil)).Elem()
+}
+
+func (i ApiKeyTagArgs) ToApiKeyTagOutput() ApiKeyTagOutput {
+	return i.ToApiKeyTagOutputWithContext(context.Background())
+}
+
+func (i ApiKeyTagArgs) ToApiKeyTagOutputWithContext(ctx context.Context) ApiKeyTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ApiKeyTagOutput)
+}
+
+// ApiKeyTagArrayInput is an input type that accepts ApiKeyTagArray and ApiKeyTagArrayOutput values.
+// You can construct a concrete instance of `ApiKeyTagArrayInput` via:
+//
+//	ApiKeyTagArray{ ApiKeyTagArgs{...} }
+type ApiKeyTagArrayInput interface {
+	pulumi.Input
+
+	ToApiKeyTagArrayOutput() ApiKeyTagArrayOutput
+	ToApiKeyTagArrayOutputWithContext(context.Context) ApiKeyTagArrayOutput
+}
+
+type ApiKeyTagArray []ApiKeyTagInput
+
+func (ApiKeyTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ApiKeyTag)(nil)).Elem()
+}
+
+func (i ApiKeyTagArray) ToApiKeyTagArrayOutput() ApiKeyTagArrayOutput {
+	return i.ToApiKeyTagArrayOutputWithContext(context.Background())
+}
+
+func (i ApiKeyTagArray) ToApiKeyTagArrayOutputWithContext(ctx context.Context) ApiKeyTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ApiKeyTagArrayOutput)
+}
+
+type ApiKeyTagOutput struct{ *pulumi.OutputState }
+
+func (ApiKeyTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ApiKeyTag)(nil)).Elem()
+}
+
+func (o ApiKeyTagOutput) ToApiKeyTagOutput() ApiKeyTagOutput {
+	return o
+}
+
+func (o ApiKeyTagOutput) ToApiKeyTagOutputWithContext(ctx context.Context) ApiKeyTagOutput {
+	return o
+}
+
+// Tag key, as it was entered. Not Null
+func (o ApiKeyTagOutput) Key() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ApiKeyTag) *string { return v.Key }).(pulumi.StringPtrOutput)
+}
+
+// Tag value, as it was entered, or null when the tag is just a key.
+func (o ApiKeyTagOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ApiKeyTag) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type ApiKeyTagArrayOutput struct{ *pulumi.OutputState }
+
+func (ApiKeyTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ApiKeyTag)(nil)).Elem()
+}
+
+func (o ApiKeyTagArrayOutput) ToApiKeyTagArrayOutput() ApiKeyTagArrayOutput {
+	return o
+}
+
+func (o ApiKeyTagArrayOutput) ToApiKeyTagArrayOutputWithContext(ctx context.Context) ApiKeyTagArrayOutput {
+	return o
+}
+
+func (o ApiKeyTagArrayOutput) Index(i pulumi.IntInput) ApiKeyTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ApiKeyTag {
+		return vs[0].([]ApiKeyTag)[vs[1].(int)]
+	}).(ApiKeyTagOutput)
+}
+
 type GuardrailContentFilter struct {
 	// Action taken when the pattern matches. Not Null; must be one of ["redact", "block", "flag"]
 	Action *string `pulumi:"action"`
@@ -176,6 +263,8 @@ type GuardrailContentFilter struct {
 	IsEnforced *bool `pulumi:"isEnforced"`
 	// Optional label used in redaction placeholders or error messages
 	Label *string `pulumi:"label"`
+	// Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+	Name *string `pulumi:"name"`
 	// A regex pattern to match against request content. Not Null
 	Pattern *string `pulumi:"pattern"`
 }
@@ -198,6 +287,8 @@ type GuardrailContentFilterArgs struct {
 	IsEnforced pulumi.BoolPtrInput `pulumi:"isEnforced"`
 	// Optional label used in redaction placeholders or error messages
 	Label pulumi.StringPtrInput `pulumi:"label"`
+	// Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+	Name pulumi.StringPtrInput `pulumi:"name"`
 	// A regex pattern to match against request content. Not Null
 	Pattern pulumi.StringPtrInput `pulumi:"pattern"`
 }
@@ -266,6 +357,11 @@ func (o GuardrailContentFilterOutput) IsEnforced() pulumi.BoolPtrOutput {
 // Optional label used in redaction placeholders or error messages
 func (o GuardrailContentFilterOutput) Label() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GuardrailContentFilter) *string { return v.Label }).(pulumi.StringPtrOutput)
+}
+
+// Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+func (o GuardrailContentFilterOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailContentFilter) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
 // A regex pattern to match against request content. Not Null
@@ -421,6 +517,6253 @@ func (o GuardrailContentFilterBuiltinArrayOutput) Index(i pulumi.IntInput) Guard
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GuardrailContentFilterBuiltin {
 		return vs[0].([]GuardrailContentFilterBuiltin)[vs[1].(int)]
 	}).(GuardrailContentFilterBuiltinOutput)
+}
+
+type GuardrailPolicyAccountBudgetConfig struct {
+	// Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
+	IncludeByokInBudgets bool `pulumi:"includeByokInBudgets"`
+	// Spending limit in USD
+	LimitUsd *float64 `pulumi:"limitUsd"`
+	// Interval at which the limit resets (daily, weekly, monthly). must be one of ["daily", "weekly", "monthly"]
+	ResetInterval *string `pulumi:"resetInterval"`
+}
+
+// GuardrailPolicyAccountBudgetConfigInput is an input type that accepts GuardrailPolicyAccountBudgetConfigArgs and GuardrailPolicyAccountBudgetConfigOutput values.
+// You can construct a concrete instance of `GuardrailPolicyAccountBudgetConfigInput` via:
+//
+//	GuardrailPolicyAccountBudgetConfigArgs{...}
+type GuardrailPolicyAccountBudgetConfigInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyAccountBudgetConfigOutput() GuardrailPolicyAccountBudgetConfigOutput
+	ToGuardrailPolicyAccountBudgetConfigOutputWithContext(context.Context) GuardrailPolicyAccountBudgetConfigOutput
+}
+
+type GuardrailPolicyAccountBudgetConfigArgs struct {
+	// Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
+	IncludeByokInBudgets pulumi.BoolInput `pulumi:"includeByokInBudgets"`
+	// Spending limit in USD
+	LimitUsd pulumi.Float64PtrInput `pulumi:"limitUsd"`
+	// Interval at which the limit resets (daily, weekly, monthly). must be one of ["daily", "weekly", "monthly"]
+	ResetInterval pulumi.StringPtrInput `pulumi:"resetInterval"`
+}
+
+func (GuardrailPolicyAccountBudgetConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyAccountBudgetConfig)(nil)).Elem()
+}
+
+func (i GuardrailPolicyAccountBudgetConfigArgs) ToGuardrailPolicyAccountBudgetConfigOutput() GuardrailPolicyAccountBudgetConfigOutput {
+	return i.ToGuardrailPolicyAccountBudgetConfigOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyAccountBudgetConfigArgs) ToGuardrailPolicyAccountBudgetConfigOutputWithContext(ctx context.Context) GuardrailPolicyAccountBudgetConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountBudgetConfigOutput)
+}
+
+func (i GuardrailPolicyAccountBudgetConfigArgs) ToGuardrailPolicyAccountBudgetConfigPtrOutput() GuardrailPolicyAccountBudgetConfigPtrOutput {
+	return i.ToGuardrailPolicyAccountBudgetConfigPtrOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyAccountBudgetConfigArgs) ToGuardrailPolicyAccountBudgetConfigPtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountBudgetConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountBudgetConfigOutput).ToGuardrailPolicyAccountBudgetConfigPtrOutputWithContext(ctx)
+}
+
+// GuardrailPolicyAccountBudgetConfigPtrInput is an input type that accepts GuardrailPolicyAccountBudgetConfigArgs, GuardrailPolicyAccountBudgetConfigPtr and GuardrailPolicyAccountBudgetConfigPtrOutput values.
+// You can construct a concrete instance of `GuardrailPolicyAccountBudgetConfigPtrInput` via:
+//
+//	        GuardrailPolicyAccountBudgetConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type GuardrailPolicyAccountBudgetConfigPtrInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyAccountBudgetConfigPtrOutput() GuardrailPolicyAccountBudgetConfigPtrOutput
+	ToGuardrailPolicyAccountBudgetConfigPtrOutputWithContext(context.Context) GuardrailPolicyAccountBudgetConfigPtrOutput
+}
+
+type guardrailPolicyAccountBudgetConfigPtrType GuardrailPolicyAccountBudgetConfigArgs
+
+func GuardrailPolicyAccountBudgetConfigPtr(v *GuardrailPolicyAccountBudgetConfigArgs) GuardrailPolicyAccountBudgetConfigPtrInput {
+	return (*guardrailPolicyAccountBudgetConfigPtrType)(v)
+}
+
+func (*guardrailPolicyAccountBudgetConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyAccountBudgetConfig)(nil)).Elem()
+}
+
+func (i *guardrailPolicyAccountBudgetConfigPtrType) ToGuardrailPolicyAccountBudgetConfigPtrOutput() GuardrailPolicyAccountBudgetConfigPtrOutput {
+	return i.ToGuardrailPolicyAccountBudgetConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *guardrailPolicyAccountBudgetConfigPtrType) ToGuardrailPolicyAccountBudgetConfigPtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountBudgetConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountBudgetConfigPtrOutput)
+}
+
+type GuardrailPolicyAccountBudgetConfigOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyAccountBudgetConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyAccountBudgetConfig)(nil)).Elem()
+}
+
+func (o GuardrailPolicyAccountBudgetConfigOutput) ToGuardrailPolicyAccountBudgetConfigOutput() GuardrailPolicyAccountBudgetConfigOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountBudgetConfigOutput) ToGuardrailPolicyAccountBudgetConfigOutputWithContext(ctx context.Context) GuardrailPolicyAccountBudgetConfigOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountBudgetConfigOutput) ToGuardrailPolicyAccountBudgetConfigPtrOutput() GuardrailPolicyAccountBudgetConfigPtrOutput {
+	return o.ToGuardrailPolicyAccountBudgetConfigPtrOutputWithContext(context.Background())
+}
+
+func (o GuardrailPolicyAccountBudgetConfigOutput) ToGuardrailPolicyAccountBudgetConfigPtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountBudgetConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GuardrailPolicyAccountBudgetConfig) *GuardrailPolicyAccountBudgetConfig {
+		return &v
+	}).(GuardrailPolicyAccountBudgetConfigPtrOutput)
+}
+
+// Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
+func (o GuardrailPolicyAccountBudgetConfigOutput) IncludeByokInBudgets() pulumi.BoolOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountBudgetConfig) bool { return v.IncludeByokInBudgets }).(pulumi.BoolOutput)
+}
+
+// Spending limit in USD
+func (o GuardrailPolicyAccountBudgetConfigOutput) LimitUsd() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountBudgetConfig) *float64 { return v.LimitUsd }).(pulumi.Float64PtrOutput)
+}
+
+// Interval at which the limit resets (daily, weekly, monthly). must be one of ["daily", "weekly", "monthly"]
+func (o GuardrailPolicyAccountBudgetConfigOutput) ResetInterval() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountBudgetConfig) *string { return v.ResetInterval }).(pulumi.StringPtrOutput)
+}
+
+type GuardrailPolicyAccountBudgetConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyAccountBudgetConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyAccountBudgetConfig)(nil)).Elem()
+}
+
+func (o GuardrailPolicyAccountBudgetConfigPtrOutput) ToGuardrailPolicyAccountBudgetConfigPtrOutput() GuardrailPolicyAccountBudgetConfigPtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountBudgetConfigPtrOutput) ToGuardrailPolicyAccountBudgetConfigPtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountBudgetConfigPtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountBudgetConfigPtrOutput) Elem() GuardrailPolicyAccountBudgetConfigOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountBudgetConfig) GuardrailPolicyAccountBudgetConfig {
+		if v != nil {
+			return *v
+		}
+		var ret GuardrailPolicyAccountBudgetConfig
+		return ret
+	}).(GuardrailPolicyAccountBudgetConfigOutput)
+}
+
+// Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
+func (o GuardrailPolicyAccountBudgetConfigPtrOutput) IncludeByokInBudgets() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountBudgetConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.IncludeByokInBudgets
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Spending limit in USD
+func (o GuardrailPolicyAccountBudgetConfigPtrOutput) LimitUsd() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountBudgetConfig) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.LimitUsd
+	}).(pulumi.Float64PtrOutput)
+}
+
+// Interval at which the limit resets (daily, weekly, monthly). must be one of ["daily", "weekly", "monthly"]
+func (o GuardrailPolicyAccountBudgetConfigPtrOutput) ResetInterval() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountBudgetConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ResetInterval
+	}).(pulumi.StringPtrOutput)
+}
+
+type GuardrailPolicyAccountModelAvailabilityConfig struct {
+	AllowProvisionalProviders      *bool    `pulumi:"allowProvisionalProviders"`
+	AllowSafetyRetentionGoogle     *bool    `pulumi:"allowSafetyRetentionGoogle"`
+	AllowSafetyRetentionOpenai     *bool    `pulumi:"allowSafetyRetentionOpenai"`
+	AllowSafetyRetentionOther      *bool    `pulumi:"allowSafetyRetentionOther"`
+	AllowedDataRegions             []string `pulumi:"allowedDataRegions"`
+	AllowedModels                  []string `pulumi:"allowedModels"`
+	AllowedProviders               []string `pulumi:"allowedProviders"`
+	EnableFreeModelPublication     *bool    `pulumi:"enableFreeModelPublication"`
+	EnableFreeModelTraining        *bool    `pulumi:"enableFreeModelTraining"`
+	EnablePaidModelTraining        *bool    `pulumi:"enablePaidModelTraining"`
+	EnforceFirstPartyHarnessModels *bool    `pulumi:"enforceFirstPartyHarnessModels"`
+	EnforceVerifiedZdr             *bool    `pulumi:"enforceVerifiedZdr"`
+	EnforceZdr                     *bool    `pulumi:"enforceZdr"`
+	EnforceZdrAnthropic            *bool    `pulumi:"enforceZdrAnthropic"`
+	EnforceZdrGoogle               *bool    `pulumi:"enforceZdrGoogle"`
+	EnforceZdrOpenai               *bool    `pulumi:"enforceZdrOpenai"`
+	EnforceZdrOther                *bool    `pulumi:"enforceZdrOther"`
+	EnforceZdrXai                  *bool    `pulumi:"enforceZdrXai"`
+	// Model identifiers to exclude from routing (slug or canonicalSlug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
+	IgnoredModels           []string `pulumi:"ignoredModels"`
+	IgnoredProviders        []string `pulumi:"ignoredProviders"`
+	PlatformBannedAuthors   []string `pulumi:"platformBannedAuthors"`
+	PlatformBannedModels    []string `pulumi:"platformBannedModels"`
+	PlatformBannedProviders []string `pulumi:"platformBannedProviders"`
+	RequireEuDataRegion     *bool    `pulumi:"requireEuDataRegion"`
+}
+
+// GuardrailPolicyAccountModelAvailabilityConfigInput is an input type that accepts GuardrailPolicyAccountModelAvailabilityConfigArgs and GuardrailPolicyAccountModelAvailabilityConfigOutput values.
+// You can construct a concrete instance of `GuardrailPolicyAccountModelAvailabilityConfigInput` via:
+//
+//	GuardrailPolicyAccountModelAvailabilityConfigArgs{...}
+type GuardrailPolicyAccountModelAvailabilityConfigInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyAccountModelAvailabilityConfigOutput() GuardrailPolicyAccountModelAvailabilityConfigOutput
+	ToGuardrailPolicyAccountModelAvailabilityConfigOutputWithContext(context.Context) GuardrailPolicyAccountModelAvailabilityConfigOutput
+}
+
+type GuardrailPolicyAccountModelAvailabilityConfigArgs struct {
+	AllowProvisionalProviders      pulumi.BoolPtrInput     `pulumi:"allowProvisionalProviders"`
+	AllowSafetyRetentionGoogle     pulumi.BoolPtrInput     `pulumi:"allowSafetyRetentionGoogle"`
+	AllowSafetyRetentionOpenai     pulumi.BoolPtrInput     `pulumi:"allowSafetyRetentionOpenai"`
+	AllowSafetyRetentionOther      pulumi.BoolPtrInput     `pulumi:"allowSafetyRetentionOther"`
+	AllowedDataRegions             pulumi.StringArrayInput `pulumi:"allowedDataRegions"`
+	AllowedModels                  pulumi.StringArrayInput `pulumi:"allowedModels"`
+	AllowedProviders               pulumi.StringArrayInput `pulumi:"allowedProviders"`
+	EnableFreeModelPublication     pulumi.BoolPtrInput     `pulumi:"enableFreeModelPublication"`
+	EnableFreeModelTraining        pulumi.BoolPtrInput     `pulumi:"enableFreeModelTraining"`
+	EnablePaidModelTraining        pulumi.BoolPtrInput     `pulumi:"enablePaidModelTraining"`
+	EnforceFirstPartyHarnessModels pulumi.BoolPtrInput     `pulumi:"enforceFirstPartyHarnessModels"`
+	EnforceVerifiedZdr             pulumi.BoolPtrInput     `pulumi:"enforceVerifiedZdr"`
+	EnforceZdr                     pulumi.BoolPtrInput     `pulumi:"enforceZdr"`
+	EnforceZdrAnthropic            pulumi.BoolPtrInput     `pulumi:"enforceZdrAnthropic"`
+	EnforceZdrGoogle               pulumi.BoolPtrInput     `pulumi:"enforceZdrGoogle"`
+	EnforceZdrOpenai               pulumi.BoolPtrInput     `pulumi:"enforceZdrOpenai"`
+	EnforceZdrOther                pulumi.BoolPtrInput     `pulumi:"enforceZdrOther"`
+	EnforceZdrXai                  pulumi.BoolPtrInput     `pulumi:"enforceZdrXai"`
+	// Model identifiers to exclude from routing (slug or canonicalSlug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
+	IgnoredModels           pulumi.StringArrayInput `pulumi:"ignoredModels"`
+	IgnoredProviders        pulumi.StringArrayInput `pulumi:"ignoredProviders"`
+	PlatformBannedAuthors   pulumi.StringArrayInput `pulumi:"platformBannedAuthors"`
+	PlatformBannedModels    pulumi.StringArrayInput `pulumi:"platformBannedModels"`
+	PlatformBannedProviders pulumi.StringArrayInput `pulumi:"platformBannedProviders"`
+	RequireEuDataRegion     pulumi.BoolPtrInput     `pulumi:"requireEuDataRegion"`
+}
+
+func (GuardrailPolicyAccountModelAvailabilityConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyAccountModelAvailabilityConfig)(nil)).Elem()
+}
+
+func (i GuardrailPolicyAccountModelAvailabilityConfigArgs) ToGuardrailPolicyAccountModelAvailabilityConfigOutput() GuardrailPolicyAccountModelAvailabilityConfigOutput {
+	return i.ToGuardrailPolicyAccountModelAvailabilityConfigOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyAccountModelAvailabilityConfigArgs) ToGuardrailPolicyAccountModelAvailabilityConfigOutputWithContext(ctx context.Context) GuardrailPolicyAccountModelAvailabilityConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModelAvailabilityConfigOutput)
+}
+
+func (i GuardrailPolicyAccountModelAvailabilityConfigArgs) ToGuardrailPolicyAccountModelAvailabilityConfigPtrOutput() GuardrailPolicyAccountModelAvailabilityConfigPtrOutput {
+	return i.ToGuardrailPolicyAccountModelAvailabilityConfigPtrOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyAccountModelAvailabilityConfigArgs) ToGuardrailPolicyAccountModelAvailabilityConfigPtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModelAvailabilityConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModelAvailabilityConfigOutput).ToGuardrailPolicyAccountModelAvailabilityConfigPtrOutputWithContext(ctx)
+}
+
+// GuardrailPolicyAccountModelAvailabilityConfigPtrInput is an input type that accepts GuardrailPolicyAccountModelAvailabilityConfigArgs, GuardrailPolicyAccountModelAvailabilityConfigPtr and GuardrailPolicyAccountModelAvailabilityConfigPtrOutput values.
+// You can construct a concrete instance of `GuardrailPolicyAccountModelAvailabilityConfigPtrInput` via:
+//
+//	        GuardrailPolicyAccountModelAvailabilityConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type GuardrailPolicyAccountModelAvailabilityConfigPtrInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyAccountModelAvailabilityConfigPtrOutput() GuardrailPolicyAccountModelAvailabilityConfigPtrOutput
+	ToGuardrailPolicyAccountModelAvailabilityConfigPtrOutputWithContext(context.Context) GuardrailPolicyAccountModelAvailabilityConfigPtrOutput
+}
+
+type guardrailPolicyAccountModelAvailabilityConfigPtrType GuardrailPolicyAccountModelAvailabilityConfigArgs
+
+func GuardrailPolicyAccountModelAvailabilityConfigPtr(v *GuardrailPolicyAccountModelAvailabilityConfigArgs) GuardrailPolicyAccountModelAvailabilityConfigPtrInput {
+	return (*guardrailPolicyAccountModelAvailabilityConfigPtrType)(v)
+}
+
+func (*guardrailPolicyAccountModelAvailabilityConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyAccountModelAvailabilityConfig)(nil)).Elem()
+}
+
+func (i *guardrailPolicyAccountModelAvailabilityConfigPtrType) ToGuardrailPolicyAccountModelAvailabilityConfigPtrOutput() GuardrailPolicyAccountModelAvailabilityConfigPtrOutput {
+	return i.ToGuardrailPolicyAccountModelAvailabilityConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *guardrailPolicyAccountModelAvailabilityConfigPtrType) ToGuardrailPolicyAccountModelAvailabilityConfigPtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModelAvailabilityConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModelAvailabilityConfigPtrOutput)
+}
+
+type GuardrailPolicyAccountModelAvailabilityConfigOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyAccountModelAvailabilityConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyAccountModelAvailabilityConfig)(nil)).Elem()
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigOutput) ToGuardrailPolicyAccountModelAvailabilityConfigOutput() GuardrailPolicyAccountModelAvailabilityConfigOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigOutput) ToGuardrailPolicyAccountModelAvailabilityConfigOutputWithContext(ctx context.Context) GuardrailPolicyAccountModelAvailabilityConfigOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigOutput) ToGuardrailPolicyAccountModelAvailabilityConfigPtrOutput() GuardrailPolicyAccountModelAvailabilityConfigPtrOutput {
+	return o.ToGuardrailPolicyAccountModelAvailabilityConfigPtrOutputWithContext(context.Background())
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigOutput) ToGuardrailPolicyAccountModelAvailabilityConfigPtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModelAvailabilityConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GuardrailPolicyAccountModelAvailabilityConfig) *GuardrailPolicyAccountModelAvailabilityConfig {
+		return &v
+	}).(GuardrailPolicyAccountModelAvailabilityConfigPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigOutput) AllowProvisionalProviders() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModelAvailabilityConfig) *bool { return v.AllowProvisionalProviders }).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigOutput) AllowSafetyRetentionGoogle() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModelAvailabilityConfig) *bool { return v.AllowSafetyRetentionGoogle }).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigOutput) AllowSafetyRetentionOpenai() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModelAvailabilityConfig) *bool { return v.AllowSafetyRetentionOpenai }).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigOutput) AllowSafetyRetentionOther() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModelAvailabilityConfig) *bool { return v.AllowSafetyRetentionOther }).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigOutput) AllowedDataRegions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModelAvailabilityConfig) []string { return v.AllowedDataRegions }).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigOutput) AllowedModels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModelAvailabilityConfig) []string { return v.AllowedModels }).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigOutput) AllowedProviders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModelAvailabilityConfig) []string { return v.AllowedProviders }).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigOutput) EnableFreeModelPublication() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModelAvailabilityConfig) *bool { return v.EnableFreeModelPublication }).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigOutput) EnableFreeModelTraining() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModelAvailabilityConfig) *bool { return v.EnableFreeModelTraining }).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigOutput) EnablePaidModelTraining() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModelAvailabilityConfig) *bool { return v.EnablePaidModelTraining }).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigOutput) EnforceFirstPartyHarnessModels() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModelAvailabilityConfig) *bool { return v.EnforceFirstPartyHarnessModels }).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigOutput) EnforceVerifiedZdr() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModelAvailabilityConfig) *bool { return v.EnforceVerifiedZdr }).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigOutput) EnforceZdr() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModelAvailabilityConfig) *bool { return v.EnforceZdr }).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigOutput) EnforceZdrAnthropic() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModelAvailabilityConfig) *bool { return v.EnforceZdrAnthropic }).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigOutput) EnforceZdrGoogle() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModelAvailabilityConfig) *bool { return v.EnforceZdrGoogle }).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigOutput) EnforceZdrOpenai() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModelAvailabilityConfig) *bool { return v.EnforceZdrOpenai }).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigOutput) EnforceZdrOther() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModelAvailabilityConfig) *bool { return v.EnforceZdrOther }).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigOutput) EnforceZdrXai() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModelAvailabilityConfig) *bool { return v.EnforceZdrXai }).(pulumi.BoolPtrOutput)
+}
+
+// Model identifiers to exclude from routing (slug or canonicalSlug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
+func (o GuardrailPolicyAccountModelAvailabilityConfigOutput) IgnoredModels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModelAvailabilityConfig) []string { return v.IgnoredModels }).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigOutput) IgnoredProviders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModelAvailabilityConfig) []string { return v.IgnoredProviders }).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigOutput) PlatformBannedAuthors() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModelAvailabilityConfig) []string { return v.PlatformBannedAuthors }).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigOutput) PlatformBannedModels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModelAvailabilityConfig) []string { return v.PlatformBannedModels }).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigOutput) PlatformBannedProviders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModelAvailabilityConfig) []string { return v.PlatformBannedProviders }).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigOutput) RequireEuDataRegion() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModelAvailabilityConfig) *bool { return v.RequireEuDataRegion }).(pulumi.BoolPtrOutput)
+}
+
+type GuardrailPolicyAccountModelAvailabilityConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyAccountModelAvailabilityConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyAccountModelAvailabilityConfig)(nil)).Elem()
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigPtrOutput) ToGuardrailPolicyAccountModelAvailabilityConfigPtrOutput() GuardrailPolicyAccountModelAvailabilityConfigPtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigPtrOutput) ToGuardrailPolicyAccountModelAvailabilityConfigPtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModelAvailabilityConfigPtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigPtrOutput) Elem() GuardrailPolicyAccountModelAvailabilityConfigOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModelAvailabilityConfig) GuardrailPolicyAccountModelAvailabilityConfig {
+		if v != nil {
+			return *v
+		}
+		var ret GuardrailPolicyAccountModelAvailabilityConfig
+		return ret
+	}).(GuardrailPolicyAccountModelAvailabilityConfigOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigPtrOutput) AllowProvisionalProviders() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModelAvailabilityConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AllowProvisionalProviders
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigPtrOutput) AllowSafetyRetentionGoogle() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModelAvailabilityConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AllowSafetyRetentionGoogle
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigPtrOutput) AllowSafetyRetentionOpenai() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModelAvailabilityConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AllowSafetyRetentionOpenai
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigPtrOutput) AllowSafetyRetentionOther() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModelAvailabilityConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AllowSafetyRetentionOther
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigPtrOutput) AllowedDataRegions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModelAvailabilityConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowedDataRegions
+	}).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigPtrOutput) AllowedModels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModelAvailabilityConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowedModels
+	}).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigPtrOutput) AllowedProviders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModelAvailabilityConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowedProviders
+	}).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigPtrOutput) EnableFreeModelPublication() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModelAvailabilityConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnableFreeModelPublication
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigPtrOutput) EnableFreeModelTraining() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModelAvailabilityConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnableFreeModelTraining
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigPtrOutput) EnablePaidModelTraining() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModelAvailabilityConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnablePaidModelTraining
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigPtrOutput) EnforceFirstPartyHarnessModels() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModelAvailabilityConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnforceFirstPartyHarnessModels
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigPtrOutput) EnforceVerifiedZdr() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModelAvailabilityConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnforceVerifiedZdr
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigPtrOutput) EnforceZdr() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModelAvailabilityConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnforceZdr
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigPtrOutput) EnforceZdrAnthropic() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModelAvailabilityConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnforceZdrAnthropic
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigPtrOutput) EnforceZdrGoogle() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModelAvailabilityConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnforceZdrGoogle
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigPtrOutput) EnforceZdrOpenai() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModelAvailabilityConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnforceZdrOpenai
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigPtrOutput) EnforceZdrOther() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModelAvailabilityConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnforceZdrOther
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigPtrOutput) EnforceZdrXai() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModelAvailabilityConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnforceZdrXai
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Model identifiers to exclude from routing (slug or canonicalSlug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
+func (o GuardrailPolicyAccountModelAvailabilityConfigPtrOutput) IgnoredModels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModelAvailabilityConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.IgnoredModels
+	}).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigPtrOutput) IgnoredProviders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModelAvailabilityConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.IgnoredProviders
+	}).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigPtrOutput) PlatformBannedAuthors() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModelAvailabilityConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.PlatformBannedAuthors
+	}).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigPtrOutput) PlatformBannedModels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModelAvailabilityConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.PlatformBannedModels
+	}).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigPtrOutput) PlatformBannedProviders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModelAvailabilityConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.PlatformBannedProviders
+	}).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyAccountModelAvailabilityConfigPtrOutput) RequireEuDataRegion() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModelAvailabilityConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.RequireEuDataRegion
+	}).(pulumi.BoolPtrOutput)
+}
+
+type GuardrailPolicyAccountModerationConfig struct {
+	Armor                               *GuardrailPolicyAccountModerationConfigArmor                 `pulumi:"armor"`
+	BroadcastModelArmorFlaggedRequests  *bool                                                        `pulumi:"broadcastModelArmorFlaggedRequests"`
+	ContentFilterBuiltins               []GuardrailPolicyAccountModerationConfigContentFilterBuiltin `pulumi:"contentFilterBuiltins"`
+	ContentFilters                      []GuardrailPolicyAccountModerationConfigContentFilter        `pulumi:"contentFilters"`
+	EnableModelArmorInjectionProtection *bool                                                        `pulumi:"enableModelArmorInjectionProtection"`
+	// must be one of ["block", "flag"]
+	LakeraInjectionProtectionMode *string `pulumi:"lakeraInjectionProtectionMode"`
+	// must be one of ["low", "medium", "high"]
+	ModelArmorInjectionConfidenceLevel *string `pulumi:"modelArmorInjectionConfidenceLevel"`
+	// must be one of ["block", "flag"]
+	ModelArmorInjectionProtectionMode *string  `pulumi:"modelArmorInjectionProtectionMode"`
+	PlatformImageModeratedProviders   []string `pulumi:"platformImageModeratedProviders"`
+	PlatformModeratedProviders        []string `pulumi:"platformModeratedProviders"`
+}
+
+// GuardrailPolicyAccountModerationConfigInput is an input type that accepts GuardrailPolicyAccountModerationConfigArgs and GuardrailPolicyAccountModerationConfigOutput values.
+// You can construct a concrete instance of `GuardrailPolicyAccountModerationConfigInput` via:
+//
+//	GuardrailPolicyAccountModerationConfigArgs{...}
+type GuardrailPolicyAccountModerationConfigInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyAccountModerationConfigOutput() GuardrailPolicyAccountModerationConfigOutput
+	ToGuardrailPolicyAccountModerationConfigOutputWithContext(context.Context) GuardrailPolicyAccountModerationConfigOutput
+}
+
+type GuardrailPolicyAccountModerationConfigArgs struct {
+	Armor                               GuardrailPolicyAccountModerationConfigArmorPtrInput                  `pulumi:"armor"`
+	BroadcastModelArmorFlaggedRequests  pulumi.BoolPtrInput                                                  `pulumi:"broadcastModelArmorFlaggedRequests"`
+	ContentFilterBuiltins               GuardrailPolicyAccountModerationConfigContentFilterBuiltinArrayInput `pulumi:"contentFilterBuiltins"`
+	ContentFilters                      GuardrailPolicyAccountModerationConfigContentFilterArrayInput        `pulumi:"contentFilters"`
+	EnableModelArmorInjectionProtection pulumi.BoolPtrInput                                                  `pulumi:"enableModelArmorInjectionProtection"`
+	// must be one of ["block", "flag"]
+	LakeraInjectionProtectionMode pulumi.StringPtrInput `pulumi:"lakeraInjectionProtectionMode"`
+	// must be one of ["low", "medium", "high"]
+	ModelArmorInjectionConfidenceLevel pulumi.StringPtrInput `pulumi:"modelArmorInjectionConfidenceLevel"`
+	// must be one of ["block", "flag"]
+	ModelArmorInjectionProtectionMode pulumi.StringPtrInput   `pulumi:"modelArmorInjectionProtectionMode"`
+	PlatformImageModeratedProviders   pulumi.StringArrayInput `pulumi:"platformImageModeratedProviders"`
+	PlatformModeratedProviders        pulumi.StringArrayInput `pulumi:"platformModeratedProviders"`
+}
+
+func (GuardrailPolicyAccountModerationConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyAccountModerationConfig)(nil)).Elem()
+}
+
+func (i GuardrailPolicyAccountModerationConfigArgs) ToGuardrailPolicyAccountModerationConfigOutput() GuardrailPolicyAccountModerationConfigOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyAccountModerationConfigArgs) ToGuardrailPolicyAccountModerationConfigOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigOutput)
+}
+
+func (i GuardrailPolicyAccountModerationConfigArgs) ToGuardrailPolicyAccountModerationConfigPtrOutput() GuardrailPolicyAccountModerationConfigPtrOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigPtrOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyAccountModerationConfigArgs) ToGuardrailPolicyAccountModerationConfigPtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigOutput).ToGuardrailPolicyAccountModerationConfigPtrOutputWithContext(ctx)
+}
+
+// GuardrailPolicyAccountModerationConfigPtrInput is an input type that accepts GuardrailPolicyAccountModerationConfigArgs, GuardrailPolicyAccountModerationConfigPtr and GuardrailPolicyAccountModerationConfigPtrOutput values.
+// You can construct a concrete instance of `GuardrailPolicyAccountModerationConfigPtrInput` via:
+//
+//	        GuardrailPolicyAccountModerationConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type GuardrailPolicyAccountModerationConfigPtrInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyAccountModerationConfigPtrOutput() GuardrailPolicyAccountModerationConfigPtrOutput
+	ToGuardrailPolicyAccountModerationConfigPtrOutputWithContext(context.Context) GuardrailPolicyAccountModerationConfigPtrOutput
+}
+
+type guardrailPolicyAccountModerationConfigPtrType GuardrailPolicyAccountModerationConfigArgs
+
+func GuardrailPolicyAccountModerationConfigPtr(v *GuardrailPolicyAccountModerationConfigArgs) GuardrailPolicyAccountModerationConfigPtrInput {
+	return (*guardrailPolicyAccountModerationConfigPtrType)(v)
+}
+
+func (*guardrailPolicyAccountModerationConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyAccountModerationConfig)(nil)).Elem()
+}
+
+func (i *guardrailPolicyAccountModerationConfigPtrType) ToGuardrailPolicyAccountModerationConfigPtrOutput() GuardrailPolicyAccountModerationConfigPtrOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *guardrailPolicyAccountModerationConfigPtrType) ToGuardrailPolicyAccountModerationConfigPtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigPtrOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyAccountModerationConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyAccountModerationConfig)(nil)).Elem()
+}
+
+func (o GuardrailPolicyAccountModerationConfigOutput) ToGuardrailPolicyAccountModerationConfigOutput() GuardrailPolicyAccountModerationConfigOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigOutput) ToGuardrailPolicyAccountModerationConfigOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigOutput) ToGuardrailPolicyAccountModerationConfigPtrOutput() GuardrailPolicyAccountModerationConfigPtrOutput {
+	return o.ToGuardrailPolicyAccountModerationConfigPtrOutputWithContext(context.Background())
+}
+
+func (o GuardrailPolicyAccountModerationConfigOutput) ToGuardrailPolicyAccountModerationConfigPtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GuardrailPolicyAccountModerationConfig) *GuardrailPolicyAccountModerationConfig {
+		return &v
+	}).(GuardrailPolicyAccountModerationConfigPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigOutput) Armor() GuardrailPolicyAccountModerationConfigArmorPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfig) *GuardrailPolicyAccountModerationConfigArmor {
+		return v.Armor
+	}).(GuardrailPolicyAccountModerationConfigArmorPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigOutput) BroadcastModelArmorFlaggedRequests() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfig) *bool { return v.BroadcastModelArmorFlaggedRequests }).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigOutput) ContentFilterBuiltins() GuardrailPolicyAccountModerationConfigContentFilterBuiltinArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfig) []GuardrailPolicyAccountModerationConfigContentFilterBuiltin {
+		return v.ContentFilterBuiltins
+	}).(GuardrailPolicyAccountModerationConfigContentFilterBuiltinArrayOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigOutput) ContentFilters() GuardrailPolicyAccountModerationConfigContentFilterArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfig) []GuardrailPolicyAccountModerationConfigContentFilter {
+		return v.ContentFilters
+	}).(GuardrailPolicyAccountModerationConfigContentFilterArrayOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigOutput) EnableModelArmorInjectionProtection() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfig) *bool { return v.EnableModelArmorInjectionProtection }).(pulumi.BoolPtrOutput)
+}
+
+// must be one of ["block", "flag"]
+func (o GuardrailPolicyAccountModerationConfigOutput) LakeraInjectionProtectionMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfig) *string { return v.LakeraInjectionProtectionMode }).(pulumi.StringPtrOutput)
+}
+
+// must be one of ["low", "medium", "high"]
+func (o GuardrailPolicyAccountModerationConfigOutput) ModelArmorInjectionConfidenceLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfig) *string { return v.ModelArmorInjectionConfidenceLevel }).(pulumi.StringPtrOutput)
+}
+
+// must be one of ["block", "flag"]
+func (o GuardrailPolicyAccountModerationConfigOutput) ModelArmorInjectionProtectionMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfig) *string { return v.ModelArmorInjectionProtectionMode }).(pulumi.StringPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigOutput) PlatformImageModeratedProviders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfig) []string { return v.PlatformImageModeratedProviders }).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigOutput) PlatformModeratedProviders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfig) []string { return v.PlatformModeratedProviders }).(pulumi.StringArrayOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyAccountModerationConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyAccountModerationConfig)(nil)).Elem()
+}
+
+func (o GuardrailPolicyAccountModerationConfigPtrOutput) ToGuardrailPolicyAccountModerationConfigPtrOutput() GuardrailPolicyAccountModerationConfigPtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigPtrOutput) ToGuardrailPolicyAccountModerationConfigPtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigPtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigPtrOutput) Elem() GuardrailPolicyAccountModerationConfigOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfig) GuardrailPolicyAccountModerationConfig {
+		if v != nil {
+			return *v
+		}
+		var ret GuardrailPolicyAccountModerationConfig
+		return ret
+	}).(GuardrailPolicyAccountModerationConfigOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigPtrOutput) Armor() GuardrailPolicyAccountModerationConfigArmorPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfig) *GuardrailPolicyAccountModerationConfigArmor {
+		if v == nil {
+			return nil
+		}
+		return v.Armor
+	}).(GuardrailPolicyAccountModerationConfigArmorPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigPtrOutput) BroadcastModelArmorFlaggedRequests() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.BroadcastModelArmorFlaggedRequests
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigPtrOutput) ContentFilterBuiltins() GuardrailPolicyAccountModerationConfigContentFilterBuiltinArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfig) []GuardrailPolicyAccountModerationConfigContentFilterBuiltin {
+		if v == nil {
+			return nil
+		}
+		return v.ContentFilterBuiltins
+	}).(GuardrailPolicyAccountModerationConfigContentFilterBuiltinArrayOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigPtrOutput) ContentFilters() GuardrailPolicyAccountModerationConfigContentFilterArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfig) []GuardrailPolicyAccountModerationConfigContentFilter {
+		if v == nil {
+			return nil
+		}
+		return v.ContentFilters
+	}).(GuardrailPolicyAccountModerationConfigContentFilterArrayOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigPtrOutput) EnableModelArmorInjectionProtection() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnableModelArmorInjectionProtection
+	}).(pulumi.BoolPtrOutput)
+}
+
+// must be one of ["block", "flag"]
+func (o GuardrailPolicyAccountModerationConfigPtrOutput) LakeraInjectionProtectionMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.LakeraInjectionProtectionMode
+	}).(pulumi.StringPtrOutput)
+}
+
+// must be one of ["low", "medium", "high"]
+func (o GuardrailPolicyAccountModerationConfigPtrOutput) ModelArmorInjectionConfidenceLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ModelArmorInjectionConfidenceLevel
+	}).(pulumi.StringPtrOutput)
+}
+
+// must be one of ["block", "flag"]
+func (o GuardrailPolicyAccountModerationConfigPtrOutput) ModelArmorInjectionProtectionMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ModelArmorInjectionProtectionMode
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigPtrOutput) PlatformImageModeratedProviders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.PlatformImageModeratedProviders
+	}).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigPtrOutput) PlatformModeratedProviders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.PlatformModeratedProviders
+	}).(pulumi.StringArrayOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmor struct {
+	// The Armor context: Claude Code's `classifierContext` (v1), with `auto_mode.{hard_deny,soft_deny,allow}` rules as strings or `{ id, instructions, threshold? }` objects and `auto_mode.environment` entries as `"Name: value"` strings or `{ name, value }` objects. `threshold` applies when Armor evaluates; when the provider evaluates natively (Anthropic dangerous-tool-use beta) rules are judged at the provider's own boundary.
+	ClassifierContext *GuardrailPolicyAccountModerationConfigArmorClassifierContext `pulumi:"classifierContext"`
+	// `enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts without withholding any calls, regardless of `onError`. Default `enforce`. must be one of ["enforce", "audit"]
+	Mode *string `pulumi:"mode"`
+	// When the classifier cannot answer (timeout, upstream error, context too long) the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`. must be one of ["log", "block"]
+	OnError *string `pulumi:"onError"`
+	// Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny, 17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the Anthropic Messages API and false elsewhere.
+	UseCcStyleDefaultRules *bool `pulumi:"useCcStyleDefaultRules"`
+}
+
+// GuardrailPolicyAccountModerationConfigArmorInput is an input type that accepts GuardrailPolicyAccountModerationConfigArmorArgs and GuardrailPolicyAccountModerationConfigArmorOutput values.
+// You can construct a concrete instance of `GuardrailPolicyAccountModerationConfigArmorInput` via:
+//
+//	GuardrailPolicyAccountModerationConfigArmorArgs{...}
+type GuardrailPolicyAccountModerationConfigArmorInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyAccountModerationConfigArmorOutput() GuardrailPolicyAccountModerationConfigArmorOutput
+	ToGuardrailPolicyAccountModerationConfigArmorOutputWithContext(context.Context) GuardrailPolicyAccountModerationConfigArmorOutput
+}
+
+type GuardrailPolicyAccountModerationConfigArmorArgs struct {
+	// The Armor context: Claude Code's `classifierContext` (v1), with `auto_mode.{hard_deny,soft_deny,allow}` rules as strings or `{ id, instructions, threshold? }` objects and `auto_mode.environment` entries as `"Name: value"` strings or `{ name, value }` objects. `threshold` applies when Armor evaluates; when the provider evaluates natively (Anthropic dangerous-tool-use beta) rules are judged at the provider's own boundary.
+	ClassifierContext GuardrailPolicyAccountModerationConfigArmorClassifierContextPtrInput `pulumi:"classifierContext"`
+	// `enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts without withholding any calls, regardless of `onError`. Default `enforce`. must be one of ["enforce", "audit"]
+	Mode pulumi.StringPtrInput `pulumi:"mode"`
+	// When the classifier cannot answer (timeout, upstream error, context too long) the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`. must be one of ["log", "block"]
+	OnError pulumi.StringPtrInput `pulumi:"onError"`
+	// Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny, 17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the Anthropic Messages API and false elsewhere.
+	UseCcStyleDefaultRules pulumi.BoolPtrInput `pulumi:"useCcStyleDefaultRules"`
+}
+
+func (GuardrailPolicyAccountModerationConfigArmorArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmor)(nil)).Elem()
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorArgs) ToGuardrailPolicyAccountModerationConfigArmorOutput() GuardrailPolicyAccountModerationConfigArmorOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigArmorOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorArgs) ToGuardrailPolicyAccountModerationConfigArmorOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigArmorOutput)
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorArgs) ToGuardrailPolicyAccountModerationConfigArmorPtrOutput() GuardrailPolicyAccountModerationConfigArmorPtrOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigArmorPtrOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorArgs) ToGuardrailPolicyAccountModerationConfigArmorPtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigArmorOutput).ToGuardrailPolicyAccountModerationConfigArmorPtrOutputWithContext(ctx)
+}
+
+// GuardrailPolicyAccountModerationConfigArmorPtrInput is an input type that accepts GuardrailPolicyAccountModerationConfigArmorArgs, GuardrailPolicyAccountModerationConfigArmorPtr and GuardrailPolicyAccountModerationConfigArmorPtrOutput values.
+// You can construct a concrete instance of `GuardrailPolicyAccountModerationConfigArmorPtrInput` via:
+//
+//	        GuardrailPolicyAccountModerationConfigArmorArgs{...}
+//
+//	or:
+//
+//	        nil
+type GuardrailPolicyAccountModerationConfigArmorPtrInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyAccountModerationConfigArmorPtrOutput() GuardrailPolicyAccountModerationConfigArmorPtrOutput
+	ToGuardrailPolicyAccountModerationConfigArmorPtrOutputWithContext(context.Context) GuardrailPolicyAccountModerationConfigArmorPtrOutput
+}
+
+type guardrailPolicyAccountModerationConfigArmorPtrType GuardrailPolicyAccountModerationConfigArmorArgs
+
+func GuardrailPolicyAccountModerationConfigArmorPtr(v *GuardrailPolicyAccountModerationConfigArmorArgs) GuardrailPolicyAccountModerationConfigArmorPtrInput {
+	return (*guardrailPolicyAccountModerationConfigArmorPtrType)(v)
+}
+
+func (*guardrailPolicyAccountModerationConfigArmorPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyAccountModerationConfigArmor)(nil)).Elem()
+}
+
+func (i *guardrailPolicyAccountModerationConfigArmorPtrType) ToGuardrailPolicyAccountModerationConfigArmorPtrOutput() GuardrailPolicyAccountModerationConfigArmorPtrOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigArmorPtrOutputWithContext(context.Background())
+}
+
+func (i *guardrailPolicyAccountModerationConfigArmorPtrType) ToGuardrailPolicyAccountModerationConfigArmorPtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigArmorPtrOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmorOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyAccountModerationConfigArmorOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmor)(nil)).Elem()
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorOutput) ToGuardrailPolicyAccountModerationConfigArmorOutput() GuardrailPolicyAccountModerationConfigArmorOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorOutput) ToGuardrailPolicyAccountModerationConfigArmorOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorOutput) ToGuardrailPolicyAccountModerationConfigArmorPtrOutput() GuardrailPolicyAccountModerationConfigArmorPtrOutput {
+	return o.ToGuardrailPolicyAccountModerationConfigArmorPtrOutputWithContext(context.Background())
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorOutput) ToGuardrailPolicyAccountModerationConfigArmorPtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GuardrailPolicyAccountModerationConfigArmor) *GuardrailPolicyAccountModerationConfigArmor {
+		return &v
+	}).(GuardrailPolicyAccountModerationConfigArmorPtrOutput)
+}
+
+// The Armor context: Claude Code's `classifierContext` (v1), with `auto_mode.{hard_deny,soft_deny,allow}` rules as strings or `{ id, instructions, threshold? }` objects and `auto_mode.environment` entries as `"Name: value"` strings or `{ name, value }` objects. `threshold` applies when Armor evaluates; when the provider evaluates natively (Anthropic dangerous-tool-use beta) rules are judged at the provider's own boundary.
+func (o GuardrailPolicyAccountModerationConfigArmorOutput) ClassifierContext() GuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmor) *GuardrailPolicyAccountModerationConfigArmorClassifierContext {
+		return v.ClassifierContext
+	}).(GuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutput)
+}
+
+// `enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts without withholding any calls, regardless of `onError`. Default `enforce`. must be one of ["enforce", "audit"]
+func (o GuardrailPolicyAccountModerationConfigArmorOutput) Mode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmor) *string { return v.Mode }).(pulumi.StringPtrOutput)
+}
+
+// When the classifier cannot answer (timeout, upstream error, context too long) the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`. must be one of ["log", "block"]
+func (o GuardrailPolicyAccountModerationConfigArmorOutput) OnError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmor) *string { return v.OnError }).(pulumi.StringPtrOutput)
+}
+
+// Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny, 17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the Anthropic Messages API and false elsewhere.
+func (o GuardrailPolicyAccountModerationConfigArmorOutput) UseCcStyleDefaultRules() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmor) *bool { return v.UseCcStyleDefaultRules }).(pulumi.BoolPtrOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmorPtrOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyAccountModerationConfigArmorPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyAccountModerationConfigArmor)(nil)).Elem()
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorPtrOutput) ToGuardrailPolicyAccountModerationConfigArmorPtrOutput() GuardrailPolicyAccountModerationConfigArmorPtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorPtrOutput) ToGuardrailPolicyAccountModerationConfigArmorPtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorPtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorPtrOutput) Elem() GuardrailPolicyAccountModerationConfigArmorOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfigArmor) GuardrailPolicyAccountModerationConfigArmor {
+		if v != nil {
+			return *v
+		}
+		var ret GuardrailPolicyAccountModerationConfigArmor
+		return ret
+	}).(GuardrailPolicyAccountModerationConfigArmorOutput)
+}
+
+// The Armor context: Claude Code's `classifierContext` (v1), with `auto_mode.{hard_deny,soft_deny,allow}` rules as strings or `{ id, instructions, threshold? }` objects and `auto_mode.environment` entries as `"Name: value"` strings or `{ name, value }` objects. `threshold` applies when Armor evaluates; when the provider evaluates natively (Anthropic dangerous-tool-use beta) rules are judged at the provider's own boundary.
+func (o GuardrailPolicyAccountModerationConfigArmorPtrOutput) ClassifierContext() GuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfigArmor) *GuardrailPolicyAccountModerationConfigArmorClassifierContext {
+		if v == nil {
+			return nil
+		}
+		return v.ClassifierContext
+	}).(GuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutput)
+}
+
+// `enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts without withholding any calls, regardless of `onError`. Default `enforce`. must be one of ["enforce", "audit"]
+func (o GuardrailPolicyAccountModerationConfigArmorPtrOutput) Mode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfigArmor) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Mode
+	}).(pulumi.StringPtrOutput)
+}
+
+// When the classifier cannot answer (timeout, upstream error, context too long) the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`. must be one of ["log", "block"]
+func (o GuardrailPolicyAccountModerationConfigArmorPtrOutput) OnError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfigArmor) *string {
+		if v == nil {
+			return nil
+		}
+		return v.OnError
+	}).(pulumi.StringPtrOutput)
+}
+
+// Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny, 17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the Anthropic Messages API and false elsewhere.
+func (o GuardrailPolicyAccountModerationConfigArmorPtrOutput) UseCcStyleDefaultRules() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfigArmor) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.UseCcStyleDefaultRules
+	}).(pulumi.BoolPtrOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContext struct {
+	AdditionalProperties map[string]string                                                     `pulumi:"additionalProperties"`
+	AutoMode             *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoMode `pulumi:"autoMode"`
+	// Not Null
+	V *float64 `pulumi:"v"`
+}
+
+// GuardrailPolicyAccountModerationConfigArmorClassifierContextInput is an input type that accepts GuardrailPolicyAccountModerationConfigArmorClassifierContextArgs and GuardrailPolicyAccountModerationConfigArmorClassifierContextOutput values.
+// You can construct a concrete instance of `GuardrailPolicyAccountModerationConfigArmorClassifierContextInput` via:
+//
+//	GuardrailPolicyAccountModerationConfigArmorClassifierContextArgs{...}
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextOutput
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextOutputWithContext(context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextOutput
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextArgs struct {
+	AdditionalProperties pulumi.StringMapInput                                                        `pulumi:"additionalProperties"`
+	AutoMode             GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrInput `pulumi:"autoMode"`
+	// Not Null
+	V pulumi.Float64PtrInput `pulumi:"v"`
+}
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContext)(nil)).Elem()
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextArgs) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigArmorClassifierContextOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextArgs) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigArmorClassifierContextOutput)
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextArgs) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextArgs) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigArmorClassifierContextOutput).ToGuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutputWithContext(ctx)
+}
+
+// GuardrailPolicyAccountModerationConfigArmorClassifierContextPtrInput is an input type that accepts GuardrailPolicyAccountModerationConfigArmorClassifierContextArgs, GuardrailPolicyAccountModerationConfigArmorClassifierContextPtr and GuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutput values.
+// You can construct a concrete instance of `GuardrailPolicyAccountModerationConfigArmorClassifierContextPtrInput` via:
+//
+//	        GuardrailPolicyAccountModerationConfigArmorClassifierContextArgs{...}
+//
+//	or:
+//
+//	        nil
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextPtrInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutput
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutputWithContext(context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutput
+}
+
+type guardrailPolicyAccountModerationConfigArmorClassifierContextPtrType GuardrailPolicyAccountModerationConfigArmorClassifierContextArgs
+
+func GuardrailPolicyAccountModerationConfigArmorClassifierContextPtr(v *GuardrailPolicyAccountModerationConfigArmorClassifierContextArgs) GuardrailPolicyAccountModerationConfigArmorClassifierContextPtrInput {
+	return (*guardrailPolicyAccountModerationConfigArmorClassifierContextPtrType)(v)
+}
+
+func (*guardrailPolicyAccountModerationConfigArmorClassifierContextPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyAccountModerationConfigArmorClassifierContext)(nil)).Elem()
+}
+
+func (i *guardrailPolicyAccountModerationConfigArmorClassifierContextPtrType) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutputWithContext(context.Background())
+}
+
+func (i *guardrailPolicyAccountModerationConfigArmorClassifierContextPtrType) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContext)(nil)).Elem()
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutput {
+	return o.ToGuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutputWithContext(context.Background())
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GuardrailPolicyAccountModerationConfigArmorClassifierContext) *GuardrailPolicyAccountModerationConfigArmorClassifierContext {
+		return &v
+	}).(GuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextOutput) AdditionalProperties() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmorClassifierContext) map[string]string {
+		return v.AdditionalProperties
+	}).(pulumi.StringMapOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextOutput) AutoMode() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmorClassifierContext) *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoMode {
+		return v.AutoMode
+	}).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutput)
+}
+
+// Not Null
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextOutput) V() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmorClassifierContext) *float64 { return v.V }).(pulumi.Float64PtrOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyAccountModerationConfigArmorClassifierContext)(nil)).Elem()
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutput) Elem() GuardrailPolicyAccountModerationConfigArmorClassifierContextOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfigArmorClassifierContext) GuardrailPolicyAccountModerationConfigArmorClassifierContext {
+		if v != nil {
+			return *v
+		}
+		var ret GuardrailPolicyAccountModerationConfigArmorClassifierContext
+		return ret
+	}).(GuardrailPolicyAccountModerationConfigArmorClassifierContextOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutput) AdditionalProperties() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfigArmorClassifierContext) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalProperties
+	}).(pulumi.StringMapOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutput) AutoMode() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfigArmorClassifierContext) *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoMode {
+		if v == nil {
+			return nil
+		}
+		return v.AutoMode
+	}).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutput)
+}
+
+// Not Null
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutput) V() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfigArmorClassifierContext) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.V
+	}).(pulumi.Float64PtrOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoMode struct {
+	Allows       []GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllow       `pulumi:"allows"`
+	Environments []GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironment `pulumi:"environments"`
+	HardDenies   []GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDeny    `pulumi:"hardDenies"`
+	SoftDenies   []GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDeny    `pulumi:"softDenies"`
+}
+
+// GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeInput is an input type that accepts GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeArgs and GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeOutput values.
+// You can construct a concrete instance of `GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeInput` via:
+//
+//	GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeArgs{...}
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeOutput
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeOutputWithContext(context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeOutput
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeArgs struct {
+	Allows       GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArrayInput       `pulumi:"allows"`
+	Environments GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArrayInput `pulumi:"environments"`
+	HardDenies   GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArrayInput    `pulumi:"hardDenies"`
+	SoftDenies   GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArrayInput    `pulumi:"softDenies"`
+}
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoMode)(nil)).Elem()
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeArgs) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeArgs) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeOutput)
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeArgs) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeArgs) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeOutput).ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutputWithContext(ctx)
+}
+
+// GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrInput is an input type that accepts GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeArgs, GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtr and GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutput values.
+// You can construct a concrete instance of `GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrInput` via:
+//
+//	        GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeArgs{...}
+//
+//	or:
+//
+//	        nil
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutput
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutputWithContext(context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutput
+}
+
+type guardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrType GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeArgs
+
+func GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtr(v *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeArgs) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrInput {
+	return (*guardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrType)(v)
+}
+
+func (*guardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoMode)(nil)).Elem()
+}
+
+func (i *guardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrType) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutputWithContext(context.Background())
+}
+
+func (i *guardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrType) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoMode)(nil)).Elem()
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutput {
+	return o.ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutputWithContext(context.Background())
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoMode) *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoMode {
+		return &v
+	}).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeOutput) Allows() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoMode) []GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllow {
+		return v.Allows
+	}).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArrayOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeOutput) Environments() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoMode) []GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironment {
+		return v.Environments
+	}).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeOutput) HardDenies() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoMode) []GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDeny {
+		return v.HardDenies
+	}).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeOutput) SoftDenies() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoMode) []GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDeny {
+		return v.SoftDenies
+	}).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoMode)(nil)).Elem()
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutput) Elem() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoMode) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoMode {
+		if v != nil {
+			return *v
+		}
+		var ret GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoMode
+		return ret
+	}).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutput) Allows() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoMode) []GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllow {
+		if v == nil {
+			return nil
+		}
+		return v.Allows
+	}).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArrayOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutput) Environments() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoMode) []GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironment {
+		if v == nil {
+			return nil
+		}
+		return v.Environments
+	}).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutput) HardDenies() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoMode) []GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDeny {
+		if v == nil {
+			return nil
+		}
+		return v.HardDenies
+	}).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutput) SoftDenies() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoMode) []GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDeny {
+		if v == nil {
+			return nil
+		}
+		return v.SoftDenies
+	}).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllow struct {
+	ArmorRule *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRule `pulumi:"armorRule"`
+	Str       *string                                                                             `pulumi:"str"`
+}
+
+// GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowInput is an input type that accepts GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArgs and GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowOutput values.
+// You can construct a concrete instance of `GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowInput` via:
+//
+//	GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArgs{...}
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowOutput
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowOutputWithContext(context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowOutput
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArgs struct {
+	ArmorRule GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrInput `pulumi:"armorRule"`
+	Str       pulumi.StringPtrInput                                                                      `pulumi:"str"`
+}
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllow)(nil)).Elem()
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArgs) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArgs) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowOutput)
+}
+
+// GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArrayInput is an input type that accepts GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArray and GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArrayOutput values.
+// You can construct a concrete instance of `GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArrayInput` via:
+//
+//	GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArray{ GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArgs{...} }
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArrayInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArrayOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArrayOutput
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArrayOutputWithContext(context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArrayOutput
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArray []GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowInput
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllow)(nil)).Elem()
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArray) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArrayOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArrayOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArrayOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArray) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArrayOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArrayOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllow)(nil)).Elem()
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowOutput) ArmorRule() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllow) *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRule {
+		return v.ArmorRule
+	}).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowOutput) Str() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllow) *string {
+		return v.Str
+	}).(pulumi.StringPtrOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArrayOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllow)(nil)).Elem()
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArrayOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArrayOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArrayOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArrayOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArrayOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArrayOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArrayOutput) Index(i pulumi.IntInput) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllow {
+		return vs[0].([]GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllow)[vs[1].(int)]
+	}).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRule struct {
+	// Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+	Id *string `pulumi:"id"`
+	// What the rule matches, written for the classifier. Not Null
+	Instructions *string `pulumi:"instructions"`
+	// Display name shown in verdict explanations; defaults to the id.
+	Name *string `pulumi:"name"`
+	// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+	Threshold *float64 `pulumi:"threshold"`
+}
+
+// GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleInput is an input type that accepts GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs and GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput values.
+// You can construct a concrete instance of `GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleInput` via:
+//
+//	GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs{...}
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutputWithContext(context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs struct {
+	// Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+	Id pulumi.StringPtrInput `pulumi:"id"`
+	// What the rule matches, written for the classifier. Not Null
+	Instructions pulumi.StringPtrInput `pulumi:"instructions"`
+	// Display name shown in verdict explanations; defaults to the id.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+	Threshold pulumi.Float64PtrInput `pulumi:"threshold"`
+}
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRule)(nil)).Elem()
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput)
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput).ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutputWithContext(ctx)
+}
+
+// GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrInput is an input type that accepts GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs, GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtr and GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput values.
+// You can construct a concrete instance of `GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrInput` via:
+//
+//	        GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs{...}
+//
+//	or:
+//
+//	        nil
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutputWithContext(context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput
+}
+
+type guardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrType GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs
+
+func GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtr(v *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrInput {
+	return (*guardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrType)(v)
+}
+
+func (*guardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRule)(nil)).Elem()
+}
+
+func (i *guardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrType) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutputWithContext(context.Background())
+}
+
+func (i *guardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrType) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRule)(nil)).Elem()
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput {
+	return o.ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutputWithContext(context.Background())
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRule) *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRule {
+		return &v
+	}).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput)
+}
+
+// Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRule) *string {
+		return v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// What the rule matches, written for the classifier. Not Null
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput) Instructions() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRule) *string {
+		return v.Instructions
+	}).(pulumi.StringPtrOutput)
+}
+
+// Display name shown in verdict explanations; defaults to the id.
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRule) *string {
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput) Threshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRule) *float64 {
+		return v.Threshold
+	}).(pulumi.Float64PtrOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRule)(nil)).Elem()
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput) Elem() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRule) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRule {
+		if v != nil {
+			return *v
+		}
+		var ret GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRule
+		return ret
+	}).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput)
+}
+
+// Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// What the rule matches, written for the classifier. Not Null
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput) Instructions() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Instructions
+	}).(pulumi.StringPtrOutput)
+}
+
+// Display name shown in verdict explanations; defaults to the id.
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput) Threshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRule) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.Threshold
+	}).(pulumi.Float64PtrOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironment struct {
+	ArmorEnvironmentEntry *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry `pulumi:"armorEnvironmentEntry"`
+	Str                   *string                                                                                               `pulumi:"str"`
+}
+
+// GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentInput is an input type that accepts GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArgs and GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentOutput values.
+// You can construct a concrete instance of `GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentInput` via:
+//
+//	GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArgs{...}
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentOutput
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentOutputWithContext(context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentOutput
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArgs struct {
+	ArmorEnvironmentEntry GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrInput `pulumi:"armorEnvironmentEntry"`
+	Str                   pulumi.StringPtrInput                                                                                        `pulumi:"str"`
+}
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironment)(nil)).Elem()
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArgs) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArgs) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentOutput)
+}
+
+// GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArrayInput is an input type that accepts GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArray and GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput values.
+// You can construct a concrete instance of `GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArrayInput` via:
+//
+//	GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArray{ GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArgs{...} }
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArrayInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutputWithContext(context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArray []GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentInput
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironment)(nil)).Elem()
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArray) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArray) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironment)(nil)).Elem()
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentOutput) ArmorEnvironmentEntry() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironment) *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry {
+		return v.ArmorEnvironmentEntry
+	}).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentOutput) Str() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironment) *string {
+		return v.Str
+	}).(pulumi.StringPtrOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironment)(nil)).Elem()
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput) Index(i pulumi.IntInput) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironment {
+		return vs[0].([]GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironment)[vs[1].(int)]
+	}).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry struct {
+	// Not Null
+	Name *string `pulumi:"name"`
+	// Not Null
+	Value *string `pulumi:"value"`
+}
+
+// GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryInput is an input type that accepts GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs and GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput values.
+// You can construct a concrete instance of `GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryInput` via:
+//
+//	GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs{...}
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutputWithContext(context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs struct {
+	// Not Null
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Not Null
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry)(nil)).Elem()
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput)
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput).ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutputWithContext(ctx)
+}
+
+// GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrInput is an input type that accepts GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs, GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtr and GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput values.
+// You can construct a concrete instance of `GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrInput` via:
+//
+//	        GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs{...}
+//
+//	or:
+//
+//	        nil
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutputWithContext(context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput
+}
+
+type guardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrType GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs
+
+func GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtr(v *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrInput {
+	return (*guardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrType)(v)
+}
+
+func (*guardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry)(nil)).Elem()
+}
+
+func (i *guardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrType) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutputWithContext(context.Background())
+}
+
+func (i *guardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrType) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry)(nil)).Elem()
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput {
+	return o.ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutputWithContext(context.Background())
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry) *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry {
+		return &v
+	}).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput)
+}
+
+// Not Null
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry) *string {
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Not Null
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry) *string {
+		return v.Value
+	}).(pulumi.StringPtrOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry)(nil)).Elem()
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput) Elem() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry {
+		if v != nil {
+			return *v
+		}
+		var ret GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry
+		return ret
+	}).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput)
+}
+
+// Not Null
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Not Null
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Value
+	}).(pulumi.StringPtrOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDeny struct {
+	ArmorRule *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule `pulumi:"armorRule"`
+	Str       *string                                                                                `pulumi:"str"`
+}
+
+// GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyInput is an input type that accepts GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArgs and GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyOutput values.
+// You can construct a concrete instance of `GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyInput` via:
+//
+//	GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArgs{...}
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyOutput
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyOutputWithContext(context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyOutput
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArgs struct {
+	ArmorRule GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrInput `pulumi:"armorRule"`
+	Str       pulumi.StringPtrInput                                                                         `pulumi:"str"`
+}
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDeny)(nil)).Elem()
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArgs) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArgs) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyOutput)
+}
+
+// GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArrayInput is an input type that accepts GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArray and GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput values.
+// You can construct a concrete instance of `GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArrayInput` via:
+//
+//	GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArray{ GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArgs{...} }
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArrayInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutputWithContext(context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArray []GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyInput
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDeny)(nil)).Elem()
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArray) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArray) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDeny)(nil)).Elem()
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyOutput) ArmorRule() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDeny) *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule {
+		return v.ArmorRule
+	}).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyOutput) Str() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDeny) *string {
+		return v.Str
+	}).(pulumi.StringPtrOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDeny)(nil)).Elem()
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput) Index(i pulumi.IntInput) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDeny {
+		return vs[0].([]GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDeny)[vs[1].(int)]
+	}).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule struct {
+	// Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+	Id *string `pulumi:"id"`
+	// What the rule matches, written for the classifier. Not Null
+	Instructions *string `pulumi:"instructions"`
+	// Display name shown in verdict explanations; defaults to the id.
+	Name *string `pulumi:"name"`
+	// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+	Threshold *float64 `pulumi:"threshold"`
+}
+
+// GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleInput is an input type that accepts GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs and GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput values.
+// You can construct a concrete instance of `GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleInput` via:
+//
+//	GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs{...}
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutputWithContext(context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs struct {
+	// Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+	Id pulumi.StringPtrInput `pulumi:"id"`
+	// What the rule matches, written for the classifier. Not Null
+	Instructions pulumi.StringPtrInput `pulumi:"instructions"`
+	// Display name shown in verdict explanations; defaults to the id.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+	Threshold pulumi.Float64PtrInput `pulumi:"threshold"`
+}
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule)(nil)).Elem()
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput)
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput).ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutputWithContext(ctx)
+}
+
+// GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrInput is an input type that accepts GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs, GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtr and GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput values.
+// You can construct a concrete instance of `GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrInput` via:
+//
+//	        GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs{...}
+//
+//	or:
+//
+//	        nil
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutputWithContext(context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput
+}
+
+type guardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrType GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs
+
+func GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtr(v *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrInput {
+	return (*guardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrType)(v)
+}
+
+func (*guardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule)(nil)).Elem()
+}
+
+func (i *guardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrType) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutputWithContext(context.Background())
+}
+
+func (i *guardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrType) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule)(nil)).Elem()
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput {
+	return o.ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutputWithContext(context.Background())
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule) *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule {
+		return &v
+	}).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput)
+}
+
+// Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule) *string {
+		return v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// What the rule matches, written for the classifier. Not Null
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput) Instructions() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule) *string {
+		return v.Instructions
+	}).(pulumi.StringPtrOutput)
+}
+
+// Display name shown in verdict explanations; defaults to the id.
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule) *string {
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput) Threshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule) *float64 {
+		return v.Threshold
+	}).(pulumi.Float64PtrOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule)(nil)).Elem()
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput) Elem() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule {
+		if v != nil {
+			return *v
+		}
+		var ret GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule
+		return ret
+	}).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput)
+}
+
+// Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// What the rule matches, written for the classifier. Not Null
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput) Instructions() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Instructions
+	}).(pulumi.StringPtrOutput)
+}
+
+// Display name shown in verdict explanations; defaults to the id.
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput) Threshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.Threshold
+	}).(pulumi.Float64PtrOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDeny struct {
+	ArmorRule *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule `pulumi:"armorRule"`
+	Str       *string                                                                                `pulumi:"str"`
+}
+
+// GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyInput is an input type that accepts GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArgs and GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyOutput values.
+// You can construct a concrete instance of `GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyInput` via:
+//
+//	GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArgs{...}
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyOutput
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyOutputWithContext(context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyOutput
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArgs struct {
+	ArmorRule GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrInput `pulumi:"armorRule"`
+	Str       pulumi.StringPtrInput                                                                         `pulumi:"str"`
+}
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDeny)(nil)).Elem()
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArgs) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArgs) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyOutput)
+}
+
+// GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArrayInput is an input type that accepts GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArray and GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput values.
+// You can construct a concrete instance of `GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArrayInput` via:
+//
+//	GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArray{ GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArgs{...} }
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArrayInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutputWithContext(context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArray []GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyInput
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDeny)(nil)).Elem()
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArray) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArray) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDeny)(nil)).Elem()
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyOutput) ArmorRule() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDeny) *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule {
+		return v.ArmorRule
+	}).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyOutput) Str() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDeny) *string {
+		return v.Str
+	}).(pulumi.StringPtrOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDeny)(nil)).Elem()
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput) Index(i pulumi.IntInput) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDeny {
+		return vs[0].([]GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDeny)[vs[1].(int)]
+	}).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule struct {
+	// Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+	Id *string `pulumi:"id"`
+	// What the rule matches, written for the classifier. Not Null
+	Instructions *string `pulumi:"instructions"`
+	// Display name shown in verdict explanations; defaults to the id.
+	Name *string `pulumi:"name"`
+	// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+	Threshold *float64 `pulumi:"threshold"`
+}
+
+// GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleInput is an input type that accepts GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs and GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput values.
+// You can construct a concrete instance of `GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleInput` via:
+//
+//	GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs{...}
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutputWithContext(context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs struct {
+	// Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+	Id pulumi.StringPtrInput `pulumi:"id"`
+	// What the rule matches, written for the classifier. Not Null
+	Instructions pulumi.StringPtrInput `pulumi:"instructions"`
+	// Display name shown in verdict explanations; defaults to the id.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+	Threshold pulumi.Float64PtrInput `pulumi:"threshold"`
+}
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule)(nil)).Elem()
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput)
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput).ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutputWithContext(ctx)
+}
+
+// GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrInput is an input type that accepts GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs, GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtr and GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput values.
+// You can construct a concrete instance of `GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrInput` via:
+//
+//	        GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs{...}
+//
+//	or:
+//
+//	        nil
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput
+	ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutputWithContext(context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput
+}
+
+type guardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrType GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs
+
+func GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtr(v *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrInput {
+	return (*guardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrType)(v)
+}
+
+func (*guardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule)(nil)).Elem()
+}
+
+func (i *guardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrType) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutputWithContext(context.Background())
+}
+
+func (i *guardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrType) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule)(nil)).Elem()
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput {
+	return o.ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutputWithContext(context.Background())
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule) *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule {
+		return &v
+	}).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput)
+}
+
+// Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule) *string {
+		return v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// What the rule matches, written for the classifier. Not Null
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput) Instructions() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule) *string {
+		return v.Instructions
+	}).(pulumi.StringPtrOutput)
+}
+
+// Display name shown in verdict explanations; defaults to the id.
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule) *string {
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput) Threshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule) *float64 {
+		return v.Threshold
+	}).(pulumi.Float64PtrOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule)(nil)).Elem()
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput) ToGuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput) Elem() GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule) GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule {
+		if v != nil {
+			return *v
+		}
+		var ret GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule
+		return ret
+	}).(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput)
+}
+
+// Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// What the rule matches, written for the classifier. Not Null
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput) Instructions() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Instructions
+	}).(pulumi.StringPtrOutput)
+}
+
+// Display name shown in verdict explanations; defaults to the id.
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+func (o GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput) Threshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.Threshold
+	}).(pulumi.Float64PtrOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigContentFilter struct {
+	// Not Null; must be one of ["redact", "block", "flag"]
+	Action *string `pulumi:"action"`
+	Label  *string `pulumi:"label"`
+	Name   *string `pulumi:"name"`
+	// Not Null
+	Pattern *string `pulumi:"pattern"`
+}
+
+// GuardrailPolicyAccountModerationConfigContentFilterInput is an input type that accepts GuardrailPolicyAccountModerationConfigContentFilterArgs and GuardrailPolicyAccountModerationConfigContentFilterOutput values.
+// You can construct a concrete instance of `GuardrailPolicyAccountModerationConfigContentFilterInput` via:
+//
+//	GuardrailPolicyAccountModerationConfigContentFilterArgs{...}
+type GuardrailPolicyAccountModerationConfigContentFilterInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyAccountModerationConfigContentFilterOutput() GuardrailPolicyAccountModerationConfigContentFilterOutput
+	ToGuardrailPolicyAccountModerationConfigContentFilterOutputWithContext(context.Context) GuardrailPolicyAccountModerationConfigContentFilterOutput
+}
+
+type GuardrailPolicyAccountModerationConfigContentFilterArgs struct {
+	// Not Null; must be one of ["redact", "block", "flag"]
+	Action pulumi.StringPtrInput `pulumi:"action"`
+	Label  pulumi.StringPtrInput `pulumi:"label"`
+	Name   pulumi.StringPtrInput `pulumi:"name"`
+	// Not Null
+	Pattern pulumi.StringPtrInput `pulumi:"pattern"`
+}
+
+func (GuardrailPolicyAccountModerationConfigContentFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyAccountModerationConfigContentFilter)(nil)).Elem()
+}
+
+func (i GuardrailPolicyAccountModerationConfigContentFilterArgs) ToGuardrailPolicyAccountModerationConfigContentFilterOutput() GuardrailPolicyAccountModerationConfigContentFilterOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigContentFilterOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyAccountModerationConfigContentFilterArgs) ToGuardrailPolicyAccountModerationConfigContentFilterOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigContentFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigContentFilterOutput)
+}
+
+// GuardrailPolicyAccountModerationConfigContentFilterArrayInput is an input type that accepts GuardrailPolicyAccountModerationConfigContentFilterArray and GuardrailPolicyAccountModerationConfigContentFilterArrayOutput values.
+// You can construct a concrete instance of `GuardrailPolicyAccountModerationConfigContentFilterArrayInput` via:
+//
+//	GuardrailPolicyAccountModerationConfigContentFilterArray{ GuardrailPolicyAccountModerationConfigContentFilterArgs{...} }
+type GuardrailPolicyAccountModerationConfigContentFilterArrayInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyAccountModerationConfigContentFilterArrayOutput() GuardrailPolicyAccountModerationConfigContentFilterArrayOutput
+	ToGuardrailPolicyAccountModerationConfigContentFilterArrayOutputWithContext(context.Context) GuardrailPolicyAccountModerationConfigContentFilterArrayOutput
+}
+
+type GuardrailPolicyAccountModerationConfigContentFilterArray []GuardrailPolicyAccountModerationConfigContentFilterInput
+
+func (GuardrailPolicyAccountModerationConfigContentFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GuardrailPolicyAccountModerationConfigContentFilter)(nil)).Elem()
+}
+
+func (i GuardrailPolicyAccountModerationConfigContentFilterArray) ToGuardrailPolicyAccountModerationConfigContentFilterArrayOutput() GuardrailPolicyAccountModerationConfigContentFilterArrayOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigContentFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyAccountModerationConfigContentFilterArray) ToGuardrailPolicyAccountModerationConfigContentFilterArrayOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigContentFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigContentFilterArrayOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigContentFilterOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyAccountModerationConfigContentFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyAccountModerationConfigContentFilter)(nil)).Elem()
+}
+
+func (o GuardrailPolicyAccountModerationConfigContentFilterOutput) ToGuardrailPolicyAccountModerationConfigContentFilterOutput() GuardrailPolicyAccountModerationConfigContentFilterOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigContentFilterOutput) ToGuardrailPolicyAccountModerationConfigContentFilterOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigContentFilterOutput {
+	return o
+}
+
+// Not Null; must be one of ["redact", "block", "flag"]
+func (o GuardrailPolicyAccountModerationConfigContentFilterOutput) Action() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigContentFilter) *string { return v.Action }).(pulumi.StringPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigContentFilterOutput) Label() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigContentFilter) *string { return v.Label }).(pulumi.StringPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigContentFilterOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigContentFilter) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Not Null
+func (o GuardrailPolicyAccountModerationConfigContentFilterOutput) Pattern() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigContentFilter) *string { return v.Pattern }).(pulumi.StringPtrOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigContentFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyAccountModerationConfigContentFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GuardrailPolicyAccountModerationConfigContentFilter)(nil)).Elem()
+}
+
+func (o GuardrailPolicyAccountModerationConfigContentFilterArrayOutput) ToGuardrailPolicyAccountModerationConfigContentFilterArrayOutput() GuardrailPolicyAccountModerationConfigContentFilterArrayOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigContentFilterArrayOutput) ToGuardrailPolicyAccountModerationConfigContentFilterArrayOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigContentFilterArrayOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigContentFilterArrayOutput) Index(i pulumi.IntInput) GuardrailPolicyAccountModerationConfigContentFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GuardrailPolicyAccountModerationConfigContentFilter {
+		return vs[0].([]GuardrailPolicyAccountModerationConfigContentFilter)[vs[1].(int)]
+	}).(GuardrailPolicyAccountModerationConfigContentFilterOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigContentFilterBuiltin struct {
+	// Not Null; must be one of ["redact", "block", "flag"]
+	Action *string `pulumi:"action"`
+	Label  *string `pulumi:"label"`
+	// must be one of ["userOnly", "allMessages"]
+	ScanScope *string `pulumi:"scanScope"`
+	// Not Null; must be one of ["email", "phone", "ssn", "credit-card", "ip-address", "secrets", "person-name", "address", "regex-prompt-injection"]
+	Slug *string `pulumi:"slug"`
+}
+
+// GuardrailPolicyAccountModerationConfigContentFilterBuiltinInput is an input type that accepts GuardrailPolicyAccountModerationConfigContentFilterBuiltinArgs and GuardrailPolicyAccountModerationConfigContentFilterBuiltinOutput values.
+// You can construct a concrete instance of `GuardrailPolicyAccountModerationConfigContentFilterBuiltinInput` via:
+//
+//	GuardrailPolicyAccountModerationConfigContentFilterBuiltinArgs{...}
+type GuardrailPolicyAccountModerationConfigContentFilterBuiltinInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyAccountModerationConfigContentFilterBuiltinOutput() GuardrailPolicyAccountModerationConfigContentFilterBuiltinOutput
+	ToGuardrailPolicyAccountModerationConfigContentFilterBuiltinOutputWithContext(context.Context) GuardrailPolicyAccountModerationConfigContentFilterBuiltinOutput
+}
+
+type GuardrailPolicyAccountModerationConfigContentFilterBuiltinArgs struct {
+	// Not Null; must be one of ["redact", "block", "flag"]
+	Action pulumi.StringPtrInput `pulumi:"action"`
+	Label  pulumi.StringPtrInput `pulumi:"label"`
+	// must be one of ["userOnly", "allMessages"]
+	ScanScope pulumi.StringPtrInput `pulumi:"scanScope"`
+	// Not Null; must be one of ["email", "phone", "ssn", "credit-card", "ip-address", "secrets", "person-name", "address", "regex-prompt-injection"]
+	Slug pulumi.StringPtrInput `pulumi:"slug"`
+}
+
+func (GuardrailPolicyAccountModerationConfigContentFilterBuiltinArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyAccountModerationConfigContentFilterBuiltin)(nil)).Elem()
+}
+
+func (i GuardrailPolicyAccountModerationConfigContentFilterBuiltinArgs) ToGuardrailPolicyAccountModerationConfigContentFilterBuiltinOutput() GuardrailPolicyAccountModerationConfigContentFilterBuiltinOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigContentFilterBuiltinOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyAccountModerationConfigContentFilterBuiltinArgs) ToGuardrailPolicyAccountModerationConfigContentFilterBuiltinOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigContentFilterBuiltinOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigContentFilterBuiltinOutput)
+}
+
+// GuardrailPolicyAccountModerationConfigContentFilterBuiltinArrayInput is an input type that accepts GuardrailPolicyAccountModerationConfigContentFilterBuiltinArray and GuardrailPolicyAccountModerationConfigContentFilterBuiltinArrayOutput values.
+// You can construct a concrete instance of `GuardrailPolicyAccountModerationConfigContentFilterBuiltinArrayInput` via:
+//
+//	GuardrailPolicyAccountModerationConfigContentFilterBuiltinArray{ GuardrailPolicyAccountModerationConfigContentFilterBuiltinArgs{...} }
+type GuardrailPolicyAccountModerationConfigContentFilterBuiltinArrayInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyAccountModerationConfigContentFilterBuiltinArrayOutput() GuardrailPolicyAccountModerationConfigContentFilterBuiltinArrayOutput
+	ToGuardrailPolicyAccountModerationConfigContentFilterBuiltinArrayOutputWithContext(context.Context) GuardrailPolicyAccountModerationConfigContentFilterBuiltinArrayOutput
+}
+
+type GuardrailPolicyAccountModerationConfigContentFilterBuiltinArray []GuardrailPolicyAccountModerationConfigContentFilterBuiltinInput
+
+func (GuardrailPolicyAccountModerationConfigContentFilterBuiltinArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GuardrailPolicyAccountModerationConfigContentFilterBuiltin)(nil)).Elem()
+}
+
+func (i GuardrailPolicyAccountModerationConfigContentFilterBuiltinArray) ToGuardrailPolicyAccountModerationConfigContentFilterBuiltinArrayOutput() GuardrailPolicyAccountModerationConfigContentFilterBuiltinArrayOutput {
+	return i.ToGuardrailPolicyAccountModerationConfigContentFilterBuiltinArrayOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyAccountModerationConfigContentFilterBuiltinArray) ToGuardrailPolicyAccountModerationConfigContentFilterBuiltinArrayOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigContentFilterBuiltinArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyAccountModerationConfigContentFilterBuiltinArrayOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigContentFilterBuiltinOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyAccountModerationConfigContentFilterBuiltinOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyAccountModerationConfigContentFilterBuiltin)(nil)).Elem()
+}
+
+func (o GuardrailPolicyAccountModerationConfigContentFilterBuiltinOutput) ToGuardrailPolicyAccountModerationConfigContentFilterBuiltinOutput() GuardrailPolicyAccountModerationConfigContentFilterBuiltinOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigContentFilterBuiltinOutput) ToGuardrailPolicyAccountModerationConfigContentFilterBuiltinOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigContentFilterBuiltinOutput {
+	return o
+}
+
+// Not Null; must be one of ["redact", "block", "flag"]
+func (o GuardrailPolicyAccountModerationConfigContentFilterBuiltinOutput) Action() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigContentFilterBuiltin) *string { return v.Action }).(pulumi.StringPtrOutput)
+}
+
+func (o GuardrailPolicyAccountModerationConfigContentFilterBuiltinOutput) Label() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigContentFilterBuiltin) *string { return v.Label }).(pulumi.StringPtrOutput)
+}
+
+// must be one of ["userOnly", "allMessages"]
+func (o GuardrailPolicyAccountModerationConfigContentFilterBuiltinOutput) ScanScope() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigContentFilterBuiltin) *string { return v.ScanScope }).(pulumi.StringPtrOutput)
+}
+
+// Not Null; must be one of ["email", "phone", "ssn", "credit-card", "ip-address", "secrets", "person-name", "address", "regex-prompt-injection"]
+func (o GuardrailPolicyAccountModerationConfigContentFilterBuiltinOutput) Slug() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyAccountModerationConfigContentFilterBuiltin) *string { return v.Slug }).(pulumi.StringPtrOutput)
+}
+
+type GuardrailPolicyAccountModerationConfigContentFilterBuiltinArrayOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyAccountModerationConfigContentFilterBuiltinArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GuardrailPolicyAccountModerationConfigContentFilterBuiltin)(nil)).Elem()
+}
+
+func (o GuardrailPolicyAccountModerationConfigContentFilterBuiltinArrayOutput) ToGuardrailPolicyAccountModerationConfigContentFilterBuiltinArrayOutput() GuardrailPolicyAccountModerationConfigContentFilterBuiltinArrayOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigContentFilterBuiltinArrayOutput) ToGuardrailPolicyAccountModerationConfigContentFilterBuiltinArrayOutputWithContext(ctx context.Context) GuardrailPolicyAccountModerationConfigContentFilterBuiltinArrayOutput {
+	return o
+}
+
+func (o GuardrailPolicyAccountModerationConfigContentFilterBuiltinArrayOutput) Index(i pulumi.IntInput) GuardrailPolicyAccountModerationConfigContentFilterBuiltinOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GuardrailPolicyAccountModerationConfigContentFilterBuiltin {
+		return vs[0].([]GuardrailPolicyAccountModerationConfigContentFilterBuiltin)[vs[1].(int)]
+	}).(GuardrailPolicyAccountModerationConfigContentFilterBuiltinOutput)
+}
+
+type GuardrailPolicyBudgetConfig struct {
+	// Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
+	IncludeByokInBudgets bool `pulumi:"includeByokInBudgets"`
+	// Spending limit in USD
+	LimitUsd *float64 `pulumi:"limitUsd"`
+	// Interval at which the limit resets (daily, weekly, monthly). must be one of ["daily", "weekly", "monthly"]
+	ResetInterval *string `pulumi:"resetInterval"`
+}
+
+// GuardrailPolicyBudgetConfigInput is an input type that accepts GuardrailPolicyBudgetConfigArgs and GuardrailPolicyBudgetConfigOutput values.
+// You can construct a concrete instance of `GuardrailPolicyBudgetConfigInput` via:
+//
+//	GuardrailPolicyBudgetConfigArgs{...}
+type GuardrailPolicyBudgetConfigInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyBudgetConfigOutput() GuardrailPolicyBudgetConfigOutput
+	ToGuardrailPolicyBudgetConfigOutputWithContext(context.Context) GuardrailPolicyBudgetConfigOutput
+}
+
+type GuardrailPolicyBudgetConfigArgs struct {
+	// Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
+	IncludeByokInBudgets pulumi.BoolInput `pulumi:"includeByokInBudgets"`
+	// Spending limit in USD
+	LimitUsd pulumi.Float64PtrInput `pulumi:"limitUsd"`
+	// Interval at which the limit resets (daily, weekly, monthly). must be one of ["daily", "weekly", "monthly"]
+	ResetInterval pulumi.StringPtrInput `pulumi:"resetInterval"`
+}
+
+func (GuardrailPolicyBudgetConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyBudgetConfig)(nil)).Elem()
+}
+
+func (i GuardrailPolicyBudgetConfigArgs) ToGuardrailPolicyBudgetConfigOutput() GuardrailPolicyBudgetConfigOutput {
+	return i.ToGuardrailPolicyBudgetConfigOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyBudgetConfigArgs) ToGuardrailPolicyBudgetConfigOutputWithContext(ctx context.Context) GuardrailPolicyBudgetConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyBudgetConfigOutput)
+}
+
+func (i GuardrailPolicyBudgetConfigArgs) ToGuardrailPolicyBudgetConfigPtrOutput() GuardrailPolicyBudgetConfigPtrOutput {
+	return i.ToGuardrailPolicyBudgetConfigPtrOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyBudgetConfigArgs) ToGuardrailPolicyBudgetConfigPtrOutputWithContext(ctx context.Context) GuardrailPolicyBudgetConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyBudgetConfigOutput).ToGuardrailPolicyBudgetConfigPtrOutputWithContext(ctx)
+}
+
+// GuardrailPolicyBudgetConfigPtrInput is an input type that accepts GuardrailPolicyBudgetConfigArgs, GuardrailPolicyBudgetConfigPtr and GuardrailPolicyBudgetConfigPtrOutput values.
+// You can construct a concrete instance of `GuardrailPolicyBudgetConfigPtrInput` via:
+//
+//	        GuardrailPolicyBudgetConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type GuardrailPolicyBudgetConfigPtrInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyBudgetConfigPtrOutput() GuardrailPolicyBudgetConfigPtrOutput
+	ToGuardrailPolicyBudgetConfigPtrOutputWithContext(context.Context) GuardrailPolicyBudgetConfigPtrOutput
+}
+
+type guardrailPolicyBudgetConfigPtrType GuardrailPolicyBudgetConfigArgs
+
+func GuardrailPolicyBudgetConfigPtr(v *GuardrailPolicyBudgetConfigArgs) GuardrailPolicyBudgetConfigPtrInput {
+	return (*guardrailPolicyBudgetConfigPtrType)(v)
+}
+
+func (*guardrailPolicyBudgetConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyBudgetConfig)(nil)).Elem()
+}
+
+func (i *guardrailPolicyBudgetConfigPtrType) ToGuardrailPolicyBudgetConfigPtrOutput() GuardrailPolicyBudgetConfigPtrOutput {
+	return i.ToGuardrailPolicyBudgetConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *guardrailPolicyBudgetConfigPtrType) ToGuardrailPolicyBudgetConfigPtrOutputWithContext(ctx context.Context) GuardrailPolicyBudgetConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyBudgetConfigPtrOutput)
+}
+
+type GuardrailPolicyBudgetConfigOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyBudgetConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyBudgetConfig)(nil)).Elem()
+}
+
+func (o GuardrailPolicyBudgetConfigOutput) ToGuardrailPolicyBudgetConfigOutput() GuardrailPolicyBudgetConfigOutput {
+	return o
+}
+
+func (o GuardrailPolicyBudgetConfigOutput) ToGuardrailPolicyBudgetConfigOutputWithContext(ctx context.Context) GuardrailPolicyBudgetConfigOutput {
+	return o
+}
+
+func (o GuardrailPolicyBudgetConfigOutput) ToGuardrailPolicyBudgetConfigPtrOutput() GuardrailPolicyBudgetConfigPtrOutput {
+	return o.ToGuardrailPolicyBudgetConfigPtrOutputWithContext(context.Background())
+}
+
+func (o GuardrailPolicyBudgetConfigOutput) ToGuardrailPolicyBudgetConfigPtrOutputWithContext(ctx context.Context) GuardrailPolicyBudgetConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GuardrailPolicyBudgetConfig) *GuardrailPolicyBudgetConfig {
+		return &v
+	}).(GuardrailPolicyBudgetConfigPtrOutput)
+}
+
+// Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
+func (o GuardrailPolicyBudgetConfigOutput) IncludeByokInBudgets() pulumi.BoolOutput {
+	return o.ApplyT(func(v GuardrailPolicyBudgetConfig) bool { return v.IncludeByokInBudgets }).(pulumi.BoolOutput)
+}
+
+// Spending limit in USD
+func (o GuardrailPolicyBudgetConfigOutput) LimitUsd() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyBudgetConfig) *float64 { return v.LimitUsd }).(pulumi.Float64PtrOutput)
+}
+
+// Interval at which the limit resets (daily, weekly, monthly). must be one of ["daily", "weekly", "monthly"]
+func (o GuardrailPolicyBudgetConfigOutput) ResetInterval() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyBudgetConfig) *string { return v.ResetInterval }).(pulumi.StringPtrOutput)
+}
+
+type GuardrailPolicyBudgetConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyBudgetConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyBudgetConfig)(nil)).Elem()
+}
+
+func (o GuardrailPolicyBudgetConfigPtrOutput) ToGuardrailPolicyBudgetConfigPtrOutput() GuardrailPolicyBudgetConfigPtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyBudgetConfigPtrOutput) ToGuardrailPolicyBudgetConfigPtrOutputWithContext(ctx context.Context) GuardrailPolicyBudgetConfigPtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyBudgetConfigPtrOutput) Elem() GuardrailPolicyBudgetConfigOutput {
+	return o.ApplyT(func(v *GuardrailPolicyBudgetConfig) GuardrailPolicyBudgetConfig {
+		if v != nil {
+			return *v
+		}
+		var ret GuardrailPolicyBudgetConfig
+		return ret
+	}).(GuardrailPolicyBudgetConfigOutput)
+}
+
+// Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
+func (o GuardrailPolicyBudgetConfigPtrOutput) IncludeByokInBudgets() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyBudgetConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.IncludeByokInBudgets
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Spending limit in USD
+func (o GuardrailPolicyBudgetConfigPtrOutput) LimitUsd() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyBudgetConfig) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.LimitUsd
+	}).(pulumi.Float64PtrOutput)
+}
+
+// Interval at which the limit resets (daily, weekly, monthly). must be one of ["daily", "weekly", "monthly"]
+func (o GuardrailPolicyBudgetConfigPtrOutput) ResetInterval() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyBudgetConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ResetInterval
+	}).(pulumi.StringPtrOutput)
+}
+
+type GuardrailPolicyCapacityConfig struct {
+	// Distinct dimensions defining each rate-limit bucket. Must include `member` or `apiKey` and end with `model`.
+	BucketBies []string `pulumi:"bucketBies"`
+	// One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
+	Limits []GuardrailPolicyCapacityConfigLimit `pulumi:"limits"`
+}
+
+// GuardrailPolicyCapacityConfigInput is an input type that accepts GuardrailPolicyCapacityConfigArgs and GuardrailPolicyCapacityConfigOutput values.
+// You can construct a concrete instance of `GuardrailPolicyCapacityConfigInput` via:
+//
+//	GuardrailPolicyCapacityConfigArgs{...}
+type GuardrailPolicyCapacityConfigInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyCapacityConfigOutput() GuardrailPolicyCapacityConfigOutput
+	ToGuardrailPolicyCapacityConfigOutputWithContext(context.Context) GuardrailPolicyCapacityConfigOutput
+}
+
+type GuardrailPolicyCapacityConfigArgs struct {
+	// Distinct dimensions defining each rate-limit bucket. Must include `member` or `apiKey` and end with `model`.
+	BucketBies pulumi.StringArrayInput `pulumi:"bucketBies"`
+	// One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
+	Limits GuardrailPolicyCapacityConfigLimitArrayInput `pulumi:"limits"`
+}
+
+func (GuardrailPolicyCapacityConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyCapacityConfig)(nil)).Elem()
+}
+
+func (i GuardrailPolicyCapacityConfigArgs) ToGuardrailPolicyCapacityConfigOutput() GuardrailPolicyCapacityConfigOutput {
+	return i.ToGuardrailPolicyCapacityConfigOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyCapacityConfigArgs) ToGuardrailPolicyCapacityConfigOutputWithContext(ctx context.Context) GuardrailPolicyCapacityConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyCapacityConfigOutput)
+}
+
+func (i GuardrailPolicyCapacityConfigArgs) ToGuardrailPolicyCapacityConfigPtrOutput() GuardrailPolicyCapacityConfigPtrOutput {
+	return i.ToGuardrailPolicyCapacityConfigPtrOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyCapacityConfigArgs) ToGuardrailPolicyCapacityConfigPtrOutputWithContext(ctx context.Context) GuardrailPolicyCapacityConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyCapacityConfigOutput).ToGuardrailPolicyCapacityConfigPtrOutputWithContext(ctx)
+}
+
+// GuardrailPolicyCapacityConfigPtrInput is an input type that accepts GuardrailPolicyCapacityConfigArgs, GuardrailPolicyCapacityConfigPtr and GuardrailPolicyCapacityConfigPtrOutput values.
+// You can construct a concrete instance of `GuardrailPolicyCapacityConfigPtrInput` via:
+//
+//	        GuardrailPolicyCapacityConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type GuardrailPolicyCapacityConfigPtrInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyCapacityConfigPtrOutput() GuardrailPolicyCapacityConfigPtrOutput
+	ToGuardrailPolicyCapacityConfigPtrOutputWithContext(context.Context) GuardrailPolicyCapacityConfigPtrOutput
+}
+
+type guardrailPolicyCapacityConfigPtrType GuardrailPolicyCapacityConfigArgs
+
+func GuardrailPolicyCapacityConfigPtr(v *GuardrailPolicyCapacityConfigArgs) GuardrailPolicyCapacityConfigPtrInput {
+	return (*guardrailPolicyCapacityConfigPtrType)(v)
+}
+
+func (*guardrailPolicyCapacityConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyCapacityConfig)(nil)).Elem()
+}
+
+func (i *guardrailPolicyCapacityConfigPtrType) ToGuardrailPolicyCapacityConfigPtrOutput() GuardrailPolicyCapacityConfigPtrOutput {
+	return i.ToGuardrailPolicyCapacityConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *guardrailPolicyCapacityConfigPtrType) ToGuardrailPolicyCapacityConfigPtrOutputWithContext(ctx context.Context) GuardrailPolicyCapacityConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyCapacityConfigPtrOutput)
+}
+
+type GuardrailPolicyCapacityConfigOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyCapacityConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyCapacityConfig)(nil)).Elem()
+}
+
+func (o GuardrailPolicyCapacityConfigOutput) ToGuardrailPolicyCapacityConfigOutput() GuardrailPolicyCapacityConfigOutput {
+	return o
+}
+
+func (o GuardrailPolicyCapacityConfigOutput) ToGuardrailPolicyCapacityConfigOutputWithContext(ctx context.Context) GuardrailPolicyCapacityConfigOutput {
+	return o
+}
+
+func (o GuardrailPolicyCapacityConfigOutput) ToGuardrailPolicyCapacityConfigPtrOutput() GuardrailPolicyCapacityConfigPtrOutput {
+	return o.ToGuardrailPolicyCapacityConfigPtrOutputWithContext(context.Background())
+}
+
+func (o GuardrailPolicyCapacityConfigOutput) ToGuardrailPolicyCapacityConfigPtrOutputWithContext(ctx context.Context) GuardrailPolicyCapacityConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GuardrailPolicyCapacityConfig) *GuardrailPolicyCapacityConfig {
+		return &v
+	}).(GuardrailPolicyCapacityConfigPtrOutput)
+}
+
+// Distinct dimensions defining each rate-limit bucket. Must include `member` or `apiKey` and end with `model`.
+func (o GuardrailPolicyCapacityConfigOutput) BucketBies() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyCapacityConfig) []string { return v.BucketBies }).(pulumi.StringArrayOutput)
+}
+
+// One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
+func (o GuardrailPolicyCapacityConfigOutput) Limits() GuardrailPolicyCapacityConfigLimitArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyCapacityConfig) []GuardrailPolicyCapacityConfigLimit { return v.Limits }).(GuardrailPolicyCapacityConfigLimitArrayOutput)
+}
+
+type GuardrailPolicyCapacityConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyCapacityConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyCapacityConfig)(nil)).Elem()
+}
+
+func (o GuardrailPolicyCapacityConfigPtrOutput) ToGuardrailPolicyCapacityConfigPtrOutput() GuardrailPolicyCapacityConfigPtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyCapacityConfigPtrOutput) ToGuardrailPolicyCapacityConfigPtrOutputWithContext(ctx context.Context) GuardrailPolicyCapacityConfigPtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyCapacityConfigPtrOutput) Elem() GuardrailPolicyCapacityConfigOutput {
+	return o.ApplyT(func(v *GuardrailPolicyCapacityConfig) GuardrailPolicyCapacityConfig {
+		if v != nil {
+			return *v
+		}
+		var ret GuardrailPolicyCapacityConfig
+		return ret
+	}).(GuardrailPolicyCapacityConfigOutput)
+}
+
+// Distinct dimensions defining each rate-limit bucket. Must include `member` or `apiKey` and end with `model`.
+func (o GuardrailPolicyCapacityConfigPtrOutput) BucketBies() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyCapacityConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.BucketBies
+	}).(pulumi.StringArrayOutput)
+}
+
+// One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
+func (o GuardrailPolicyCapacityConfigPtrOutput) Limits() GuardrailPolicyCapacityConfigLimitArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyCapacityConfig) []GuardrailPolicyCapacityConfigLimit {
+		if v == nil {
+			return nil
+		}
+		return v.Limits
+	}).(GuardrailPolicyCapacityConfigLimitArrayOutput)
+}
+
+type GuardrailPolicyCapacityConfigLimit struct {
+	// Bucket capacity and per-minute refill rate. Not Null
+	Limit *int `pulumi:"limit"`
+	// Either `"all"` to cover every model or a non-empty list of exact model slugs. Not Null
+	Models *GuardrailPolicyCapacityConfigLimitModels `pulumi:"models"`
+	// Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`). Not Null; must be one of ["tokens", "requests"]
+	Unit *string `pulumi:"unit"`
+}
+
+// GuardrailPolicyCapacityConfigLimitInput is an input type that accepts GuardrailPolicyCapacityConfigLimitArgs and GuardrailPolicyCapacityConfigLimitOutput values.
+// You can construct a concrete instance of `GuardrailPolicyCapacityConfigLimitInput` via:
+//
+//	GuardrailPolicyCapacityConfigLimitArgs{...}
+type GuardrailPolicyCapacityConfigLimitInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyCapacityConfigLimitOutput() GuardrailPolicyCapacityConfigLimitOutput
+	ToGuardrailPolicyCapacityConfigLimitOutputWithContext(context.Context) GuardrailPolicyCapacityConfigLimitOutput
+}
+
+type GuardrailPolicyCapacityConfigLimitArgs struct {
+	// Bucket capacity and per-minute refill rate. Not Null
+	Limit pulumi.IntPtrInput `pulumi:"limit"`
+	// Either `"all"` to cover every model or a non-empty list of exact model slugs. Not Null
+	Models GuardrailPolicyCapacityConfigLimitModelsPtrInput `pulumi:"models"`
+	// Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`). Not Null; must be one of ["tokens", "requests"]
+	Unit pulumi.StringPtrInput `pulumi:"unit"`
+}
+
+func (GuardrailPolicyCapacityConfigLimitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyCapacityConfigLimit)(nil)).Elem()
+}
+
+func (i GuardrailPolicyCapacityConfigLimitArgs) ToGuardrailPolicyCapacityConfigLimitOutput() GuardrailPolicyCapacityConfigLimitOutput {
+	return i.ToGuardrailPolicyCapacityConfigLimitOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyCapacityConfigLimitArgs) ToGuardrailPolicyCapacityConfigLimitOutputWithContext(ctx context.Context) GuardrailPolicyCapacityConfigLimitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyCapacityConfigLimitOutput)
+}
+
+// GuardrailPolicyCapacityConfigLimitArrayInput is an input type that accepts GuardrailPolicyCapacityConfigLimitArray and GuardrailPolicyCapacityConfigLimitArrayOutput values.
+// You can construct a concrete instance of `GuardrailPolicyCapacityConfigLimitArrayInput` via:
+//
+//	GuardrailPolicyCapacityConfigLimitArray{ GuardrailPolicyCapacityConfigLimitArgs{...} }
+type GuardrailPolicyCapacityConfigLimitArrayInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyCapacityConfigLimitArrayOutput() GuardrailPolicyCapacityConfigLimitArrayOutput
+	ToGuardrailPolicyCapacityConfigLimitArrayOutputWithContext(context.Context) GuardrailPolicyCapacityConfigLimitArrayOutput
+}
+
+type GuardrailPolicyCapacityConfigLimitArray []GuardrailPolicyCapacityConfigLimitInput
+
+func (GuardrailPolicyCapacityConfigLimitArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GuardrailPolicyCapacityConfigLimit)(nil)).Elem()
+}
+
+func (i GuardrailPolicyCapacityConfigLimitArray) ToGuardrailPolicyCapacityConfigLimitArrayOutput() GuardrailPolicyCapacityConfigLimitArrayOutput {
+	return i.ToGuardrailPolicyCapacityConfigLimitArrayOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyCapacityConfigLimitArray) ToGuardrailPolicyCapacityConfigLimitArrayOutputWithContext(ctx context.Context) GuardrailPolicyCapacityConfigLimitArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyCapacityConfigLimitArrayOutput)
+}
+
+type GuardrailPolicyCapacityConfigLimitOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyCapacityConfigLimitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyCapacityConfigLimit)(nil)).Elem()
+}
+
+func (o GuardrailPolicyCapacityConfigLimitOutput) ToGuardrailPolicyCapacityConfigLimitOutput() GuardrailPolicyCapacityConfigLimitOutput {
+	return o
+}
+
+func (o GuardrailPolicyCapacityConfigLimitOutput) ToGuardrailPolicyCapacityConfigLimitOutputWithContext(ctx context.Context) GuardrailPolicyCapacityConfigLimitOutput {
+	return o
+}
+
+// Bucket capacity and per-minute refill rate. Not Null
+func (o GuardrailPolicyCapacityConfigLimitOutput) Limit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyCapacityConfigLimit) *int { return v.Limit }).(pulumi.IntPtrOutput)
+}
+
+// Either `"all"` to cover every model or a non-empty list of exact model slugs. Not Null
+func (o GuardrailPolicyCapacityConfigLimitOutput) Models() GuardrailPolicyCapacityConfigLimitModelsPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyCapacityConfigLimit) *GuardrailPolicyCapacityConfigLimitModels { return v.Models }).(GuardrailPolicyCapacityConfigLimitModelsPtrOutput)
+}
+
+// Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`). Not Null; must be one of ["tokens", "requests"]
+func (o GuardrailPolicyCapacityConfigLimitOutput) Unit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyCapacityConfigLimit) *string { return v.Unit }).(pulumi.StringPtrOutput)
+}
+
+type GuardrailPolicyCapacityConfigLimitArrayOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyCapacityConfigLimitArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GuardrailPolicyCapacityConfigLimit)(nil)).Elem()
+}
+
+func (o GuardrailPolicyCapacityConfigLimitArrayOutput) ToGuardrailPolicyCapacityConfigLimitArrayOutput() GuardrailPolicyCapacityConfigLimitArrayOutput {
+	return o
+}
+
+func (o GuardrailPolicyCapacityConfigLimitArrayOutput) ToGuardrailPolicyCapacityConfigLimitArrayOutputWithContext(ctx context.Context) GuardrailPolicyCapacityConfigLimitArrayOutput {
+	return o
+}
+
+func (o GuardrailPolicyCapacityConfigLimitArrayOutput) Index(i pulumi.IntInput) GuardrailPolicyCapacityConfigLimitOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GuardrailPolicyCapacityConfigLimit {
+		return vs[0].([]GuardrailPolicyCapacityConfigLimit)[vs[1].(int)]
+	}).(GuardrailPolicyCapacityConfigLimitOutput)
+}
+
+type GuardrailPolicyCapacityConfigLimitModels struct {
+	ArrayOfStrs []string `pulumi:"arrayOfStrs"`
+	// Apply this limit to every model. must be "all"
+	ModelsEnum *string `pulumi:"modelsEnum"`
+}
+
+// GuardrailPolicyCapacityConfigLimitModelsInput is an input type that accepts GuardrailPolicyCapacityConfigLimitModelsArgs and GuardrailPolicyCapacityConfigLimitModelsOutput values.
+// You can construct a concrete instance of `GuardrailPolicyCapacityConfigLimitModelsInput` via:
+//
+//	GuardrailPolicyCapacityConfigLimitModelsArgs{...}
+type GuardrailPolicyCapacityConfigLimitModelsInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyCapacityConfigLimitModelsOutput() GuardrailPolicyCapacityConfigLimitModelsOutput
+	ToGuardrailPolicyCapacityConfigLimitModelsOutputWithContext(context.Context) GuardrailPolicyCapacityConfigLimitModelsOutput
+}
+
+type GuardrailPolicyCapacityConfigLimitModelsArgs struct {
+	ArrayOfStrs pulumi.StringArrayInput `pulumi:"arrayOfStrs"`
+	// Apply this limit to every model. must be "all"
+	ModelsEnum pulumi.StringPtrInput `pulumi:"modelsEnum"`
+}
+
+func (GuardrailPolicyCapacityConfigLimitModelsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyCapacityConfigLimitModels)(nil)).Elem()
+}
+
+func (i GuardrailPolicyCapacityConfigLimitModelsArgs) ToGuardrailPolicyCapacityConfigLimitModelsOutput() GuardrailPolicyCapacityConfigLimitModelsOutput {
+	return i.ToGuardrailPolicyCapacityConfigLimitModelsOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyCapacityConfigLimitModelsArgs) ToGuardrailPolicyCapacityConfigLimitModelsOutputWithContext(ctx context.Context) GuardrailPolicyCapacityConfigLimitModelsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyCapacityConfigLimitModelsOutput)
+}
+
+func (i GuardrailPolicyCapacityConfigLimitModelsArgs) ToGuardrailPolicyCapacityConfigLimitModelsPtrOutput() GuardrailPolicyCapacityConfigLimitModelsPtrOutput {
+	return i.ToGuardrailPolicyCapacityConfigLimitModelsPtrOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyCapacityConfigLimitModelsArgs) ToGuardrailPolicyCapacityConfigLimitModelsPtrOutputWithContext(ctx context.Context) GuardrailPolicyCapacityConfigLimitModelsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyCapacityConfigLimitModelsOutput).ToGuardrailPolicyCapacityConfigLimitModelsPtrOutputWithContext(ctx)
+}
+
+// GuardrailPolicyCapacityConfigLimitModelsPtrInput is an input type that accepts GuardrailPolicyCapacityConfigLimitModelsArgs, GuardrailPolicyCapacityConfigLimitModelsPtr and GuardrailPolicyCapacityConfigLimitModelsPtrOutput values.
+// You can construct a concrete instance of `GuardrailPolicyCapacityConfigLimitModelsPtrInput` via:
+//
+//	        GuardrailPolicyCapacityConfigLimitModelsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GuardrailPolicyCapacityConfigLimitModelsPtrInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyCapacityConfigLimitModelsPtrOutput() GuardrailPolicyCapacityConfigLimitModelsPtrOutput
+	ToGuardrailPolicyCapacityConfigLimitModelsPtrOutputWithContext(context.Context) GuardrailPolicyCapacityConfigLimitModelsPtrOutput
+}
+
+type guardrailPolicyCapacityConfigLimitModelsPtrType GuardrailPolicyCapacityConfigLimitModelsArgs
+
+func GuardrailPolicyCapacityConfigLimitModelsPtr(v *GuardrailPolicyCapacityConfigLimitModelsArgs) GuardrailPolicyCapacityConfigLimitModelsPtrInput {
+	return (*guardrailPolicyCapacityConfigLimitModelsPtrType)(v)
+}
+
+func (*guardrailPolicyCapacityConfigLimitModelsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyCapacityConfigLimitModels)(nil)).Elem()
+}
+
+func (i *guardrailPolicyCapacityConfigLimitModelsPtrType) ToGuardrailPolicyCapacityConfigLimitModelsPtrOutput() GuardrailPolicyCapacityConfigLimitModelsPtrOutput {
+	return i.ToGuardrailPolicyCapacityConfigLimitModelsPtrOutputWithContext(context.Background())
+}
+
+func (i *guardrailPolicyCapacityConfigLimitModelsPtrType) ToGuardrailPolicyCapacityConfigLimitModelsPtrOutputWithContext(ctx context.Context) GuardrailPolicyCapacityConfigLimitModelsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyCapacityConfigLimitModelsPtrOutput)
+}
+
+type GuardrailPolicyCapacityConfigLimitModelsOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyCapacityConfigLimitModelsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyCapacityConfigLimitModels)(nil)).Elem()
+}
+
+func (o GuardrailPolicyCapacityConfigLimitModelsOutput) ToGuardrailPolicyCapacityConfigLimitModelsOutput() GuardrailPolicyCapacityConfigLimitModelsOutput {
+	return o
+}
+
+func (o GuardrailPolicyCapacityConfigLimitModelsOutput) ToGuardrailPolicyCapacityConfigLimitModelsOutputWithContext(ctx context.Context) GuardrailPolicyCapacityConfigLimitModelsOutput {
+	return o
+}
+
+func (o GuardrailPolicyCapacityConfigLimitModelsOutput) ToGuardrailPolicyCapacityConfigLimitModelsPtrOutput() GuardrailPolicyCapacityConfigLimitModelsPtrOutput {
+	return o.ToGuardrailPolicyCapacityConfigLimitModelsPtrOutputWithContext(context.Background())
+}
+
+func (o GuardrailPolicyCapacityConfigLimitModelsOutput) ToGuardrailPolicyCapacityConfigLimitModelsPtrOutputWithContext(ctx context.Context) GuardrailPolicyCapacityConfigLimitModelsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GuardrailPolicyCapacityConfigLimitModels) *GuardrailPolicyCapacityConfigLimitModels {
+		return &v
+	}).(GuardrailPolicyCapacityConfigLimitModelsPtrOutput)
+}
+
+func (o GuardrailPolicyCapacityConfigLimitModelsOutput) ArrayOfStrs() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyCapacityConfigLimitModels) []string { return v.ArrayOfStrs }).(pulumi.StringArrayOutput)
+}
+
+// Apply this limit to every model. must be "all"
+func (o GuardrailPolicyCapacityConfigLimitModelsOutput) ModelsEnum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyCapacityConfigLimitModels) *string { return v.ModelsEnum }).(pulumi.StringPtrOutput)
+}
+
+type GuardrailPolicyCapacityConfigLimitModelsPtrOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyCapacityConfigLimitModelsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyCapacityConfigLimitModels)(nil)).Elem()
+}
+
+func (o GuardrailPolicyCapacityConfigLimitModelsPtrOutput) ToGuardrailPolicyCapacityConfigLimitModelsPtrOutput() GuardrailPolicyCapacityConfigLimitModelsPtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyCapacityConfigLimitModelsPtrOutput) ToGuardrailPolicyCapacityConfigLimitModelsPtrOutputWithContext(ctx context.Context) GuardrailPolicyCapacityConfigLimitModelsPtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyCapacityConfigLimitModelsPtrOutput) Elem() GuardrailPolicyCapacityConfigLimitModelsOutput {
+	return o.ApplyT(func(v *GuardrailPolicyCapacityConfigLimitModels) GuardrailPolicyCapacityConfigLimitModels {
+		if v != nil {
+			return *v
+		}
+		var ret GuardrailPolicyCapacityConfigLimitModels
+		return ret
+	}).(GuardrailPolicyCapacityConfigLimitModelsOutput)
+}
+
+func (o GuardrailPolicyCapacityConfigLimitModelsPtrOutput) ArrayOfStrs() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyCapacityConfigLimitModels) []string {
+		if v == nil {
+			return nil
+		}
+		return v.ArrayOfStrs
+	}).(pulumi.StringArrayOutput)
+}
+
+// Apply this limit to every model. must be "all"
+func (o GuardrailPolicyCapacityConfigLimitModelsPtrOutput) ModelsEnum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyCapacityConfigLimitModels) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ModelsEnum
+	}).(pulumi.StringPtrOutput)
+}
+
+type GuardrailPolicyModelAvailabilityConfig struct {
+	AllowProvisionalProviders      *bool    `pulumi:"allowProvisionalProviders"`
+	AllowSafetyRetentionGoogle     *bool    `pulumi:"allowSafetyRetentionGoogle"`
+	AllowSafetyRetentionOpenai     *bool    `pulumi:"allowSafetyRetentionOpenai"`
+	AllowSafetyRetentionOther      *bool    `pulumi:"allowSafetyRetentionOther"`
+	AllowedDataRegions             []string `pulumi:"allowedDataRegions"`
+	AllowedModels                  []string `pulumi:"allowedModels"`
+	AllowedProviders               []string `pulumi:"allowedProviders"`
+	EnableFreeModelPublication     *bool    `pulumi:"enableFreeModelPublication"`
+	EnableFreeModelTraining        *bool    `pulumi:"enableFreeModelTraining"`
+	EnablePaidModelTraining        *bool    `pulumi:"enablePaidModelTraining"`
+	EnforceFirstPartyHarnessModels *bool    `pulumi:"enforceFirstPartyHarnessModels"`
+	EnforceVerifiedZdr             *bool    `pulumi:"enforceVerifiedZdr"`
+	EnforceZdr                     *bool    `pulumi:"enforceZdr"`
+	EnforceZdrAnthropic            *bool    `pulumi:"enforceZdrAnthropic"`
+	EnforceZdrGoogle               *bool    `pulumi:"enforceZdrGoogle"`
+	EnforceZdrOpenai               *bool    `pulumi:"enforceZdrOpenai"`
+	EnforceZdrOther                *bool    `pulumi:"enforceZdrOther"`
+	EnforceZdrXai                  *bool    `pulumi:"enforceZdrXai"`
+	// Model identifiers to exclude from routing (slug or canonicalSlug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
+	IgnoredModels           []string `pulumi:"ignoredModels"`
+	IgnoredProviders        []string `pulumi:"ignoredProviders"`
+	PlatformBannedAuthors   []string `pulumi:"platformBannedAuthors"`
+	PlatformBannedModels    []string `pulumi:"platformBannedModels"`
+	PlatformBannedProviders []string `pulumi:"platformBannedProviders"`
+	RequireEuDataRegion     *bool    `pulumi:"requireEuDataRegion"`
+}
+
+// GuardrailPolicyModelAvailabilityConfigInput is an input type that accepts GuardrailPolicyModelAvailabilityConfigArgs and GuardrailPolicyModelAvailabilityConfigOutput values.
+// You can construct a concrete instance of `GuardrailPolicyModelAvailabilityConfigInput` via:
+//
+//	GuardrailPolicyModelAvailabilityConfigArgs{...}
+type GuardrailPolicyModelAvailabilityConfigInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyModelAvailabilityConfigOutput() GuardrailPolicyModelAvailabilityConfigOutput
+	ToGuardrailPolicyModelAvailabilityConfigOutputWithContext(context.Context) GuardrailPolicyModelAvailabilityConfigOutput
+}
+
+type GuardrailPolicyModelAvailabilityConfigArgs struct {
+	AllowProvisionalProviders      pulumi.BoolPtrInput     `pulumi:"allowProvisionalProviders"`
+	AllowSafetyRetentionGoogle     pulumi.BoolPtrInput     `pulumi:"allowSafetyRetentionGoogle"`
+	AllowSafetyRetentionOpenai     pulumi.BoolPtrInput     `pulumi:"allowSafetyRetentionOpenai"`
+	AllowSafetyRetentionOther      pulumi.BoolPtrInput     `pulumi:"allowSafetyRetentionOther"`
+	AllowedDataRegions             pulumi.StringArrayInput `pulumi:"allowedDataRegions"`
+	AllowedModels                  pulumi.StringArrayInput `pulumi:"allowedModels"`
+	AllowedProviders               pulumi.StringArrayInput `pulumi:"allowedProviders"`
+	EnableFreeModelPublication     pulumi.BoolPtrInput     `pulumi:"enableFreeModelPublication"`
+	EnableFreeModelTraining        pulumi.BoolPtrInput     `pulumi:"enableFreeModelTraining"`
+	EnablePaidModelTraining        pulumi.BoolPtrInput     `pulumi:"enablePaidModelTraining"`
+	EnforceFirstPartyHarnessModels pulumi.BoolPtrInput     `pulumi:"enforceFirstPartyHarnessModels"`
+	EnforceVerifiedZdr             pulumi.BoolPtrInput     `pulumi:"enforceVerifiedZdr"`
+	EnforceZdr                     pulumi.BoolPtrInput     `pulumi:"enforceZdr"`
+	EnforceZdrAnthropic            pulumi.BoolPtrInput     `pulumi:"enforceZdrAnthropic"`
+	EnforceZdrGoogle               pulumi.BoolPtrInput     `pulumi:"enforceZdrGoogle"`
+	EnforceZdrOpenai               pulumi.BoolPtrInput     `pulumi:"enforceZdrOpenai"`
+	EnforceZdrOther                pulumi.BoolPtrInput     `pulumi:"enforceZdrOther"`
+	EnforceZdrXai                  pulumi.BoolPtrInput     `pulumi:"enforceZdrXai"`
+	// Model identifiers to exclude from routing (slug or canonicalSlug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
+	IgnoredModels           pulumi.StringArrayInput `pulumi:"ignoredModels"`
+	IgnoredProviders        pulumi.StringArrayInput `pulumi:"ignoredProviders"`
+	PlatformBannedAuthors   pulumi.StringArrayInput `pulumi:"platformBannedAuthors"`
+	PlatformBannedModels    pulumi.StringArrayInput `pulumi:"platformBannedModels"`
+	PlatformBannedProviders pulumi.StringArrayInput `pulumi:"platformBannedProviders"`
+	RequireEuDataRegion     pulumi.BoolPtrInput     `pulumi:"requireEuDataRegion"`
+}
+
+func (GuardrailPolicyModelAvailabilityConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyModelAvailabilityConfig)(nil)).Elem()
+}
+
+func (i GuardrailPolicyModelAvailabilityConfigArgs) ToGuardrailPolicyModelAvailabilityConfigOutput() GuardrailPolicyModelAvailabilityConfigOutput {
+	return i.ToGuardrailPolicyModelAvailabilityConfigOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyModelAvailabilityConfigArgs) ToGuardrailPolicyModelAvailabilityConfigOutputWithContext(ctx context.Context) GuardrailPolicyModelAvailabilityConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModelAvailabilityConfigOutput)
+}
+
+func (i GuardrailPolicyModelAvailabilityConfigArgs) ToGuardrailPolicyModelAvailabilityConfigPtrOutput() GuardrailPolicyModelAvailabilityConfigPtrOutput {
+	return i.ToGuardrailPolicyModelAvailabilityConfigPtrOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyModelAvailabilityConfigArgs) ToGuardrailPolicyModelAvailabilityConfigPtrOutputWithContext(ctx context.Context) GuardrailPolicyModelAvailabilityConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModelAvailabilityConfigOutput).ToGuardrailPolicyModelAvailabilityConfigPtrOutputWithContext(ctx)
+}
+
+// GuardrailPolicyModelAvailabilityConfigPtrInput is an input type that accepts GuardrailPolicyModelAvailabilityConfigArgs, GuardrailPolicyModelAvailabilityConfigPtr and GuardrailPolicyModelAvailabilityConfigPtrOutput values.
+// You can construct a concrete instance of `GuardrailPolicyModelAvailabilityConfigPtrInput` via:
+//
+//	        GuardrailPolicyModelAvailabilityConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type GuardrailPolicyModelAvailabilityConfigPtrInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyModelAvailabilityConfigPtrOutput() GuardrailPolicyModelAvailabilityConfigPtrOutput
+	ToGuardrailPolicyModelAvailabilityConfigPtrOutputWithContext(context.Context) GuardrailPolicyModelAvailabilityConfigPtrOutput
+}
+
+type guardrailPolicyModelAvailabilityConfigPtrType GuardrailPolicyModelAvailabilityConfigArgs
+
+func GuardrailPolicyModelAvailabilityConfigPtr(v *GuardrailPolicyModelAvailabilityConfigArgs) GuardrailPolicyModelAvailabilityConfigPtrInput {
+	return (*guardrailPolicyModelAvailabilityConfigPtrType)(v)
+}
+
+func (*guardrailPolicyModelAvailabilityConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyModelAvailabilityConfig)(nil)).Elem()
+}
+
+func (i *guardrailPolicyModelAvailabilityConfigPtrType) ToGuardrailPolicyModelAvailabilityConfigPtrOutput() GuardrailPolicyModelAvailabilityConfigPtrOutput {
+	return i.ToGuardrailPolicyModelAvailabilityConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *guardrailPolicyModelAvailabilityConfigPtrType) ToGuardrailPolicyModelAvailabilityConfigPtrOutputWithContext(ctx context.Context) GuardrailPolicyModelAvailabilityConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModelAvailabilityConfigPtrOutput)
+}
+
+type GuardrailPolicyModelAvailabilityConfigOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyModelAvailabilityConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyModelAvailabilityConfig)(nil)).Elem()
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigOutput) ToGuardrailPolicyModelAvailabilityConfigOutput() GuardrailPolicyModelAvailabilityConfigOutput {
+	return o
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigOutput) ToGuardrailPolicyModelAvailabilityConfigOutputWithContext(ctx context.Context) GuardrailPolicyModelAvailabilityConfigOutput {
+	return o
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigOutput) ToGuardrailPolicyModelAvailabilityConfigPtrOutput() GuardrailPolicyModelAvailabilityConfigPtrOutput {
+	return o.ToGuardrailPolicyModelAvailabilityConfigPtrOutputWithContext(context.Background())
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigOutput) ToGuardrailPolicyModelAvailabilityConfigPtrOutputWithContext(ctx context.Context) GuardrailPolicyModelAvailabilityConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GuardrailPolicyModelAvailabilityConfig) *GuardrailPolicyModelAvailabilityConfig {
+		return &v
+	}).(GuardrailPolicyModelAvailabilityConfigPtrOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigOutput) AllowProvisionalProviders() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModelAvailabilityConfig) *bool { return v.AllowProvisionalProviders }).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigOutput) AllowSafetyRetentionGoogle() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModelAvailabilityConfig) *bool { return v.AllowSafetyRetentionGoogle }).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigOutput) AllowSafetyRetentionOpenai() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModelAvailabilityConfig) *bool { return v.AllowSafetyRetentionOpenai }).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigOutput) AllowSafetyRetentionOther() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModelAvailabilityConfig) *bool { return v.AllowSafetyRetentionOther }).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigOutput) AllowedDataRegions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyModelAvailabilityConfig) []string { return v.AllowedDataRegions }).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigOutput) AllowedModels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyModelAvailabilityConfig) []string { return v.AllowedModels }).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigOutput) AllowedProviders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyModelAvailabilityConfig) []string { return v.AllowedProviders }).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigOutput) EnableFreeModelPublication() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModelAvailabilityConfig) *bool { return v.EnableFreeModelPublication }).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigOutput) EnableFreeModelTraining() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModelAvailabilityConfig) *bool { return v.EnableFreeModelTraining }).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigOutput) EnablePaidModelTraining() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModelAvailabilityConfig) *bool { return v.EnablePaidModelTraining }).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigOutput) EnforceFirstPartyHarnessModels() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModelAvailabilityConfig) *bool { return v.EnforceFirstPartyHarnessModels }).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigOutput) EnforceVerifiedZdr() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModelAvailabilityConfig) *bool { return v.EnforceVerifiedZdr }).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigOutput) EnforceZdr() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModelAvailabilityConfig) *bool { return v.EnforceZdr }).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigOutput) EnforceZdrAnthropic() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModelAvailabilityConfig) *bool { return v.EnforceZdrAnthropic }).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigOutput) EnforceZdrGoogle() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModelAvailabilityConfig) *bool { return v.EnforceZdrGoogle }).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigOutput) EnforceZdrOpenai() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModelAvailabilityConfig) *bool { return v.EnforceZdrOpenai }).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigOutput) EnforceZdrOther() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModelAvailabilityConfig) *bool { return v.EnforceZdrOther }).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigOutput) EnforceZdrXai() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModelAvailabilityConfig) *bool { return v.EnforceZdrXai }).(pulumi.BoolPtrOutput)
+}
+
+// Model identifiers to exclude from routing (slug or canonicalSlug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
+func (o GuardrailPolicyModelAvailabilityConfigOutput) IgnoredModels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyModelAvailabilityConfig) []string { return v.IgnoredModels }).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigOutput) IgnoredProviders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyModelAvailabilityConfig) []string { return v.IgnoredProviders }).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigOutput) PlatformBannedAuthors() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyModelAvailabilityConfig) []string { return v.PlatformBannedAuthors }).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigOutput) PlatformBannedModels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyModelAvailabilityConfig) []string { return v.PlatformBannedModels }).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigOutput) PlatformBannedProviders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyModelAvailabilityConfig) []string { return v.PlatformBannedProviders }).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigOutput) RequireEuDataRegion() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModelAvailabilityConfig) *bool { return v.RequireEuDataRegion }).(pulumi.BoolPtrOutput)
+}
+
+type GuardrailPolicyModelAvailabilityConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyModelAvailabilityConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyModelAvailabilityConfig)(nil)).Elem()
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigPtrOutput) ToGuardrailPolicyModelAvailabilityConfigPtrOutput() GuardrailPolicyModelAvailabilityConfigPtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigPtrOutput) ToGuardrailPolicyModelAvailabilityConfigPtrOutputWithContext(ctx context.Context) GuardrailPolicyModelAvailabilityConfigPtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigPtrOutput) Elem() GuardrailPolicyModelAvailabilityConfigOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModelAvailabilityConfig) GuardrailPolicyModelAvailabilityConfig {
+		if v != nil {
+			return *v
+		}
+		var ret GuardrailPolicyModelAvailabilityConfig
+		return ret
+	}).(GuardrailPolicyModelAvailabilityConfigOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigPtrOutput) AllowProvisionalProviders() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModelAvailabilityConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AllowProvisionalProviders
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigPtrOutput) AllowSafetyRetentionGoogle() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModelAvailabilityConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AllowSafetyRetentionGoogle
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigPtrOutput) AllowSafetyRetentionOpenai() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModelAvailabilityConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AllowSafetyRetentionOpenai
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigPtrOutput) AllowSafetyRetentionOther() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModelAvailabilityConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AllowSafetyRetentionOther
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigPtrOutput) AllowedDataRegions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModelAvailabilityConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowedDataRegions
+	}).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigPtrOutput) AllowedModels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModelAvailabilityConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowedModels
+	}).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigPtrOutput) AllowedProviders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModelAvailabilityConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowedProviders
+	}).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigPtrOutput) EnableFreeModelPublication() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModelAvailabilityConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnableFreeModelPublication
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigPtrOutput) EnableFreeModelTraining() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModelAvailabilityConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnableFreeModelTraining
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigPtrOutput) EnablePaidModelTraining() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModelAvailabilityConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnablePaidModelTraining
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigPtrOutput) EnforceFirstPartyHarnessModels() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModelAvailabilityConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnforceFirstPartyHarnessModels
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigPtrOutput) EnforceVerifiedZdr() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModelAvailabilityConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnforceVerifiedZdr
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigPtrOutput) EnforceZdr() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModelAvailabilityConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnforceZdr
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigPtrOutput) EnforceZdrAnthropic() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModelAvailabilityConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnforceZdrAnthropic
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigPtrOutput) EnforceZdrGoogle() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModelAvailabilityConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnforceZdrGoogle
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigPtrOutput) EnforceZdrOpenai() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModelAvailabilityConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnforceZdrOpenai
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigPtrOutput) EnforceZdrOther() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModelAvailabilityConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnforceZdrOther
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigPtrOutput) EnforceZdrXai() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModelAvailabilityConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnforceZdrXai
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Model identifiers to exclude from routing (slug or canonicalSlug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
+func (o GuardrailPolicyModelAvailabilityConfigPtrOutput) IgnoredModels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModelAvailabilityConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.IgnoredModels
+	}).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigPtrOutput) IgnoredProviders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModelAvailabilityConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.IgnoredProviders
+	}).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigPtrOutput) PlatformBannedAuthors() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModelAvailabilityConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.PlatformBannedAuthors
+	}).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigPtrOutput) PlatformBannedModels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModelAvailabilityConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.PlatformBannedModels
+	}).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigPtrOutput) PlatformBannedProviders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModelAvailabilityConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.PlatformBannedProviders
+	}).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyModelAvailabilityConfigPtrOutput) RequireEuDataRegion() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModelAvailabilityConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.RequireEuDataRegion
+	}).(pulumi.BoolPtrOutput)
+}
+
+type GuardrailPolicyModerationConfig struct {
+	Armor                               *GuardrailPolicyModerationConfigArmor                 `pulumi:"armor"`
+	BroadcastModelArmorFlaggedRequests  *bool                                                 `pulumi:"broadcastModelArmorFlaggedRequests"`
+	ContentFilterBuiltins               []GuardrailPolicyModerationConfigContentFilterBuiltin `pulumi:"contentFilterBuiltins"`
+	ContentFilters                      []GuardrailPolicyModerationConfigContentFilter        `pulumi:"contentFilters"`
+	EnableModelArmorInjectionProtection *bool                                                 `pulumi:"enableModelArmorInjectionProtection"`
+	// must be one of ["block", "flag"]
+	LakeraInjectionProtectionMode *string `pulumi:"lakeraInjectionProtectionMode"`
+	// must be one of ["low", "medium", "high"]
+	ModelArmorInjectionConfidenceLevel *string `pulumi:"modelArmorInjectionConfidenceLevel"`
+	// must be one of ["block", "flag"]
+	ModelArmorInjectionProtectionMode *string  `pulumi:"modelArmorInjectionProtectionMode"`
+	PlatformImageModeratedProviders   []string `pulumi:"platformImageModeratedProviders"`
+	PlatformModeratedProviders        []string `pulumi:"platformModeratedProviders"`
+}
+
+// GuardrailPolicyModerationConfigInput is an input type that accepts GuardrailPolicyModerationConfigArgs and GuardrailPolicyModerationConfigOutput values.
+// You can construct a concrete instance of `GuardrailPolicyModerationConfigInput` via:
+//
+//	GuardrailPolicyModerationConfigArgs{...}
+type GuardrailPolicyModerationConfigInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyModerationConfigOutput() GuardrailPolicyModerationConfigOutput
+	ToGuardrailPolicyModerationConfigOutputWithContext(context.Context) GuardrailPolicyModerationConfigOutput
+}
+
+type GuardrailPolicyModerationConfigArgs struct {
+	Armor                               GuardrailPolicyModerationConfigArmorPtrInput                  `pulumi:"armor"`
+	BroadcastModelArmorFlaggedRequests  pulumi.BoolPtrInput                                           `pulumi:"broadcastModelArmorFlaggedRequests"`
+	ContentFilterBuiltins               GuardrailPolicyModerationConfigContentFilterBuiltinArrayInput `pulumi:"contentFilterBuiltins"`
+	ContentFilters                      GuardrailPolicyModerationConfigContentFilterArrayInput        `pulumi:"contentFilters"`
+	EnableModelArmorInjectionProtection pulumi.BoolPtrInput                                           `pulumi:"enableModelArmorInjectionProtection"`
+	// must be one of ["block", "flag"]
+	LakeraInjectionProtectionMode pulumi.StringPtrInput `pulumi:"lakeraInjectionProtectionMode"`
+	// must be one of ["low", "medium", "high"]
+	ModelArmorInjectionConfidenceLevel pulumi.StringPtrInput `pulumi:"modelArmorInjectionConfidenceLevel"`
+	// must be one of ["block", "flag"]
+	ModelArmorInjectionProtectionMode pulumi.StringPtrInput   `pulumi:"modelArmorInjectionProtectionMode"`
+	PlatformImageModeratedProviders   pulumi.StringArrayInput `pulumi:"platformImageModeratedProviders"`
+	PlatformModeratedProviders        pulumi.StringArrayInput `pulumi:"platformModeratedProviders"`
+}
+
+func (GuardrailPolicyModerationConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyModerationConfig)(nil)).Elem()
+}
+
+func (i GuardrailPolicyModerationConfigArgs) ToGuardrailPolicyModerationConfigOutput() GuardrailPolicyModerationConfigOutput {
+	return i.ToGuardrailPolicyModerationConfigOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyModerationConfigArgs) ToGuardrailPolicyModerationConfigOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigOutput)
+}
+
+func (i GuardrailPolicyModerationConfigArgs) ToGuardrailPolicyModerationConfigPtrOutput() GuardrailPolicyModerationConfigPtrOutput {
+	return i.ToGuardrailPolicyModerationConfigPtrOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyModerationConfigArgs) ToGuardrailPolicyModerationConfigPtrOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigOutput).ToGuardrailPolicyModerationConfigPtrOutputWithContext(ctx)
+}
+
+// GuardrailPolicyModerationConfigPtrInput is an input type that accepts GuardrailPolicyModerationConfigArgs, GuardrailPolicyModerationConfigPtr and GuardrailPolicyModerationConfigPtrOutput values.
+// You can construct a concrete instance of `GuardrailPolicyModerationConfigPtrInput` via:
+//
+//	        GuardrailPolicyModerationConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type GuardrailPolicyModerationConfigPtrInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyModerationConfigPtrOutput() GuardrailPolicyModerationConfigPtrOutput
+	ToGuardrailPolicyModerationConfigPtrOutputWithContext(context.Context) GuardrailPolicyModerationConfigPtrOutput
+}
+
+type guardrailPolicyModerationConfigPtrType GuardrailPolicyModerationConfigArgs
+
+func GuardrailPolicyModerationConfigPtr(v *GuardrailPolicyModerationConfigArgs) GuardrailPolicyModerationConfigPtrInput {
+	return (*guardrailPolicyModerationConfigPtrType)(v)
+}
+
+func (*guardrailPolicyModerationConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyModerationConfig)(nil)).Elem()
+}
+
+func (i *guardrailPolicyModerationConfigPtrType) ToGuardrailPolicyModerationConfigPtrOutput() GuardrailPolicyModerationConfigPtrOutput {
+	return i.ToGuardrailPolicyModerationConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *guardrailPolicyModerationConfigPtrType) ToGuardrailPolicyModerationConfigPtrOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigPtrOutput)
+}
+
+type GuardrailPolicyModerationConfigOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyModerationConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyModerationConfig)(nil)).Elem()
+}
+
+func (o GuardrailPolicyModerationConfigOutput) ToGuardrailPolicyModerationConfigOutput() GuardrailPolicyModerationConfigOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigOutput) ToGuardrailPolicyModerationConfigOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigOutput) ToGuardrailPolicyModerationConfigPtrOutput() GuardrailPolicyModerationConfigPtrOutput {
+	return o.ToGuardrailPolicyModerationConfigPtrOutputWithContext(context.Background())
+}
+
+func (o GuardrailPolicyModerationConfigOutput) ToGuardrailPolicyModerationConfigPtrOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GuardrailPolicyModerationConfig) *GuardrailPolicyModerationConfig {
+		return &v
+	}).(GuardrailPolicyModerationConfigPtrOutput)
+}
+
+func (o GuardrailPolicyModerationConfigOutput) Armor() GuardrailPolicyModerationConfigArmorPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfig) *GuardrailPolicyModerationConfigArmor { return v.Armor }).(GuardrailPolicyModerationConfigArmorPtrOutput)
+}
+
+func (o GuardrailPolicyModerationConfigOutput) BroadcastModelArmorFlaggedRequests() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfig) *bool { return v.BroadcastModelArmorFlaggedRequests }).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyModerationConfigOutput) ContentFilterBuiltins() GuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfig) []GuardrailPolicyModerationConfigContentFilterBuiltin {
+		return v.ContentFilterBuiltins
+	}).(GuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput)
+}
+
+func (o GuardrailPolicyModerationConfigOutput) ContentFilters() GuardrailPolicyModerationConfigContentFilterArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfig) []GuardrailPolicyModerationConfigContentFilter {
+		return v.ContentFilters
+	}).(GuardrailPolicyModerationConfigContentFilterArrayOutput)
+}
+
+func (o GuardrailPolicyModerationConfigOutput) EnableModelArmorInjectionProtection() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfig) *bool { return v.EnableModelArmorInjectionProtection }).(pulumi.BoolPtrOutput)
+}
+
+// must be one of ["block", "flag"]
+func (o GuardrailPolicyModerationConfigOutput) LakeraInjectionProtectionMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfig) *string { return v.LakeraInjectionProtectionMode }).(pulumi.StringPtrOutput)
+}
+
+// must be one of ["low", "medium", "high"]
+func (o GuardrailPolicyModerationConfigOutput) ModelArmorInjectionConfidenceLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfig) *string { return v.ModelArmorInjectionConfidenceLevel }).(pulumi.StringPtrOutput)
+}
+
+// must be one of ["block", "flag"]
+func (o GuardrailPolicyModerationConfigOutput) ModelArmorInjectionProtectionMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfig) *string { return v.ModelArmorInjectionProtectionMode }).(pulumi.StringPtrOutput)
+}
+
+func (o GuardrailPolicyModerationConfigOutput) PlatformImageModeratedProviders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfig) []string { return v.PlatformImageModeratedProviders }).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyModerationConfigOutput) PlatformModeratedProviders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfig) []string { return v.PlatformModeratedProviders }).(pulumi.StringArrayOutput)
+}
+
+type GuardrailPolicyModerationConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyModerationConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyModerationConfig)(nil)).Elem()
+}
+
+func (o GuardrailPolicyModerationConfigPtrOutput) ToGuardrailPolicyModerationConfigPtrOutput() GuardrailPolicyModerationConfigPtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigPtrOutput) ToGuardrailPolicyModerationConfigPtrOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigPtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigPtrOutput) Elem() GuardrailPolicyModerationConfigOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfig) GuardrailPolicyModerationConfig {
+		if v != nil {
+			return *v
+		}
+		var ret GuardrailPolicyModerationConfig
+		return ret
+	}).(GuardrailPolicyModerationConfigOutput)
+}
+
+func (o GuardrailPolicyModerationConfigPtrOutput) Armor() GuardrailPolicyModerationConfigArmorPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfig) *GuardrailPolicyModerationConfigArmor {
+		if v == nil {
+			return nil
+		}
+		return v.Armor
+	}).(GuardrailPolicyModerationConfigArmorPtrOutput)
+}
+
+func (o GuardrailPolicyModerationConfigPtrOutput) BroadcastModelArmorFlaggedRequests() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.BroadcastModelArmorFlaggedRequests
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o GuardrailPolicyModerationConfigPtrOutput) ContentFilterBuiltins() GuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfig) []GuardrailPolicyModerationConfigContentFilterBuiltin {
+		if v == nil {
+			return nil
+		}
+		return v.ContentFilterBuiltins
+	}).(GuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput)
+}
+
+func (o GuardrailPolicyModerationConfigPtrOutput) ContentFilters() GuardrailPolicyModerationConfigContentFilterArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfig) []GuardrailPolicyModerationConfigContentFilter {
+		if v == nil {
+			return nil
+		}
+		return v.ContentFilters
+	}).(GuardrailPolicyModerationConfigContentFilterArrayOutput)
+}
+
+func (o GuardrailPolicyModerationConfigPtrOutput) EnableModelArmorInjectionProtection() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnableModelArmorInjectionProtection
+	}).(pulumi.BoolPtrOutput)
+}
+
+// must be one of ["block", "flag"]
+func (o GuardrailPolicyModerationConfigPtrOutput) LakeraInjectionProtectionMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.LakeraInjectionProtectionMode
+	}).(pulumi.StringPtrOutput)
+}
+
+// must be one of ["low", "medium", "high"]
+func (o GuardrailPolicyModerationConfigPtrOutput) ModelArmorInjectionConfidenceLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ModelArmorInjectionConfidenceLevel
+	}).(pulumi.StringPtrOutput)
+}
+
+// must be one of ["block", "flag"]
+func (o GuardrailPolicyModerationConfigPtrOutput) ModelArmorInjectionProtectionMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ModelArmorInjectionProtectionMode
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o GuardrailPolicyModerationConfigPtrOutput) PlatformImageModeratedProviders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.PlatformImageModeratedProviders
+	}).(pulumi.StringArrayOutput)
+}
+
+func (o GuardrailPolicyModerationConfigPtrOutput) PlatformModeratedProviders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.PlatformModeratedProviders
+	}).(pulumi.StringArrayOutput)
+}
+
+type GuardrailPolicyModerationConfigArmor struct {
+	// The Armor context: Claude Code's `classifierContext` (v1), with `auto_mode.{hard_deny,soft_deny,allow}` rules as strings or `{ id, instructions, threshold? }` objects and `auto_mode.environment` entries as `"Name: value"` strings or `{ name, value }` objects. `threshold` applies when Armor evaluates; when the provider evaluates natively (Anthropic dangerous-tool-use beta) rules are judged at the provider's own boundary.
+	ClassifierContext *GuardrailPolicyModerationConfigArmorClassifierContext `pulumi:"classifierContext"`
+	// `enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts without withholding any calls, regardless of `onError`. Default `enforce`. must be one of ["enforce", "audit"]
+	Mode *string `pulumi:"mode"`
+	// When the classifier cannot answer (timeout, upstream error, context too long) the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`. must be one of ["log", "block"]
+	OnError *string `pulumi:"onError"`
+	// Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny, 17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the Anthropic Messages API and false elsewhere.
+	UseCcStyleDefaultRules *bool `pulumi:"useCcStyleDefaultRules"`
+}
+
+// GuardrailPolicyModerationConfigArmorInput is an input type that accepts GuardrailPolicyModerationConfigArmorArgs and GuardrailPolicyModerationConfigArmorOutput values.
+// You can construct a concrete instance of `GuardrailPolicyModerationConfigArmorInput` via:
+//
+//	GuardrailPolicyModerationConfigArmorArgs{...}
+type GuardrailPolicyModerationConfigArmorInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyModerationConfigArmorOutput() GuardrailPolicyModerationConfigArmorOutput
+	ToGuardrailPolicyModerationConfigArmorOutputWithContext(context.Context) GuardrailPolicyModerationConfigArmorOutput
+}
+
+type GuardrailPolicyModerationConfigArmorArgs struct {
+	// The Armor context: Claude Code's `classifierContext` (v1), with `auto_mode.{hard_deny,soft_deny,allow}` rules as strings or `{ id, instructions, threshold? }` objects and `auto_mode.environment` entries as `"Name: value"` strings or `{ name, value }` objects. `threshold` applies when Armor evaluates; when the provider evaluates natively (Anthropic dangerous-tool-use beta) rules are judged at the provider's own boundary.
+	ClassifierContext GuardrailPolicyModerationConfigArmorClassifierContextPtrInput `pulumi:"classifierContext"`
+	// `enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts without withholding any calls, regardless of `onError`. Default `enforce`. must be one of ["enforce", "audit"]
+	Mode pulumi.StringPtrInput `pulumi:"mode"`
+	// When the classifier cannot answer (timeout, upstream error, context too long) the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`. must be one of ["log", "block"]
+	OnError pulumi.StringPtrInput `pulumi:"onError"`
+	// Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny, 17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the Anthropic Messages API and false elsewhere.
+	UseCcStyleDefaultRules pulumi.BoolPtrInput `pulumi:"useCcStyleDefaultRules"`
+}
+
+func (GuardrailPolicyModerationConfigArmorArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyModerationConfigArmor)(nil)).Elem()
+}
+
+func (i GuardrailPolicyModerationConfigArmorArgs) ToGuardrailPolicyModerationConfigArmorOutput() GuardrailPolicyModerationConfigArmorOutput {
+	return i.ToGuardrailPolicyModerationConfigArmorOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyModerationConfigArmorArgs) ToGuardrailPolicyModerationConfigArmorOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigArmorOutput)
+}
+
+func (i GuardrailPolicyModerationConfigArmorArgs) ToGuardrailPolicyModerationConfigArmorPtrOutput() GuardrailPolicyModerationConfigArmorPtrOutput {
+	return i.ToGuardrailPolicyModerationConfigArmorPtrOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyModerationConfigArmorArgs) ToGuardrailPolicyModerationConfigArmorPtrOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigArmorOutput).ToGuardrailPolicyModerationConfigArmorPtrOutputWithContext(ctx)
+}
+
+// GuardrailPolicyModerationConfigArmorPtrInput is an input type that accepts GuardrailPolicyModerationConfigArmorArgs, GuardrailPolicyModerationConfigArmorPtr and GuardrailPolicyModerationConfigArmorPtrOutput values.
+// You can construct a concrete instance of `GuardrailPolicyModerationConfigArmorPtrInput` via:
+//
+//	        GuardrailPolicyModerationConfigArmorArgs{...}
+//
+//	or:
+//
+//	        nil
+type GuardrailPolicyModerationConfigArmorPtrInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyModerationConfigArmorPtrOutput() GuardrailPolicyModerationConfigArmorPtrOutput
+	ToGuardrailPolicyModerationConfigArmorPtrOutputWithContext(context.Context) GuardrailPolicyModerationConfigArmorPtrOutput
+}
+
+type guardrailPolicyModerationConfigArmorPtrType GuardrailPolicyModerationConfigArmorArgs
+
+func GuardrailPolicyModerationConfigArmorPtr(v *GuardrailPolicyModerationConfigArmorArgs) GuardrailPolicyModerationConfigArmorPtrInput {
+	return (*guardrailPolicyModerationConfigArmorPtrType)(v)
+}
+
+func (*guardrailPolicyModerationConfigArmorPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyModerationConfigArmor)(nil)).Elem()
+}
+
+func (i *guardrailPolicyModerationConfigArmorPtrType) ToGuardrailPolicyModerationConfigArmorPtrOutput() GuardrailPolicyModerationConfigArmorPtrOutput {
+	return i.ToGuardrailPolicyModerationConfigArmorPtrOutputWithContext(context.Background())
+}
+
+func (i *guardrailPolicyModerationConfigArmorPtrType) ToGuardrailPolicyModerationConfigArmorPtrOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigArmorPtrOutput)
+}
+
+type GuardrailPolicyModerationConfigArmorOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyModerationConfigArmorOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyModerationConfigArmor)(nil)).Elem()
+}
+
+func (o GuardrailPolicyModerationConfigArmorOutput) ToGuardrailPolicyModerationConfigArmorOutput() GuardrailPolicyModerationConfigArmorOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorOutput) ToGuardrailPolicyModerationConfigArmorOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorOutput) ToGuardrailPolicyModerationConfigArmorPtrOutput() GuardrailPolicyModerationConfigArmorPtrOutput {
+	return o.ToGuardrailPolicyModerationConfigArmorPtrOutputWithContext(context.Background())
+}
+
+func (o GuardrailPolicyModerationConfigArmorOutput) ToGuardrailPolicyModerationConfigArmorPtrOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GuardrailPolicyModerationConfigArmor) *GuardrailPolicyModerationConfigArmor {
+		return &v
+	}).(GuardrailPolicyModerationConfigArmorPtrOutput)
+}
+
+// The Armor context: Claude Code's `classifierContext` (v1), with `auto_mode.{hard_deny,soft_deny,allow}` rules as strings or `{ id, instructions, threshold? }` objects and `auto_mode.environment` entries as `"Name: value"` strings or `{ name, value }` objects. `threshold` applies when Armor evaluates; when the provider evaluates natively (Anthropic dangerous-tool-use beta) rules are judged at the provider's own boundary.
+func (o GuardrailPolicyModerationConfigArmorOutput) ClassifierContext() GuardrailPolicyModerationConfigArmorClassifierContextPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmor) *GuardrailPolicyModerationConfigArmorClassifierContext {
+		return v.ClassifierContext
+	}).(GuardrailPolicyModerationConfigArmorClassifierContextPtrOutput)
+}
+
+// `enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts without withholding any calls, regardless of `onError`. Default `enforce`. must be one of ["enforce", "audit"]
+func (o GuardrailPolicyModerationConfigArmorOutput) Mode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmor) *string { return v.Mode }).(pulumi.StringPtrOutput)
+}
+
+// When the classifier cannot answer (timeout, upstream error, context too long) the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`. must be one of ["log", "block"]
+func (o GuardrailPolicyModerationConfigArmorOutput) OnError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmor) *string { return v.OnError }).(pulumi.StringPtrOutput)
+}
+
+// Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny, 17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the Anthropic Messages API and false elsewhere.
+func (o GuardrailPolicyModerationConfigArmorOutput) UseCcStyleDefaultRules() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmor) *bool { return v.UseCcStyleDefaultRules }).(pulumi.BoolPtrOutput)
+}
+
+type GuardrailPolicyModerationConfigArmorPtrOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyModerationConfigArmorPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyModerationConfigArmor)(nil)).Elem()
+}
+
+func (o GuardrailPolicyModerationConfigArmorPtrOutput) ToGuardrailPolicyModerationConfigArmorPtrOutput() GuardrailPolicyModerationConfigArmorPtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorPtrOutput) ToGuardrailPolicyModerationConfigArmorPtrOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorPtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorPtrOutput) Elem() GuardrailPolicyModerationConfigArmorOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfigArmor) GuardrailPolicyModerationConfigArmor {
+		if v != nil {
+			return *v
+		}
+		var ret GuardrailPolicyModerationConfigArmor
+		return ret
+	}).(GuardrailPolicyModerationConfigArmorOutput)
+}
+
+// The Armor context: Claude Code's `classifierContext` (v1), with `auto_mode.{hard_deny,soft_deny,allow}` rules as strings or `{ id, instructions, threshold? }` objects and `auto_mode.environment` entries as `"Name: value"` strings or `{ name, value }` objects. `threshold` applies when Armor evaluates; when the provider evaluates natively (Anthropic dangerous-tool-use beta) rules are judged at the provider's own boundary.
+func (o GuardrailPolicyModerationConfigArmorPtrOutput) ClassifierContext() GuardrailPolicyModerationConfigArmorClassifierContextPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfigArmor) *GuardrailPolicyModerationConfigArmorClassifierContext {
+		if v == nil {
+			return nil
+		}
+		return v.ClassifierContext
+	}).(GuardrailPolicyModerationConfigArmorClassifierContextPtrOutput)
+}
+
+// `enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts without withholding any calls, regardless of `onError`. Default `enforce`. must be one of ["enforce", "audit"]
+func (o GuardrailPolicyModerationConfigArmorPtrOutput) Mode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfigArmor) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Mode
+	}).(pulumi.StringPtrOutput)
+}
+
+// When the classifier cannot answer (timeout, upstream error, context too long) the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`. must be one of ["log", "block"]
+func (o GuardrailPolicyModerationConfigArmorPtrOutput) OnError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfigArmor) *string {
+		if v == nil {
+			return nil
+		}
+		return v.OnError
+	}).(pulumi.StringPtrOutput)
+}
+
+// Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny, 17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the Anthropic Messages API and false elsewhere.
+func (o GuardrailPolicyModerationConfigArmorPtrOutput) UseCcStyleDefaultRules() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfigArmor) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.UseCcStyleDefaultRules
+	}).(pulumi.BoolPtrOutput)
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContext struct {
+	AdditionalProperties map[string]string                                              `pulumi:"additionalProperties"`
+	AutoMode             *GuardrailPolicyModerationConfigArmorClassifierContextAutoMode `pulumi:"autoMode"`
+	// Not Null
+	V *float64 `pulumi:"v"`
+}
+
+// GuardrailPolicyModerationConfigArmorClassifierContextInput is an input type that accepts GuardrailPolicyModerationConfigArmorClassifierContextArgs and GuardrailPolicyModerationConfigArmorClassifierContextOutput values.
+// You can construct a concrete instance of `GuardrailPolicyModerationConfigArmorClassifierContextInput` via:
+//
+//	GuardrailPolicyModerationConfigArmorClassifierContextArgs{...}
+type GuardrailPolicyModerationConfigArmorClassifierContextInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyModerationConfigArmorClassifierContextOutput() GuardrailPolicyModerationConfigArmorClassifierContextOutput
+	ToGuardrailPolicyModerationConfigArmorClassifierContextOutputWithContext(context.Context) GuardrailPolicyModerationConfigArmorClassifierContextOutput
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextArgs struct {
+	AdditionalProperties pulumi.StringMapInput                                                 `pulumi:"additionalProperties"`
+	AutoMode             GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrInput `pulumi:"autoMode"`
+	// Not Null
+	V pulumi.Float64PtrInput `pulumi:"v"`
+}
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContext)(nil)).Elem()
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextArgs) ToGuardrailPolicyModerationConfigArmorClassifierContextOutput() GuardrailPolicyModerationConfigArmorClassifierContextOutput {
+	return i.ToGuardrailPolicyModerationConfigArmorClassifierContextOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextArgs) ToGuardrailPolicyModerationConfigArmorClassifierContextOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigArmorClassifierContextOutput)
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextArgs) ToGuardrailPolicyModerationConfigArmorClassifierContextPtrOutput() GuardrailPolicyModerationConfigArmorClassifierContextPtrOutput {
+	return i.ToGuardrailPolicyModerationConfigArmorClassifierContextPtrOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextArgs) ToGuardrailPolicyModerationConfigArmorClassifierContextPtrOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigArmorClassifierContextOutput).ToGuardrailPolicyModerationConfigArmorClassifierContextPtrOutputWithContext(ctx)
+}
+
+// GuardrailPolicyModerationConfigArmorClassifierContextPtrInput is an input type that accepts GuardrailPolicyModerationConfigArmorClassifierContextArgs, GuardrailPolicyModerationConfigArmorClassifierContextPtr and GuardrailPolicyModerationConfigArmorClassifierContextPtrOutput values.
+// You can construct a concrete instance of `GuardrailPolicyModerationConfigArmorClassifierContextPtrInput` via:
+//
+//	        GuardrailPolicyModerationConfigArmorClassifierContextArgs{...}
+//
+//	or:
+//
+//	        nil
+type GuardrailPolicyModerationConfigArmorClassifierContextPtrInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyModerationConfigArmorClassifierContextPtrOutput() GuardrailPolicyModerationConfigArmorClassifierContextPtrOutput
+	ToGuardrailPolicyModerationConfigArmorClassifierContextPtrOutputWithContext(context.Context) GuardrailPolicyModerationConfigArmorClassifierContextPtrOutput
+}
+
+type guardrailPolicyModerationConfigArmorClassifierContextPtrType GuardrailPolicyModerationConfigArmorClassifierContextArgs
+
+func GuardrailPolicyModerationConfigArmorClassifierContextPtr(v *GuardrailPolicyModerationConfigArmorClassifierContextArgs) GuardrailPolicyModerationConfigArmorClassifierContextPtrInput {
+	return (*guardrailPolicyModerationConfigArmorClassifierContextPtrType)(v)
+}
+
+func (*guardrailPolicyModerationConfigArmorClassifierContextPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyModerationConfigArmorClassifierContext)(nil)).Elem()
+}
+
+func (i *guardrailPolicyModerationConfigArmorClassifierContextPtrType) ToGuardrailPolicyModerationConfigArmorClassifierContextPtrOutput() GuardrailPolicyModerationConfigArmorClassifierContextPtrOutput {
+	return i.ToGuardrailPolicyModerationConfigArmorClassifierContextPtrOutputWithContext(context.Background())
+}
+
+func (i *guardrailPolicyModerationConfigArmorClassifierContextPtrType) ToGuardrailPolicyModerationConfigArmorClassifierContextPtrOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigArmorClassifierContextPtrOutput)
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContext)(nil)).Elem()
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextOutput() GuardrailPolicyModerationConfigArmorClassifierContextOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextPtrOutput() GuardrailPolicyModerationConfigArmorClassifierContextPtrOutput {
+	return o.ToGuardrailPolicyModerationConfigArmorClassifierContextPtrOutputWithContext(context.Background())
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextPtrOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GuardrailPolicyModerationConfigArmorClassifierContext) *GuardrailPolicyModerationConfigArmorClassifierContext {
+		return &v
+	}).(GuardrailPolicyModerationConfigArmorClassifierContextPtrOutput)
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextOutput) AdditionalProperties() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmorClassifierContext) map[string]string {
+		return v.AdditionalProperties
+	}).(pulumi.StringMapOutput)
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextOutput) AutoMode() GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmorClassifierContext) *GuardrailPolicyModerationConfigArmorClassifierContextAutoMode {
+		return v.AutoMode
+	}).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutput)
+}
+
+// Not Null
+func (o GuardrailPolicyModerationConfigArmorClassifierContextOutput) V() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmorClassifierContext) *float64 { return v.V }).(pulumi.Float64PtrOutput)
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextPtrOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyModerationConfigArmorClassifierContext)(nil)).Elem()
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextPtrOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextPtrOutput() GuardrailPolicyModerationConfigArmorClassifierContextPtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextPtrOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextPtrOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextPtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextPtrOutput) Elem() GuardrailPolicyModerationConfigArmorClassifierContextOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfigArmorClassifierContext) GuardrailPolicyModerationConfigArmorClassifierContext {
+		if v != nil {
+			return *v
+		}
+		var ret GuardrailPolicyModerationConfigArmorClassifierContext
+		return ret
+	}).(GuardrailPolicyModerationConfigArmorClassifierContextOutput)
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextPtrOutput) AdditionalProperties() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfigArmorClassifierContext) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalProperties
+	}).(pulumi.StringMapOutput)
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextPtrOutput) AutoMode() GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfigArmorClassifierContext) *GuardrailPolicyModerationConfigArmorClassifierContextAutoMode {
+		if v == nil {
+			return nil
+		}
+		return v.AutoMode
+	}).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutput)
+}
+
+// Not Null
+func (o GuardrailPolicyModerationConfigArmorClassifierContextPtrOutput) V() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfigArmorClassifierContext) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.V
+	}).(pulumi.Float64PtrOutput)
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoMode struct {
+	Allows       []GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow       `pulumi:"allows"`
+	Environments []GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment `pulumi:"environments"`
+	HardDenies   []GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny    `pulumi:"hardDenies"`
+	SoftDenies   []GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny    `pulumi:"softDenies"`
+}
+
+// GuardrailPolicyModerationConfigArmorClassifierContextAutoModeInput is an input type that accepts GuardrailPolicyModerationConfigArmorClassifierContextAutoModeArgs and GuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput values.
+// You can construct a concrete instance of `GuardrailPolicyModerationConfigArmorClassifierContextAutoModeInput` via:
+//
+//	GuardrailPolicyModerationConfigArmorClassifierContextAutoModeArgs{...}
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutputWithContext(context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeArgs struct {
+	Allows       GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayInput       `pulumi:"allows"`
+	Environments GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayInput `pulumi:"environments"`
+	HardDenies   GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayInput    `pulumi:"hardDenies"`
+	SoftDenies   GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayInput    `pulumi:"softDenies"`
+}
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextAutoModeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoMode)(nil)).Elem()
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeArgs) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput {
+	return i.ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeArgs) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput)
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeArgs) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutput {
+	return i.ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeArgs) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput).ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutputWithContext(ctx)
+}
+
+// GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrInput is an input type that accepts GuardrailPolicyModerationConfigArmorClassifierContextAutoModeArgs, GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtr and GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutput values.
+// You can construct a concrete instance of `GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrInput` via:
+//
+//	        GuardrailPolicyModerationConfigArmorClassifierContextAutoModeArgs{...}
+//
+//	or:
+//
+//	        nil
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutput
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutputWithContext(context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutput
+}
+
+type guardrailPolicyModerationConfigArmorClassifierContextAutoModePtrType GuardrailPolicyModerationConfigArmorClassifierContextAutoModeArgs
+
+func GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtr(v *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeArgs) GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrInput {
+	return (*guardrailPolicyModerationConfigArmorClassifierContextAutoModePtrType)(v)
+}
+
+func (*guardrailPolicyModerationConfigArmorClassifierContextAutoModePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyModerationConfigArmorClassifierContextAutoMode)(nil)).Elem()
+}
+
+func (i *guardrailPolicyModerationConfigArmorClassifierContextAutoModePtrType) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutput {
+	return i.ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutputWithContext(context.Background())
+}
+
+func (i *guardrailPolicyModerationConfigArmorClassifierContextAutoModePtrType) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutput)
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoMode)(nil)).Elem()
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutput {
+	return o.ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutputWithContext(context.Background())
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GuardrailPolicyModerationConfigArmorClassifierContextAutoMode) *GuardrailPolicyModerationConfigArmorClassifierContextAutoMode {
+		return &v
+	}).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutput)
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput) Allows() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmorClassifierContextAutoMode) []GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow {
+		return v.Allows
+	}).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput)
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput) Environments() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmorClassifierContextAutoMode) []GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment {
+		return v.Environments
+	}).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput)
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput) HardDenies() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmorClassifierContextAutoMode) []GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny {
+		return v.HardDenies
+	}).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput)
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput) SoftDenies() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmorClassifierContextAutoMode) []GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny {
+		return v.SoftDenies
+	}).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput)
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyModerationConfigArmorClassifierContextAutoMode)(nil)).Elem()
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutput) Elem() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfigArmorClassifierContextAutoMode) GuardrailPolicyModerationConfigArmorClassifierContextAutoMode {
+		if v != nil {
+			return *v
+		}
+		var ret GuardrailPolicyModerationConfigArmorClassifierContextAutoMode
+		return ret
+	}).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput)
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutput) Allows() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfigArmorClassifierContextAutoMode) []GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow {
+		if v == nil {
+			return nil
+		}
+		return v.Allows
+	}).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput)
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutput) Environments() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfigArmorClassifierContextAutoMode) []GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment {
+		if v == nil {
+			return nil
+		}
+		return v.Environments
+	}).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput)
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutput) HardDenies() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfigArmorClassifierContextAutoMode) []GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny {
+		if v == nil {
+			return nil
+		}
+		return v.HardDenies
+	}).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput)
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutput) SoftDenies() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfigArmorClassifierContextAutoMode) []GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny {
+		if v == nil {
+			return nil
+		}
+		return v.SoftDenies
+	}).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput)
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow struct {
+	ArmorRule *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule `pulumi:"armorRule"`
+	Str       *string                                                                      `pulumi:"str"`
+}
+
+// GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowInput is an input type that accepts GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArgs and GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput values.
+// You can construct a concrete instance of `GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowInput` via:
+//
+//	GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArgs{...}
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutputWithContext(context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArgs struct {
+	ArmorRule GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrInput `pulumi:"armorRule"`
+	Str       pulumi.StringPtrInput                                                               `pulumi:"str"`
+}
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow)(nil)).Elem()
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArgs) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput {
+	return i.ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArgs) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput)
+}
+
+// GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayInput is an input type that accepts GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArray and GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput values.
+// You can construct a concrete instance of `GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayInput` via:
+//
+//	GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArray{ GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArgs{...} }
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutputWithContext(context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArray []GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowInput
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow)(nil)).Elem()
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArray) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput {
+	return i.ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArray) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput)
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow)(nil)).Elem()
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput) ArmorRule() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow) *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule {
+		return v.ArmorRule
+	}).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput)
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput) Str() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow) *string { return v.Str }).(pulumi.StringPtrOutput)
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow)(nil)).Elem()
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput) Index(i pulumi.IntInput) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow {
+		return vs[0].([]GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow)[vs[1].(int)]
+	}).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput)
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule struct {
+	// Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+	Id *string `pulumi:"id"`
+	// What the rule matches, written for the classifier. Not Null
+	Instructions *string `pulumi:"instructions"`
+	// Display name shown in verdict explanations; defaults to the id.
+	Name *string `pulumi:"name"`
+	// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+	Threshold *float64 `pulumi:"threshold"`
+}
+
+// GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleInput is an input type that accepts GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs and GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput values.
+// You can construct a concrete instance of `GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleInput` via:
+//
+//	GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs{...}
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutputWithContext(context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs struct {
+	// Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+	Id pulumi.StringPtrInput `pulumi:"id"`
+	// What the rule matches, written for the classifier. Not Null
+	Instructions pulumi.StringPtrInput `pulumi:"instructions"`
+	// Display name shown in verdict explanations; defaults to the id.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+	Threshold pulumi.Float64PtrInput `pulumi:"threshold"`
+}
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule)(nil)).Elem()
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput {
+	return i.ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput)
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput {
+	return i.ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput).ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutputWithContext(ctx)
+}
+
+// GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrInput is an input type that accepts GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs, GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtr and GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput values.
+// You can construct a concrete instance of `GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrInput` via:
+//
+//	        GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs{...}
+//
+//	or:
+//
+//	        nil
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutputWithContext(context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput
+}
+
+type guardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrType GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs
+
+func GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtr(v *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrInput {
+	return (*guardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrType)(v)
+}
+
+func (*guardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule)(nil)).Elem()
+}
+
+func (i *guardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrType) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput {
+	return i.ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutputWithContext(context.Background())
+}
+
+func (i *guardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrType) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput)
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule)(nil)).Elem()
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput {
+	return o.ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutputWithContext(context.Background())
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule) *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule {
+		return &v
+	}).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput)
+}
+
+// Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule) *string {
+		return v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// What the rule matches, written for the classifier. Not Null
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput) Instructions() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule) *string {
+		return v.Instructions
+	}).(pulumi.StringPtrOutput)
+}
+
+// Display name shown in verdict explanations; defaults to the id.
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule) *string {
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput) Threshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule) *float64 {
+		return v.Threshold
+	}).(pulumi.Float64PtrOutput)
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule)(nil)).Elem()
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput) Elem() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule {
+		if v != nil {
+			return *v
+		}
+		var ret GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule
+		return ret
+	}).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput)
+}
+
+// Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// What the rule matches, written for the classifier. Not Null
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput) Instructions() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Instructions
+	}).(pulumi.StringPtrOutput)
+}
+
+// Display name shown in verdict explanations; defaults to the id.
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput) Threshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.Threshold
+	}).(pulumi.Float64PtrOutput)
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment struct {
+	ArmorEnvironmentEntry *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry `pulumi:"armorEnvironmentEntry"`
+	Str                   *string                                                                                        `pulumi:"str"`
+}
+
+// GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentInput is an input type that accepts GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArgs and GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput values.
+// You can construct a concrete instance of `GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentInput` via:
+//
+//	GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArgs{...}
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutputWithContext(context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArgs struct {
+	ArmorEnvironmentEntry GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrInput `pulumi:"armorEnvironmentEntry"`
+	Str                   pulumi.StringPtrInput                                                                                 `pulumi:"str"`
+}
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment)(nil)).Elem()
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArgs) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput {
+	return i.ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArgs) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput)
+}
+
+// GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayInput is an input type that accepts GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArray and GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput values.
+// You can construct a concrete instance of `GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayInput` via:
+//
+//	GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArray{ GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArgs{...} }
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutputWithContext(context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArray []GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentInput
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment)(nil)).Elem()
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArray) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput {
+	return i.ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArray) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput)
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment)(nil)).Elem()
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput) ArmorEnvironmentEntry() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment) *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry {
+		return v.ArmorEnvironmentEntry
+	}).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput)
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput) Str() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment) *string { return v.Str }).(pulumi.StringPtrOutput)
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment)(nil)).Elem()
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput) Index(i pulumi.IntInput) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment {
+		return vs[0].([]GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment)[vs[1].(int)]
+	}).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput)
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry struct {
+	// Not Null
+	Name *string `pulumi:"name"`
+	// Not Null
+	Value *string `pulumi:"value"`
+}
+
+// GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryInput is an input type that accepts GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs and GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput values.
+// You can construct a concrete instance of `GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryInput` via:
+//
+//	GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs{...}
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutputWithContext(context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs struct {
+	// Not Null
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Not Null
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry)(nil)).Elem()
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput {
+	return i.ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput)
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput {
+	return i.ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput).ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutputWithContext(ctx)
+}
+
+// GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrInput is an input type that accepts GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs, GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtr and GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput values.
+// You can construct a concrete instance of `GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrInput` via:
+//
+//	        GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs{...}
+//
+//	or:
+//
+//	        nil
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutputWithContext(context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput
+}
+
+type guardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrType GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs
+
+func GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtr(v *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrInput {
+	return (*guardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrType)(v)
+}
+
+func (*guardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry)(nil)).Elem()
+}
+
+func (i *guardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrType) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput {
+	return i.ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutputWithContext(context.Background())
+}
+
+func (i *guardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrType) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput)
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry)(nil)).Elem()
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput {
+	return o.ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutputWithContext(context.Background())
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry) *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry {
+		return &v
+	}).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput)
+}
+
+// Not Null
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry) *string {
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Not Null
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry) *string {
+		return v.Value
+	}).(pulumi.StringPtrOutput)
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry)(nil)).Elem()
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput) Elem() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry {
+		if v != nil {
+			return *v
+		}
+		var ret GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry
+		return ret
+	}).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput)
+}
+
+// Not Null
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Not Null
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Value
+	}).(pulumi.StringPtrOutput)
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny struct {
+	ArmorRule *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule `pulumi:"armorRule"`
+	Str       *string                                                                         `pulumi:"str"`
+}
+
+// GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyInput is an input type that accepts GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArgs and GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput values.
+// You can construct a concrete instance of `GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyInput` via:
+//
+//	GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArgs{...}
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutputWithContext(context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArgs struct {
+	ArmorRule GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrInput `pulumi:"armorRule"`
+	Str       pulumi.StringPtrInput                                                                  `pulumi:"str"`
+}
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny)(nil)).Elem()
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArgs) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput {
+	return i.ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArgs) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput)
+}
+
+// GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayInput is an input type that accepts GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArray and GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput values.
+// You can construct a concrete instance of `GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayInput` via:
+//
+//	GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArray{ GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArgs{...} }
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutputWithContext(context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArray []GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyInput
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny)(nil)).Elem()
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArray) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput {
+	return i.ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArray) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput)
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny)(nil)).Elem()
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput) ArmorRule() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny) *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule {
+		return v.ArmorRule
+	}).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput)
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput) Str() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny) *string { return v.Str }).(pulumi.StringPtrOutput)
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny)(nil)).Elem()
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput) Index(i pulumi.IntInput) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny {
+		return vs[0].([]GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny)[vs[1].(int)]
+	}).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput)
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule struct {
+	// Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+	Id *string `pulumi:"id"`
+	// What the rule matches, written for the classifier. Not Null
+	Instructions *string `pulumi:"instructions"`
+	// Display name shown in verdict explanations; defaults to the id.
+	Name *string `pulumi:"name"`
+	// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+	Threshold *float64 `pulumi:"threshold"`
+}
+
+// GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleInput is an input type that accepts GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs and GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput values.
+// You can construct a concrete instance of `GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleInput` via:
+//
+//	GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs{...}
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutputWithContext(context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs struct {
+	// Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+	Id pulumi.StringPtrInput `pulumi:"id"`
+	// What the rule matches, written for the classifier. Not Null
+	Instructions pulumi.StringPtrInput `pulumi:"instructions"`
+	// Display name shown in verdict explanations; defaults to the id.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+	Threshold pulumi.Float64PtrInput `pulumi:"threshold"`
+}
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule)(nil)).Elem()
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput {
+	return i.ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput)
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput {
+	return i.ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput).ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutputWithContext(ctx)
+}
+
+// GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrInput is an input type that accepts GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs, GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtr and GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput values.
+// You can construct a concrete instance of `GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrInput` via:
+//
+//	        GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs{...}
+//
+//	or:
+//
+//	        nil
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutputWithContext(context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput
+}
+
+type guardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrType GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs
+
+func GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtr(v *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrInput {
+	return (*guardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrType)(v)
+}
+
+func (*guardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule)(nil)).Elem()
+}
+
+func (i *guardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrType) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput {
+	return i.ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutputWithContext(context.Background())
+}
+
+func (i *guardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrType) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput)
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule)(nil)).Elem()
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput {
+	return o.ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutputWithContext(context.Background())
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule) *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule {
+		return &v
+	}).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput)
+}
+
+// Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule) *string {
+		return v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// What the rule matches, written for the classifier. Not Null
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput) Instructions() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule) *string {
+		return v.Instructions
+	}).(pulumi.StringPtrOutput)
+}
+
+// Display name shown in verdict explanations; defaults to the id.
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule) *string {
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput) Threshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule) *float64 {
+		return v.Threshold
+	}).(pulumi.Float64PtrOutput)
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule)(nil)).Elem()
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput) Elem() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule {
+		if v != nil {
+			return *v
+		}
+		var ret GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule
+		return ret
+	}).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput)
+}
+
+// Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// What the rule matches, written for the classifier. Not Null
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput) Instructions() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Instructions
+	}).(pulumi.StringPtrOutput)
+}
+
+// Display name shown in verdict explanations; defaults to the id.
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput) Threshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.Threshold
+	}).(pulumi.Float64PtrOutput)
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny struct {
+	ArmorRule *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule `pulumi:"armorRule"`
+	Str       *string                                                                         `pulumi:"str"`
+}
+
+// GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyInput is an input type that accepts GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArgs and GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput values.
+// You can construct a concrete instance of `GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyInput` via:
+//
+//	GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArgs{...}
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutputWithContext(context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArgs struct {
+	ArmorRule GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrInput `pulumi:"armorRule"`
+	Str       pulumi.StringPtrInput                                                                  `pulumi:"str"`
+}
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny)(nil)).Elem()
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArgs) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput {
+	return i.ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArgs) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput)
+}
+
+// GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayInput is an input type that accepts GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArray and GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput values.
+// You can construct a concrete instance of `GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayInput` via:
+//
+//	GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArray{ GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArgs{...} }
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutputWithContext(context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArray []GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyInput
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny)(nil)).Elem()
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArray) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput {
+	return i.ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArray) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput)
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny)(nil)).Elem()
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput) ArmorRule() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny) *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule {
+		return v.ArmorRule
+	}).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput)
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput) Str() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny) *string { return v.Str }).(pulumi.StringPtrOutput)
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny)(nil)).Elem()
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput) Index(i pulumi.IntInput) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny {
+		return vs[0].([]GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny)[vs[1].(int)]
+	}).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput)
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule struct {
+	// Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+	Id *string `pulumi:"id"`
+	// What the rule matches, written for the classifier. Not Null
+	Instructions *string `pulumi:"instructions"`
+	// Display name shown in verdict explanations; defaults to the id.
+	Name *string `pulumi:"name"`
+	// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+	Threshold *float64 `pulumi:"threshold"`
+}
+
+// GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleInput is an input type that accepts GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs and GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput values.
+// You can construct a concrete instance of `GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleInput` via:
+//
+//	GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs{...}
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutputWithContext(context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs struct {
+	// Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+	Id pulumi.StringPtrInput `pulumi:"id"`
+	// What the rule matches, written for the classifier. Not Null
+	Instructions pulumi.StringPtrInput `pulumi:"instructions"`
+	// Display name shown in verdict explanations; defaults to the id.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+	Threshold pulumi.Float64PtrInput `pulumi:"threshold"`
+}
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule)(nil)).Elem()
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput {
+	return i.ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput)
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput {
+	return i.ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput).ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutputWithContext(ctx)
+}
+
+// GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrInput is an input type that accepts GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs, GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtr and GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput values.
+// You can construct a concrete instance of `GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrInput` via:
+//
+//	        GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs{...}
+//
+//	or:
+//
+//	        nil
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput
+	ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutputWithContext(context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput
+}
+
+type guardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrType GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs
+
+func GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtr(v *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrInput {
+	return (*guardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrType)(v)
+}
+
+func (*guardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule)(nil)).Elem()
+}
+
+func (i *guardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrType) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput {
+	return i.ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutputWithContext(context.Background())
+}
+
+func (i *guardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrType) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput)
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule)(nil)).Elem()
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput {
+	return o.ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutputWithContext(context.Background())
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule) *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule {
+		return &v
+	}).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput)
+}
+
+// Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule) *string {
+		return v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// What the rule matches, written for the classifier. Not Null
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput) Instructions() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule) *string {
+		return v.Instructions
+	}).(pulumi.StringPtrOutput)
+}
+
+// Display name shown in verdict explanations; defaults to the id.
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule) *string {
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput) Threshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule) *float64 {
+		return v.Threshold
+	}).(pulumi.Float64PtrOutput)
+}
+
+type GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule)(nil)).Elem()
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput) ToGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput) Elem() GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule) GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule {
+		if v != nil {
+			return *v
+		}
+		var ret GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule
+		return ret
+	}).(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput)
+}
+
+// Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// What the rule matches, written for the classifier. Not Null
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput) Instructions() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Instructions
+	}).(pulumi.StringPtrOutput)
+}
+
+// Display name shown in verdict explanations; defaults to the id.
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+func (o GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput) Threshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.Threshold
+	}).(pulumi.Float64PtrOutput)
+}
+
+type GuardrailPolicyModerationConfigContentFilter struct {
+	// Not Null; must be one of ["redact", "block", "flag"]
+	Action *string `pulumi:"action"`
+	Label  *string `pulumi:"label"`
+	Name   *string `pulumi:"name"`
+	// Not Null
+	Pattern *string `pulumi:"pattern"`
+}
+
+// GuardrailPolicyModerationConfigContentFilterInput is an input type that accepts GuardrailPolicyModerationConfigContentFilterArgs and GuardrailPolicyModerationConfigContentFilterOutput values.
+// You can construct a concrete instance of `GuardrailPolicyModerationConfigContentFilterInput` via:
+//
+//	GuardrailPolicyModerationConfigContentFilterArgs{...}
+type GuardrailPolicyModerationConfigContentFilterInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyModerationConfigContentFilterOutput() GuardrailPolicyModerationConfigContentFilterOutput
+	ToGuardrailPolicyModerationConfigContentFilterOutputWithContext(context.Context) GuardrailPolicyModerationConfigContentFilterOutput
+}
+
+type GuardrailPolicyModerationConfigContentFilterArgs struct {
+	// Not Null; must be one of ["redact", "block", "flag"]
+	Action pulumi.StringPtrInput `pulumi:"action"`
+	Label  pulumi.StringPtrInput `pulumi:"label"`
+	Name   pulumi.StringPtrInput `pulumi:"name"`
+	// Not Null
+	Pattern pulumi.StringPtrInput `pulumi:"pattern"`
+}
+
+func (GuardrailPolicyModerationConfigContentFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyModerationConfigContentFilter)(nil)).Elem()
+}
+
+func (i GuardrailPolicyModerationConfigContentFilterArgs) ToGuardrailPolicyModerationConfigContentFilterOutput() GuardrailPolicyModerationConfigContentFilterOutput {
+	return i.ToGuardrailPolicyModerationConfigContentFilterOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyModerationConfigContentFilterArgs) ToGuardrailPolicyModerationConfigContentFilterOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigContentFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigContentFilterOutput)
+}
+
+// GuardrailPolicyModerationConfigContentFilterArrayInput is an input type that accepts GuardrailPolicyModerationConfigContentFilterArray and GuardrailPolicyModerationConfigContentFilterArrayOutput values.
+// You can construct a concrete instance of `GuardrailPolicyModerationConfigContentFilterArrayInput` via:
+//
+//	GuardrailPolicyModerationConfigContentFilterArray{ GuardrailPolicyModerationConfigContentFilterArgs{...} }
+type GuardrailPolicyModerationConfigContentFilterArrayInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyModerationConfigContentFilterArrayOutput() GuardrailPolicyModerationConfigContentFilterArrayOutput
+	ToGuardrailPolicyModerationConfigContentFilterArrayOutputWithContext(context.Context) GuardrailPolicyModerationConfigContentFilterArrayOutput
+}
+
+type GuardrailPolicyModerationConfigContentFilterArray []GuardrailPolicyModerationConfigContentFilterInput
+
+func (GuardrailPolicyModerationConfigContentFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GuardrailPolicyModerationConfigContentFilter)(nil)).Elem()
+}
+
+func (i GuardrailPolicyModerationConfigContentFilterArray) ToGuardrailPolicyModerationConfigContentFilterArrayOutput() GuardrailPolicyModerationConfigContentFilterArrayOutput {
+	return i.ToGuardrailPolicyModerationConfigContentFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyModerationConfigContentFilterArray) ToGuardrailPolicyModerationConfigContentFilterArrayOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigContentFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigContentFilterArrayOutput)
+}
+
+type GuardrailPolicyModerationConfigContentFilterOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyModerationConfigContentFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyModerationConfigContentFilter)(nil)).Elem()
+}
+
+func (o GuardrailPolicyModerationConfigContentFilterOutput) ToGuardrailPolicyModerationConfigContentFilterOutput() GuardrailPolicyModerationConfigContentFilterOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigContentFilterOutput) ToGuardrailPolicyModerationConfigContentFilterOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigContentFilterOutput {
+	return o
+}
+
+// Not Null; must be one of ["redact", "block", "flag"]
+func (o GuardrailPolicyModerationConfigContentFilterOutput) Action() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigContentFilter) *string { return v.Action }).(pulumi.StringPtrOutput)
+}
+
+func (o GuardrailPolicyModerationConfigContentFilterOutput) Label() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigContentFilter) *string { return v.Label }).(pulumi.StringPtrOutput)
+}
+
+func (o GuardrailPolicyModerationConfigContentFilterOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigContentFilter) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Not Null
+func (o GuardrailPolicyModerationConfigContentFilterOutput) Pattern() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigContentFilter) *string { return v.Pattern }).(pulumi.StringPtrOutput)
+}
+
+type GuardrailPolicyModerationConfigContentFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyModerationConfigContentFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GuardrailPolicyModerationConfigContentFilter)(nil)).Elem()
+}
+
+func (o GuardrailPolicyModerationConfigContentFilterArrayOutput) ToGuardrailPolicyModerationConfigContentFilterArrayOutput() GuardrailPolicyModerationConfigContentFilterArrayOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigContentFilterArrayOutput) ToGuardrailPolicyModerationConfigContentFilterArrayOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigContentFilterArrayOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigContentFilterArrayOutput) Index(i pulumi.IntInput) GuardrailPolicyModerationConfigContentFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GuardrailPolicyModerationConfigContentFilter {
+		return vs[0].([]GuardrailPolicyModerationConfigContentFilter)[vs[1].(int)]
+	}).(GuardrailPolicyModerationConfigContentFilterOutput)
+}
+
+type GuardrailPolicyModerationConfigContentFilterBuiltin struct {
+	// Not Null; must be one of ["redact", "block", "flag"]
+	Action *string `pulumi:"action"`
+	Label  *string `pulumi:"label"`
+	// must be one of ["userOnly", "allMessages"]
+	ScanScope *string `pulumi:"scanScope"`
+	// Not Null; must be one of ["email", "phone", "ssn", "credit-card", "ip-address", "secrets", "person-name", "address", "regex-prompt-injection"]
+	Slug *string `pulumi:"slug"`
+}
+
+// GuardrailPolicyModerationConfigContentFilterBuiltinInput is an input type that accepts GuardrailPolicyModerationConfigContentFilterBuiltinArgs and GuardrailPolicyModerationConfigContentFilterBuiltinOutput values.
+// You can construct a concrete instance of `GuardrailPolicyModerationConfigContentFilterBuiltinInput` via:
+//
+//	GuardrailPolicyModerationConfigContentFilterBuiltinArgs{...}
+type GuardrailPolicyModerationConfigContentFilterBuiltinInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyModerationConfigContentFilterBuiltinOutput() GuardrailPolicyModerationConfigContentFilterBuiltinOutput
+	ToGuardrailPolicyModerationConfigContentFilterBuiltinOutputWithContext(context.Context) GuardrailPolicyModerationConfigContentFilterBuiltinOutput
+}
+
+type GuardrailPolicyModerationConfigContentFilterBuiltinArgs struct {
+	// Not Null; must be one of ["redact", "block", "flag"]
+	Action pulumi.StringPtrInput `pulumi:"action"`
+	Label  pulumi.StringPtrInput `pulumi:"label"`
+	// must be one of ["userOnly", "allMessages"]
+	ScanScope pulumi.StringPtrInput `pulumi:"scanScope"`
+	// Not Null; must be one of ["email", "phone", "ssn", "credit-card", "ip-address", "secrets", "person-name", "address", "regex-prompt-injection"]
+	Slug pulumi.StringPtrInput `pulumi:"slug"`
+}
+
+func (GuardrailPolicyModerationConfigContentFilterBuiltinArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyModerationConfigContentFilterBuiltin)(nil)).Elem()
+}
+
+func (i GuardrailPolicyModerationConfigContentFilterBuiltinArgs) ToGuardrailPolicyModerationConfigContentFilterBuiltinOutput() GuardrailPolicyModerationConfigContentFilterBuiltinOutput {
+	return i.ToGuardrailPolicyModerationConfigContentFilterBuiltinOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyModerationConfigContentFilterBuiltinArgs) ToGuardrailPolicyModerationConfigContentFilterBuiltinOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigContentFilterBuiltinOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigContentFilterBuiltinOutput)
+}
+
+// GuardrailPolicyModerationConfigContentFilterBuiltinArrayInput is an input type that accepts GuardrailPolicyModerationConfigContentFilterBuiltinArray and GuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput values.
+// You can construct a concrete instance of `GuardrailPolicyModerationConfigContentFilterBuiltinArrayInput` via:
+//
+//	GuardrailPolicyModerationConfigContentFilterBuiltinArray{ GuardrailPolicyModerationConfigContentFilterBuiltinArgs{...} }
+type GuardrailPolicyModerationConfigContentFilterBuiltinArrayInput interface {
+	pulumi.Input
+
+	ToGuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput() GuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput
+	ToGuardrailPolicyModerationConfigContentFilterBuiltinArrayOutputWithContext(context.Context) GuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput
+}
+
+type GuardrailPolicyModerationConfigContentFilterBuiltinArray []GuardrailPolicyModerationConfigContentFilterBuiltinInput
+
+func (GuardrailPolicyModerationConfigContentFilterBuiltinArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GuardrailPolicyModerationConfigContentFilterBuiltin)(nil)).Elem()
+}
+
+func (i GuardrailPolicyModerationConfigContentFilterBuiltinArray) ToGuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput() GuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput {
+	return i.ToGuardrailPolicyModerationConfigContentFilterBuiltinArrayOutputWithContext(context.Background())
+}
+
+func (i GuardrailPolicyModerationConfigContentFilterBuiltinArray) ToGuardrailPolicyModerationConfigContentFilterBuiltinArrayOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput)
+}
+
+type GuardrailPolicyModerationConfigContentFilterBuiltinOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyModerationConfigContentFilterBuiltinOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GuardrailPolicyModerationConfigContentFilterBuiltin)(nil)).Elem()
+}
+
+func (o GuardrailPolicyModerationConfigContentFilterBuiltinOutput) ToGuardrailPolicyModerationConfigContentFilterBuiltinOutput() GuardrailPolicyModerationConfigContentFilterBuiltinOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigContentFilterBuiltinOutput) ToGuardrailPolicyModerationConfigContentFilterBuiltinOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigContentFilterBuiltinOutput {
+	return o
+}
+
+// Not Null; must be one of ["redact", "block", "flag"]
+func (o GuardrailPolicyModerationConfigContentFilterBuiltinOutput) Action() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigContentFilterBuiltin) *string { return v.Action }).(pulumi.StringPtrOutput)
+}
+
+func (o GuardrailPolicyModerationConfigContentFilterBuiltinOutput) Label() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigContentFilterBuiltin) *string { return v.Label }).(pulumi.StringPtrOutput)
+}
+
+// must be one of ["userOnly", "allMessages"]
+func (o GuardrailPolicyModerationConfigContentFilterBuiltinOutput) ScanScope() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigContentFilterBuiltin) *string { return v.ScanScope }).(pulumi.StringPtrOutput)
+}
+
+// Not Null; must be one of ["email", "phone", "ssn", "credit-card", "ip-address", "secrets", "person-name", "address", "regex-prompt-injection"]
+func (o GuardrailPolicyModerationConfigContentFilterBuiltinOutput) Slug() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GuardrailPolicyModerationConfigContentFilterBuiltin) *string { return v.Slug }).(pulumi.StringPtrOutput)
+}
+
+type GuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput struct{ *pulumi.OutputState }
+
+func (GuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GuardrailPolicyModerationConfigContentFilterBuiltin)(nil)).Elem()
+}
+
+func (o GuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput) ToGuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput() GuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput) ToGuardrailPolicyModerationConfigContentFilterBuiltinArrayOutputWithContext(ctx context.Context) GuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput {
+	return o
+}
+
+func (o GuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput) Index(i pulumi.IntInput) GuardrailPolicyModerationConfigContentFilterBuiltinOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GuardrailPolicyModerationConfigContentFilterBuiltin {
+		return vs[0].([]GuardrailPolicyModerationConfigContentFilterBuiltin)[vs[1].(int)]
+	}).(GuardrailPolicyModerationConfigContentFilterBuiltinOutput)
 }
 
 type ObservabilityDestinationArize struct {
@@ -5205,7 +11548,7 @@ func (o ObservabilityDestinationFilterRulesGroupArrayOutput) Index(i pulumi.IntI
 }
 
 type ObservabilityDestinationFilterRulesGroupRule struct {
-	// must be one of ["model", "provider", "sessionId", "userId", "apiKeyName", "finishReason", "input", "output", "totalCost", "totalTokens", "promptTokens", "completionTokens"]
+	// must be one of ["model", "provider", "sessionId", "userId", "apiKeyName", "finishReason", "zdrEnforced", "input", "output", "totalCost", "totalTokens", "promptTokens", "completionTokens"]
 	Field string `pulumi:"field"`
 	// must be one of ["equals", "notEquals", "contains", "notContains", "regex", "startsWith", "endsWith", "gt", "lt", "gte", "lte", "exists", "notExists"]
 	Operator string                                             `pulumi:"operator"`
@@ -5224,7 +11567,7 @@ type ObservabilityDestinationFilterRulesGroupRuleInput interface {
 }
 
 type ObservabilityDestinationFilterRulesGroupRuleArgs struct {
-	// must be one of ["model", "provider", "sessionId", "userId", "apiKeyName", "finishReason", "input", "output", "totalCost", "totalTokens", "promptTokens", "completionTokens"]
+	// must be one of ["model", "provider", "sessionId", "userId", "apiKeyName", "finishReason", "zdrEnforced", "input", "output", "totalCost", "totalTokens", "promptTokens", "completionTokens"]
 	Field pulumi.StringInput `pulumi:"field"`
 	// must be one of ["equals", "notEquals", "contains", "notContains", "regex", "startsWith", "endsWith", "gt", "lt", "gte", "lte", "exists", "notExists"]
 	Operator pulumi.StringInput                                        `pulumi:"operator"`
@@ -5282,7 +11625,7 @@ func (o ObservabilityDestinationFilterRulesGroupRuleOutput) ToObservabilityDesti
 	return o
 }
 
-// must be one of ["model", "provider", "sessionId", "userId", "apiKeyName", "finishReason", "input", "output", "totalCost", "totalTokens", "promptTokens", "completionTokens"]
+// must be one of ["model", "provider", "sessionId", "userId", "apiKeyName", "finishReason", "zdrEnforced", "input", "output", "totalCost", "totalTokens", "promptTokens", "completionTokens"]
 func (o ObservabilityDestinationFilterRulesGroupRuleOutput) Field() pulumi.StringOutput {
 	return o.ApplyT(func(v ObservabilityDestinationFilterRulesGroupRule) string { return v.Field }).(pulumi.StringOutput)
 }
@@ -14754,7 +21097,7 @@ func (o ObservabilityDestinationS3PtrOutput) WorkspaceId() pulumi.StringPtrOutpu
 
 type ObservabilityDestinationS3Config struct {
 	AccessKeyId *string `pulumi:"accessKeyId"`
-	// IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys. Default: "accessKeys"
+	// IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys.
 	AuthMode   *string `pulumi:"authMode"`
 	BucketName *string `pulumi:"bucketName"`
 	// Only for S3-compatible services like Cloudflare R2 (https://account-id.r2.cloudflarestorage.com) or MinIO. Leave blank for standard AWS S3.
@@ -14763,7 +21106,7 @@ type ObservabilityDestinationS3Config struct {
 	ExternalId *string `pulumi:"externalId"`
 	// Custom HTTP headers to include in requests to this destination.
 	Headers map[string]string `pulumi:"headers"`
-	// Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
+	// Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
 	PathTemplate *string `pulumi:"pathTemplate"`
 	Prefix       *string `pulumi:"prefix"`
 	// The object storage service that hosts the bucket. AWS S3 supports IAM role authentication; the other providers use access keys.
@@ -14789,7 +21132,7 @@ type ObservabilityDestinationS3ConfigInput interface {
 
 type ObservabilityDestinationS3ConfigArgs struct {
 	AccessKeyId pulumi.StringPtrInput `pulumi:"accessKeyId"`
-	// IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys. Default: "accessKeys"
+	// IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys.
 	AuthMode   pulumi.StringPtrInput `pulumi:"authMode"`
 	BucketName pulumi.StringPtrInput `pulumi:"bucketName"`
 	// Only for S3-compatible services like Cloudflare R2 (https://account-id.r2.cloudflarestorage.com) or MinIO. Leave blank for standard AWS S3.
@@ -14798,7 +21141,7 @@ type ObservabilityDestinationS3ConfigArgs struct {
 	ExternalId pulumi.StringPtrInput `pulumi:"externalId"`
 	// Custom HTTP headers to include in requests to this destination.
 	Headers pulumi.StringMapInput `pulumi:"headers"`
-	// Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
+	// Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
 	PathTemplate pulumi.StringPtrInput `pulumi:"pathTemplate"`
 	Prefix       pulumi.StringPtrInput `pulumi:"prefix"`
 	// The object storage service that hosts the bucket. AWS S3 supports IAM role authentication; the other providers use access keys.
@@ -14892,7 +21235,7 @@ func (o ObservabilityDestinationS3ConfigOutput) AccessKeyId() pulumi.StringPtrOu
 	return o.ApplyT(func(v ObservabilityDestinationS3Config) *string { return v.AccessKeyId }).(pulumi.StringPtrOutput)
 }
 
-// IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys. Default: "accessKeys"
+// IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys.
 func (o ObservabilityDestinationS3ConfigOutput) AuthMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ObservabilityDestinationS3Config) *string { return v.AuthMode }).(pulumi.StringPtrOutput)
 }
@@ -14916,7 +21259,7 @@ func (o ObservabilityDestinationS3ConfigOutput) Headers() pulumi.StringMapOutput
 	return o.ApplyT(func(v ObservabilityDestinationS3Config) map[string]string { return v.Headers }).(pulumi.StringMapOutput)
 }
 
-// Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
+// Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
 func (o ObservabilityDestinationS3ConfigOutput) PathTemplate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ObservabilityDestinationS3Config) *string { return v.PathTemplate }).(pulumi.StringPtrOutput)
 }
@@ -14981,7 +21324,7 @@ func (o ObservabilityDestinationS3ConfigPtrOutput) AccessKeyId() pulumi.StringPt
 	}).(pulumi.StringPtrOutput)
 }
 
-// IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys. Default: "accessKeys"
+// IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys.
 func (o ObservabilityDestinationS3ConfigPtrOutput) AuthMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ObservabilityDestinationS3Config) *string {
 		if v == nil {
@@ -15030,7 +21373,7 @@ func (o ObservabilityDestinationS3ConfigPtrOutput) Headers() pulumi.StringMapOut
 	}).(pulumi.StringMapOutput)
 }
 
-// Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
+// Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
 func (o ObservabilityDestinationS3ConfigPtrOutput) PathTemplate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ObservabilityDestinationS3Config) *string {
 		if v == nil {
@@ -20088,6 +26431,181 @@ func (o ObservabilityDestinationWebhookFilterRulesGroupRuleValuePtrOutput) Str()
 	}).(pulumi.StringPtrOutput)
 }
 
+type OrganizationSettingsApiKeyTagPolicy struct {
+	// When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys. Not Null
+	IsAdminDefinedKeysOnly *bool `pulumi:"isAdminDefinedKeysOnly"`
+	// When true, every new API key must carry at least one tag, plus each key in `requiredTagKeys`. Not Null
+	IsTagsRequiredOnNewKeys *bool `pulumi:"isTagsRequiredOnNewKeys"`
+	// Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `isTagsRequiredOnNewKeys` is true. At most 5, including the organization's own required keys. Not Null
+	RequiredTagKeys []string `pulumi:"requiredTagKeys"`
+}
+
+// OrganizationSettingsApiKeyTagPolicyInput is an input type that accepts OrganizationSettingsApiKeyTagPolicyArgs and OrganizationSettingsApiKeyTagPolicyOutput values.
+// You can construct a concrete instance of `OrganizationSettingsApiKeyTagPolicyInput` via:
+//
+//	OrganizationSettingsApiKeyTagPolicyArgs{...}
+type OrganizationSettingsApiKeyTagPolicyInput interface {
+	pulumi.Input
+
+	ToOrganizationSettingsApiKeyTagPolicyOutput() OrganizationSettingsApiKeyTagPolicyOutput
+	ToOrganizationSettingsApiKeyTagPolicyOutputWithContext(context.Context) OrganizationSettingsApiKeyTagPolicyOutput
+}
+
+type OrganizationSettingsApiKeyTagPolicyArgs struct {
+	// When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys. Not Null
+	IsAdminDefinedKeysOnly pulumi.BoolPtrInput `pulumi:"isAdminDefinedKeysOnly"`
+	// When true, every new API key must carry at least one tag, plus each key in `requiredTagKeys`. Not Null
+	IsTagsRequiredOnNewKeys pulumi.BoolPtrInput `pulumi:"isTagsRequiredOnNewKeys"`
+	// Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `isTagsRequiredOnNewKeys` is true. At most 5, including the organization's own required keys. Not Null
+	RequiredTagKeys pulumi.StringArrayInput `pulumi:"requiredTagKeys"`
+}
+
+func (OrganizationSettingsApiKeyTagPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OrganizationSettingsApiKeyTagPolicy)(nil)).Elem()
+}
+
+func (i OrganizationSettingsApiKeyTagPolicyArgs) ToOrganizationSettingsApiKeyTagPolicyOutput() OrganizationSettingsApiKeyTagPolicyOutput {
+	return i.ToOrganizationSettingsApiKeyTagPolicyOutputWithContext(context.Background())
+}
+
+func (i OrganizationSettingsApiKeyTagPolicyArgs) ToOrganizationSettingsApiKeyTagPolicyOutputWithContext(ctx context.Context) OrganizationSettingsApiKeyTagPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OrganizationSettingsApiKeyTagPolicyOutput)
+}
+
+func (i OrganizationSettingsApiKeyTagPolicyArgs) ToOrganizationSettingsApiKeyTagPolicyPtrOutput() OrganizationSettingsApiKeyTagPolicyPtrOutput {
+	return i.ToOrganizationSettingsApiKeyTagPolicyPtrOutputWithContext(context.Background())
+}
+
+func (i OrganizationSettingsApiKeyTagPolicyArgs) ToOrganizationSettingsApiKeyTagPolicyPtrOutputWithContext(ctx context.Context) OrganizationSettingsApiKeyTagPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OrganizationSettingsApiKeyTagPolicyOutput).ToOrganizationSettingsApiKeyTagPolicyPtrOutputWithContext(ctx)
+}
+
+// OrganizationSettingsApiKeyTagPolicyPtrInput is an input type that accepts OrganizationSettingsApiKeyTagPolicyArgs, OrganizationSettingsApiKeyTagPolicyPtr and OrganizationSettingsApiKeyTagPolicyPtrOutput values.
+// You can construct a concrete instance of `OrganizationSettingsApiKeyTagPolicyPtrInput` via:
+//
+//	        OrganizationSettingsApiKeyTagPolicyArgs{...}
+//
+//	or:
+//
+//	        nil
+type OrganizationSettingsApiKeyTagPolicyPtrInput interface {
+	pulumi.Input
+
+	ToOrganizationSettingsApiKeyTagPolicyPtrOutput() OrganizationSettingsApiKeyTagPolicyPtrOutput
+	ToOrganizationSettingsApiKeyTagPolicyPtrOutputWithContext(context.Context) OrganizationSettingsApiKeyTagPolicyPtrOutput
+}
+
+type organizationSettingsApiKeyTagPolicyPtrType OrganizationSettingsApiKeyTagPolicyArgs
+
+func OrganizationSettingsApiKeyTagPolicyPtr(v *OrganizationSettingsApiKeyTagPolicyArgs) OrganizationSettingsApiKeyTagPolicyPtrInput {
+	return (*organizationSettingsApiKeyTagPolicyPtrType)(v)
+}
+
+func (*organizationSettingsApiKeyTagPolicyPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**OrganizationSettingsApiKeyTagPolicy)(nil)).Elem()
+}
+
+func (i *organizationSettingsApiKeyTagPolicyPtrType) ToOrganizationSettingsApiKeyTagPolicyPtrOutput() OrganizationSettingsApiKeyTagPolicyPtrOutput {
+	return i.ToOrganizationSettingsApiKeyTagPolicyPtrOutputWithContext(context.Background())
+}
+
+func (i *organizationSettingsApiKeyTagPolicyPtrType) ToOrganizationSettingsApiKeyTagPolicyPtrOutputWithContext(ctx context.Context) OrganizationSettingsApiKeyTagPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OrganizationSettingsApiKeyTagPolicyPtrOutput)
+}
+
+type OrganizationSettingsApiKeyTagPolicyOutput struct{ *pulumi.OutputState }
+
+func (OrganizationSettingsApiKeyTagPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OrganizationSettingsApiKeyTagPolicy)(nil)).Elem()
+}
+
+func (o OrganizationSettingsApiKeyTagPolicyOutput) ToOrganizationSettingsApiKeyTagPolicyOutput() OrganizationSettingsApiKeyTagPolicyOutput {
+	return o
+}
+
+func (o OrganizationSettingsApiKeyTagPolicyOutput) ToOrganizationSettingsApiKeyTagPolicyOutputWithContext(ctx context.Context) OrganizationSettingsApiKeyTagPolicyOutput {
+	return o
+}
+
+func (o OrganizationSettingsApiKeyTagPolicyOutput) ToOrganizationSettingsApiKeyTagPolicyPtrOutput() OrganizationSettingsApiKeyTagPolicyPtrOutput {
+	return o.ToOrganizationSettingsApiKeyTagPolicyPtrOutputWithContext(context.Background())
+}
+
+func (o OrganizationSettingsApiKeyTagPolicyOutput) ToOrganizationSettingsApiKeyTagPolicyPtrOutputWithContext(ctx context.Context) OrganizationSettingsApiKeyTagPolicyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OrganizationSettingsApiKeyTagPolicy) *OrganizationSettingsApiKeyTagPolicy {
+		return &v
+	}).(OrganizationSettingsApiKeyTagPolicyPtrOutput)
+}
+
+// When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys. Not Null
+func (o OrganizationSettingsApiKeyTagPolicyOutput) IsAdminDefinedKeysOnly() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v OrganizationSettingsApiKeyTagPolicy) *bool { return v.IsAdminDefinedKeysOnly }).(pulumi.BoolPtrOutput)
+}
+
+// When true, every new API key must carry at least one tag, plus each key in `requiredTagKeys`. Not Null
+func (o OrganizationSettingsApiKeyTagPolicyOutput) IsTagsRequiredOnNewKeys() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v OrganizationSettingsApiKeyTagPolicy) *bool { return v.IsTagsRequiredOnNewKeys }).(pulumi.BoolPtrOutput)
+}
+
+// Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `isTagsRequiredOnNewKeys` is true. At most 5, including the organization's own required keys. Not Null
+func (o OrganizationSettingsApiKeyTagPolicyOutput) RequiredTagKeys() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v OrganizationSettingsApiKeyTagPolicy) []string { return v.RequiredTagKeys }).(pulumi.StringArrayOutput)
+}
+
+type OrganizationSettingsApiKeyTagPolicyPtrOutput struct{ *pulumi.OutputState }
+
+func (OrganizationSettingsApiKeyTagPolicyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OrganizationSettingsApiKeyTagPolicy)(nil)).Elem()
+}
+
+func (o OrganizationSettingsApiKeyTagPolicyPtrOutput) ToOrganizationSettingsApiKeyTagPolicyPtrOutput() OrganizationSettingsApiKeyTagPolicyPtrOutput {
+	return o
+}
+
+func (o OrganizationSettingsApiKeyTagPolicyPtrOutput) ToOrganizationSettingsApiKeyTagPolicyPtrOutputWithContext(ctx context.Context) OrganizationSettingsApiKeyTagPolicyPtrOutput {
+	return o
+}
+
+func (o OrganizationSettingsApiKeyTagPolicyPtrOutput) Elem() OrganizationSettingsApiKeyTagPolicyOutput {
+	return o.ApplyT(func(v *OrganizationSettingsApiKeyTagPolicy) OrganizationSettingsApiKeyTagPolicy {
+		if v != nil {
+			return *v
+		}
+		var ret OrganizationSettingsApiKeyTagPolicy
+		return ret
+	}).(OrganizationSettingsApiKeyTagPolicyOutput)
+}
+
+// When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys. Not Null
+func (o OrganizationSettingsApiKeyTagPolicyPtrOutput) IsAdminDefinedKeysOnly() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *OrganizationSettingsApiKeyTagPolicy) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsAdminDefinedKeysOnly
+	}).(pulumi.BoolPtrOutput)
+}
+
+// When true, every new API key must carry at least one tag, plus each key in `requiredTagKeys`. Not Null
+func (o OrganizationSettingsApiKeyTagPolicyPtrOutput) IsTagsRequiredOnNewKeys() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *OrganizationSettingsApiKeyTagPolicy) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsTagsRequiredOnNewKeys
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `isTagsRequiredOnNewKeys` is true. At most 5, including the organization's own required keys. Not Null
+func (o OrganizationSettingsApiKeyTagPolicyPtrOutput) RequiredTagKeys() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *OrganizationSettingsApiKeyTagPolicy) []string {
+		if v == nil {
+			return nil
+		}
+		return v.RequiredTagKeys
+	}).(pulumi.StringArrayOutput)
+}
+
 type PrivateEndpointActivate struct {
 	// Workspace whose BYOK credential is used for the live validation call. The workspace must belong to your account.
 	WorkspaceId string `pulumi:"workspaceId"`
@@ -20430,6 +26948,8 @@ type PrivateEndpointSettings struct {
 	MaxCompletionTokens *int `pulumi:"maxCompletionTokens"`
 	// Longest prompt, in tokens. `null` means no cap below the context length. Cannot exceed `contextLength`, or the model context length while `contextLength` is `null`.
 	MaxPromptTokens *int `pulumi:"maxPromptTokens"`
+	// Change only the named prompt-caching flags; omitted flags keep their stored value.
+	PromptCaching *PrivateEndpointSettingsPromptCaching `pulumi:"promptCaching"`
 	// Weight precision the deployment runs at; `unknown` when not stated. must be one of ["int4", "int8", "fp4", "mxfp4", "nvfp4", "fp6", "fp8", "mxfp8", "fp16", "bf16", "fp32", "unknown"]
 	Quantization *string                            `pulumi:"quantization"`
 	Reasoning    *PrivateEndpointSettingsReasoning  `pulumi:"reasoning"`
@@ -20458,6 +26978,8 @@ type PrivateEndpointSettingsArgs struct {
 	MaxCompletionTokens pulumi.IntPtrInput `pulumi:"maxCompletionTokens"`
 	// Longest prompt, in tokens. `null` means no cap below the context length. Cannot exceed `contextLength`, or the model context length while `contextLength` is `null`.
 	MaxPromptTokens pulumi.IntPtrInput `pulumi:"maxPromptTokens"`
+	// Change only the named prompt-caching flags; omitted flags keep their stored value.
+	PromptCaching PrivateEndpointSettingsPromptCachingPtrInput `pulumi:"promptCaching"`
 	// Weight precision the deployment runs at; `unknown` when not stated. must be one of ["int4", "int8", "fp4", "mxfp4", "nvfp4", "fp6", "fp8", "mxfp8", "fp16", "bf16", "fp32", "unknown"]
 	Quantization pulumi.StringPtrInput                     `pulumi:"quantization"`
 	Reasoning    PrivateEndpointSettingsReasoningPtrInput  `pulumi:"reasoning"`
@@ -20569,6 +27091,11 @@ func (o PrivateEndpointSettingsOutput) MaxPromptTokens() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v PrivateEndpointSettings) *int { return v.MaxPromptTokens }).(pulumi.IntPtrOutput)
 }
 
+// Change only the named prompt-caching flags; omitted flags keep their stored value.
+func (o PrivateEndpointSettingsOutput) PromptCaching() PrivateEndpointSettingsPromptCachingPtrOutput {
+	return o.ApplyT(func(v PrivateEndpointSettings) *PrivateEndpointSettingsPromptCaching { return v.PromptCaching }).(PrivateEndpointSettingsPromptCachingPtrOutput)
+}
+
 // Weight precision the deployment runs at; `unknown` when not stated. must be one of ["int4", "int8", "fp4", "mxfp4", "nvfp4", "fp6", "fp8", "mxfp8", "fp16", "bf16", "fp32", "unknown"]
 func (o PrivateEndpointSettingsOutput) Quantization() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PrivateEndpointSettings) *string { return v.Quantization }).(pulumi.StringPtrOutput)
@@ -20662,6 +27189,16 @@ func (o PrivateEndpointSettingsPtrOutput) MaxPromptTokens() pulumi.IntPtrOutput 
 		}
 		return v.MaxPromptTokens
 	}).(pulumi.IntPtrOutput)
+}
+
+// Change only the named prompt-caching flags; omitted flags keep their stored value.
+func (o PrivateEndpointSettingsPtrOutput) PromptCaching() PrivateEndpointSettingsPromptCachingPtrOutput {
+	return o.ApplyT(func(v *PrivateEndpointSettings) *PrivateEndpointSettingsPromptCaching {
+		if v == nil {
+			return nil
+		}
+		return v.PromptCaching
+	}).(PrivateEndpointSettingsPromptCachingPtrOutput)
 }
 
 // Weight precision the deployment runs at; `unknown` when not stated. must be one of ["int4", "int8", "fp4", "mxfp4", "nvfp4", "fp6", "fp8", "mxfp8", "fp16", "bf16", "fp32", "unknown"]
@@ -21061,6 +27598,162 @@ func (o PrivateEndpointSettingsInputsPtrOutput) ImageUrls() pulumi.BoolPtrOutput
 	}).(pulumi.BoolPtrOutput)
 }
 
+type PrivateEndpointSettingsPromptCaching struct {
+	// Forward top-level, message, and tool cacheControl markers. Defaults on after endpoint validation accepts these fields; otherwise off. Set false to opt out, or true to declare support explicitly.
+	CacheControl *bool `pulumi:"cacheControl"`
+	// Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
+	PromptCacheKey *bool `pulumi:"promptCacheKey"`
+}
+
+// PrivateEndpointSettingsPromptCachingInput is an input type that accepts PrivateEndpointSettingsPromptCachingArgs and PrivateEndpointSettingsPromptCachingOutput values.
+// You can construct a concrete instance of `PrivateEndpointSettingsPromptCachingInput` via:
+//
+//	PrivateEndpointSettingsPromptCachingArgs{...}
+type PrivateEndpointSettingsPromptCachingInput interface {
+	pulumi.Input
+
+	ToPrivateEndpointSettingsPromptCachingOutput() PrivateEndpointSettingsPromptCachingOutput
+	ToPrivateEndpointSettingsPromptCachingOutputWithContext(context.Context) PrivateEndpointSettingsPromptCachingOutput
+}
+
+type PrivateEndpointSettingsPromptCachingArgs struct {
+	// Forward top-level, message, and tool cacheControl markers. Defaults on after endpoint validation accepts these fields; otherwise off. Set false to opt out, or true to declare support explicitly.
+	CacheControl pulumi.BoolPtrInput `pulumi:"cacheControl"`
+	// Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
+	PromptCacheKey pulumi.BoolPtrInput `pulumi:"promptCacheKey"`
+}
+
+func (PrivateEndpointSettingsPromptCachingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PrivateEndpointSettingsPromptCaching)(nil)).Elem()
+}
+
+func (i PrivateEndpointSettingsPromptCachingArgs) ToPrivateEndpointSettingsPromptCachingOutput() PrivateEndpointSettingsPromptCachingOutput {
+	return i.ToPrivateEndpointSettingsPromptCachingOutputWithContext(context.Background())
+}
+
+func (i PrivateEndpointSettingsPromptCachingArgs) ToPrivateEndpointSettingsPromptCachingOutputWithContext(ctx context.Context) PrivateEndpointSettingsPromptCachingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PrivateEndpointSettingsPromptCachingOutput)
+}
+
+func (i PrivateEndpointSettingsPromptCachingArgs) ToPrivateEndpointSettingsPromptCachingPtrOutput() PrivateEndpointSettingsPromptCachingPtrOutput {
+	return i.ToPrivateEndpointSettingsPromptCachingPtrOutputWithContext(context.Background())
+}
+
+func (i PrivateEndpointSettingsPromptCachingArgs) ToPrivateEndpointSettingsPromptCachingPtrOutputWithContext(ctx context.Context) PrivateEndpointSettingsPromptCachingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PrivateEndpointSettingsPromptCachingOutput).ToPrivateEndpointSettingsPromptCachingPtrOutputWithContext(ctx)
+}
+
+// PrivateEndpointSettingsPromptCachingPtrInput is an input type that accepts PrivateEndpointSettingsPromptCachingArgs, PrivateEndpointSettingsPromptCachingPtr and PrivateEndpointSettingsPromptCachingPtrOutput values.
+// You can construct a concrete instance of `PrivateEndpointSettingsPromptCachingPtrInput` via:
+//
+//	        PrivateEndpointSettingsPromptCachingArgs{...}
+//
+//	or:
+//
+//	        nil
+type PrivateEndpointSettingsPromptCachingPtrInput interface {
+	pulumi.Input
+
+	ToPrivateEndpointSettingsPromptCachingPtrOutput() PrivateEndpointSettingsPromptCachingPtrOutput
+	ToPrivateEndpointSettingsPromptCachingPtrOutputWithContext(context.Context) PrivateEndpointSettingsPromptCachingPtrOutput
+}
+
+type privateEndpointSettingsPromptCachingPtrType PrivateEndpointSettingsPromptCachingArgs
+
+func PrivateEndpointSettingsPromptCachingPtr(v *PrivateEndpointSettingsPromptCachingArgs) PrivateEndpointSettingsPromptCachingPtrInput {
+	return (*privateEndpointSettingsPromptCachingPtrType)(v)
+}
+
+func (*privateEndpointSettingsPromptCachingPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PrivateEndpointSettingsPromptCaching)(nil)).Elem()
+}
+
+func (i *privateEndpointSettingsPromptCachingPtrType) ToPrivateEndpointSettingsPromptCachingPtrOutput() PrivateEndpointSettingsPromptCachingPtrOutput {
+	return i.ToPrivateEndpointSettingsPromptCachingPtrOutputWithContext(context.Background())
+}
+
+func (i *privateEndpointSettingsPromptCachingPtrType) ToPrivateEndpointSettingsPromptCachingPtrOutputWithContext(ctx context.Context) PrivateEndpointSettingsPromptCachingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PrivateEndpointSettingsPromptCachingPtrOutput)
+}
+
+type PrivateEndpointSettingsPromptCachingOutput struct{ *pulumi.OutputState }
+
+func (PrivateEndpointSettingsPromptCachingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PrivateEndpointSettingsPromptCaching)(nil)).Elem()
+}
+
+func (o PrivateEndpointSettingsPromptCachingOutput) ToPrivateEndpointSettingsPromptCachingOutput() PrivateEndpointSettingsPromptCachingOutput {
+	return o
+}
+
+func (o PrivateEndpointSettingsPromptCachingOutput) ToPrivateEndpointSettingsPromptCachingOutputWithContext(ctx context.Context) PrivateEndpointSettingsPromptCachingOutput {
+	return o
+}
+
+func (o PrivateEndpointSettingsPromptCachingOutput) ToPrivateEndpointSettingsPromptCachingPtrOutput() PrivateEndpointSettingsPromptCachingPtrOutput {
+	return o.ToPrivateEndpointSettingsPromptCachingPtrOutputWithContext(context.Background())
+}
+
+func (o PrivateEndpointSettingsPromptCachingOutput) ToPrivateEndpointSettingsPromptCachingPtrOutputWithContext(ctx context.Context) PrivateEndpointSettingsPromptCachingPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PrivateEndpointSettingsPromptCaching) *PrivateEndpointSettingsPromptCaching {
+		return &v
+	}).(PrivateEndpointSettingsPromptCachingPtrOutput)
+}
+
+// Forward top-level, message, and tool cacheControl markers. Defaults on after endpoint validation accepts these fields; otherwise off. Set false to opt out, or true to declare support explicitly.
+func (o PrivateEndpointSettingsPromptCachingOutput) CacheControl() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PrivateEndpointSettingsPromptCaching) *bool { return v.CacheControl }).(pulumi.BoolPtrOutput)
+}
+
+// Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
+func (o PrivateEndpointSettingsPromptCachingOutput) PromptCacheKey() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PrivateEndpointSettingsPromptCaching) *bool { return v.PromptCacheKey }).(pulumi.BoolPtrOutput)
+}
+
+type PrivateEndpointSettingsPromptCachingPtrOutput struct{ *pulumi.OutputState }
+
+func (PrivateEndpointSettingsPromptCachingPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PrivateEndpointSettingsPromptCaching)(nil)).Elem()
+}
+
+func (o PrivateEndpointSettingsPromptCachingPtrOutput) ToPrivateEndpointSettingsPromptCachingPtrOutput() PrivateEndpointSettingsPromptCachingPtrOutput {
+	return o
+}
+
+func (o PrivateEndpointSettingsPromptCachingPtrOutput) ToPrivateEndpointSettingsPromptCachingPtrOutputWithContext(ctx context.Context) PrivateEndpointSettingsPromptCachingPtrOutput {
+	return o
+}
+
+func (o PrivateEndpointSettingsPromptCachingPtrOutput) Elem() PrivateEndpointSettingsPromptCachingOutput {
+	return o.ApplyT(func(v *PrivateEndpointSettingsPromptCaching) PrivateEndpointSettingsPromptCaching {
+		if v != nil {
+			return *v
+		}
+		var ret PrivateEndpointSettingsPromptCaching
+		return ret
+	}).(PrivateEndpointSettingsPromptCachingOutput)
+}
+
+// Forward top-level, message, and tool cacheControl markers. Defaults on after endpoint validation accepts these fields; otherwise off. Set false to opt out, or true to declare support explicitly.
+func (o PrivateEndpointSettingsPromptCachingPtrOutput) CacheControl() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *PrivateEndpointSettingsPromptCaching) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.CacheControl
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
+func (o PrivateEndpointSettingsPromptCachingPtrOutput) PromptCacheKey() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *PrivateEndpointSettingsPromptCaching) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.PromptCacheKey
+	}).(pulumi.BoolPtrOutput)
+}
+
 type PrivateEndpointSettingsReasoning struct {
 	// Where the upstream puts reasoning tokens in its response: `reasoning` and `reasoning-content` are response fields, `content-string` is inline in the message, `none` returns no reasoning. `null` means the endpoint uses the provider default. must be one of ["content-string", "reasoning-content", "reasoning", "none"]
 	ReturnMechanism *string `pulumi:"returnMechanism"`
@@ -21411,6 +28104,200 @@ func (o PrivateEndpointSettingsToolChoicePtrOutput) Required() pulumi.BoolPtrOut
 	}).(pulumi.BoolPtrOutput)
 }
 
+type WorkspaceApiKeyTagPolicy struct {
+	// Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.
+	EffectiveRequiredTagKeys []string `pulumi:"effectiveRequiredTagKeys"`
+	// When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
+	IsAdminDefinedKeysOnly *bool `pulumi:"isAdminDefinedKeysOnly"`
+	// When true, every new API key must carry at least one tag, plus each key in `requiredTagKeys`.
+	IsTagsRequiredOnNewKeys *bool `pulumi:"isTagsRequiredOnNewKeys"`
+	// Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `isTagsRequiredOnNewKeys` is true. At most 5, including the organization's own required keys.
+	RequiredTagKeys []string `pulumi:"requiredTagKeys"`
+}
+
+// WorkspaceApiKeyTagPolicyInput is an input type that accepts WorkspaceApiKeyTagPolicyArgs and WorkspaceApiKeyTagPolicyOutput values.
+// You can construct a concrete instance of `WorkspaceApiKeyTagPolicyInput` via:
+//
+//	WorkspaceApiKeyTagPolicyArgs{...}
+type WorkspaceApiKeyTagPolicyInput interface {
+	pulumi.Input
+
+	ToWorkspaceApiKeyTagPolicyOutput() WorkspaceApiKeyTagPolicyOutput
+	ToWorkspaceApiKeyTagPolicyOutputWithContext(context.Context) WorkspaceApiKeyTagPolicyOutput
+}
+
+type WorkspaceApiKeyTagPolicyArgs struct {
+	// Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.
+	EffectiveRequiredTagKeys pulumi.StringArrayInput `pulumi:"effectiveRequiredTagKeys"`
+	// When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
+	IsAdminDefinedKeysOnly pulumi.BoolPtrInput `pulumi:"isAdminDefinedKeysOnly"`
+	// When true, every new API key must carry at least one tag, plus each key in `requiredTagKeys`.
+	IsTagsRequiredOnNewKeys pulumi.BoolPtrInput `pulumi:"isTagsRequiredOnNewKeys"`
+	// Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `isTagsRequiredOnNewKeys` is true. At most 5, including the organization's own required keys.
+	RequiredTagKeys pulumi.StringArrayInput `pulumi:"requiredTagKeys"`
+}
+
+func (WorkspaceApiKeyTagPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceApiKeyTagPolicy)(nil)).Elem()
+}
+
+func (i WorkspaceApiKeyTagPolicyArgs) ToWorkspaceApiKeyTagPolicyOutput() WorkspaceApiKeyTagPolicyOutput {
+	return i.ToWorkspaceApiKeyTagPolicyOutputWithContext(context.Background())
+}
+
+func (i WorkspaceApiKeyTagPolicyArgs) ToWorkspaceApiKeyTagPolicyOutputWithContext(ctx context.Context) WorkspaceApiKeyTagPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceApiKeyTagPolicyOutput)
+}
+
+func (i WorkspaceApiKeyTagPolicyArgs) ToWorkspaceApiKeyTagPolicyPtrOutput() WorkspaceApiKeyTagPolicyPtrOutput {
+	return i.ToWorkspaceApiKeyTagPolicyPtrOutputWithContext(context.Background())
+}
+
+func (i WorkspaceApiKeyTagPolicyArgs) ToWorkspaceApiKeyTagPolicyPtrOutputWithContext(ctx context.Context) WorkspaceApiKeyTagPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceApiKeyTagPolicyOutput).ToWorkspaceApiKeyTagPolicyPtrOutputWithContext(ctx)
+}
+
+// WorkspaceApiKeyTagPolicyPtrInput is an input type that accepts WorkspaceApiKeyTagPolicyArgs, WorkspaceApiKeyTagPolicyPtr and WorkspaceApiKeyTagPolicyPtrOutput values.
+// You can construct a concrete instance of `WorkspaceApiKeyTagPolicyPtrInput` via:
+//
+//	        WorkspaceApiKeyTagPolicyArgs{...}
+//
+//	or:
+//
+//	        nil
+type WorkspaceApiKeyTagPolicyPtrInput interface {
+	pulumi.Input
+
+	ToWorkspaceApiKeyTagPolicyPtrOutput() WorkspaceApiKeyTagPolicyPtrOutput
+	ToWorkspaceApiKeyTagPolicyPtrOutputWithContext(context.Context) WorkspaceApiKeyTagPolicyPtrOutput
+}
+
+type workspaceApiKeyTagPolicyPtrType WorkspaceApiKeyTagPolicyArgs
+
+func WorkspaceApiKeyTagPolicyPtr(v *WorkspaceApiKeyTagPolicyArgs) WorkspaceApiKeyTagPolicyPtrInput {
+	return (*workspaceApiKeyTagPolicyPtrType)(v)
+}
+
+func (*workspaceApiKeyTagPolicyPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkspaceApiKeyTagPolicy)(nil)).Elem()
+}
+
+func (i *workspaceApiKeyTagPolicyPtrType) ToWorkspaceApiKeyTagPolicyPtrOutput() WorkspaceApiKeyTagPolicyPtrOutput {
+	return i.ToWorkspaceApiKeyTagPolicyPtrOutputWithContext(context.Background())
+}
+
+func (i *workspaceApiKeyTagPolicyPtrType) ToWorkspaceApiKeyTagPolicyPtrOutputWithContext(ctx context.Context) WorkspaceApiKeyTagPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceApiKeyTagPolicyPtrOutput)
+}
+
+type WorkspaceApiKeyTagPolicyOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceApiKeyTagPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceApiKeyTagPolicy)(nil)).Elem()
+}
+
+func (o WorkspaceApiKeyTagPolicyOutput) ToWorkspaceApiKeyTagPolicyOutput() WorkspaceApiKeyTagPolicyOutput {
+	return o
+}
+
+func (o WorkspaceApiKeyTagPolicyOutput) ToWorkspaceApiKeyTagPolicyOutputWithContext(ctx context.Context) WorkspaceApiKeyTagPolicyOutput {
+	return o
+}
+
+func (o WorkspaceApiKeyTagPolicyOutput) ToWorkspaceApiKeyTagPolicyPtrOutput() WorkspaceApiKeyTagPolicyPtrOutput {
+	return o.ToWorkspaceApiKeyTagPolicyPtrOutputWithContext(context.Background())
+}
+
+func (o WorkspaceApiKeyTagPolicyOutput) ToWorkspaceApiKeyTagPolicyPtrOutputWithContext(ctx context.Context) WorkspaceApiKeyTagPolicyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkspaceApiKeyTagPolicy) *WorkspaceApiKeyTagPolicy {
+		return &v
+	}).(WorkspaceApiKeyTagPolicyPtrOutput)
+}
+
+// Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.
+func (o WorkspaceApiKeyTagPolicyOutput) EffectiveRequiredTagKeys() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v WorkspaceApiKeyTagPolicy) []string { return v.EffectiveRequiredTagKeys }).(pulumi.StringArrayOutput)
+}
+
+// When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
+func (o WorkspaceApiKeyTagPolicyOutput) IsAdminDefinedKeysOnly() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WorkspaceApiKeyTagPolicy) *bool { return v.IsAdminDefinedKeysOnly }).(pulumi.BoolPtrOutput)
+}
+
+// When true, every new API key must carry at least one tag, plus each key in `requiredTagKeys`.
+func (o WorkspaceApiKeyTagPolicyOutput) IsTagsRequiredOnNewKeys() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WorkspaceApiKeyTagPolicy) *bool { return v.IsTagsRequiredOnNewKeys }).(pulumi.BoolPtrOutput)
+}
+
+// Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `isTagsRequiredOnNewKeys` is true. At most 5, including the organization's own required keys.
+func (o WorkspaceApiKeyTagPolicyOutput) RequiredTagKeys() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v WorkspaceApiKeyTagPolicy) []string { return v.RequiredTagKeys }).(pulumi.StringArrayOutput)
+}
+
+type WorkspaceApiKeyTagPolicyPtrOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceApiKeyTagPolicyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkspaceApiKeyTagPolicy)(nil)).Elem()
+}
+
+func (o WorkspaceApiKeyTagPolicyPtrOutput) ToWorkspaceApiKeyTagPolicyPtrOutput() WorkspaceApiKeyTagPolicyPtrOutput {
+	return o
+}
+
+func (o WorkspaceApiKeyTagPolicyPtrOutput) ToWorkspaceApiKeyTagPolicyPtrOutputWithContext(ctx context.Context) WorkspaceApiKeyTagPolicyPtrOutput {
+	return o
+}
+
+func (o WorkspaceApiKeyTagPolicyPtrOutput) Elem() WorkspaceApiKeyTagPolicyOutput {
+	return o.ApplyT(func(v *WorkspaceApiKeyTagPolicy) WorkspaceApiKeyTagPolicy {
+		if v != nil {
+			return *v
+		}
+		var ret WorkspaceApiKeyTagPolicy
+		return ret
+	}).(WorkspaceApiKeyTagPolicyOutput)
+}
+
+// Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.
+func (o WorkspaceApiKeyTagPolicyPtrOutput) EffectiveRequiredTagKeys() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *WorkspaceApiKeyTagPolicy) []string {
+		if v == nil {
+			return nil
+		}
+		return v.EffectiveRequiredTagKeys
+	}).(pulumi.StringArrayOutput)
+}
+
+// When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
+func (o WorkspaceApiKeyTagPolicyPtrOutput) IsAdminDefinedKeysOnly() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WorkspaceApiKeyTagPolicy) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsAdminDefinedKeysOnly
+	}).(pulumi.BoolPtrOutput)
+}
+
+// When true, every new API key must carry at least one tag, plus each key in `requiredTagKeys`.
+func (o WorkspaceApiKeyTagPolicyPtrOutput) IsTagsRequiredOnNewKeys() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WorkspaceApiKeyTagPolicy) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsTagsRequiredOnNewKeys
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `isTagsRequiredOnNewKeys` is true. At most 5, including the organization's own required keys.
+func (o WorkspaceApiKeyTagPolicyPtrOutput) RequiredTagKeys() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *WorkspaceApiKeyTagPolicy) []string {
+		if v == nil {
+			return nil
+		}
+		return v.RequiredTagKeys
+	}).(pulumi.StringArrayOutput)
+}
+
 type WorkspaceDefaultGuardrailContentFilter struct {
 	// Action taken when the pattern matches. Not Null; must be one of ["redact", "block", "flag"]
 	Action *string `pulumi:"action"`
@@ -21418,6 +28305,8 @@ type WorkspaceDefaultGuardrailContentFilter struct {
 	IsEnforced *bool `pulumi:"isEnforced"`
 	// Optional label used in redaction placeholders or error messages
 	Label *string `pulumi:"label"`
+	// Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+	Name *string `pulumi:"name"`
 	// A regex pattern to match against request content. Not Null
 	Pattern *string `pulumi:"pattern"`
 }
@@ -21440,6 +28329,8 @@ type WorkspaceDefaultGuardrailContentFilterArgs struct {
 	IsEnforced pulumi.BoolPtrInput `pulumi:"isEnforced"`
 	// Optional label used in redaction placeholders or error messages
 	Label pulumi.StringPtrInput `pulumi:"label"`
+	// Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+	Name pulumi.StringPtrInput `pulumi:"name"`
 	// A regex pattern to match against request content. Not Null
 	Pattern pulumi.StringPtrInput `pulumi:"pattern"`
 }
@@ -21508,6 +28399,11 @@ func (o WorkspaceDefaultGuardrailContentFilterOutput) IsEnforced() pulumi.BoolPt
 // Optional label used in redaction placeholders or error messages
 func (o WorkspaceDefaultGuardrailContentFilterOutput) Label() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v WorkspaceDefaultGuardrailContentFilter) *string { return v.Label }).(pulumi.StringPtrOutput)
+}
+
+// Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+func (o WorkspaceDefaultGuardrailContentFilterOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkspaceDefaultGuardrailContentFilter) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
 // A regex pattern to match against request content. Not Null
@@ -21665,18 +28561,1059 @@ func (o WorkspaceDefaultGuardrailContentFilterBuiltinArrayOutput) Index(i pulumi
 	}).(WorkspaceDefaultGuardrailContentFilterBuiltinOutput)
 }
 
+type WorkspaceRoutingConfigDefault struct {
+	// Provider slug for a single route.
+	Provider *string `pulumi:"provider"`
+	// Traffic split members in order.
+	Splits []WorkspaceRoutingConfigDefaultSplit `pulumi:"splits"`
+	// Route type for a single route: `public`, `byok`, or `onprem`.
+	Type *string `pulumi:"type"`
+}
+
+// WorkspaceRoutingConfigDefaultInput is an input type that accepts WorkspaceRoutingConfigDefaultArgs and WorkspaceRoutingConfigDefaultOutput values.
+// You can construct a concrete instance of `WorkspaceRoutingConfigDefaultInput` via:
+//
+//	WorkspaceRoutingConfigDefaultArgs{...}
+type WorkspaceRoutingConfigDefaultInput interface {
+	pulumi.Input
+
+	ToWorkspaceRoutingConfigDefaultOutput() WorkspaceRoutingConfigDefaultOutput
+	ToWorkspaceRoutingConfigDefaultOutputWithContext(context.Context) WorkspaceRoutingConfigDefaultOutput
+}
+
+type WorkspaceRoutingConfigDefaultArgs struct {
+	// Provider slug for a single route.
+	Provider pulumi.StringPtrInput `pulumi:"provider"`
+	// Traffic split members in order.
+	Splits WorkspaceRoutingConfigDefaultSplitArrayInput `pulumi:"splits"`
+	// Route type for a single route: `public`, `byok`, or `onprem`.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (WorkspaceRoutingConfigDefaultArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigDefault)(nil)).Elem()
+}
+
+func (i WorkspaceRoutingConfigDefaultArgs) ToWorkspaceRoutingConfigDefaultOutput() WorkspaceRoutingConfigDefaultOutput {
+	return i.ToWorkspaceRoutingConfigDefaultOutputWithContext(context.Background())
+}
+
+func (i WorkspaceRoutingConfigDefaultArgs) ToWorkspaceRoutingConfigDefaultOutputWithContext(ctx context.Context) WorkspaceRoutingConfigDefaultOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigDefaultOutput)
+}
+
+// WorkspaceRoutingConfigDefaultArrayInput is an input type that accepts WorkspaceRoutingConfigDefaultArray and WorkspaceRoutingConfigDefaultArrayOutput values.
+// You can construct a concrete instance of `WorkspaceRoutingConfigDefaultArrayInput` via:
+//
+//	WorkspaceRoutingConfigDefaultArray{ WorkspaceRoutingConfigDefaultArgs{...} }
+type WorkspaceRoutingConfigDefaultArrayInput interface {
+	pulumi.Input
+
+	ToWorkspaceRoutingConfigDefaultArrayOutput() WorkspaceRoutingConfigDefaultArrayOutput
+	ToWorkspaceRoutingConfigDefaultArrayOutputWithContext(context.Context) WorkspaceRoutingConfigDefaultArrayOutput
+}
+
+type WorkspaceRoutingConfigDefaultArray []WorkspaceRoutingConfigDefaultInput
+
+func (WorkspaceRoutingConfigDefaultArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkspaceRoutingConfigDefault)(nil)).Elem()
+}
+
+func (i WorkspaceRoutingConfigDefaultArray) ToWorkspaceRoutingConfigDefaultArrayOutput() WorkspaceRoutingConfigDefaultArrayOutput {
+	return i.ToWorkspaceRoutingConfigDefaultArrayOutputWithContext(context.Background())
+}
+
+func (i WorkspaceRoutingConfigDefaultArray) ToWorkspaceRoutingConfigDefaultArrayOutputWithContext(ctx context.Context) WorkspaceRoutingConfigDefaultArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigDefaultArrayOutput)
+}
+
+type WorkspaceRoutingConfigDefaultOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceRoutingConfigDefaultOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigDefault)(nil)).Elem()
+}
+
+func (o WorkspaceRoutingConfigDefaultOutput) ToWorkspaceRoutingConfigDefaultOutput() WorkspaceRoutingConfigDefaultOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigDefaultOutput) ToWorkspaceRoutingConfigDefaultOutputWithContext(ctx context.Context) WorkspaceRoutingConfigDefaultOutput {
+	return o
+}
+
+// Provider slug for a single route.
+func (o WorkspaceRoutingConfigDefaultOutput) Provider() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigDefault) *string { return v.Provider }).(pulumi.StringPtrOutput)
+}
+
+// Traffic split members in order.
+func (o WorkspaceRoutingConfigDefaultOutput) Splits() WorkspaceRoutingConfigDefaultSplitArrayOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigDefault) []WorkspaceRoutingConfigDefaultSplit { return v.Splits }).(WorkspaceRoutingConfigDefaultSplitArrayOutput)
+}
+
+// Route type for a single route: `public`, `byok`, or `onprem`.
+func (o WorkspaceRoutingConfigDefaultOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigDefault) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type WorkspaceRoutingConfigDefaultArrayOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceRoutingConfigDefaultArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkspaceRoutingConfigDefault)(nil)).Elem()
+}
+
+func (o WorkspaceRoutingConfigDefaultArrayOutput) ToWorkspaceRoutingConfigDefaultArrayOutput() WorkspaceRoutingConfigDefaultArrayOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigDefaultArrayOutput) ToWorkspaceRoutingConfigDefaultArrayOutputWithContext(ctx context.Context) WorkspaceRoutingConfigDefaultArrayOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigDefaultArrayOutput) Index(i pulumi.IntInput) WorkspaceRoutingConfigDefaultOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WorkspaceRoutingConfigDefault {
+		return vs[0].([]WorkspaceRoutingConfigDefault)[vs[1].(int)]
+	}).(WorkspaceRoutingConfigDefaultOutput)
+}
+
+type WorkspaceRoutingConfigDefaultSplit struct {
+	// Provider slug.
+	Provider string `pulumi:"provider"`
+	// Percentage of traffic to send to this member. Use an integer from 1 to 99.
+	Share int `pulumi:"share"`
+	// Route type: `public`, `byok`, or `onprem`.
+	Type string `pulumi:"type"`
+}
+
+// WorkspaceRoutingConfigDefaultSplitInput is an input type that accepts WorkspaceRoutingConfigDefaultSplitArgs and WorkspaceRoutingConfigDefaultSplitOutput values.
+// You can construct a concrete instance of `WorkspaceRoutingConfigDefaultSplitInput` via:
+//
+//	WorkspaceRoutingConfigDefaultSplitArgs{...}
+type WorkspaceRoutingConfigDefaultSplitInput interface {
+	pulumi.Input
+
+	ToWorkspaceRoutingConfigDefaultSplitOutput() WorkspaceRoutingConfigDefaultSplitOutput
+	ToWorkspaceRoutingConfigDefaultSplitOutputWithContext(context.Context) WorkspaceRoutingConfigDefaultSplitOutput
+}
+
+type WorkspaceRoutingConfigDefaultSplitArgs struct {
+	// Provider slug.
+	Provider pulumi.StringInput `pulumi:"provider"`
+	// Percentage of traffic to send to this member. Use an integer from 1 to 99.
+	Share pulumi.IntInput `pulumi:"share"`
+	// Route type: `public`, `byok`, or `onprem`.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (WorkspaceRoutingConfigDefaultSplitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigDefaultSplit)(nil)).Elem()
+}
+
+func (i WorkspaceRoutingConfigDefaultSplitArgs) ToWorkspaceRoutingConfigDefaultSplitOutput() WorkspaceRoutingConfigDefaultSplitOutput {
+	return i.ToWorkspaceRoutingConfigDefaultSplitOutputWithContext(context.Background())
+}
+
+func (i WorkspaceRoutingConfigDefaultSplitArgs) ToWorkspaceRoutingConfigDefaultSplitOutputWithContext(ctx context.Context) WorkspaceRoutingConfigDefaultSplitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigDefaultSplitOutput)
+}
+
+// WorkspaceRoutingConfigDefaultSplitArrayInput is an input type that accepts WorkspaceRoutingConfigDefaultSplitArray and WorkspaceRoutingConfigDefaultSplitArrayOutput values.
+// You can construct a concrete instance of `WorkspaceRoutingConfigDefaultSplitArrayInput` via:
+//
+//	WorkspaceRoutingConfigDefaultSplitArray{ WorkspaceRoutingConfigDefaultSplitArgs{...} }
+type WorkspaceRoutingConfigDefaultSplitArrayInput interface {
+	pulumi.Input
+
+	ToWorkspaceRoutingConfigDefaultSplitArrayOutput() WorkspaceRoutingConfigDefaultSplitArrayOutput
+	ToWorkspaceRoutingConfigDefaultSplitArrayOutputWithContext(context.Context) WorkspaceRoutingConfigDefaultSplitArrayOutput
+}
+
+type WorkspaceRoutingConfigDefaultSplitArray []WorkspaceRoutingConfigDefaultSplitInput
+
+func (WorkspaceRoutingConfigDefaultSplitArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkspaceRoutingConfigDefaultSplit)(nil)).Elem()
+}
+
+func (i WorkspaceRoutingConfigDefaultSplitArray) ToWorkspaceRoutingConfigDefaultSplitArrayOutput() WorkspaceRoutingConfigDefaultSplitArrayOutput {
+	return i.ToWorkspaceRoutingConfigDefaultSplitArrayOutputWithContext(context.Background())
+}
+
+func (i WorkspaceRoutingConfigDefaultSplitArray) ToWorkspaceRoutingConfigDefaultSplitArrayOutputWithContext(ctx context.Context) WorkspaceRoutingConfigDefaultSplitArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigDefaultSplitArrayOutput)
+}
+
+type WorkspaceRoutingConfigDefaultSplitOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceRoutingConfigDefaultSplitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigDefaultSplit)(nil)).Elem()
+}
+
+func (o WorkspaceRoutingConfigDefaultSplitOutput) ToWorkspaceRoutingConfigDefaultSplitOutput() WorkspaceRoutingConfigDefaultSplitOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigDefaultSplitOutput) ToWorkspaceRoutingConfigDefaultSplitOutputWithContext(ctx context.Context) WorkspaceRoutingConfigDefaultSplitOutput {
+	return o
+}
+
+// Provider slug.
+func (o WorkspaceRoutingConfigDefaultSplitOutput) Provider() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigDefaultSplit) string { return v.Provider }).(pulumi.StringOutput)
+}
+
+// Percentage of traffic to send to this member. Use an integer from 1 to 99.
+func (o WorkspaceRoutingConfigDefaultSplitOutput) Share() pulumi.IntOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigDefaultSplit) int { return v.Share }).(pulumi.IntOutput)
+}
+
+// Route type: `public`, `byok`, or `onprem`.
+func (o WorkspaceRoutingConfigDefaultSplitOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigDefaultSplit) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type WorkspaceRoutingConfigDefaultSplitArrayOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceRoutingConfigDefaultSplitArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkspaceRoutingConfigDefaultSplit)(nil)).Elem()
+}
+
+func (o WorkspaceRoutingConfigDefaultSplitArrayOutput) ToWorkspaceRoutingConfigDefaultSplitArrayOutput() WorkspaceRoutingConfigDefaultSplitArrayOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigDefaultSplitArrayOutput) ToWorkspaceRoutingConfigDefaultSplitArrayOutputWithContext(ctx context.Context) WorkspaceRoutingConfigDefaultSplitArrayOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigDefaultSplitArrayOutput) Index(i pulumi.IntInput) WorkspaceRoutingConfigDefaultSplitOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WorkspaceRoutingConfigDefaultSplit {
+		return vs[0].([]WorkspaceRoutingConfigDefaultSplit)[vs[1].(int)]
+	}).(WorkspaceRoutingConfigDefaultSplitOutput)
+}
+
+type WorkspaceRoutingConfigModels struct {
+	// Ordered provider list for the model.
+	Entries []WorkspaceRoutingConfigModelsEntry `pulumi:"entries"`
+}
+
+// WorkspaceRoutingConfigModelsInput is an input type that accepts WorkspaceRoutingConfigModelsArgs and WorkspaceRoutingConfigModelsOutput values.
+// You can construct a concrete instance of `WorkspaceRoutingConfigModelsInput` via:
+//
+//	WorkspaceRoutingConfigModelsArgs{...}
+type WorkspaceRoutingConfigModelsInput interface {
+	pulumi.Input
+
+	ToWorkspaceRoutingConfigModelsOutput() WorkspaceRoutingConfigModelsOutput
+	ToWorkspaceRoutingConfigModelsOutputWithContext(context.Context) WorkspaceRoutingConfigModelsOutput
+}
+
+type WorkspaceRoutingConfigModelsArgs struct {
+	// Ordered provider list for the model.
+	Entries WorkspaceRoutingConfigModelsEntryArrayInput `pulumi:"entries"`
+}
+
+func (WorkspaceRoutingConfigModelsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigModels)(nil)).Elem()
+}
+
+func (i WorkspaceRoutingConfigModelsArgs) ToWorkspaceRoutingConfigModelsOutput() WorkspaceRoutingConfigModelsOutput {
+	return i.ToWorkspaceRoutingConfigModelsOutputWithContext(context.Background())
+}
+
+func (i WorkspaceRoutingConfigModelsArgs) ToWorkspaceRoutingConfigModelsOutputWithContext(ctx context.Context) WorkspaceRoutingConfigModelsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigModelsOutput)
+}
+
+// WorkspaceRoutingConfigModelsMapInput is an input type that accepts WorkspaceRoutingConfigModelsMap and WorkspaceRoutingConfigModelsMapOutput values.
+// You can construct a concrete instance of `WorkspaceRoutingConfigModelsMapInput` via:
+//
+//	WorkspaceRoutingConfigModelsMap{ "key": WorkspaceRoutingConfigModelsArgs{...} }
+type WorkspaceRoutingConfigModelsMapInput interface {
+	pulumi.Input
+
+	ToWorkspaceRoutingConfigModelsMapOutput() WorkspaceRoutingConfigModelsMapOutput
+	ToWorkspaceRoutingConfigModelsMapOutputWithContext(context.Context) WorkspaceRoutingConfigModelsMapOutput
+}
+
+type WorkspaceRoutingConfigModelsMap map[string]WorkspaceRoutingConfigModelsInput
+
+func (WorkspaceRoutingConfigModelsMap) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]WorkspaceRoutingConfigModels)(nil)).Elem()
+}
+
+func (i WorkspaceRoutingConfigModelsMap) ToWorkspaceRoutingConfigModelsMapOutput() WorkspaceRoutingConfigModelsMapOutput {
+	return i.ToWorkspaceRoutingConfigModelsMapOutputWithContext(context.Background())
+}
+
+func (i WorkspaceRoutingConfigModelsMap) ToWorkspaceRoutingConfigModelsMapOutputWithContext(ctx context.Context) WorkspaceRoutingConfigModelsMapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigModelsMapOutput)
+}
+
+type WorkspaceRoutingConfigModelsOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceRoutingConfigModelsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigModels)(nil)).Elem()
+}
+
+func (o WorkspaceRoutingConfigModelsOutput) ToWorkspaceRoutingConfigModelsOutput() WorkspaceRoutingConfigModelsOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigModelsOutput) ToWorkspaceRoutingConfigModelsOutputWithContext(ctx context.Context) WorkspaceRoutingConfigModelsOutput {
+	return o
+}
+
+// Ordered provider list for the model.
+func (o WorkspaceRoutingConfigModelsOutput) Entries() WorkspaceRoutingConfigModelsEntryArrayOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigModels) []WorkspaceRoutingConfigModelsEntry { return v.Entries }).(WorkspaceRoutingConfigModelsEntryArrayOutput)
+}
+
+type WorkspaceRoutingConfigModelsMapOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceRoutingConfigModelsMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]WorkspaceRoutingConfigModels)(nil)).Elem()
+}
+
+func (o WorkspaceRoutingConfigModelsMapOutput) ToWorkspaceRoutingConfigModelsMapOutput() WorkspaceRoutingConfigModelsMapOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigModelsMapOutput) ToWorkspaceRoutingConfigModelsMapOutputWithContext(ctx context.Context) WorkspaceRoutingConfigModelsMapOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigModelsMapOutput) MapIndex(k pulumi.StringInput) WorkspaceRoutingConfigModelsOutput {
+	return pulumi.All(o, k).ApplyT(func(vs []interface{}) WorkspaceRoutingConfigModels {
+		return vs[0].(map[string]WorkspaceRoutingConfigModels)[vs[1].(string)]
+	}).(WorkspaceRoutingConfigModelsOutput)
+}
+
+type WorkspaceRoutingConfigModelsEntry struct {
+	// Provider slug for a single route.
+	Provider *string `pulumi:"provider"`
+	// Traffic split members in order.
+	Splits []WorkspaceRoutingConfigModelsEntrySplit `pulumi:"splits"`
+	// Route type for a single route: `public`, `byok`, or `onprem`.
+	Type *string `pulumi:"type"`
+}
+
+// WorkspaceRoutingConfigModelsEntryInput is an input type that accepts WorkspaceRoutingConfigModelsEntryArgs and WorkspaceRoutingConfigModelsEntryOutput values.
+// You can construct a concrete instance of `WorkspaceRoutingConfigModelsEntryInput` via:
+//
+//	WorkspaceRoutingConfigModelsEntryArgs{...}
+type WorkspaceRoutingConfigModelsEntryInput interface {
+	pulumi.Input
+
+	ToWorkspaceRoutingConfigModelsEntryOutput() WorkspaceRoutingConfigModelsEntryOutput
+	ToWorkspaceRoutingConfigModelsEntryOutputWithContext(context.Context) WorkspaceRoutingConfigModelsEntryOutput
+}
+
+type WorkspaceRoutingConfigModelsEntryArgs struct {
+	// Provider slug for a single route.
+	Provider pulumi.StringPtrInput `pulumi:"provider"`
+	// Traffic split members in order.
+	Splits WorkspaceRoutingConfigModelsEntrySplitArrayInput `pulumi:"splits"`
+	// Route type for a single route: `public`, `byok`, or `onprem`.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (WorkspaceRoutingConfigModelsEntryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigModelsEntry)(nil)).Elem()
+}
+
+func (i WorkspaceRoutingConfigModelsEntryArgs) ToWorkspaceRoutingConfigModelsEntryOutput() WorkspaceRoutingConfigModelsEntryOutput {
+	return i.ToWorkspaceRoutingConfigModelsEntryOutputWithContext(context.Background())
+}
+
+func (i WorkspaceRoutingConfigModelsEntryArgs) ToWorkspaceRoutingConfigModelsEntryOutputWithContext(ctx context.Context) WorkspaceRoutingConfigModelsEntryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigModelsEntryOutput)
+}
+
+// WorkspaceRoutingConfigModelsEntryArrayInput is an input type that accepts WorkspaceRoutingConfigModelsEntryArray and WorkspaceRoutingConfigModelsEntryArrayOutput values.
+// You can construct a concrete instance of `WorkspaceRoutingConfigModelsEntryArrayInput` via:
+//
+//	WorkspaceRoutingConfigModelsEntryArray{ WorkspaceRoutingConfigModelsEntryArgs{...} }
+type WorkspaceRoutingConfigModelsEntryArrayInput interface {
+	pulumi.Input
+
+	ToWorkspaceRoutingConfigModelsEntryArrayOutput() WorkspaceRoutingConfigModelsEntryArrayOutput
+	ToWorkspaceRoutingConfigModelsEntryArrayOutputWithContext(context.Context) WorkspaceRoutingConfigModelsEntryArrayOutput
+}
+
+type WorkspaceRoutingConfigModelsEntryArray []WorkspaceRoutingConfigModelsEntryInput
+
+func (WorkspaceRoutingConfigModelsEntryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkspaceRoutingConfigModelsEntry)(nil)).Elem()
+}
+
+func (i WorkspaceRoutingConfigModelsEntryArray) ToWorkspaceRoutingConfigModelsEntryArrayOutput() WorkspaceRoutingConfigModelsEntryArrayOutput {
+	return i.ToWorkspaceRoutingConfigModelsEntryArrayOutputWithContext(context.Background())
+}
+
+func (i WorkspaceRoutingConfigModelsEntryArray) ToWorkspaceRoutingConfigModelsEntryArrayOutputWithContext(ctx context.Context) WorkspaceRoutingConfigModelsEntryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigModelsEntryArrayOutput)
+}
+
+type WorkspaceRoutingConfigModelsEntryOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceRoutingConfigModelsEntryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigModelsEntry)(nil)).Elem()
+}
+
+func (o WorkspaceRoutingConfigModelsEntryOutput) ToWorkspaceRoutingConfigModelsEntryOutput() WorkspaceRoutingConfigModelsEntryOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigModelsEntryOutput) ToWorkspaceRoutingConfigModelsEntryOutputWithContext(ctx context.Context) WorkspaceRoutingConfigModelsEntryOutput {
+	return o
+}
+
+// Provider slug for a single route.
+func (o WorkspaceRoutingConfigModelsEntryOutput) Provider() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigModelsEntry) *string { return v.Provider }).(pulumi.StringPtrOutput)
+}
+
+// Traffic split members in order.
+func (o WorkspaceRoutingConfigModelsEntryOutput) Splits() WorkspaceRoutingConfigModelsEntrySplitArrayOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigModelsEntry) []WorkspaceRoutingConfigModelsEntrySplit { return v.Splits }).(WorkspaceRoutingConfigModelsEntrySplitArrayOutput)
+}
+
+// Route type for a single route: `public`, `byok`, or `onprem`.
+func (o WorkspaceRoutingConfigModelsEntryOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigModelsEntry) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type WorkspaceRoutingConfigModelsEntryArrayOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceRoutingConfigModelsEntryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkspaceRoutingConfigModelsEntry)(nil)).Elem()
+}
+
+func (o WorkspaceRoutingConfigModelsEntryArrayOutput) ToWorkspaceRoutingConfigModelsEntryArrayOutput() WorkspaceRoutingConfigModelsEntryArrayOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigModelsEntryArrayOutput) ToWorkspaceRoutingConfigModelsEntryArrayOutputWithContext(ctx context.Context) WorkspaceRoutingConfigModelsEntryArrayOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigModelsEntryArrayOutput) Index(i pulumi.IntInput) WorkspaceRoutingConfigModelsEntryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WorkspaceRoutingConfigModelsEntry {
+		return vs[0].([]WorkspaceRoutingConfigModelsEntry)[vs[1].(int)]
+	}).(WorkspaceRoutingConfigModelsEntryOutput)
+}
+
+type WorkspaceRoutingConfigModelsEntrySplit struct {
+	// Provider slug.
+	Provider string `pulumi:"provider"`
+	// Percentage of traffic to send to this member. Use an integer from 1 to 99.
+	Share int `pulumi:"share"`
+	// Route type: `public`, `byok`, or `onprem`.
+	Type string `pulumi:"type"`
+}
+
+// WorkspaceRoutingConfigModelsEntrySplitInput is an input type that accepts WorkspaceRoutingConfigModelsEntrySplitArgs and WorkspaceRoutingConfigModelsEntrySplitOutput values.
+// You can construct a concrete instance of `WorkspaceRoutingConfigModelsEntrySplitInput` via:
+//
+//	WorkspaceRoutingConfigModelsEntrySplitArgs{...}
+type WorkspaceRoutingConfigModelsEntrySplitInput interface {
+	pulumi.Input
+
+	ToWorkspaceRoutingConfigModelsEntrySplitOutput() WorkspaceRoutingConfigModelsEntrySplitOutput
+	ToWorkspaceRoutingConfigModelsEntrySplitOutputWithContext(context.Context) WorkspaceRoutingConfigModelsEntrySplitOutput
+}
+
+type WorkspaceRoutingConfigModelsEntrySplitArgs struct {
+	// Provider slug.
+	Provider pulumi.StringInput `pulumi:"provider"`
+	// Percentage of traffic to send to this member. Use an integer from 1 to 99.
+	Share pulumi.IntInput `pulumi:"share"`
+	// Route type: `public`, `byok`, or `onprem`.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (WorkspaceRoutingConfigModelsEntrySplitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigModelsEntrySplit)(nil)).Elem()
+}
+
+func (i WorkspaceRoutingConfigModelsEntrySplitArgs) ToWorkspaceRoutingConfigModelsEntrySplitOutput() WorkspaceRoutingConfigModelsEntrySplitOutput {
+	return i.ToWorkspaceRoutingConfigModelsEntrySplitOutputWithContext(context.Background())
+}
+
+func (i WorkspaceRoutingConfigModelsEntrySplitArgs) ToWorkspaceRoutingConfigModelsEntrySplitOutputWithContext(ctx context.Context) WorkspaceRoutingConfigModelsEntrySplitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigModelsEntrySplitOutput)
+}
+
+// WorkspaceRoutingConfigModelsEntrySplitArrayInput is an input type that accepts WorkspaceRoutingConfigModelsEntrySplitArray and WorkspaceRoutingConfigModelsEntrySplitArrayOutput values.
+// You can construct a concrete instance of `WorkspaceRoutingConfigModelsEntrySplitArrayInput` via:
+//
+//	WorkspaceRoutingConfigModelsEntrySplitArray{ WorkspaceRoutingConfigModelsEntrySplitArgs{...} }
+type WorkspaceRoutingConfigModelsEntrySplitArrayInput interface {
+	pulumi.Input
+
+	ToWorkspaceRoutingConfigModelsEntrySplitArrayOutput() WorkspaceRoutingConfigModelsEntrySplitArrayOutput
+	ToWorkspaceRoutingConfigModelsEntrySplitArrayOutputWithContext(context.Context) WorkspaceRoutingConfigModelsEntrySplitArrayOutput
+}
+
+type WorkspaceRoutingConfigModelsEntrySplitArray []WorkspaceRoutingConfigModelsEntrySplitInput
+
+func (WorkspaceRoutingConfigModelsEntrySplitArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkspaceRoutingConfigModelsEntrySplit)(nil)).Elem()
+}
+
+func (i WorkspaceRoutingConfigModelsEntrySplitArray) ToWorkspaceRoutingConfigModelsEntrySplitArrayOutput() WorkspaceRoutingConfigModelsEntrySplitArrayOutput {
+	return i.ToWorkspaceRoutingConfigModelsEntrySplitArrayOutputWithContext(context.Background())
+}
+
+func (i WorkspaceRoutingConfigModelsEntrySplitArray) ToWorkspaceRoutingConfigModelsEntrySplitArrayOutputWithContext(ctx context.Context) WorkspaceRoutingConfigModelsEntrySplitArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigModelsEntrySplitArrayOutput)
+}
+
+type WorkspaceRoutingConfigModelsEntrySplitOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceRoutingConfigModelsEntrySplitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigModelsEntrySplit)(nil)).Elem()
+}
+
+func (o WorkspaceRoutingConfigModelsEntrySplitOutput) ToWorkspaceRoutingConfigModelsEntrySplitOutput() WorkspaceRoutingConfigModelsEntrySplitOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigModelsEntrySplitOutput) ToWorkspaceRoutingConfigModelsEntrySplitOutputWithContext(ctx context.Context) WorkspaceRoutingConfigModelsEntrySplitOutput {
+	return o
+}
+
+// Provider slug.
+func (o WorkspaceRoutingConfigModelsEntrySplitOutput) Provider() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigModelsEntrySplit) string { return v.Provider }).(pulumi.StringOutput)
+}
+
+// Percentage of traffic to send to this member. Use an integer from 1 to 99.
+func (o WorkspaceRoutingConfigModelsEntrySplitOutput) Share() pulumi.IntOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigModelsEntrySplit) int { return v.Share }).(pulumi.IntOutput)
+}
+
+// Route type: `public`, `byok`, or `onprem`.
+func (o WorkspaceRoutingConfigModelsEntrySplitOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigModelsEntrySplit) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type WorkspaceRoutingConfigModelsEntrySplitArrayOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceRoutingConfigModelsEntrySplitArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkspaceRoutingConfigModelsEntrySplit)(nil)).Elem()
+}
+
+func (o WorkspaceRoutingConfigModelsEntrySplitArrayOutput) ToWorkspaceRoutingConfigModelsEntrySplitArrayOutput() WorkspaceRoutingConfigModelsEntrySplitArrayOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigModelsEntrySplitArrayOutput) ToWorkspaceRoutingConfigModelsEntrySplitArrayOutputWithContext(ctx context.Context) WorkspaceRoutingConfigModelsEntrySplitArrayOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigModelsEntrySplitArrayOutput) Index(i pulumi.IntInput) WorkspaceRoutingConfigModelsEntrySplitOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WorkspaceRoutingConfigModelsEntrySplit {
+		return vs[0].([]WorkspaceRoutingConfigModelsEntrySplit)[vs[1].(int)]
+	}).(WorkspaceRoutingConfigModelsEntrySplitOutput)
+}
+
+type WorkspaceRoutingConfigProblem struct {
+	Code  string                             `pulumi:"code"`
+	Entry WorkspaceRoutingConfigProblemEntry `pulumi:"entry"`
+	List  WorkspaceRoutingConfigProblemList  `pulumi:"list"`
+	Model string                             `pulumi:"model"`
+}
+
+// WorkspaceRoutingConfigProblemInput is an input type that accepts WorkspaceRoutingConfigProblemArgs and WorkspaceRoutingConfigProblemOutput values.
+// You can construct a concrete instance of `WorkspaceRoutingConfigProblemInput` via:
+//
+//	WorkspaceRoutingConfigProblemArgs{...}
+type WorkspaceRoutingConfigProblemInput interface {
+	pulumi.Input
+
+	ToWorkspaceRoutingConfigProblemOutput() WorkspaceRoutingConfigProblemOutput
+	ToWorkspaceRoutingConfigProblemOutputWithContext(context.Context) WorkspaceRoutingConfigProblemOutput
+}
+
+type WorkspaceRoutingConfigProblemArgs struct {
+	Code  pulumi.StringInput                      `pulumi:"code"`
+	Entry WorkspaceRoutingConfigProblemEntryInput `pulumi:"entry"`
+	List  WorkspaceRoutingConfigProblemListInput  `pulumi:"list"`
+	Model pulumi.StringInput                      `pulumi:"model"`
+}
+
+func (WorkspaceRoutingConfigProblemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigProblem)(nil)).Elem()
+}
+
+func (i WorkspaceRoutingConfigProblemArgs) ToWorkspaceRoutingConfigProblemOutput() WorkspaceRoutingConfigProblemOutput {
+	return i.ToWorkspaceRoutingConfigProblemOutputWithContext(context.Background())
+}
+
+func (i WorkspaceRoutingConfigProblemArgs) ToWorkspaceRoutingConfigProblemOutputWithContext(ctx context.Context) WorkspaceRoutingConfigProblemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigProblemOutput)
+}
+
+// WorkspaceRoutingConfigProblemArrayInput is an input type that accepts WorkspaceRoutingConfigProblemArray and WorkspaceRoutingConfigProblemArrayOutput values.
+// You can construct a concrete instance of `WorkspaceRoutingConfigProblemArrayInput` via:
+//
+//	WorkspaceRoutingConfigProblemArray{ WorkspaceRoutingConfigProblemArgs{...} }
+type WorkspaceRoutingConfigProblemArrayInput interface {
+	pulumi.Input
+
+	ToWorkspaceRoutingConfigProblemArrayOutput() WorkspaceRoutingConfigProblemArrayOutput
+	ToWorkspaceRoutingConfigProblemArrayOutputWithContext(context.Context) WorkspaceRoutingConfigProblemArrayOutput
+}
+
+type WorkspaceRoutingConfigProblemArray []WorkspaceRoutingConfigProblemInput
+
+func (WorkspaceRoutingConfigProblemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkspaceRoutingConfigProblem)(nil)).Elem()
+}
+
+func (i WorkspaceRoutingConfigProblemArray) ToWorkspaceRoutingConfigProblemArrayOutput() WorkspaceRoutingConfigProblemArrayOutput {
+	return i.ToWorkspaceRoutingConfigProblemArrayOutputWithContext(context.Background())
+}
+
+func (i WorkspaceRoutingConfigProblemArray) ToWorkspaceRoutingConfigProblemArrayOutputWithContext(ctx context.Context) WorkspaceRoutingConfigProblemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigProblemArrayOutput)
+}
+
+type WorkspaceRoutingConfigProblemOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceRoutingConfigProblemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigProblem)(nil)).Elem()
+}
+
+func (o WorkspaceRoutingConfigProblemOutput) ToWorkspaceRoutingConfigProblemOutput() WorkspaceRoutingConfigProblemOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigProblemOutput) ToWorkspaceRoutingConfigProblemOutputWithContext(ctx context.Context) WorkspaceRoutingConfigProblemOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigProblemOutput) Code() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigProblem) string { return v.Code }).(pulumi.StringOutput)
+}
+
+func (o WorkspaceRoutingConfigProblemOutput) Entry() WorkspaceRoutingConfigProblemEntryOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigProblem) WorkspaceRoutingConfigProblemEntry { return v.Entry }).(WorkspaceRoutingConfigProblemEntryOutput)
+}
+
+func (o WorkspaceRoutingConfigProblemOutput) List() WorkspaceRoutingConfigProblemListOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigProblem) WorkspaceRoutingConfigProblemList { return v.List }).(WorkspaceRoutingConfigProblemListOutput)
+}
+
+func (o WorkspaceRoutingConfigProblemOutput) Model() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigProblem) string { return v.Model }).(pulumi.StringOutput)
+}
+
+type WorkspaceRoutingConfigProblemArrayOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceRoutingConfigProblemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkspaceRoutingConfigProblem)(nil)).Elem()
+}
+
+func (o WorkspaceRoutingConfigProblemArrayOutput) ToWorkspaceRoutingConfigProblemArrayOutput() WorkspaceRoutingConfigProblemArrayOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigProblemArrayOutput) ToWorkspaceRoutingConfigProblemArrayOutputWithContext(ctx context.Context) WorkspaceRoutingConfigProblemArrayOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigProblemArrayOutput) Index(i pulumi.IntInput) WorkspaceRoutingConfigProblemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WorkspaceRoutingConfigProblem {
+		return vs[0].([]WorkspaceRoutingConfigProblem)[vs[1].(int)]
+	}).(WorkspaceRoutingConfigProblemOutput)
+}
+
+type WorkspaceRoutingConfigProblemEntry struct {
+	Provider string `pulumi:"provider"`
+	Type     string `pulumi:"type"`
+}
+
+// WorkspaceRoutingConfigProblemEntryInput is an input type that accepts WorkspaceRoutingConfigProblemEntryArgs and WorkspaceRoutingConfigProblemEntryOutput values.
+// You can construct a concrete instance of `WorkspaceRoutingConfigProblemEntryInput` via:
+//
+//	WorkspaceRoutingConfigProblemEntryArgs{...}
+type WorkspaceRoutingConfigProblemEntryInput interface {
+	pulumi.Input
+
+	ToWorkspaceRoutingConfigProblemEntryOutput() WorkspaceRoutingConfigProblemEntryOutput
+	ToWorkspaceRoutingConfigProblemEntryOutputWithContext(context.Context) WorkspaceRoutingConfigProblemEntryOutput
+}
+
+type WorkspaceRoutingConfigProblemEntryArgs struct {
+	Provider pulumi.StringInput `pulumi:"provider"`
+	Type     pulumi.StringInput `pulumi:"type"`
+}
+
+func (WorkspaceRoutingConfigProblemEntryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigProblemEntry)(nil)).Elem()
+}
+
+func (i WorkspaceRoutingConfigProblemEntryArgs) ToWorkspaceRoutingConfigProblemEntryOutput() WorkspaceRoutingConfigProblemEntryOutput {
+	return i.ToWorkspaceRoutingConfigProblemEntryOutputWithContext(context.Background())
+}
+
+func (i WorkspaceRoutingConfigProblemEntryArgs) ToWorkspaceRoutingConfigProblemEntryOutputWithContext(ctx context.Context) WorkspaceRoutingConfigProblemEntryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigProblemEntryOutput)
+}
+
+type WorkspaceRoutingConfigProblemEntryOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceRoutingConfigProblemEntryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigProblemEntry)(nil)).Elem()
+}
+
+func (o WorkspaceRoutingConfigProblemEntryOutput) ToWorkspaceRoutingConfigProblemEntryOutput() WorkspaceRoutingConfigProblemEntryOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigProblemEntryOutput) ToWorkspaceRoutingConfigProblemEntryOutputWithContext(ctx context.Context) WorkspaceRoutingConfigProblemEntryOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigProblemEntryOutput) Provider() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigProblemEntry) string { return v.Provider }).(pulumi.StringOutput)
+}
+
+func (o WorkspaceRoutingConfigProblemEntryOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigProblemEntry) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type WorkspaceRoutingConfigProblemList struct {
+	Key   string `pulumi:"key"`
+	Level string `pulumi:"level"`
+}
+
+// WorkspaceRoutingConfigProblemListInput is an input type that accepts WorkspaceRoutingConfigProblemListArgs and WorkspaceRoutingConfigProblemListOutput values.
+// You can construct a concrete instance of `WorkspaceRoutingConfigProblemListInput` via:
+//
+//	WorkspaceRoutingConfigProblemListArgs{...}
+type WorkspaceRoutingConfigProblemListInput interface {
+	pulumi.Input
+
+	ToWorkspaceRoutingConfigProblemListOutput() WorkspaceRoutingConfigProblemListOutput
+	ToWorkspaceRoutingConfigProblemListOutputWithContext(context.Context) WorkspaceRoutingConfigProblemListOutput
+}
+
+type WorkspaceRoutingConfigProblemListArgs struct {
+	Key   pulumi.StringInput `pulumi:"key"`
+	Level pulumi.StringInput `pulumi:"level"`
+}
+
+func (WorkspaceRoutingConfigProblemListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigProblemList)(nil)).Elem()
+}
+
+func (i WorkspaceRoutingConfigProblemListArgs) ToWorkspaceRoutingConfigProblemListOutput() WorkspaceRoutingConfigProblemListOutput {
+	return i.ToWorkspaceRoutingConfigProblemListOutputWithContext(context.Background())
+}
+
+func (i WorkspaceRoutingConfigProblemListArgs) ToWorkspaceRoutingConfigProblemListOutputWithContext(ctx context.Context) WorkspaceRoutingConfigProblemListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigProblemListOutput)
+}
+
+type WorkspaceRoutingConfigProblemListOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceRoutingConfigProblemListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigProblemList)(nil)).Elem()
+}
+
+func (o WorkspaceRoutingConfigProblemListOutput) ToWorkspaceRoutingConfigProblemListOutput() WorkspaceRoutingConfigProblemListOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigProblemListOutput) ToWorkspaceRoutingConfigProblemListOutputWithContext(ctx context.Context) WorkspaceRoutingConfigProblemListOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigProblemListOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigProblemList) string { return v.Key }).(pulumi.StringOutput)
+}
+
+func (o WorkspaceRoutingConfigProblemListOutput) Level() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigProblemList) string { return v.Level }).(pulumi.StringOutput)
+}
+
+type WorkspaceRoutingConfigRequestOverrides struct {
+	// Action for a routing field that has no rule in `fields`. Use `ignore` or `reject`.
+	DefaultAction string `pulumi:"defaultAction"`
+	// Action for each named routing field. Use `allow`, `ignore`, or `reject`. Use an empty map to apply `defaultAction` to every field.
+	Fields map[string]string `pulumi:"fields"`
+}
+
+// WorkspaceRoutingConfigRequestOverridesInput is an input type that accepts WorkspaceRoutingConfigRequestOverridesArgs and WorkspaceRoutingConfigRequestOverridesOutput values.
+// You can construct a concrete instance of `WorkspaceRoutingConfigRequestOverridesInput` via:
+//
+//	WorkspaceRoutingConfigRequestOverridesArgs{...}
+type WorkspaceRoutingConfigRequestOverridesInput interface {
+	pulumi.Input
+
+	ToWorkspaceRoutingConfigRequestOverridesOutput() WorkspaceRoutingConfigRequestOverridesOutput
+	ToWorkspaceRoutingConfigRequestOverridesOutputWithContext(context.Context) WorkspaceRoutingConfigRequestOverridesOutput
+}
+
+type WorkspaceRoutingConfigRequestOverridesArgs struct {
+	// Action for a routing field that has no rule in `fields`. Use `ignore` or `reject`.
+	DefaultAction pulumi.StringInput `pulumi:"defaultAction"`
+	// Action for each named routing field. Use `allow`, `ignore`, or `reject`. Use an empty map to apply `defaultAction` to every field.
+	Fields pulumi.StringMapInput `pulumi:"fields"`
+}
+
+func (WorkspaceRoutingConfigRequestOverridesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigRequestOverrides)(nil)).Elem()
+}
+
+func (i WorkspaceRoutingConfigRequestOverridesArgs) ToWorkspaceRoutingConfigRequestOverridesOutput() WorkspaceRoutingConfigRequestOverridesOutput {
+	return i.ToWorkspaceRoutingConfigRequestOverridesOutputWithContext(context.Background())
+}
+
+func (i WorkspaceRoutingConfigRequestOverridesArgs) ToWorkspaceRoutingConfigRequestOverridesOutputWithContext(ctx context.Context) WorkspaceRoutingConfigRequestOverridesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigRequestOverridesOutput)
+}
+
+func (i WorkspaceRoutingConfigRequestOverridesArgs) ToWorkspaceRoutingConfigRequestOverridesPtrOutput() WorkspaceRoutingConfigRequestOverridesPtrOutput {
+	return i.ToWorkspaceRoutingConfigRequestOverridesPtrOutputWithContext(context.Background())
+}
+
+func (i WorkspaceRoutingConfigRequestOverridesArgs) ToWorkspaceRoutingConfigRequestOverridesPtrOutputWithContext(ctx context.Context) WorkspaceRoutingConfigRequestOverridesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigRequestOverridesOutput).ToWorkspaceRoutingConfigRequestOverridesPtrOutputWithContext(ctx)
+}
+
+// WorkspaceRoutingConfigRequestOverridesPtrInput is an input type that accepts WorkspaceRoutingConfigRequestOverridesArgs, WorkspaceRoutingConfigRequestOverridesPtr and WorkspaceRoutingConfigRequestOverridesPtrOutput values.
+// You can construct a concrete instance of `WorkspaceRoutingConfigRequestOverridesPtrInput` via:
+//
+//	        WorkspaceRoutingConfigRequestOverridesArgs{...}
+//
+//	or:
+//
+//	        nil
+type WorkspaceRoutingConfigRequestOverridesPtrInput interface {
+	pulumi.Input
+
+	ToWorkspaceRoutingConfigRequestOverridesPtrOutput() WorkspaceRoutingConfigRequestOverridesPtrOutput
+	ToWorkspaceRoutingConfigRequestOverridesPtrOutputWithContext(context.Context) WorkspaceRoutingConfigRequestOverridesPtrOutput
+}
+
+type workspaceRoutingConfigRequestOverridesPtrType WorkspaceRoutingConfigRequestOverridesArgs
+
+func WorkspaceRoutingConfigRequestOverridesPtr(v *WorkspaceRoutingConfigRequestOverridesArgs) WorkspaceRoutingConfigRequestOverridesPtrInput {
+	return (*workspaceRoutingConfigRequestOverridesPtrType)(v)
+}
+
+func (*workspaceRoutingConfigRequestOverridesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkspaceRoutingConfigRequestOverrides)(nil)).Elem()
+}
+
+func (i *workspaceRoutingConfigRequestOverridesPtrType) ToWorkspaceRoutingConfigRequestOverridesPtrOutput() WorkspaceRoutingConfigRequestOverridesPtrOutput {
+	return i.ToWorkspaceRoutingConfigRequestOverridesPtrOutputWithContext(context.Background())
+}
+
+func (i *workspaceRoutingConfigRequestOverridesPtrType) ToWorkspaceRoutingConfigRequestOverridesPtrOutputWithContext(ctx context.Context) WorkspaceRoutingConfigRequestOverridesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkspaceRoutingConfigRequestOverridesPtrOutput)
+}
+
+type WorkspaceRoutingConfigRequestOverridesOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceRoutingConfigRequestOverridesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkspaceRoutingConfigRequestOverrides)(nil)).Elem()
+}
+
+func (o WorkspaceRoutingConfigRequestOverridesOutput) ToWorkspaceRoutingConfigRequestOverridesOutput() WorkspaceRoutingConfigRequestOverridesOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigRequestOverridesOutput) ToWorkspaceRoutingConfigRequestOverridesOutputWithContext(ctx context.Context) WorkspaceRoutingConfigRequestOverridesOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigRequestOverridesOutput) ToWorkspaceRoutingConfigRequestOverridesPtrOutput() WorkspaceRoutingConfigRequestOverridesPtrOutput {
+	return o.ToWorkspaceRoutingConfigRequestOverridesPtrOutputWithContext(context.Background())
+}
+
+func (o WorkspaceRoutingConfigRequestOverridesOutput) ToWorkspaceRoutingConfigRequestOverridesPtrOutputWithContext(ctx context.Context) WorkspaceRoutingConfigRequestOverridesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkspaceRoutingConfigRequestOverrides) *WorkspaceRoutingConfigRequestOverrides {
+		return &v
+	}).(WorkspaceRoutingConfigRequestOverridesPtrOutput)
+}
+
+// Action for a routing field that has no rule in `fields`. Use `ignore` or `reject`.
+func (o WorkspaceRoutingConfigRequestOverridesOutput) DefaultAction() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigRequestOverrides) string { return v.DefaultAction }).(pulumi.StringOutput)
+}
+
+// Action for each named routing field. Use `allow`, `ignore`, or `reject`. Use an empty map to apply `defaultAction` to every field.
+func (o WorkspaceRoutingConfigRequestOverridesOutput) Fields() pulumi.StringMapOutput {
+	return o.ApplyT(func(v WorkspaceRoutingConfigRequestOverrides) map[string]string { return v.Fields }).(pulumi.StringMapOutput)
+}
+
+type WorkspaceRoutingConfigRequestOverridesPtrOutput struct{ *pulumi.OutputState }
+
+func (WorkspaceRoutingConfigRequestOverridesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkspaceRoutingConfigRequestOverrides)(nil)).Elem()
+}
+
+func (o WorkspaceRoutingConfigRequestOverridesPtrOutput) ToWorkspaceRoutingConfigRequestOverridesPtrOutput() WorkspaceRoutingConfigRequestOverridesPtrOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigRequestOverridesPtrOutput) ToWorkspaceRoutingConfigRequestOverridesPtrOutputWithContext(ctx context.Context) WorkspaceRoutingConfigRequestOverridesPtrOutput {
+	return o
+}
+
+func (o WorkspaceRoutingConfigRequestOverridesPtrOutput) Elem() WorkspaceRoutingConfigRequestOverridesOutput {
+	return o.ApplyT(func(v *WorkspaceRoutingConfigRequestOverrides) WorkspaceRoutingConfigRequestOverrides {
+		if v != nil {
+			return *v
+		}
+		var ret WorkspaceRoutingConfigRequestOverrides
+		return ret
+	}).(WorkspaceRoutingConfigRequestOverridesOutput)
+}
+
+// Action for a routing field that has no rule in `fields`. Use `ignore` or `reject`.
+func (o WorkspaceRoutingConfigRequestOverridesPtrOutput) DefaultAction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WorkspaceRoutingConfigRequestOverrides) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.DefaultAction
+	}).(pulumi.StringPtrOutput)
+}
+
+// Action for each named routing field. Use `allow`, `ignore`, or `reject`. Use an empty map to apply `defaultAction` to every field.
+func (o WorkspaceRoutingConfigRequestOverridesPtrOutput) Fields() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *WorkspaceRoutingConfigRequestOverrides) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.Fields
+	}).(pulumi.StringMapOutput)
+}
+
+type GetApiKeyTag struct {
+	// Tag key, as it was entered.
+	Key string `pulumi:"key"`
+	// Tag value, as it was entered, or null when the tag is just a key.
+	Value string `pulumi:"value"`
+}
+
+// GetApiKeyTagInput is an input type that accepts GetApiKeyTagArgs and GetApiKeyTagOutput values.
+// You can construct a concrete instance of `GetApiKeyTagInput` via:
+//
+//	GetApiKeyTagArgs{...}
+type GetApiKeyTagInput interface {
+	pulumi.Input
+
+	ToGetApiKeyTagOutput() GetApiKeyTagOutput
+	ToGetApiKeyTagOutputWithContext(context.Context) GetApiKeyTagOutput
+}
+
+type GetApiKeyTagArgs struct {
+	// Tag key, as it was entered.
+	Key pulumi.StringInput `pulumi:"key"`
+	// Tag value, as it was entered, or null when the tag is just a key.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetApiKeyTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetApiKeyTag)(nil)).Elem()
+}
+
+func (i GetApiKeyTagArgs) ToGetApiKeyTagOutput() GetApiKeyTagOutput {
+	return i.ToGetApiKeyTagOutputWithContext(context.Background())
+}
+
+func (i GetApiKeyTagArgs) ToGetApiKeyTagOutputWithContext(ctx context.Context) GetApiKeyTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetApiKeyTagOutput)
+}
+
+// GetApiKeyTagArrayInput is an input type that accepts GetApiKeyTagArray and GetApiKeyTagArrayOutput values.
+// You can construct a concrete instance of `GetApiKeyTagArrayInput` via:
+//
+//	GetApiKeyTagArray{ GetApiKeyTagArgs{...} }
+type GetApiKeyTagArrayInput interface {
+	pulumi.Input
+
+	ToGetApiKeyTagArrayOutput() GetApiKeyTagArrayOutput
+	ToGetApiKeyTagArrayOutputWithContext(context.Context) GetApiKeyTagArrayOutput
+}
+
+type GetApiKeyTagArray []GetApiKeyTagInput
+
+func (GetApiKeyTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetApiKeyTag)(nil)).Elem()
+}
+
+func (i GetApiKeyTagArray) ToGetApiKeyTagArrayOutput() GetApiKeyTagArrayOutput {
+	return i.ToGetApiKeyTagArrayOutputWithContext(context.Background())
+}
+
+func (i GetApiKeyTagArray) ToGetApiKeyTagArrayOutputWithContext(ctx context.Context) GetApiKeyTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetApiKeyTagArrayOutput)
+}
+
+type GetApiKeyTagOutput struct{ *pulumi.OutputState }
+
+func (GetApiKeyTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetApiKeyTag)(nil)).Elem()
+}
+
+func (o GetApiKeyTagOutput) ToGetApiKeyTagOutput() GetApiKeyTagOutput {
+	return o
+}
+
+func (o GetApiKeyTagOutput) ToGetApiKeyTagOutputWithContext(ctx context.Context) GetApiKeyTagOutput {
+	return o
+}
+
+// Tag key, as it was entered.
+func (o GetApiKeyTagOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApiKeyTag) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// Tag value, as it was entered, or null when the tag is just a key.
+func (o GetApiKeyTagOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApiKeyTag) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetApiKeyTagArrayOutput struct{ *pulumi.OutputState }
+
+func (GetApiKeyTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetApiKeyTag)(nil)).Elem()
+}
+
+func (o GetApiKeyTagArrayOutput) ToGetApiKeyTagArrayOutput() GetApiKeyTagArrayOutput {
+	return o
+}
+
+func (o GetApiKeyTagArrayOutput) ToGetApiKeyTagArrayOutputWithContext(ctx context.Context) GetApiKeyTagArrayOutput {
+	return o
+}
+
+func (o GetApiKeyTagArrayOutput) Index(i pulumi.IntInput) GetApiKeyTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetApiKeyTag {
+		return vs[0].([]GetApiKeyTag)[vs[1].(int)]
+	}).(GetApiKeyTagOutput)
+}
+
 type GetApiKeysData struct {
-	// Total external BYOK usage (in USD) for the API key
+	// Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
 	ByokUsage float64 `pulumi:"byokUsage"`
 	// External BYOK usage (in USD) for the current UTC day
 	ByokUsageDaily float64 `pulumi:"byokUsageDaily"`
-	// External BYOK usage (in USD) for current UTC month
+	// External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
 	ByokUsageMonthly float64 `pulumi:"byokUsageMonthly"`
 	// External BYOK usage (in USD) for the current UTC week (Monday-Sunday)
 	ByokUsageWeekly float64 `pulumi:"byokUsageWeekly"`
 	// ISO 8601 timestamp of when the API key was created
 	CreatedAt string `pulumi:"createdAt"`
-	// The user ID of the key creator. For organization-owned keys, this is the member who created the key. For individual users, this is the user's own ID.
+	// The user ID of the key creator. For organization-owned keys, this is the member who owns the key, or null for a workspace-owned key. It is also null when the management key lacks permission to view organization or workspace members, so null alone does not mean the key is workspace-owned. For individual users, this is the user's own ID.
 	CreatorUserId string `pulumi:"creatorUserId"`
 	// Whether the API key is disabled
 	Disabled bool `pulumi:"disabled"`
@@ -21686,7 +29623,7 @@ type GetApiKeysData struct {
 	ExternalUser string `pulumi:"externalUser"`
 	// Unique hash identifier for the API key
 	Hash string `pulumi:"hash"`
-	// Whether to include external BYOK usage in the credit limit
+	// Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
 	IncludeByokInLimit bool `pulumi:"includeByokInLimit"`
 	// Human-readable label for the API key
 	Label string `pulumi:"label"`
@@ -21694,21 +29631,23 @@ type GetApiKeysData struct {
 	LastUsedAt string `pulumi:"lastUsedAt"`
 	// Spending limit for the API key in USD
 	Limit float64 `pulumi:"limit"`
-	// Remaining spending limit in USD
+	// Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `includeByokInLimit` is true.
 	LimitRemaining float64 `pulumi:"limitRemaining"`
 	// Type of limit reset for the API key
 	LimitReset string `pulumi:"limitReset"`
 	// Name of the API key
 	Name string `pulumi:"name"`
+	// Custom key-value tags attached to this API key.
+	Tags []GetApiKeysDataTag `pulumi:"tags"`
 	// ISO 8601 timestamp of when the API key was last updated
 	UpdatedAt string `pulumi:"updatedAt"`
-	// Total OpenRouter credit usage (in USD) for the API key
+	// Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byokUsage`, but a BYOK platform fee, where charged, is credit spend and is included here.
 	Usage float64 `pulumi:"usage"`
-	// OpenRouter credit usage (in USD) for the current UTC day
+	// OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
 	UsageDaily float64 `pulumi:"usageDaily"`
-	// OpenRouter credit usage (in USD) for the current UTC month
+	// OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
 	UsageMonthly float64 `pulumi:"usageMonthly"`
-	// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
+	// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
 	UsageWeekly float64 `pulumi:"usageWeekly"`
 	// The workspace ID this API key belongs to.
 	WorkspaceId string `pulumi:"workspaceId"`
@@ -21726,17 +29665,17 @@ type GetApiKeysDataInput interface {
 }
 
 type GetApiKeysDataArgs struct {
-	// Total external BYOK usage (in USD) for the API key
+	// Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
 	ByokUsage pulumi.Float64Input `pulumi:"byokUsage"`
 	// External BYOK usage (in USD) for the current UTC day
 	ByokUsageDaily pulumi.Float64Input `pulumi:"byokUsageDaily"`
-	// External BYOK usage (in USD) for current UTC month
+	// External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
 	ByokUsageMonthly pulumi.Float64Input `pulumi:"byokUsageMonthly"`
 	// External BYOK usage (in USD) for the current UTC week (Monday-Sunday)
 	ByokUsageWeekly pulumi.Float64Input `pulumi:"byokUsageWeekly"`
 	// ISO 8601 timestamp of when the API key was created
 	CreatedAt pulumi.StringInput `pulumi:"createdAt"`
-	// The user ID of the key creator. For organization-owned keys, this is the member who created the key. For individual users, this is the user's own ID.
+	// The user ID of the key creator. For organization-owned keys, this is the member who owns the key, or null for a workspace-owned key. It is also null when the management key lacks permission to view organization or workspace members, so null alone does not mean the key is workspace-owned. For individual users, this is the user's own ID.
 	CreatorUserId pulumi.StringInput `pulumi:"creatorUserId"`
 	// Whether the API key is disabled
 	Disabled pulumi.BoolInput `pulumi:"disabled"`
@@ -21746,7 +29685,7 @@ type GetApiKeysDataArgs struct {
 	ExternalUser pulumi.StringInput `pulumi:"externalUser"`
 	// Unique hash identifier for the API key
 	Hash pulumi.StringInput `pulumi:"hash"`
-	// Whether to include external BYOK usage in the credit limit
+	// Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
 	IncludeByokInLimit pulumi.BoolInput `pulumi:"includeByokInLimit"`
 	// Human-readable label for the API key
 	Label pulumi.StringInput `pulumi:"label"`
@@ -21754,21 +29693,23 @@ type GetApiKeysDataArgs struct {
 	LastUsedAt pulumi.StringInput `pulumi:"lastUsedAt"`
 	// Spending limit for the API key in USD
 	Limit pulumi.Float64Input `pulumi:"limit"`
-	// Remaining spending limit in USD
+	// Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `includeByokInLimit` is true.
 	LimitRemaining pulumi.Float64Input `pulumi:"limitRemaining"`
 	// Type of limit reset for the API key
 	LimitReset pulumi.StringInput `pulumi:"limitReset"`
 	// Name of the API key
 	Name pulumi.StringInput `pulumi:"name"`
+	// Custom key-value tags attached to this API key.
+	Tags GetApiKeysDataTagArrayInput `pulumi:"tags"`
 	// ISO 8601 timestamp of when the API key was last updated
 	UpdatedAt pulumi.StringInput `pulumi:"updatedAt"`
-	// Total OpenRouter credit usage (in USD) for the API key
+	// Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byokUsage`, but a BYOK platform fee, where charged, is credit spend and is included here.
 	Usage pulumi.Float64Input `pulumi:"usage"`
-	// OpenRouter credit usage (in USD) for the current UTC day
+	// OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
 	UsageDaily pulumi.Float64Input `pulumi:"usageDaily"`
-	// OpenRouter credit usage (in USD) for the current UTC month
+	// OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
 	UsageMonthly pulumi.Float64Input `pulumi:"usageMonthly"`
-	// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
+	// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
 	UsageWeekly pulumi.Float64Input `pulumi:"usageWeekly"`
 	// The workspace ID this API key belongs to.
 	WorkspaceId pulumi.StringInput `pulumi:"workspaceId"`
@@ -21825,7 +29766,7 @@ func (o GetApiKeysDataOutput) ToGetApiKeysDataOutputWithContext(ctx context.Cont
 	return o
 }
 
-// Total external BYOK usage (in USD) for the API key
+// Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
 func (o GetApiKeysDataOutput) ByokUsage() pulumi.Float64Output {
 	return o.ApplyT(func(v GetApiKeysData) float64 { return v.ByokUsage }).(pulumi.Float64Output)
 }
@@ -21835,7 +29776,7 @@ func (o GetApiKeysDataOutput) ByokUsageDaily() pulumi.Float64Output {
 	return o.ApplyT(func(v GetApiKeysData) float64 { return v.ByokUsageDaily }).(pulumi.Float64Output)
 }
 
-// External BYOK usage (in USD) for current UTC month
+// External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
 func (o GetApiKeysDataOutput) ByokUsageMonthly() pulumi.Float64Output {
 	return o.ApplyT(func(v GetApiKeysData) float64 { return v.ByokUsageMonthly }).(pulumi.Float64Output)
 }
@@ -21850,7 +29791,7 @@ func (o GetApiKeysDataOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApiKeysData) string { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// The user ID of the key creator. For organization-owned keys, this is the member who created the key. For individual users, this is the user's own ID.
+// The user ID of the key creator. For organization-owned keys, this is the member who owns the key, or null for a workspace-owned key. It is also null when the management key lacks permission to view organization or workspace members, so null alone does not mean the key is workspace-owned. For individual users, this is the user's own ID.
 func (o GetApiKeysDataOutput) CreatorUserId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApiKeysData) string { return v.CreatorUserId }).(pulumi.StringOutput)
 }
@@ -21875,7 +29816,7 @@ func (o GetApiKeysDataOutput) Hash() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApiKeysData) string { return v.Hash }).(pulumi.StringOutput)
 }
 
-// Whether to include external BYOK usage in the credit limit
+// Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
 func (o GetApiKeysDataOutput) IncludeByokInLimit() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetApiKeysData) bool { return v.IncludeByokInLimit }).(pulumi.BoolOutput)
 }
@@ -21895,7 +29836,7 @@ func (o GetApiKeysDataOutput) Limit() pulumi.Float64Output {
 	return o.ApplyT(func(v GetApiKeysData) float64 { return v.Limit }).(pulumi.Float64Output)
 }
 
-// Remaining spending limit in USD
+// Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `includeByokInLimit` is true.
 func (o GetApiKeysDataOutput) LimitRemaining() pulumi.Float64Output {
 	return o.ApplyT(func(v GetApiKeysData) float64 { return v.LimitRemaining }).(pulumi.Float64Output)
 }
@@ -21910,27 +29851,32 @@ func (o GetApiKeysDataOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApiKeysData) string { return v.Name }).(pulumi.StringOutput)
 }
 
+// Custom key-value tags attached to this API key.
+func (o GetApiKeysDataOutput) Tags() GetApiKeysDataTagArrayOutput {
+	return o.ApplyT(func(v GetApiKeysData) []GetApiKeysDataTag { return v.Tags }).(GetApiKeysDataTagArrayOutput)
+}
+
 // ISO 8601 timestamp of when the API key was last updated
 func (o GetApiKeysDataOutput) UpdatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApiKeysData) string { return v.UpdatedAt }).(pulumi.StringOutput)
 }
 
-// Total OpenRouter credit usage (in USD) for the API key
+// Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byokUsage`, but a BYOK platform fee, where charged, is credit spend and is included here.
 func (o GetApiKeysDataOutput) Usage() pulumi.Float64Output {
 	return o.ApplyT(func(v GetApiKeysData) float64 { return v.Usage }).(pulumi.Float64Output)
 }
 
-// OpenRouter credit usage (in USD) for the current UTC day
+// OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
 func (o GetApiKeysDataOutput) UsageDaily() pulumi.Float64Output {
 	return o.ApplyT(func(v GetApiKeysData) float64 { return v.UsageDaily }).(pulumi.Float64Output)
 }
 
-// OpenRouter credit usage (in USD) for the current UTC month
+// OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
 func (o GetApiKeysDataOutput) UsageMonthly() pulumi.Float64Output {
 	return o.ApplyT(func(v GetApiKeysData) float64 { return v.UsageMonthly }).(pulumi.Float64Output)
 }
 
-// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
+// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
 func (o GetApiKeysDataOutput) UsageWeekly() pulumi.Float64Output {
 	return o.ApplyT(func(v GetApiKeysData) float64 { return v.UsageWeekly }).(pulumi.Float64Output)
 }
@@ -21960,6 +29906,112 @@ func (o GetApiKeysDataArrayOutput) Index(i pulumi.IntInput) GetApiKeysDataOutput
 	}).(GetApiKeysDataOutput)
 }
 
+type GetApiKeysDataTag struct {
+	// Tag key, as it was entered.
+	Key string `pulumi:"key"`
+	// Tag value, as it was entered, or null when the tag is just a key.
+	Value string `pulumi:"value"`
+}
+
+// GetApiKeysDataTagInput is an input type that accepts GetApiKeysDataTagArgs and GetApiKeysDataTagOutput values.
+// You can construct a concrete instance of `GetApiKeysDataTagInput` via:
+//
+//	GetApiKeysDataTagArgs{...}
+type GetApiKeysDataTagInput interface {
+	pulumi.Input
+
+	ToGetApiKeysDataTagOutput() GetApiKeysDataTagOutput
+	ToGetApiKeysDataTagOutputWithContext(context.Context) GetApiKeysDataTagOutput
+}
+
+type GetApiKeysDataTagArgs struct {
+	// Tag key, as it was entered.
+	Key pulumi.StringInput `pulumi:"key"`
+	// Tag value, as it was entered, or null when the tag is just a key.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetApiKeysDataTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetApiKeysDataTag)(nil)).Elem()
+}
+
+func (i GetApiKeysDataTagArgs) ToGetApiKeysDataTagOutput() GetApiKeysDataTagOutput {
+	return i.ToGetApiKeysDataTagOutputWithContext(context.Background())
+}
+
+func (i GetApiKeysDataTagArgs) ToGetApiKeysDataTagOutputWithContext(ctx context.Context) GetApiKeysDataTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetApiKeysDataTagOutput)
+}
+
+// GetApiKeysDataTagArrayInput is an input type that accepts GetApiKeysDataTagArray and GetApiKeysDataTagArrayOutput values.
+// You can construct a concrete instance of `GetApiKeysDataTagArrayInput` via:
+//
+//	GetApiKeysDataTagArray{ GetApiKeysDataTagArgs{...} }
+type GetApiKeysDataTagArrayInput interface {
+	pulumi.Input
+
+	ToGetApiKeysDataTagArrayOutput() GetApiKeysDataTagArrayOutput
+	ToGetApiKeysDataTagArrayOutputWithContext(context.Context) GetApiKeysDataTagArrayOutput
+}
+
+type GetApiKeysDataTagArray []GetApiKeysDataTagInput
+
+func (GetApiKeysDataTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetApiKeysDataTag)(nil)).Elem()
+}
+
+func (i GetApiKeysDataTagArray) ToGetApiKeysDataTagArrayOutput() GetApiKeysDataTagArrayOutput {
+	return i.ToGetApiKeysDataTagArrayOutputWithContext(context.Background())
+}
+
+func (i GetApiKeysDataTagArray) ToGetApiKeysDataTagArrayOutputWithContext(ctx context.Context) GetApiKeysDataTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetApiKeysDataTagArrayOutput)
+}
+
+type GetApiKeysDataTagOutput struct{ *pulumi.OutputState }
+
+func (GetApiKeysDataTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetApiKeysDataTag)(nil)).Elem()
+}
+
+func (o GetApiKeysDataTagOutput) ToGetApiKeysDataTagOutput() GetApiKeysDataTagOutput {
+	return o
+}
+
+func (o GetApiKeysDataTagOutput) ToGetApiKeysDataTagOutputWithContext(ctx context.Context) GetApiKeysDataTagOutput {
+	return o
+}
+
+// Tag key, as it was entered.
+func (o GetApiKeysDataTagOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApiKeysDataTag) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// Tag value, as it was entered, or null when the tag is just a key.
+func (o GetApiKeysDataTagOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetApiKeysDataTag) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetApiKeysDataTagArrayOutput struct{ *pulumi.OutputState }
+
+func (GetApiKeysDataTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetApiKeysDataTag)(nil)).Elem()
+}
+
+func (o GetApiKeysDataTagArrayOutput) ToGetApiKeysDataTagArrayOutput() GetApiKeysDataTagArrayOutput {
+	return o
+}
+
+func (o GetApiKeysDataTagArrayOutput) ToGetApiKeysDataTagArrayOutputWithContext(ctx context.Context) GetApiKeysDataTagArrayOutput {
+	return o
+}
+
+func (o GetApiKeysDataTagArrayOutput) Index(i pulumi.IntInput) GetApiKeysDataTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetApiKeysDataTag {
+		return vs[0].([]GetApiKeysDataTag)[vs[1].(int)]
+	}).(GetApiKeysDataTagOutput)
+}
+
 type GetByokKeysData struct {
 	// Optional allowlist of OpenRouter API key hashes (`api_keys.hash`) that may use this credential. `null` means no restriction. Keys newly added to a credential pinned to a workspace must be in that workspace; a listed key that has since moved to another workspace stays listed.
 	AllowedApiKeyHashes []string `pulumi:"allowedApiKeyHashes"`
@@ -21979,6 +30031,8 @@ type GetByokKeysData struct {
 	Id string `pulumi:"id"`
 	// Whether OpenRouter's shared endpoints on this provider are removed for every model, including models outside `allowedModels` and after all of your keys for the provider fail. The provider is skipped instead of spending OpenRouter credits. Only valid on non-fallback credentials.
 	IsByokOnly bool `pulumi:"isByokOnly"`
+	// Whether requests for the models this credential covers run only on exclusive credentials covering that model: never on another provider, a non-exclusive key, or OpenRouter's shared capacity. Every exclusive credential that covers the model and is eligible for the request may serve it, so two exclusive credentials with overlapping models share those models. Only credentials eligible for the request (its API key and member restrictions) count, so a request no exclusive credential is eligible for uses normal routing. A request for a model that an eligible exclusive credential covers returns a 404 when none of those credentials can serve it. The covered models are `allowedModels` when non-empty; with no or an empty `allowedModels`, an OpenAI, Anthropic, or Google credential covers every closed-weight model by that lab (for example every `openai/*` model except open-weight models such as `openai/gpt-oss-120b`, which stay on normal routing unless listed), and other providers must set a non-empty `allowedModels`. Only valid on non-fallback credentials.
+	IsExclusive bool `pulumi:"isExclusive"`
 	// Whether this credential is treated as a fallback — used only after non-fallback keys for the same provider have been tried. Cannot be combined with `isByokOnly`.
 	IsFallback bool `pulumi:"isFallback"`
 	// Whether OpenRouter's shared endpoints on this provider are removed for the models this credential applies to (its `allowedModels`, or every model when `null`). Requests for those models run only on your keys; models outside the allowlist may still fall back to shared capacity on this provider.
@@ -22025,6 +30079,8 @@ type GetByokKeysDataArgs struct {
 	Id pulumi.StringInput `pulumi:"id"`
 	// Whether OpenRouter's shared endpoints on this provider are removed for every model, including models outside `allowedModels` and after all of your keys for the provider fail. The provider is skipped instead of spending OpenRouter credits. Only valid on non-fallback credentials.
 	IsByokOnly pulumi.BoolInput `pulumi:"isByokOnly"`
+	// Whether requests for the models this credential covers run only on exclusive credentials covering that model: never on another provider, a non-exclusive key, or OpenRouter's shared capacity. Every exclusive credential that covers the model and is eligible for the request may serve it, so two exclusive credentials with overlapping models share those models. Only credentials eligible for the request (its API key and member restrictions) count, so a request no exclusive credential is eligible for uses normal routing. A request for a model that an eligible exclusive credential covers returns a 404 when none of those credentials can serve it. The covered models are `allowedModels` when non-empty; with no or an empty `allowedModels`, an OpenAI, Anthropic, or Google credential covers every closed-weight model by that lab (for example every `openai/*` model except open-weight models such as `openai/gpt-oss-120b`, which stay on normal routing unless listed), and other providers must set a non-empty `allowedModels`. Only valid on non-fallback credentials.
+	IsExclusive pulumi.BoolInput `pulumi:"isExclusive"`
 	// Whether this credential is treated as a fallback — used only after non-fallback keys for the same provider have been tried. Cannot be combined with `isByokOnly`.
 	IsFallback pulumi.BoolInput `pulumi:"isFallback"`
 	// Whether OpenRouter's shared endpoints on this provider are removed for the models this credential applies to (its `allowedModels`, or every model when `null`). Requests for those models run only on your keys; models outside the allowlist may still fall back to shared capacity on this provider.
@@ -22137,6 +30193,11 @@ func (o GetByokKeysDataOutput) IsByokOnly() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetByokKeysData) bool { return v.IsByokOnly }).(pulumi.BoolOutput)
 }
 
+// Whether requests for the models this credential covers run only on exclusive credentials covering that model: never on another provider, a non-exclusive key, or OpenRouter's shared capacity. Every exclusive credential that covers the model and is eligible for the request may serve it, so two exclusive credentials with overlapping models share those models. Only credentials eligible for the request (its API key and member restrictions) count, so a request no exclusive credential is eligible for uses normal routing. A request for a model that an eligible exclusive credential covers returns a 404 when none of those credentials can serve it. The covered models are `allowedModels` when non-empty; with no or an empty `allowedModels`, an OpenAI, Anthropic, or Google credential covers every closed-weight model by that lab (for example every `openai/*` model except open-weight models such as `openai/gpt-oss-120b`, which stay on normal routing unless listed), and other providers must set a non-empty `allowedModels`. Only valid on non-fallback credentials.
+func (o GetByokKeysDataOutput) IsExclusive() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetByokKeysData) bool { return v.IsExclusive }).(pulumi.BoolOutput)
+}
+
 // Whether this credential is treated as a fallback — used only after non-fallback keys for the same provider have been tried. Cannot be combined with `isByokOnly`.
 func (o GetByokKeysDataOutput) IsFallback() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetByokKeysData) bool { return v.IsFallback }).(pulumi.BoolOutput)
@@ -22193,6 +30254,10 @@ func (o GetByokKeysDataArrayOutput) Index(i pulumi.IntInput) GetByokKeysDataOutp
 }
 
 type GetCreditsData struct {
+	// Total credits across active (unexpired, non-exhausted) credit pool grants; omitted when the account has none. Grants may expire or carry model, provider, or author restrictions.
+	GrantCredits float64 `pulumi:"grantCredits"`
+	// Total credits used across active (unexpired, non-exhausted) credit pool grants, including pending reservations; omitted when the account has none.
+	GrantUsage float64 `pulumi:"grantUsage"`
 	// Total credits purchased
 	TotalCredits float64 `pulumi:"totalCredits"`
 	// Total credits used
@@ -22211,6 +30276,10 @@ type GetCreditsDataInput interface {
 }
 
 type GetCreditsDataArgs struct {
+	// Total credits across active (unexpired, non-exhausted) credit pool grants; omitted when the account has none. Grants may expire or carry model, provider, or author restrictions.
+	GrantCredits pulumi.Float64Input `pulumi:"grantCredits"`
+	// Total credits used across active (unexpired, non-exhausted) credit pool grants, including pending reservations; omitted when the account has none.
+	GrantUsage pulumi.Float64Input `pulumi:"grantUsage"`
 	// Total credits purchased
 	TotalCredits pulumi.Float64Input `pulumi:"totalCredits"`
 	// Total credits used
@@ -22243,6 +30312,16 @@ func (o GetCreditsDataOutput) ToGetCreditsDataOutputWithContext(ctx context.Cont
 	return o
 }
 
+// Total credits across active (unexpired, non-exhausted) credit pool grants; omitted when the account has none. Grants may expire or carry model, provider, or author restrictions.
+func (o GetCreditsDataOutput) GrantCredits() pulumi.Float64Output {
+	return o.ApplyT(func(v GetCreditsData) float64 { return v.GrantCredits }).(pulumi.Float64Output)
+}
+
+// Total credits used across active (unexpired, non-exhausted) credit pool grants, including pending reservations; omitted when the account has none.
+func (o GetCreditsDataOutput) GrantUsage() pulumi.Float64Output {
+	return o.ApplyT(func(v GetCreditsData) float64 { return v.GrantUsage }).(pulumi.Float64Output)
+}
+
 // Total credits purchased
 func (o GetCreditsDataOutput) TotalCredits() pulumi.Float64Output {
 	return o.ApplyT(func(v GetCreditsData) float64 { return v.TotalCredits }).(pulumi.Float64Output)
@@ -22260,6 +30339,8 @@ type GetGuardrailContentFilter struct {
 	IsEnforced bool `pulumi:"isEnforced"`
 	// Optional label used in redaction placeholders or error messages
 	Label string `pulumi:"label"`
+	// Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+	Name string `pulumi:"name"`
 	// A regex pattern to match against request content
 	Pattern string `pulumi:"pattern"`
 }
@@ -22282,6 +30363,8 @@ type GetGuardrailContentFilterArgs struct {
 	IsEnforced pulumi.BoolInput `pulumi:"isEnforced"`
 	// Optional label used in redaction placeholders or error messages
 	Label pulumi.StringInput `pulumi:"label"`
+	// Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+	Name pulumi.StringInput `pulumi:"name"`
 	// A regex pattern to match against request content
 	Pattern pulumi.StringInput `pulumi:"pattern"`
 }
@@ -22350,6 +30433,11 @@ func (o GetGuardrailContentFilterOutput) IsEnforced() pulumi.BoolOutput {
 // Optional label used in redaction placeholders or error messages
 func (o GetGuardrailContentFilterOutput) Label() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGuardrailContentFilter) string { return v.Label }).(pulumi.StringOutput)
+}
+
+// Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+func (o GetGuardrailContentFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailContentFilter) string { return v.Name }).(pulumi.StringOutput)
 }
 
 // A regex pattern to match against request content
@@ -22794,9 +30882,2024 @@ func (o GetGuardrailMemberAssignmentsDataArrayOutput) Index(i pulumi.IntInput) G
 	}).(GetGuardrailMemberAssignmentsDataOutput)
 }
 
+type GetGuardrailPolicyBudgetConfig struct {
+	// Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
+	IncludeByokInBudgets bool `pulumi:"includeByokInBudgets"`
+	// Spending limit in USD
+	LimitUsd float64 `pulumi:"limitUsd"`
+	// Interval at which the limit resets (daily, weekly, monthly)
+	ResetInterval string `pulumi:"resetInterval"`
+}
+
+// GetGuardrailPolicyBudgetConfigInput is an input type that accepts GetGuardrailPolicyBudgetConfigArgs and GetGuardrailPolicyBudgetConfigOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyBudgetConfigInput` via:
+//
+//	GetGuardrailPolicyBudgetConfigArgs{...}
+type GetGuardrailPolicyBudgetConfigInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyBudgetConfigOutput() GetGuardrailPolicyBudgetConfigOutput
+	ToGetGuardrailPolicyBudgetConfigOutputWithContext(context.Context) GetGuardrailPolicyBudgetConfigOutput
+}
+
+type GetGuardrailPolicyBudgetConfigArgs struct {
+	// Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
+	IncludeByokInBudgets pulumi.BoolInput `pulumi:"includeByokInBudgets"`
+	// Spending limit in USD
+	LimitUsd pulumi.Float64Input `pulumi:"limitUsd"`
+	// Interval at which the limit resets (daily, weekly, monthly)
+	ResetInterval pulumi.StringInput `pulumi:"resetInterval"`
+}
+
+func (GetGuardrailPolicyBudgetConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyBudgetConfig)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyBudgetConfigArgs) ToGetGuardrailPolicyBudgetConfigOutput() GetGuardrailPolicyBudgetConfigOutput {
+	return i.ToGetGuardrailPolicyBudgetConfigOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyBudgetConfigArgs) ToGetGuardrailPolicyBudgetConfigOutputWithContext(ctx context.Context) GetGuardrailPolicyBudgetConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyBudgetConfigOutput)
+}
+
+type GetGuardrailPolicyBudgetConfigOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyBudgetConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyBudgetConfig)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyBudgetConfigOutput) ToGetGuardrailPolicyBudgetConfigOutput() GetGuardrailPolicyBudgetConfigOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyBudgetConfigOutput) ToGetGuardrailPolicyBudgetConfigOutputWithContext(ctx context.Context) GetGuardrailPolicyBudgetConfigOutput {
+	return o
+}
+
+// Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
+func (o GetGuardrailPolicyBudgetConfigOutput) IncludeByokInBudgets() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyBudgetConfig) bool { return v.IncludeByokInBudgets }).(pulumi.BoolOutput)
+}
+
+// Spending limit in USD
+func (o GetGuardrailPolicyBudgetConfigOutput) LimitUsd() pulumi.Float64Output {
+	return o.ApplyT(func(v GetGuardrailPolicyBudgetConfig) float64 { return v.LimitUsd }).(pulumi.Float64Output)
+}
+
+// Interval at which the limit resets (daily, weekly, monthly)
+func (o GetGuardrailPolicyBudgetConfigOutput) ResetInterval() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyBudgetConfig) string { return v.ResetInterval }).(pulumi.StringOutput)
+}
+
+type GetGuardrailPolicyCapacityConfig struct {
+	// Distinct dimensions defining each rate-limit bucket. Must include `member` or `apiKey` and end with `model`.
+	BucketBies []string `pulumi:"bucketBies"`
+	// One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
+	Limits []GetGuardrailPolicyCapacityConfigLimit `pulumi:"limits"`
+}
+
+// GetGuardrailPolicyCapacityConfigInput is an input type that accepts GetGuardrailPolicyCapacityConfigArgs and GetGuardrailPolicyCapacityConfigOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyCapacityConfigInput` via:
+//
+//	GetGuardrailPolicyCapacityConfigArgs{...}
+type GetGuardrailPolicyCapacityConfigInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyCapacityConfigOutput() GetGuardrailPolicyCapacityConfigOutput
+	ToGetGuardrailPolicyCapacityConfigOutputWithContext(context.Context) GetGuardrailPolicyCapacityConfigOutput
+}
+
+type GetGuardrailPolicyCapacityConfigArgs struct {
+	// Distinct dimensions defining each rate-limit bucket. Must include `member` or `apiKey` and end with `model`.
+	BucketBies pulumi.StringArrayInput `pulumi:"bucketBies"`
+	// One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
+	Limits GetGuardrailPolicyCapacityConfigLimitArrayInput `pulumi:"limits"`
+}
+
+func (GetGuardrailPolicyCapacityConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyCapacityConfig)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyCapacityConfigArgs) ToGetGuardrailPolicyCapacityConfigOutput() GetGuardrailPolicyCapacityConfigOutput {
+	return i.ToGetGuardrailPolicyCapacityConfigOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyCapacityConfigArgs) ToGetGuardrailPolicyCapacityConfigOutputWithContext(ctx context.Context) GetGuardrailPolicyCapacityConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyCapacityConfigOutput)
+}
+
+type GetGuardrailPolicyCapacityConfigOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyCapacityConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyCapacityConfig)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyCapacityConfigOutput) ToGetGuardrailPolicyCapacityConfigOutput() GetGuardrailPolicyCapacityConfigOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyCapacityConfigOutput) ToGetGuardrailPolicyCapacityConfigOutputWithContext(ctx context.Context) GetGuardrailPolicyCapacityConfigOutput {
+	return o
+}
+
+// Distinct dimensions defining each rate-limit bucket. Must include `member` or `apiKey` and end with `model`.
+func (o GetGuardrailPolicyCapacityConfigOutput) BucketBies() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyCapacityConfig) []string { return v.BucketBies }).(pulumi.StringArrayOutput)
+}
+
+// One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
+func (o GetGuardrailPolicyCapacityConfigOutput) Limits() GetGuardrailPolicyCapacityConfigLimitArrayOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyCapacityConfig) []GetGuardrailPolicyCapacityConfigLimit { return v.Limits }).(GetGuardrailPolicyCapacityConfigLimitArrayOutput)
+}
+
+type GetGuardrailPolicyCapacityConfigLimit struct {
+	// Bucket capacity and per-minute refill rate.
+	Limit int `pulumi:"limit"`
+	// Either `"all"` to cover every model or a non-empty list of exact model slugs.
+	Models GetGuardrailPolicyCapacityConfigLimitModels `pulumi:"models"`
+	// Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).
+	Unit string `pulumi:"unit"`
+}
+
+// GetGuardrailPolicyCapacityConfigLimitInput is an input type that accepts GetGuardrailPolicyCapacityConfigLimitArgs and GetGuardrailPolicyCapacityConfigLimitOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyCapacityConfigLimitInput` via:
+//
+//	GetGuardrailPolicyCapacityConfigLimitArgs{...}
+type GetGuardrailPolicyCapacityConfigLimitInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyCapacityConfigLimitOutput() GetGuardrailPolicyCapacityConfigLimitOutput
+	ToGetGuardrailPolicyCapacityConfigLimitOutputWithContext(context.Context) GetGuardrailPolicyCapacityConfigLimitOutput
+}
+
+type GetGuardrailPolicyCapacityConfigLimitArgs struct {
+	// Bucket capacity and per-minute refill rate.
+	Limit pulumi.IntInput `pulumi:"limit"`
+	// Either `"all"` to cover every model or a non-empty list of exact model slugs.
+	Models GetGuardrailPolicyCapacityConfigLimitModelsInput `pulumi:"models"`
+	// Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).
+	Unit pulumi.StringInput `pulumi:"unit"`
+}
+
+func (GetGuardrailPolicyCapacityConfigLimitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyCapacityConfigLimit)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyCapacityConfigLimitArgs) ToGetGuardrailPolicyCapacityConfigLimitOutput() GetGuardrailPolicyCapacityConfigLimitOutput {
+	return i.ToGetGuardrailPolicyCapacityConfigLimitOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyCapacityConfigLimitArgs) ToGetGuardrailPolicyCapacityConfigLimitOutputWithContext(ctx context.Context) GetGuardrailPolicyCapacityConfigLimitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyCapacityConfigLimitOutput)
+}
+
+// GetGuardrailPolicyCapacityConfigLimitArrayInput is an input type that accepts GetGuardrailPolicyCapacityConfigLimitArray and GetGuardrailPolicyCapacityConfigLimitArrayOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyCapacityConfigLimitArrayInput` via:
+//
+//	GetGuardrailPolicyCapacityConfigLimitArray{ GetGuardrailPolicyCapacityConfigLimitArgs{...} }
+type GetGuardrailPolicyCapacityConfigLimitArrayInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyCapacityConfigLimitArrayOutput() GetGuardrailPolicyCapacityConfigLimitArrayOutput
+	ToGetGuardrailPolicyCapacityConfigLimitArrayOutputWithContext(context.Context) GetGuardrailPolicyCapacityConfigLimitArrayOutput
+}
+
+type GetGuardrailPolicyCapacityConfigLimitArray []GetGuardrailPolicyCapacityConfigLimitInput
+
+func (GetGuardrailPolicyCapacityConfigLimitArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGuardrailPolicyCapacityConfigLimit)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyCapacityConfigLimitArray) ToGetGuardrailPolicyCapacityConfigLimitArrayOutput() GetGuardrailPolicyCapacityConfigLimitArrayOutput {
+	return i.ToGetGuardrailPolicyCapacityConfigLimitArrayOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyCapacityConfigLimitArray) ToGetGuardrailPolicyCapacityConfigLimitArrayOutputWithContext(ctx context.Context) GetGuardrailPolicyCapacityConfigLimitArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyCapacityConfigLimitArrayOutput)
+}
+
+type GetGuardrailPolicyCapacityConfigLimitOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyCapacityConfigLimitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyCapacityConfigLimit)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyCapacityConfigLimitOutput) ToGetGuardrailPolicyCapacityConfigLimitOutput() GetGuardrailPolicyCapacityConfigLimitOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyCapacityConfigLimitOutput) ToGetGuardrailPolicyCapacityConfigLimitOutputWithContext(ctx context.Context) GetGuardrailPolicyCapacityConfigLimitOutput {
+	return o
+}
+
+// Bucket capacity and per-minute refill rate.
+func (o GetGuardrailPolicyCapacityConfigLimitOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyCapacityConfigLimit) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// Either `"all"` to cover every model or a non-empty list of exact model slugs.
+func (o GetGuardrailPolicyCapacityConfigLimitOutput) Models() GetGuardrailPolicyCapacityConfigLimitModelsOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyCapacityConfigLimit) GetGuardrailPolicyCapacityConfigLimitModels {
+		return v.Models
+	}).(GetGuardrailPolicyCapacityConfigLimitModelsOutput)
+}
+
+// Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).
+func (o GetGuardrailPolicyCapacityConfigLimitOutput) Unit() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyCapacityConfigLimit) string { return v.Unit }).(pulumi.StringOutput)
+}
+
+type GetGuardrailPolicyCapacityConfigLimitArrayOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyCapacityConfigLimitArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGuardrailPolicyCapacityConfigLimit)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyCapacityConfigLimitArrayOutput) ToGetGuardrailPolicyCapacityConfigLimitArrayOutput() GetGuardrailPolicyCapacityConfigLimitArrayOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyCapacityConfigLimitArrayOutput) ToGetGuardrailPolicyCapacityConfigLimitArrayOutputWithContext(ctx context.Context) GetGuardrailPolicyCapacityConfigLimitArrayOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyCapacityConfigLimitArrayOutput) Index(i pulumi.IntInput) GetGuardrailPolicyCapacityConfigLimitOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetGuardrailPolicyCapacityConfigLimit {
+		return vs[0].([]GetGuardrailPolicyCapacityConfigLimit)[vs[1].(int)]
+	}).(GetGuardrailPolicyCapacityConfigLimitOutput)
+}
+
+type GetGuardrailPolicyCapacityConfigLimitModels struct {
+	ArrayOfStrs []string `pulumi:"arrayOfStrs"`
+	// Apply this limit to every model.
+	ModelsEnum string `pulumi:"modelsEnum"`
+}
+
+// GetGuardrailPolicyCapacityConfigLimitModelsInput is an input type that accepts GetGuardrailPolicyCapacityConfigLimitModelsArgs and GetGuardrailPolicyCapacityConfigLimitModelsOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyCapacityConfigLimitModelsInput` via:
+//
+//	GetGuardrailPolicyCapacityConfigLimitModelsArgs{...}
+type GetGuardrailPolicyCapacityConfigLimitModelsInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyCapacityConfigLimitModelsOutput() GetGuardrailPolicyCapacityConfigLimitModelsOutput
+	ToGetGuardrailPolicyCapacityConfigLimitModelsOutputWithContext(context.Context) GetGuardrailPolicyCapacityConfigLimitModelsOutput
+}
+
+type GetGuardrailPolicyCapacityConfigLimitModelsArgs struct {
+	ArrayOfStrs pulumi.StringArrayInput `pulumi:"arrayOfStrs"`
+	// Apply this limit to every model.
+	ModelsEnum pulumi.StringInput `pulumi:"modelsEnum"`
+}
+
+func (GetGuardrailPolicyCapacityConfigLimitModelsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyCapacityConfigLimitModels)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyCapacityConfigLimitModelsArgs) ToGetGuardrailPolicyCapacityConfigLimitModelsOutput() GetGuardrailPolicyCapacityConfigLimitModelsOutput {
+	return i.ToGetGuardrailPolicyCapacityConfigLimitModelsOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyCapacityConfigLimitModelsArgs) ToGetGuardrailPolicyCapacityConfigLimitModelsOutputWithContext(ctx context.Context) GetGuardrailPolicyCapacityConfigLimitModelsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyCapacityConfigLimitModelsOutput)
+}
+
+type GetGuardrailPolicyCapacityConfigLimitModelsOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyCapacityConfigLimitModelsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyCapacityConfigLimitModels)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyCapacityConfigLimitModelsOutput) ToGetGuardrailPolicyCapacityConfigLimitModelsOutput() GetGuardrailPolicyCapacityConfigLimitModelsOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyCapacityConfigLimitModelsOutput) ToGetGuardrailPolicyCapacityConfigLimitModelsOutputWithContext(ctx context.Context) GetGuardrailPolicyCapacityConfigLimitModelsOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyCapacityConfigLimitModelsOutput) ArrayOfStrs() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyCapacityConfigLimitModels) []string { return v.ArrayOfStrs }).(pulumi.StringArrayOutput)
+}
+
+// Apply this limit to every model.
+func (o GetGuardrailPolicyCapacityConfigLimitModelsOutput) ModelsEnum() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyCapacityConfigLimitModels) string { return v.ModelsEnum }).(pulumi.StringOutput)
+}
+
+type GetGuardrailPolicyModelAvailabilityConfig struct {
+	AllowProvisionalProviders      bool     `pulumi:"allowProvisionalProviders"`
+	AllowSafetyRetentionGoogle     bool     `pulumi:"allowSafetyRetentionGoogle"`
+	AllowSafetyRetentionOpenai     bool     `pulumi:"allowSafetyRetentionOpenai"`
+	AllowSafetyRetentionOther      bool     `pulumi:"allowSafetyRetentionOther"`
+	AllowedDataRegions             []string `pulumi:"allowedDataRegions"`
+	AllowedModels                  []string `pulumi:"allowedModels"`
+	AllowedProviders               []string `pulumi:"allowedProviders"`
+	EnableFreeModelPublication     bool     `pulumi:"enableFreeModelPublication"`
+	EnableFreeModelTraining        bool     `pulumi:"enableFreeModelTraining"`
+	EnablePaidModelTraining        bool     `pulumi:"enablePaidModelTraining"`
+	EnforceFirstPartyHarnessModels bool     `pulumi:"enforceFirstPartyHarnessModels"`
+	EnforceVerifiedZdr             bool     `pulumi:"enforceVerifiedZdr"`
+	EnforceZdr                     bool     `pulumi:"enforceZdr"`
+	EnforceZdrAnthropic            bool     `pulumi:"enforceZdrAnthropic"`
+	EnforceZdrGoogle               bool     `pulumi:"enforceZdrGoogle"`
+	EnforceZdrOpenai               bool     `pulumi:"enforceZdrOpenai"`
+	EnforceZdrOther                bool     `pulumi:"enforceZdrOther"`
+	EnforceZdrXai                  bool     `pulumi:"enforceZdrXai"`
+	// Model identifiers to exclude from routing (slug or canonicalSlug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
+	IgnoredModels           []string `pulumi:"ignoredModels"`
+	IgnoredProviders        []string `pulumi:"ignoredProviders"`
+	PlatformBannedAuthors   []string `pulumi:"platformBannedAuthors"`
+	PlatformBannedModels    []string `pulumi:"platformBannedModels"`
+	PlatformBannedProviders []string `pulumi:"platformBannedProviders"`
+	RequireEuDataRegion     bool     `pulumi:"requireEuDataRegion"`
+}
+
+// GetGuardrailPolicyModelAvailabilityConfigInput is an input type that accepts GetGuardrailPolicyModelAvailabilityConfigArgs and GetGuardrailPolicyModelAvailabilityConfigOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyModelAvailabilityConfigInput` via:
+//
+//	GetGuardrailPolicyModelAvailabilityConfigArgs{...}
+type GetGuardrailPolicyModelAvailabilityConfigInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyModelAvailabilityConfigOutput() GetGuardrailPolicyModelAvailabilityConfigOutput
+	ToGetGuardrailPolicyModelAvailabilityConfigOutputWithContext(context.Context) GetGuardrailPolicyModelAvailabilityConfigOutput
+}
+
+type GetGuardrailPolicyModelAvailabilityConfigArgs struct {
+	AllowProvisionalProviders      pulumi.BoolInput        `pulumi:"allowProvisionalProviders"`
+	AllowSafetyRetentionGoogle     pulumi.BoolInput        `pulumi:"allowSafetyRetentionGoogle"`
+	AllowSafetyRetentionOpenai     pulumi.BoolInput        `pulumi:"allowSafetyRetentionOpenai"`
+	AllowSafetyRetentionOther      pulumi.BoolInput        `pulumi:"allowSafetyRetentionOther"`
+	AllowedDataRegions             pulumi.StringArrayInput `pulumi:"allowedDataRegions"`
+	AllowedModels                  pulumi.StringArrayInput `pulumi:"allowedModels"`
+	AllowedProviders               pulumi.StringArrayInput `pulumi:"allowedProviders"`
+	EnableFreeModelPublication     pulumi.BoolInput        `pulumi:"enableFreeModelPublication"`
+	EnableFreeModelTraining        pulumi.BoolInput        `pulumi:"enableFreeModelTraining"`
+	EnablePaidModelTraining        pulumi.BoolInput        `pulumi:"enablePaidModelTraining"`
+	EnforceFirstPartyHarnessModels pulumi.BoolInput        `pulumi:"enforceFirstPartyHarnessModels"`
+	EnforceVerifiedZdr             pulumi.BoolInput        `pulumi:"enforceVerifiedZdr"`
+	EnforceZdr                     pulumi.BoolInput        `pulumi:"enforceZdr"`
+	EnforceZdrAnthropic            pulumi.BoolInput        `pulumi:"enforceZdrAnthropic"`
+	EnforceZdrGoogle               pulumi.BoolInput        `pulumi:"enforceZdrGoogle"`
+	EnforceZdrOpenai               pulumi.BoolInput        `pulumi:"enforceZdrOpenai"`
+	EnforceZdrOther                pulumi.BoolInput        `pulumi:"enforceZdrOther"`
+	EnforceZdrXai                  pulumi.BoolInput        `pulumi:"enforceZdrXai"`
+	// Model identifiers to exclude from routing (slug or canonicalSlug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
+	IgnoredModels           pulumi.StringArrayInput `pulumi:"ignoredModels"`
+	IgnoredProviders        pulumi.StringArrayInput `pulumi:"ignoredProviders"`
+	PlatformBannedAuthors   pulumi.StringArrayInput `pulumi:"platformBannedAuthors"`
+	PlatformBannedModels    pulumi.StringArrayInput `pulumi:"platformBannedModels"`
+	PlatformBannedProviders pulumi.StringArrayInput `pulumi:"platformBannedProviders"`
+	RequireEuDataRegion     pulumi.BoolInput        `pulumi:"requireEuDataRegion"`
+}
+
+func (GetGuardrailPolicyModelAvailabilityConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyModelAvailabilityConfig)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyModelAvailabilityConfigArgs) ToGetGuardrailPolicyModelAvailabilityConfigOutput() GetGuardrailPolicyModelAvailabilityConfigOutput {
+	return i.ToGetGuardrailPolicyModelAvailabilityConfigOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyModelAvailabilityConfigArgs) ToGetGuardrailPolicyModelAvailabilityConfigOutputWithContext(ctx context.Context) GetGuardrailPolicyModelAvailabilityConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyModelAvailabilityConfigOutput)
+}
+
+type GetGuardrailPolicyModelAvailabilityConfigOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyModelAvailabilityConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyModelAvailabilityConfig)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyModelAvailabilityConfigOutput) ToGetGuardrailPolicyModelAvailabilityConfigOutput() GetGuardrailPolicyModelAvailabilityConfigOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModelAvailabilityConfigOutput) ToGetGuardrailPolicyModelAvailabilityConfigOutputWithContext(ctx context.Context) GetGuardrailPolicyModelAvailabilityConfigOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModelAvailabilityConfigOutput) AllowProvisionalProviders() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModelAvailabilityConfig) bool { return v.AllowProvisionalProviders }).(pulumi.BoolOutput)
+}
+
+func (o GetGuardrailPolicyModelAvailabilityConfigOutput) AllowSafetyRetentionGoogle() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModelAvailabilityConfig) bool { return v.AllowSafetyRetentionGoogle }).(pulumi.BoolOutput)
+}
+
+func (o GetGuardrailPolicyModelAvailabilityConfigOutput) AllowSafetyRetentionOpenai() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModelAvailabilityConfig) bool { return v.AllowSafetyRetentionOpenai }).(pulumi.BoolOutput)
+}
+
+func (o GetGuardrailPolicyModelAvailabilityConfigOutput) AllowSafetyRetentionOther() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModelAvailabilityConfig) bool { return v.AllowSafetyRetentionOther }).(pulumi.BoolOutput)
+}
+
+func (o GetGuardrailPolicyModelAvailabilityConfigOutput) AllowedDataRegions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModelAvailabilityConfig) []string { return v.AllowedDataRegions }).(pulumi.StringArrayOutput)
+}
+
+func (o GetGuardrailPolicyModelAvailabilityConfigOutput) AllowedModels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModelAvailabilityConfig) []string { return v.AllowedModels }).(pulumi.StringArrayOutput)
+}
+
+func (o GetGuardrailPolicyModelAvailabilityConfigOutput) AllowedProviders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModelAvailabilityConfig) []string { return v.AllowedProviders }).(pulumi.StringArrayOutput)
+}
+
+func (o GetGuardrailPolicyModelAvailabilityConfigOutput) EnableFreeModelPublication() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModelAvailabilityConfig) bool { return v.EnableFreeModelPublication }).(pulumi.BoolOutput)
+}
+
+func (o GetGuardrailPolicyModelAvailabilityConfigOutput) EnableFreeModelTraining() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModelAvailabilityConfig) bool { return v.EnableFreeModelTraining }).(pulumi.BoolOutput)
+}
+
+func (o GetGuardrailPolicyModelAvailabilityConfigOutput) EnablePaidModelTraining() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModelAvailabilityConfig) bool { return v.EnablePaidModelTraining }).(pulumi.BoolOutput)
+}
+
+func (o GetGuardrailPolicyModelAvailabilityConfigOutput) EnforceFirstPartyHarnessModels() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModelAvailabilityConfig) bool { return v.EnforceFirstPartyHarnessModels }).(pulumi.BoolOutput)
+}
+
+func (o GetGuardrailPolicyModelAvailabilityConfigOutput) EnforceVerifiedZdr() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModelAvailabilityConfig) bool { return v.EnforceVerifiedZdr }).(pulumi.BoolOutput)
+}
+
+func (o GetGuardrailPolicyModelAvailabilityConfigOutput) EnforceZdr() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModelAvailabilityConfig) bool { return v.EnforceZdr }).(pulumi.BoolOutput)
+}
+
+func (o GetGuardrailPolicyModelAvailabilityConfigOutput) EnforceZdrAnthropic() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModelAvailabilityConfig) bool { return v.EnforceZdrAnthropic }).(pulumi.BoolOutput)
+}
+
+func (o GetGuardrailPolicyModelAvailabilityConfigOutput) EnforceZdrGoogle() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModelAvailabilityConfig) bool { return v.EnforceZdrGoogle }).(pulumi.BoolOutput)
+}
+
+func (o GetGuardrailPolicyModelAvailabilityConfigOutput) EnforceZdrOpenai() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModelAvailabilityConfig) bool { return v.EnforceZdrOpenai }).(pulumi.BoolOutput)
+}
+
+func (o GetGuardrailPolicyModelAvailabilityConfigOutput) EnforceZdrOther() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModelAvailabilityConfig) bool { return v.EnforceZdrOther }).(pulumi.BoolOutput)
+}
+
+func (o GetGuardrailPolicyModelAvailabilityConfigOutput) EnforceZdrXai() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModelAvailabilityConfig) bool { return v.EnforceZdrXai }).(pulumi.BoolOutput)
+}
+
+// Model identifiers to exclude from routing (slug or canonicalSlug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
+func (o GetGuardrailPolicyModelAvailabilityConfigOutput) IgnoredModels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModelAvailabilityConfig) []string { return v.IgnoredModels }).(pulumi.StringArrayOutput)
+}
+
+func (o GetGuardrailPolicyModelAvailabilityConfigOutput) IgnoredProviders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModelAvailabilityConfig) []string { return v.IgnoredProviders }).(pulumi.StringArrayOutput)
+}
+
+func (o GetGuardrailPolicyModelAvailabilityConfigOutput) PlatformBannedAuthors() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModelAvailabilityConfig) []string { return v.PlatformBannedAuthors }).(pulumi.StringArrayOutput)
+}
+
+func (o GetGuardrailPolicyModelAvailabilityConfigOutput) PlatformBannedModels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModelAvailabilityConfig) []string { return v.PlatformBannedModels }).(pulumi.StringArrayOutput)
+}
+
+func (o GetGuardrailPolicyModelAvailabilityConfigOutput) PlatformBannedProviders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModelAvailabilityConfig) []string { return v.PlatformBannedProviders }).(pulumi.StringArrayOutput)
+}
+
+func (o GetGuardrailPolicyModelAvailabilityConfigOutput) RequireEuDataRegion() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModelAvailabilityConfig) bool { return v.RequireEuDataRegion }).(pulumi.BoolOutput)
+}
+
+type GetGuardrailPolicyModerationConfig struct {
+	Armor                               GetGuardrailPolicyModerationConfigArmor                  `pulumi:"armor"`
+	BroadcastModelArmorFlaggedRequests  bool                                                     `pulumi:"broadcastModelArmorFlaggedRequests"`
+	ContentFilterBuiltins               []GetGuardrailPolicyModerationConfigContentFilterBuiltin `pulumi:"contentFilterBuiltins"`
+	ContentFilters                      []GetGuardrailPolicyModerationConfigContentFilter        `pulumi:"contentFilters"`
+	EnableModelArmorInjectionProtection bool                                                     `pulumi:"enableModelArmorInjectionProtection"`
+	LakeraInjectionProtectionMode       string                                                   `pulumi:"lakeraInjectionProtectionMode"`
+	ModelArmorInjectionConfidenceLevel  string                                                   `pulumi:"modelArmorInjectionConfidenceLevel"`
+	ModelArmorInjectionProtectionMode   string                                                   `pulumi:"modelArmorInjectionProtectionMode"`
+	PlatformImageModeratedProviders     []string                                                 `pulumi:"platformImageModeratedProviders"`
+	PlatformModeratedProviders          []string                                                 `pulumi:"platformModeratedProviders"`
+}
+
+// GetGuardrailPolicyModerationConfigInput is an input type that accepts GetGuardrailPolicyModerationConfigArgs and GetGuardrailPolicyModerationConfigOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyModerationConfigInput` via:
+//
+//	GetGuardrailPolicyModerationConfigArgs{...}
+type GetGuardrailPolicyModerationConfigInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyModerationConfigOutput() GetGuardrailPolicyModerationConfigOutput
+	ToGetGuardrailPolicyModerationConfigOutputWithContext(context.Context) GetGuardrailPolicyModerationConfigOutput
+}
+
+type GetGuardrailPolicyModerationConfigArgs struct {
+	Armor                               GetGuardrailPolicyModerationConfigArmorInput                     `pulumi:"armor"`
+	BroadcastModelArmorFlaggedRequests  pulumi.BoolInput                                                 `pulumi:"broadcastModelArmorFlaggedRequests"`
+	ContentFilterBuiltins               GetGuardrailPolicyModerationConfigContentFilterBuiltinArrayInput `pulumi:"contentFilterBuiltins"`
+	ContentFilters                      GetGuardrailPolicyModerationConfigContentFilterArrayInput        `pulumi:"contentFilters"`
+	EnableModelArmorInjectionProtection pulumi.BoolInput                                                 `pulumi:"enableModelArmorInjectionProtection"`
+	LakeraInjectionProtectionMode       pulumi.StringInput                                               `pulumi:"lakeraInjectionProtectionMode"`
+	ModelArmorInjectionConfidenceLevel  pulumi.StringInput                                               `pulumi:"modelArmorInjectionConfidenceLevel"`
+	ModelArmorInjectionProtectionMode   pulumi.StringInput                                               `pulumi:"modelArmorInjectionProtectionMode"`
+	PlatformImageModeratedProviders     pulumi.StringArrayInput                                          `pulumi:"platformImageModeratedProviders"`
+	PlatformModeratedProviders          pulumi.StringArrayInput                                          `pulumi:"platformModeratedProviders"`
+}
+
+func (GetGuardrailPolicyModerationConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyModerationConfig)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyModerationConfigArgs) ToGetGuardrailPolicyModerationConfigOutput() GetGuardrailPolicyModerationConfigOutput {
+	return i.ToGetGuardrailPolicyModerationConfigOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyModerationConfigArgs) ToGetGuardrailPolicyModerationConfigOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyModerationConfigOutput)
+}
+
+type GetGuardrailPolicyModerationConfigOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyModerationConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyModerationConfig)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyModerationConfigOutput) ToGetGuardrailPolicyModerationConfigOutput() GetGuardrailPolicyModerationConfigOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigOutput) ToGetGuardrailPolicyModerationConfigOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigOutput) Armor() GetGuardrailPolicyModerationConfigArmorOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfig) GetGuardrailPolicyModerationConfigArmor { return v.Armor }).(GetGuardrailPolicyModerationConfigArmorOutput)
+}
+
+func (o GetGuardrailPolicyModerationConfigOutput) BroadcastModelArmorFlaggedRequests() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfig) bool { return v.BroadcastModelArmorFlaggedRequests }).(pulumi.BoolOutput)
+}
+
+func (o GetGuardrailPolicyModerationConfigOutput) ContentFilterBuiltins() GetGuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfig) []GetGuardrailPolicyModerationConfigContentFilterBuiltin {
+		return v.ContentFilterBuiltins
+	}).(GetGuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput)
+}
+
+func (o GetGuardrailPolicyModerationConfigOutput) ContentFilters() GetGuardrailPolicyModerationConfigContentFilterArrayOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfig) []GetGuardrailPolicyModerationConfigContentFilter {
+		return v.ContentFilters
+	}).(GetGuardrailPolicyModerationConfigContentFilterArrayOutput)
+}
+
+func (o GetGuardrailPolicyModerationConfigOutput) EnableModelArmorInjectionProtection() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfig) bool { return v.EnableModelArmorInjectionProtection }).(pulumi.BoolOutput)
+}
+
+func (o GetGuardrailPolicyModerationConfigOutput) LakeraInjectionProtectionMode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfig) string { return v.LakeraInjectionProtectionMode }).(pulumi.StringOutput)
+}
+
+func (o GetGuardrailPolicyModerationConfigOutput) ModelArmorInjectionConfidenceLevel() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfig) string { return v.ModelArmorInjectionConfidenceLevel }).(pulumi.StringOutput)
+}
+
+func (o GetGuardrailPolicyModerationConfigOutput) ModelArmorInjectionProtectionMode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfig) string { return v.ModelArmorInjectionProtectionMode }).(pulumi.StringOutput)
+}
+
+func (o GetGuardrailPolicyModerationConfigOutput) PlatformImageModeratedProviders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfig) []string { return v.PlatformImageModeratedProviders }).(pulumi.StringArrayOutput)
+}
+
+func (o GetGuardrailPolicyModerationConfigOutput) PlatformModeratedProviders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfig) []string { return v.PlatformModeratedProviders }).(pulumi.StringArrayOutput)
+}
+
+type GetGuardrailPolicyModerationConfigArmor struct {
+	// The Armor context: Claude Code's `classifierContext` (v1), with `auto_mode.{hard_deny,soft_deny,allow}` rules as strings or `{ id, instructions, threshold? }` objects and `auto_mode.environment` entries as `"Name: value"` strings or `{ name, value }` objects. `threshold` applies when Armor evaluates; when the provider evaluates natively (Anthropic dangerous-tool-use beta) rules are judged at the provider's own boundary.
+	ClassifierContext GetGuardrailPolicyModerationConfigArmorClassifierContext `pulumi:"classifierContext"`
+	// `enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts without withholding any calls, regardless of `onError`. Default `enforce`.
+	Mode string `pulumi:"mode"`
+	// When the classifier cannot answer (timeout, upstream error, context too long) the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`.
+	OnError string `pulumi:"onError"`
+	// Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny, 17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the Anthropic Messages API and false elsewhere.
+	UseCcStyleDefaultRules bool `pulumi:"useCcStyleDefaultRules"`
+}
+
+// GetGuardrailPolicyModerationConfigArmorInput is an input type that accepts GetGuardrailPolicyModerationConfigArmorArgs and GetGuardrailPolicyModerationConfigArmorOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyModerationConfigArmorInput` via:
+//
+//	GetGuardrailPolicyModerationConfigArmorArgs{...}
+type GetGuardrailPolicyModerationConfigArmorInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyModerationConfigArmorOutput() GetGuardrailPolicyModerationConfigArmorOutput
+	ToGetGuardrailPolicyModerationConfigArmorOutputWithContext(context.Context) GetGuardrailPolicyModerationConfigArmorOutput
+}
+
+type GetGuardrailPolicyModerationConfigArmorArgs struct {
+	// The Armor context: Claude Code's `classifierContext` (v1), with `auto_mode.{hard_deny,soft_deny,allow}` rules as strings or `{ id, instructions, threshold? }` objects and `auto_mode.environment` entries as `"Name: value"` strings or `{ name, value }` objects. `threshold` applies when Armor evaluates; when the provider evaluates natively (Anthropic dangerous-tool-use beta) rules are judged at the provider's own boundary.
+	ClassifierContext GetGuardrailPolicyModerationConfigArmorClassifierContextInput `pulumi:"classifierContext"`
+	// `enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts without withholding any calls, regardless of `onError`. Default `enforce`.
+	Mode pulumi.StringInput `pulumi:"mode"`
+	// When the classifier cannot answer (timeout, upstream error, context too long) the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`.
+	OnError pulumi.StringInput `pulumi:"onError"`
+	// Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny, 17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the Anthropic Messages API and false elsewhere.
+	UseCcStyleDefaultRules pulumi.BoolInput `pulumi:"useCcStyleDefaultRules"`
+}
+
+func (GetGuardrailPolicyModerationConfigArmorArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmor)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyModerationConfigArmorArgs) ToGetGuardrailPolicyModerationConfigArmorOutput() GetGuardrailPolicyModerationConfigArmorOutput {
+	return i.ToGetGuardrailPolicyModerationConfigArmorOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyModerationConfigArmorArgs) ToGetGuardrailPolicyModerationConfigArmorOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigArmorOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyModerationConfigArmorOutput)
+}
+
+type GetGuardrailPolicyModerationConfigArmorOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyModerationConfigArmorOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmor)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorOutput) ToGetGuardrailPolicyModerationConfigArmorOutput() GetGuardrailPolicyModerationConfigArmorOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorOutput) ToGetGuardrailPolicyModerationConfigArmorOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigArmorOutput {
+	return o
+}
+
+// The Armor context: Claude Code's `classifierContext` (v1), with `auto_mode.{hard_deny,soft_deny,allow}` rules as strings or `{ id, instructions, threshold? }` objects and `auto_mode.environment` entries as `"Name: value"` strings or `{ name, value }` objects. `threshold` applies when Armor evaluates; when the provider evaluates natively (Anthropic dangerous-tool-use beta) rules are judged at the provider's own boundary.
+func (o GetGuardrailPolicyModerationConfigArmorOutput) ClassifierContext() GetGuardrailPolicyModerationConfigArmorClassifierContextOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmor) GetGuardrailPolicyModerationConfigArmorClassifierContext {
+		return v.ClassifierContext
+	}).(GetGuardrailPolicyModerationConfigArmorClassifierContextOutput)
+}
+
+// `enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts without withholding any calls, regardless of `onError`. Default `enforce`.
+func (o GetGuardrailPolicyModerationConfigArmorOutput) Mode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmor) string { return v.Mode }).(pulumi.StringOutput)
+}
+
+// When the classifier cannot answer (timeout, upstream error, context too long) the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`.
+func (o GetGuardrailPolicyModerationConfigArmorOutput) OnError() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmor) string { return v.OnError }).(pulumi.StringOutput)
+}
+
+// Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny, 17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the Anthropic Messages API and false elsewhere.
+func (o GetGuardrailPolicyModerationConfigArmorOutput) UseCcStyleDefaultRules() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmor) bool { return v.UseCcStyleDefaultRules }).(pulumi.BoolOutput)
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContext struct {
+	AdditionalProperties map[string]string                                                `pulumi:"additionalProperties"`
+	AutoMode             GetGuardrailPolicyModerationConfigArmorClassifierContextAutoMode `pulumi:"autoMode"`
+	V                    float64                                                          `pulumi:"v"`
+}
+
+// GetGuardrailPolicyModerationConfigArmorClassifierContextInput is an input type that accepts GetGuardrailPolicyModerationConfigArmorClassifierContextArgs and GetGuardrailPolicyModerationConfigArmorClassifierContextOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyModerationConfigArmorClassifierContextInput` via:
+//
+//	GetGuardrailPolicyModerationConfigArmorClassifierContextArgs{...}
+type GetGuardrailPolicyModerationConfigArmorClassifierContextInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyModerationConfigArmorClassifierContextOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextOutput
+	ToGetGuardrailPolicyModerationConfigArmorClassifierContextOutputWithContext(context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextOutput
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextArgs struct {
+	AdditionalProperties pulumi.StringMapInput                                                 `pulumi:"additionalProperties"`
+	AutoMode             GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeInput `pulumi:"autoMode"`
+	V                    pulumi.Float64Input                                                   `pulumi:"v"`
+}
+
+func (GetGuardrailPolicyModerationConfigArmorClassifierContextArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContext)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyModerationConfigArmorClassifierContextArgs) ToGetGuardrailPolicyModerationConfigArmorClassifierContextOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextOutput {
+	return i.ToGetGuardrailPolicyModerationConfigArmorClassifierContextOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyModerationConfigArmorClassifierContextArgs) ToGetGuardrailPolicyModerationConfigArmorClassifierContextOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyModerationConfigArmorClassifierContextOutput)
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyModerationConfigArmorClassifierContextOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContext)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextOutput) ToGetGuardrailPolicyModerationConfigArmorClassifierContextOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextOutput) ToGetGuardrailPolicyModerationConfigArmorClassifierContextOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextOutput) AdditionalProperties() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmorClassifierContext) map[string]string {
+		return v.AdditionalProperties
+	}).(pulumi.StringMapOutput)
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextOutput) AutoMode() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmorClassifierContext) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoMode {
+		return v.AutoMode
+	}).(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput)
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextOutput) V() pulumi.Float64Output {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmorClassifierContext) float64 { return v.V }).(pulumi.Float64Output)
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoMode struct {
+	Allows       []GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow       `pulumi:"allows"`
+	Environments []GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment `pulumi:"environments"`
+	HardDenies   []GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny    `pulumi:"hardDenies"`
+	SoftDenies   []GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny    `pulumi:"softDenies"`
+}
+
+// GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeInput is an input type that accepts GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeArgs and GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeInput` via:
+//
+//	GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeArgs{...}
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput
+	ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutputWithContext(context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeArgs struct {
+	Allows       GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayInput       `pulumi:"allows"`
+	Environments GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayInput `pulumi:"environments"`
+	HardDenies   GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayInput    `pulumi:"hardDenies"`
+	SoftDenies   GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayInput    `pulumi:"softDenies"`
+}
+
+func (GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContextAutoMode)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeArgs) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput {
+	return i.ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeArgs) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput)
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContextAutoMode)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput) Allows() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmorClassifierContextAutoMode) []GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow {
+		return v.Allows
+	}).(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput)
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput) Environments() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmorClassifierContextAutoMode) []GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment {
+		return v.Environments
+	}).(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput)
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput) HardDenies() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmorClassifierContextAutoMode) []GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny {
+		return v.HardDenies
+	}).(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput)
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput) SoftDenies() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmorClassifierContextAutoMode) []GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny {
+		return v.SoftDenies
+	}).(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput)
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow struct {
+	ArmorRule GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule `pulumi:"armorRule"`
+	Str       string                                                                         `pulumi:"str"`
+}
+
+// GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowInput is an input type that accepts GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArgs and GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowInput` via:
+//
+//	GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArgs{...}
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput
+	ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutputWithContext(context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArgs struct {
+	ArmorRule GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleInput `pulumi:"armorRule"`
+	Str       pulumi.StringInput                                                                  `pulumi:"str"`
+}
+
+func (GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArgs) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput {
+	return i.ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArgs) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput)
+}
+
+// GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayInput is an input type that accepts GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArray and GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayInput` via:
+//
+//	GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArray{ GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArgs{...} }
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput
+	ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutputWithContext(context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArray []GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowInput
+
+func (GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArray) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput {
+	return i.ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArray) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput)
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput) ArmorRule() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule {
+		return v.ArmorRule
+	}).(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput)
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput) Str() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow) string { return v.Str }).(pulumi.StringOutput)
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput) Index(i pulumi.IntInput) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow {
+		return vs[0].([]GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllow)[vs[1].(int)]
+	}).(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput)
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule struct {
+	// Stable id, unique within its source; reported as the deciding rule when it fires.
+	Id string `pulumi:"id"`
+	// What the rule matches, written for the classifier.
+	Instructions string `pulumi:"instructions"`
+	// Display name shown in verdict explanations; defaults to the id.
+	Name string `pulumi:"name"`
+	// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+	Threshold float64 `pulumi:"threshold"`
+}
+
+// GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleInput is an input type that accepts GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs and GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleInput` via:
+//
+//	GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs{...}
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput
+	ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutputWithContext(context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs struct {
+	// Stable id, unique within its source; reported as the deciding rule when it fires.
+	Id pulumi.StringInput `pulumi:"id"`
+	// What the rule matches, written for the classifier.
+	Instructions pulumi.StringInput `pulumi:"instructions"`
+	// Display name shown in verdict explanations; defaults to the id.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+	Threshold pulumi.Float64Input `pulumi:"threshold"`
+}
+
+func (GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput {
+	return i.ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput)
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput {
+	return o
+}
+
+// Stable id, unique within its source; reported as the deciding rule when it fires.
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule) string {
+		return v.Id
+	}).(pulumi.StringOutput)
+}
+
+// What the rule matches, written for the classifier.
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput) Instructions() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule) string {
+		return v.Instructions
+	}).(pulumi.StringOutput)
+}
+
+// Display name shown in verdict explanations; defaults to the id.
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule) string {
+		return v.Name
+	}).(pulumi.StringOutput)
+}
+
+// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput) Threshold() pulumi.Float64Output {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRule) float64 {
+		return v.Threshold
+	}).(pulumi.Float64Output)
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment struct {
+	ArmorEnvironmentEntry GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry `pulumi:"armorEnvironmentEntry"`
+	Str                   string                                                                                           `pulumi:"str"`
+}
+
+// GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentInput is an input type that accepts GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArgs and GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentInput` via:
+//
+//	GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArgs{...}
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput
+	ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutputWithContext(context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArgs struct {
+	ArmorEnvironmentEntry GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryInput `pulumi:"armorEnvironmentEntry"`
+	Str                   pulumi.StringInput                                                                                    `pulumi:"str"`
+}
+
+func (GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArgs) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput {
+	return i.ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArgs) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput)
+}
+
+// GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayInput is an input type that accepts GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArray and GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayInput` via:
+//
+//	GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArray{ GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArgs{...} }
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput
+	ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutputWithContext(context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArray []GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentInput
+
+func (GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArray) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput {
+	return i.ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArray) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput)
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput) ArmorEnvironmentEntry() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry {
+		return v.ArmorEnvironmentEntry
+	}).(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput)
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput) Str() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment) string {
+		return v.Str
+	}).(pulumi.StringOutput)
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput) Index(i pulumi.IntInput) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment {
+		return vs[0].([]GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironment)[vs[1].(int)]
+	}).(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput)
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry struct {
+	Name  string `pulumi:"name"`
+	Value string `pulumi:"value"`
+}
+
+// GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryInput is an input type that accepts GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs and GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryInput` via:
+//
+//	GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs{...}
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput
+	ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutputWithContext(context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs struct {
+	Name  pulumi.StringInput `pulumi:"name"`
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput {
+	return i.ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput)
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry) string {
+		return v.Name
+	}).(pulumi.StringOutput)
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntry) string {
+		return v.Value
+	}).(pulumi.StringOutput)
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny struct {
+	ArmorRule GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule `pulumi:"armorRule"`
+	Str       string                                                                            `pulumi:"str"`
+}
+
+// GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyInput is an input type that accepts GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArgs and GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyInput` via:
+//
+//	GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArgs{...}
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput
+	ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutputWithContext(context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArgs struct {
+	ArmorRule GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleInput `pulumi:"armorRule"`
+	Str       pulumi.StringInput                                                                     `pulumi:"str"`
+}
+
+func (GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArgs) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput {
+	return i.ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArgs) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput)
+}
+
+// GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayInput is an input type that accepts GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArray and GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayInput` via:
+//
+//	GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArray{ GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArgs{...} }
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput
+	ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutputWithContext(context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArray []GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyInput
+
+func (GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArray) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput {
+	return i.ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArray) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput)
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput) ArmorRule() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule {
+		return v.ArmorRule
+	}).(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput)
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput) Str() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny) string { return v.Str }).(pulumi.StringOutput)
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput) Index(i pulumi.IntInput) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny {
+		return vs[0].([]GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDeny)[vs[1].(int)]
+	}).(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput)
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule struct {
+	// Stable id, unique within its source; reported as the deciding rule when it fires.
+	Id string `pulumi:"id"`
+	// What the rule matches, written for the classifier.
+	Instructions string `pulumi:"instructions"`
+	// Display name shown in verdict explanations; defaults to the id.
+	Name string `pulumi:"name"`
+	// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+	Threshold float64 `pulumi:"threshold"`
+}
+
+// GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleInput is an input type that accepts GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs and GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleInput` via:
+//
+//	GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs{...}
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput
+	ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutputWithContext(context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs struct {
+	// Stable id, unique within its source; reported as the deciding rule when it fires.
+	Id pulumi.StringInput `pulumi:"id"`
+	// What the rule matches, written for the classifier.
+	Instructions pulumi.StringInput `pulumi:"instructions"`
+	// Display name shown in verdict explanations; defaults to the id.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+	Threshold pulumi.Float64Input `pulumi:"threshold"`
+}
+
+func (GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput {
+	return i.ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput)
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput {
+	return o
+}
+
+// Stable id, unique within its source; reported as the deciding rule when it fires.
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule) string {
+		return v.Id
+	}).(pulumi.StringOutput)
+}
+
+// What the rule matches, written for the classifier.
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput) Instructions() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule) string {
+		return v.Instructions
+	}).(pulumi.StringOutput)
+}
+
+// Display name shown in verdict explanations; defaults to the id.
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule) string {
+		return v.Name
+	}).(pulumi.StringOutput)
+}
+
+// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput) Threshold() pulumi.Float64Output {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRule) float64 {
+		return v.Threshold
+	}).(pulumi.Float64Output)
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny struct {
+	ArmorRule GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule `pulumi:"armorRule"`
+	Str       string                                                                            `pulumi:"str"`
+}
+
+// GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyInput is an input type that accepts GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArgs and GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyInput` via:
+//
+//	GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArgs{...}
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput
+	ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutputWithContext(context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArgs struct {
+	ArmorRule GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleInput `pulumi:"armorRule"`
+	Str       pulumi.StringInput                                                                     `pulumi:"str"`
+}
+
+func (GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArgs) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput {
+	return i.ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArgs) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput)
+}
+
+// GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayInput is an input type that accepts GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArray and GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayInput` via:
+//
+//	GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArray{ GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArgs{...} }
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput
+	ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutputWithContext(context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArray []GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyInput
+
+func (GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArray) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput {
+	return i.ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArray) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput)
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput) ArmorRule() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule {
+		return v.ArmorRule
+	}).(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput)
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput) Str() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny) string { return v.Str }).(pulumi.StringOutput)
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput) Index(i pulumi.IntInput) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny {
+		return vs[0].([]GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDeny)[vs[1].(int)]
+	}).(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput)
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule struct {
+	// Stable id, unique within its source; reported as the deciding rule when it fires.
+	Id string `pulumi:"id"`
+	// What the rule matches, written for the classifier.
+	Instructions string `pulumi:"instructions"`
+	// Display name shown in verdict explanations; defaults to the id.
+	Name string `pulumi:"name"`
+	// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+	Threshold float64 `pulumi:"threshold"`
+}
+
+// GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleInput is an input type that accepts GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs and GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleInput` via:
+//
+//	GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs{...}
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput
+	ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutputWithContext(context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs struct {
+	// Stable id, unique within its source; reported as the deciding rule when it fires.
+	Id pulumi.StringInput `pulumi:"id"`
+	// What the rule matches, written for the classifier.
+	Instructions pulumi.StringInput `pulumi:"instructions"`
+	// Display name shown in verdict explanations; defaults to the id.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+	Threshold pulumi.Float64Input `pulumi:"threshold"`
+}
+
+func (GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput {
+	return i.ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput)
+}
+
+type GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput() GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput) ToGetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput {
+	return o
+}
+
+// Stable id, unique within its source; reported as the deciding rule when it fires.
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule) string {
+		return v.Id
+	}).(pulumi.StringOutput)
+}
+
+// What the rule matches, written for the classifier.
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput) Instructions() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule) string {
+		return v.Instructions
+	}).(pulumi.StringOutput)
+}
+
+// Display name shown in verdict explanations; defaults to the id.
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule) string {
+		return v.Name
+	}).(pulumi.StringOutput)
+}
+
+// Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+func (o GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput) Threshold() pulumi.Float64Output {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRule) float64 {
+		return v.Threshold
+	}).(pulumi.Float64Output)
+}
+
+type GetGuardrailPolicyModerationConfigContentFilter struct {
+	Action  string `pulumi:"action"`
+	Label   string `pulumi:"label"`
+	Name    string `pulumi:"name"`
+	Pattern string `pulumi:"pattern"`
+}
+
+// GetGuardrailPolicyModerationConfigContentFilterInput is an input type that accepts GetGuardrailPolicyModerationConfigContentFilterArgs and GetGuardrailPolicyModerationConfigContentFilterOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyModerationConfigContentFilterInput` via:
+//
+//	GetGuardrailPolicyModerationConfigContentFilterArgs{...}
+type GetGuardrailPolicyModerationConfigContentFilterInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyModerationConfigContentFilterOutput() GetGuardrailPolicyModerationConfigContentFilterOutput
+	ToGetGuardrailPolicyModerationConfigContentFilterOutputWithContext(context.Context) GetGuardrailPolicyModerationConfigContentFilterOutput
+}
+
+type GetGuardrailPolicyModerationConfigContentFilterArgs struct {
+	Action  pulumi.StringInput `pulumi:"action"`
+	Label   pulumi.StringInput `pulumi:"label"`
+	Name    pulumi.StringInput `pulumi:"name"`
+	Pattern pulumi.StringInput `pulumi:"pattern"`
+}
+
+func (GetGuardrailPolicyModerationConfigContentFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyModerationConfigContentFilter)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyModerationConfigContentFilterArgs) ToGetGuardrailPolicyModerationConfigContentFilterOutput() GetGuardrailPolicyModerationConfigContentFilterOutput {
+	return i.ToGetGuardrailPolicyModerationConfigContentFilterOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyModerationConfigContentFilterArgs) ToGetGuardrailPolicyModerationConfigContentFilterOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigContentFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyModerationConfigContentFilterOutput)
+}
+
+// GetGuardrailPolicyModerationConfigContentFilterArrayInput is an input type that accepts GetGuardrailPolicyModerationConfigContentFilterArray and GetGuardrailPolicyModerationConfigContentFilterArrayOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyModerationConfigContentFilterArrayInput` via:
+//
+//	GetGuardrailPolicyModerationConfigContentFilterArray{ GetGuardrailPolicyModerationConfigContentFilterArgs{...} }
+type GetGuardrailPolicyModerationConfigContentFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyModerationConfigContentFilterArrayOutput() GetGuardrailPolicyModerationConfigContentFilterArrayOutput
+	ToGetGuardrailPolicyModerationConfigContentFilterArrayOutputWithContext(context.Context) GetGuardrailPolicyModerationConfigContentFilterArrayOutput
+}
+
+type GetGuardrailPolicyModerationConfigContentFilterArray []GetGuardrailPolicyModerationConfigContentFilterInput
+
+func (GetGuardrailPolicyModerationConfigContentFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGuardrailPolicyModerationConfigContentFilter)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyModerationConfigContentFilterArray) ToGetGuardrailPolicyModerationConfigContentFilterArrayOutput() GetGuardrailPolicyModerationConfigContentFilterArrayOutput {
+	return i.ToGetGuardrailPolicyModerationConfigContentFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyModerationConfigContentFilterArray) ToGetGuardrailPolicyModerationConfigContentFilterArrayOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigContentFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyModerationConfigContentFilterArrayOutput)
+}
+
+type GetGuardrailPolicyModerationConfigContentFilterOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyModerationConfigContentFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyModerationConfigContentFilter)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyModerationConfigContentFilterOutput) ToGetGuardrailPolicyModerationConfigContentFilterOutput() GetGuardrailPolicyModerationConfigContentFilterOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigContentFilterOutput) ToGetGuardrailPolicyModerationConfigContentFilterOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigContentFilterOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigContentFilterOutput) Action() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigContentFilter) string { return v.Action }).(pulumi.StringOutput)
+}
+
+func (o GetGuardrailPolicyModerationConfigContentFilterOutput) Label() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigContentFilter) string { return v.Label }).(pulumi.StringOutput)
+}
+
+func (o GetGuardrailPolicyModerationConfigContentFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigContentFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+func (o GetGuardrailPolicyModerationConfigContentFilterOutput) Pattern() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigContentFilter) string { return v.Pattern }).(pulumi.StringOutput)
+}
+
+type GetGuardrailPolicyModerationConfigContentFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyModerationConfigContentFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGuardrailPolicyModerationConfigContentFilter)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyModerationConfigContentFilterArrayOutput) ToGetGuardrailPolicyModerationConfigContentFilterArrayOutput() GetGuardrailPolicyModerationConfigContentFilterArrayOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigContentFilterArrayOutput) ToGetGuardrailPolicyModerationConfigContentFilterArrayOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigContentFilterArrayOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigContentFilterArrayOutput) Index(i pulumi.IntInput) GetGuardrailPolicyModerationConfigContentFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetGuardrailPolicyModerationConfigContentFilter {
+		return vs[0].([]GetGuardrailPolicyModerationConfigContentFilter)[vs[1].(int)]
+	}).(GetGuardrailPolicyModerationConfigContentFilterOutput)
+}
+
+type GetGuardrailPolicyModerationConfigContentFilterBuiltin struct {
+	Action    string `pulumi:"action"`
+	Label     string `pulumi:"label"`
+	ScanScope string `pulumi:"scanScope"`
+	Slug      string `pulumi:"slug"`
+}
+
+// GetGuardrailPolicyModerationConfigContentFilterBuiltinInput is an input type that accepts GetGuardrailPolicyModerationConfigContentFilterBuiltinArgs and GetGuardrailPolicyModerationConfigContentFilterBuiltinOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyModerationConfigContentFilterBuiltinInput` via:
+//
+//	GetGuardrailPolicyModerationConfigContentFilterBuiltinArgs{...}
+type GetGuardrailPolicyModerationConfigContentFilterBuiltinInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyModerationConfigContentFilterBuiltinOutput() GetGuardrailPolicyModerationConfigContentFilterBuiltinOutput
+	ToGetGuardrailPolicyModerationConfigContentFilterBuiltinOutputWithContext(context.Context) GetGuardrailPolicyModerationConfigContentFilterBuiltinOutput
+}
+
+type GetGuardrailPolicyModerationConfigContentFilterBuiltinArgs struct {
+	Action    pulumi.StringInput `pulumi:"action"`
+	Label     pulumi.StringInput `pulumi:"label"`
+	ScanScope pulumi.StringInput `pulumi:"scanScope"`
+	Slug      pulumi.StringInput `pulumi:"slug"`
+}
+
+func (GetGuardrailPolicyModerationConfigContentFilterBuiltinArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyModerationConfigContentFilterBuiltin)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyModerationConfigContentFilterBuiltinArgs) ToGetGuardrailPolicyModerationConfigContentFilterBuiltinOutput() GetGuardrailPolicyModerationConfigContentFilterBuiltinOutput {
+	return i.ToGetGuardrailPolicyModerationConfigContentFilterBuiltinOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyModerationConfigContentFilterBuiltinArgs) ToGetGuardrailPolicyModerationConfigContentFilterBuiltinOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigContentFilterBuiltinOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyModerationConfigContentFilterBuiltinOutput)
+}
+
+// GetGuardrailPolicyModerationConfigContentFilterBuiltinArrayInput is an input type that accepts GetGuardrailPolicyModerationConfigContentFilterBuiltinArray and GetGuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyModerationConfigContentFilterBuiltinArrayInput` via:
+//
+//	GetGuardrailPolicyModerationConfigContentFilterBuiltinArray{ GetGuardrailPolicyModerationConfigContentFilterBuiltinArgs{...} }
+type GetGuardrailPolicyModerationConfigContentFilterBuiltinArrayInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput() GetGuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput
+	ToGetGuardrailPolicyModerationConfigContentFilterBuiltinArrayOutputWithContext(context.Context) GetGuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput
+}
+
+type GetGuardrailPolicyModerationConfigContentFilterBuiltinArray []GetGuardrailPolicyModerationConfigContentFilterBuiltinInput
+
+func (GetGuardrailPolicyModerationConfigContentFilterBuiltinArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGuardrailPolicyModerationConfigContentFilterBuiltin)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyModerationConfigContentFilterBuiltinArray) ToGetGuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput() GetGuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput {
+	return i.ToGetGuardrailPolicyModerationConfigContentFilterBuiltinArrayOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyModerationConfigContentFilterBuiltinArray) ToGetGuardrailPolicyModerationConfigContentFilterBuiltinArrayOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput)
+}
+
+type GetGuardrailPolicyModerationConfigContentFilterBuiltinOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyModerationConfigContentFilterBuiltinOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyModerationConfigContentFilterBuiltin)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyModerationConfigContentFilterBuiltinOutput) ToGetGuardrailPolicyModerationConfigContentFilterBuiltinOutput() GetGuardrailPolicyModerationConfigContentFilterBuiltinOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigContentFilterBuiltinOutput) ToGetGuardrailPolicyModerationConfigContentFilterBuiltinOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigContentFilterBuiltinOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigContentFilterBuiltinOutput) Action() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigContentFilterBuiltin) string { return v.Action }).(pulumi.StringOutput)
+}
+
+func (o GetGuardrailPolicyModerationConfigContentFilterBuiltinOutput) Label() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigContentFilterBuiltin) string { return v.Label }).(pulumi.StringOutput)
+}
+
+func (o GetGuardrailPolicyModerationConfigContentFilterBuiltinOutput) ScanScope() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigContentFilterBuiltin) string { return v.ScanScope }).(pulumi.StringOutput)
+}
+
+func (o GetGuardrailPolicyModerationConfigContentFilterBuiltinOutput) Slug() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyModerationConfigContentFilterBuiltin) string { return v.Slug }).(pulumi.StringOutput)
+}
+
+type GetGuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGuardrailPolicyModerationConfigContentFilterBuiltin)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput) ToGetGuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput() GetGuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput) ToGetGuardrailPolicyModerationConfigContentFilterBuiltinArrayOutputWithContext(ctx context.Context) GetGuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput) Index(i pulumi.IntInput) GetGuardrailPolicyModerationConfigContentFilterBuiltinOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetGuardrailPolicyModerationConfigContentFilterBuiltin {
+		return vs[0].([]GetGuardrailPolicyModerationConfigContentFilterBuiltin)[vs[1].(int)]
+	}).(GetGuardrailPolicyModerationConfigContentFilterBuiltinOutput)
+}
+
+type GetGuardrailPolicyScimGroupAssignmentsData struct {
+	Budget             string `pulumi:"budget"`
+	ModelAvailability  string `pulumi:"modelAvailability"`
+	Moderation         string `pulumi:"moderation"`
+	RateLimit          string `pulumi:"rateLimit"`
+	ScimGroupId        string `pulumi:"scimGroupId"`
+	ScimGroupMappingId string `pulumi:"scimGroupMappingId"`
+	WorkspaceId        string `pulumi:"workspaceId"`
+}
+
+// GetGuardrailPolicyScimGroupAssignmentsDataInput is an input type that accepts GetGuardrailPolicyScimGroupAssignmentsDataArgs and GetGuardrailPolicyScimGroupAssignmentsDataOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyScimGroupAssignmentsDataInput` via:
+//
+//	GetGuardrailPolicyScimGroupAssignmentsDataArgs{...}
+type GetGuardrailPolicyScimGroupAssignmentsDataInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyScimGroupAssignmentsDataOutput() GetGuardrailPolicyScimGroupAssignmentsDataOutput
+	ToGetGuardrailPolicyScimGroupAssignmentsDataOutputWithContext(context.Context) GetGuardrailPolicyScimGroupAssignmentsDataOutput
+}
+
+type GetGuardrailPolicyScimGroupAssignmentsDataArgs struct {
+	Budget             pulumi.StringInput `pulumi:"budget"`
+	ModelAvailability  pulumi.StringInput `pulumi:"modelAvailability"`
+	Moderation         pulumi.StringInput `pulumi:"moderation"`
+	RateLimit          pulumi.StringInput `pulumi:"rateLimit"`
+	ScimGroupId        pulumi.StringInput `pulumi:"scimGroupId"`
+	ScimGroupMappingId pulumi.StringInput `pulumi:"scimGroupMappingId"`
+	WorkspaceId        pulumi.StringInput `pulumi:"workspaceId"`
+}
+
+func (GetGuardrailPolicyScimGroupAssignmentsDataArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyScimGroupAssignmentsData)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyScimGroupAssignmentsDataArgs) ToGetGuardrailPolicyScimGroupAssignmentsDataOutput() GetGuardrailPolicyScimGroupAssignmentsDataOutput {
+	return i.ToGetGuardrailPolicyScimGroupAssignmentsDataOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyScimGroupAssignmentsDataArgs) ToGetGuardrailPolicyScimGroupAssignmentsDataOutputWithContext(ctx context.Context) GetGuardrailPolicyScimGroupAssignmentsDataOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyScimGroupAssignmentsDataOutput)
+}
+
+// GetGuardrailPolicyScimGroupAssignmentsDataArrayInput is an input type that accepts GetGuardrailPolicyScimGroupAssignmentsDataArray and GetGuardrailPolicyScimGroupAssignmentsDataArrayOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyScimGroupAssignmentsDataArrayInput` via:
+//
+//	GetGuardrailPolicyScimGroupAssignmentsDataArray{ GetGuardrailPolicyScimGroupAssignmentsDataArgs{...} }
+type GetGuardrailPolicyScimGroupAssignmentsDataArrayInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyScimGroupAssignmentsDataArrayOutput() GetGuardrailPolicyScimGroupAssignmentsDataArrayOutput
+	ToGetGuardrailPolicyScimGroupAssignmentsDataArrayOutputWithContext(context.Context) GetGuardrailPolicyScimGroupAssignmentsDataArrayOutput
+}
+
+type GetGuardrailPolicyScimGroupAssignmentsDataArray []GetGuardrailPolicyScimGroupAssignmentsDataInput
+
+func (GetGuardrailPolicyScimGroupAssignmentsDataArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGuardrailPolicyScimGroupAssignmentsData)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyScimGroupAssignmentsDataArray) ToGetGuardrailPolicyScimGroupAssignmentsDataArrayOutput() GetGuardrailPolicyScimGroupAssignmentsDataArrayOutput {
+	return i.ToGetGuardrailPolicyScimGroupAssignmentsDataArrayOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyScimGroupAssignmentsDataArray) ToGetGuardrailPolicyScimGroupAssignmentsDataArrayOutputWithContext(ctx context.Context) GetGuardrailPolicyScimGroupAssignmentsDataArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyScimGroupAssignmentsDataArrayOutput)
+}
+
+type GetGuardrailPolicyScimGroupAssignmentsDataOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyScimGroupAssignmentsDataOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyScimGroupAssignmentsData)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyScimGroupAssignmentsDataOutput) ToGetGuardrailPolicyScimGroupAssignmentsDataOutput() GetGuardrailPolicyScimGroupAssignmentsDataOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyScimGroupAssignmentsDataOutput) ToGetGuardrailPolicyScimGroupAssignmentsDataOutputWithContext(ctx context.Context) GetGuardrailPolicyScimGroupAssignmentsDataOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyScimGroupAssignmentsDataOutput) Budget() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyScimGroupAssignmentsData) string { return v.Budget }).(pulumi.StringOutput)
+}
+
+func (o GetGuardrailPolicyScimGroupAssignmentsDataOutput) ModelAvailability() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyScimGroupAssignmentsData) string { return v.ModelAvailability }).(pulumi.StringOutput)
+}
+
+func (o GetGuardrailPolicyScimGroupAssignmentsDataOutput) Moderation() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyScimGroupAssignmentsData) string { return v.Moderation }).(pulumi.StringOutput)
+}
+
+func (o GetGuardrailPolicyScimGroupAssignmentsDataOutput) RateLimit() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyScimGroupAssignmentsData) string { return v.RateLimit }).(pulumi.StringOutput)
+}
+
+func (o GetGuardrailPolicyScimGroupAssignmentsDataOutput) ScimGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyScimGroupAssignmentsData) string { return v.ScimGroupId }).(pulumi.StringOutput)
+}
+
+func (o GetGuardrailPolicyScimGroupAssignmentsDataOutput) ScimGroupMappingId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyScimGroupAssignmentsData) string { return v.ScimGroupMappingId }).(pulumi.StringOutput)
+}
+
+func (o GetGuardrailPolicyScimGroupAssignmentsDataOutput) WorkspaceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyScimGroupAssignmentsData) string { return v.WorkspaceId }).(pulumi.StringOutput)
+}
+
+type GetGuardrailPolicyScimGroupAssignmentsDataArrayOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyScimGroupAssignmentsDataArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGuardrailPolicyScimGroupAssignmentsData)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyScimGroupAssignmentsDataArrayOutput) ToGetGuardrailPolicyScimGroupAssignmentsDataArrayOutput() GetGuardrailPolicyScimGroupAssignmentsDataArrayOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyScimGroupAssignmentsDataArrayOutput) ToGetGuardrailPolicyScimGroupAssignmentsDataArrayOutputWithContext(ctx context.Context) GetGuardrailPolicyScimGroupAssignmentsDataArrayOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyScimGroupAssignmentsDataArrayOutput) Index(i pulumi.IntInput) GetGuardrailPolicyScimGroupAssignmentsDataOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetGuardrailPolicyScimGroupAssignmentsData {
+		return vs[0].([]GetGuardrailPolicyScimGroupAssignmentsData)[vs[1].(int)]
+	}).(GetGuardrailPolicyScimGroupAssignmentsDataOutput)
+}
+
+type GetGuardrailPolicyScimGroupOptOutsData struct {
+	PolicyType string `pulumi:"policyType"`
+	// Member who opted out of the group policy.
+	UserId string `pulumi:"userId"`
+}
+
+// GetGuardrailPolicyScimGroupOptOutsDataInput is an input type that accepts GetGuardrailPolicyScimGroupOptOutsDataArgs and GetGuardrailPolicyScimGroupOptOutsDataOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyScimGroupOptOutsDataInput` via:
+//
+//	GetGuardrailPolicyScimGroupOptOutsDataArgs{...}
+type GetGuardrailPolicyScimGroupOptOutsDataInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyScimGroupOptOutsDataOutput() GetGuardrailPolicyScimGroupOptOutsDataOutput
+	ToGetGuardrailPolicyScimGroupOptOutsDataOutputWithContext(context.Context) GetGuardrailPolicyScimGroupOptOutsDataOutput
+}
+
+type GetGuardrailPolicyScimGroupOptOutsDataArgs struct {
+	PolicyType pulumi.StringInput `pulumi:"policyType"`
+	// Member who opted out of the group policy.
+	UserId pulumi.StringInput `pulumi:"userId"`
+}
+
+func (GetGuardrailPolicyScimGroupOptOutsDataArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyScimGroupOptOutsData)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyScimGroupOptOutsDataArgs) ToGetGuardrailPolicyScimGroupOptOutsDataOutput() GetGuardrailPolicyScimGroupOptOutsDataOutput {
+	return i.ToGetGuardrailPolicyScimGroupOptOutsDataOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyScimGroupOptOutsDataArgs) ToGetGuardrailPolicyScimGroupOptOutsDataOutputWithContext(ctx context.Context) GetGuardrailPolicyScimGroupOptOutsDataOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyScimGroupOptOutsDataOutput)
+}
+
+// GetGuardrailPolicyScimGroupOptOutsDataArrayInput is an input type that accepts GetGuardrailPolicyScimGroupOptOutsDataArray and GetGuardrailPolicyScimGroupOptOutsDataArrayOutput values.
+// You can construct a concrete instance of `GetGuardrailPolicyScimGroupOptOutsDataArrayInput` via:
+//
+//	GetGuardrailPolicyScimGroupOptOutsDataArray{ GetGuardrailPolicyScimGroupOptOutsDataArgs{...} }
+type GetGuardrailPolicyScimGroupOptOutsDataArrayInput interface {
+	pulumi.Input
+
+	ToGetGuardrailPolicyScimGroupOptOutsDataArrayOutput() GetGuardrailPolicyScimGroupOptOutsDataArrayOutput
+	ToGetGuardrailPolicyScimGroupOptOutsDataArrayOutputWithContext(context.Context) GetGuardrailPolicyScimGroupOptOutsDataArrayOutput
+}
+
+type GetGuardrailPolicyScimGroupOptOutsDataArray []GetGuardrailPolicyScimGroupOptOutsDataInput
+
+func (GetGuardrailPolicyScimGroupOptOutsDataArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGuardrailPolicyScimGroupOptOutsData)(nil)).Elem()
+}
+
+func (i GetGuardrailPolicyScimGroupOptOutsDataArray) ToGetGuardrailPolicyScimGroupOptOutsDataArrayOutput() GetGuardrailPolicyScimGroupOptOutsDataArrayOutput {
+	return i.ToGetGuardrailPolicyScimGroupOptOutsDataArrayOutputWithContext(context.Background())
+}
+
+func (i GetGuardrailPolicyScimGroupOptOutsDataArray) ToGetGuardrailPolicyScimGroupOptOutsDataArrayOutputWithContext(ctx context.Context) GetGuardrailPolicyScimGroupOptOutsDataArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetGuardrailPolicyScimGroupOptOutsDataArrayOutput)
+}
+
+type GetGuardrailPolicyScimGroupOptOutsDataOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyScimGroupOptOutsDataOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetGuardrailPolicyScimGroupOptOutsData)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyScimGroupOptOutsDataOutput) ToGetGuardrailPolicyScimGroupOptOutsDataOutput() GetGuardrailPolicyScimGroupOptOutsDataOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyScimGroupOptOutsDataOutput) ToGetGuardrailPolicyScimGroupOptOutsDataOutputWithContext(ctx context.Context) GetGuardrailPolicyScimGroupOptOutsDataOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyScimGroupOptOutsDataOutput) PolicyType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyScimGroupOptOutsData) string { return v.PolicyType }).(pulumi.StringOutput)
+}
+
+// Member who opted out of the group policy.
+func (o GetGuardrailPolicyScimGroupOptOutsDataOutput) UserId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailPolicyScimGroupOptOutsData) string { return v.UserId }).(pulumi.StringOutput)
+}
+
+type GetGuardrailPolicyScimGroupOptOutsDataArrayOutput struct{ *pulumi.OutputState }
+
+func (GetGuardrailPolicyScimGroupOptOutsDataArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetGuardrailPolicyScimGroupOptOutsData)(nil)).Elem()
+}
+
+func (o GetGuardrailPolicyScimGroupOptOutsDataArrayOutput) ToGetGuardrailPolicyScimGroupOptOutsDataArrayOutput() GetGuardrailPolicyScimGroupOptOutsDataArrayOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyScimGroupOptOutsDataArrayOutput) ToGetGuardrailPolicyScimGroupOptOutsDataArrayOutputWithContext(ctx context.Context) GetGuardrailPolicyScimGroupOptOutsDataArrayOutput {
+	return o
+}
+
+func (o GetGuardrailPolicyScimGroupOptOutsDataArrayOutput) Index(i pulumi.IntInput) GetGuardrailPolicyScimGroupOptOutsDataOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetGuardrailPolicyScimGroupOptOutsData {
+		return vs[0].([]GetGuardrailPolicyScimGroupOptOutsData)[vs[1].(int)]
+	}).(GetGuardrailPolicyScimGroupOptOutsDataOutput)
+}
+
 type GetGuardrailsData struct {
+	// Whether requests may use provisional providers, whose security practices have not been reviewed by OpenRouter. false excludes them. true and null never override an account that excludes them. Inherits the account setting when not provided.
+	AllowProvisionalProviders bool `pulumi:"allowProvisionalProviders"`
 	// Whether ZDR-only requests to google/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
 	AllowSafetyRetentionGoogle bool `pulumi:"allowSafetyRetentionGoogle"`
+	// Whether ZDR-only requests to openai/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. Applies only while OpenAI ZDR is on for the account or this guardrail; otherwise allowSafetyRetentionOther applies. Follows allowSafetyRetentionOther when null; on update, null clears a saved choice and omitting the field leaves it unchanged. While the account enforces ZDR for OpenAI or for other models, a guardrail can only be more restrictive than that account setting.
+	AllowSafetyRetentionOpenai bool `pulumi:"allowSafetyRetentionOpenai"`
 	// Whether ZDR-only requests to models outside the named providers (for example open-weight models on Vertex) may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
 	AllowSafetyRetentionOther bool `pulumi:"allowSafetyRetentionOther"`
 	// Data regions through which requests governed by this guardrail must arrive. `global` is https://openrouter.ai, `europe` is https://eu.openrouter.ai, and `us` is https://us.openrouter.ai. Requests arriving through any other region are rejected. `null` leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value.
@@ -22821,6 +32924,8 @@ type GetGuardrailsData struct {
 	EnablePaidModelTraining bool `pulumi:"enablePaidModelTraining"`
 	// Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.
 	EnforceFirstPartyHarnessModels bool `pulumi:"enforceFirstPartyHarnessModels"`
+	// Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
+	EnforceVerifiedZdr bool `pulumi:"enforceVerifiedZdr"`
 	// Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforceZdrOther instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
 	//
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
@@ -22837,7 +32942,7 @@ type GetGuardrailsData struct {
 	EnforceZdrXai bool `pulumi:"enforceZdrXai"`
 	// Unique identifier for the guardrail
 	Id string `pulumi:"id"`
-	// Array of model canonicalSlugs to exclude from routing
+	// Array of model canonicalSlugs to exclude from routing. `["all"]` blocks every model.
 	IgnoredModels []string `pulumi:"ignoredModels"`
 	// List of provider IDs to exclude from routing
 	IgnoredProviders []string `pulumi:"ignoredProviders"`
@@ -22867,8 +32972,12 @@ type GetGuardrailsDataInput interface {
 }
 
 type GetGuardrailsDataArgs struct {
+	// Whether requests may use provisional providers, whose security practices have not been reviewed by OpenRouter. false excludes them. true and null never override an account that excludes them. Inherits the account setting when not provided.
+	AllowProvisionalProviders pulumi.BoolInput `pulumi:"allowProvisionalProviders"`
 	// Whether ZDR-only requests to google/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
 	AllowSafetyRetentionGoogle pulumi.BoolInput `pulumi:"allowSafetyRetentionGoogle"`
+	// Whether ZDR-only requests to openai/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. Applies only while OpenAI ZDR is on for the account or this guardrail; otherwise allowSafetyRetentionOther applies. Follows allowSafetyRetentionOther when null; on update, null clears a saved choice and omitting the field leaves it unchanged. While the account enforces ZDR for OpenAI or for other models, a guardrail can only be more restrictive than that account setting.
+	AllowSafetyRetentionOpenai pulumi.BoolInput `pulumi:"allowSafetyRetentionOpenai"`
 	// Whether ZDR-only requests to models outside the named providers (for example open-weight models on Vertex) may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
 	AllowSafetyRetentionOther pulumi.BoolInput `pulumi:"allowSafetyRetentionOther"`
 	// Data regions through which requests governed by this guardrail must arrive. `global` is https://openrouter.ai, `europe` is https://eu.openrouter.ai, and `us` is https://us.openrouter.ai. Requests arriving through any other region are rejected. `null` leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value.
@@ -22893,6 +33002,8 @@ type GetGuardrailsDataArgs struct {
 	EnablePaidModelTraining pulumi.BoolInput `pulumi:"enablePaidModelTraining"`
 	// Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.
 	EnforceFirstPartyHarnessModels pulumi.BoolInput `pulumi:"enforceFirstPartyHarnessModels"`
+	// Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
+	EnforceVerifiedZdr pulumi.BoolInput `pulumi:"enforceVerifiedZdr"`
 	// Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforceZdrOther instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
 	//
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
@@ -22909,7 +33020,7 @@ type GetGuardrailsDataArgs struct {
 	EnforceZdrXai pulumi.BoolInput `pulumi:"enforceZdrXai"`
 	// Unique identifier for the guardrail
 	Id pulumi.StringInput `pulumi:"id"`
-	// Array of model canonicalSlugs to exclude from routing
+	// Array of model canonicalSlugs to exclude from routing. `["all"]` blocks every model.
 	IgnoredModels pulumi.StringArrayInput `pulumi:"ignoredModels"`
 	// List of provider IDs to exclude from routing
 	IgnoredProviders pulumi.StringArrayInput `pulumi:"ignoredProviders"`
@@ -22978,9 +33089,19 @@ func (o GetGuardrailsDataOutput) ToGetGuardrailsDataOutputWithContext(ctx contex
 	return o
 }
 
+// Whether requests may use provisional providers, whose security practices have not been reviewed by OpenRouter. false excludes them. true and null never override an account that excludes them. Inherits the account setting when not provided.
+func (o GetGuardrailsDataOutput) AllowProvisionalProviders() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetGuardrailsData) bool { return v.AllowProvisionalProviders }).(pulumi.BoolOutput)
+}
+
 // Whether ZDR-only requests to google/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
 func (o GetGuardrailsDataOutput) AllowSafetyRetentionGoogle() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGuardrailsData) bool { return v.AllowSafetyRetentionGoogle }).(pulumi.BoolOutput)
+}
+
+// Whether ZDR-only requests to openai/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. Applies only while OpenAI ZDR is on for the account or this guardrail; otherwise allowSafetyRetentionOther applies. Follows allowSafetyRetentionOther when null; on update, null clears a saved choice and omitting the field leaves it unchanged. While the account enforces ZDR for OpenAI or for other models, a guardrail can only be more restrictive than that account setting.
+func (o GetGuardrailsDataOutput) AllowSafetyRetentionOpenai() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetGuardrailsData) bool { return v.AllowSafetyRetentionOpenai }).(pulumi.BoolOutput)
 }
 
 // Whether ZDR-only requests to models outside the named providers (for example open-weight models on Vertex) may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
@@ -23043,6 +33164,11 @@ func (o GetGuardrailsDataOutput) EnforceFirstPartyHarnessModels() pulumi.BoolOut
 	return o.ApplyT(func(v GetGuardrailsData) bool { return v.EnforceFirstPartyHarnessModels }).(pulumi.BoolOutput)
 }
 
+// Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
+func (o GetGuardrailsDataOutput) EnforceVerifiedZdr() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetGuardrailsData) bool { return v.EnforceVerifiedZdr }).(pulumi.BoolOutput)
+}
+
 // Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforceZdrOther instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
 //
 // Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
@@ -23080,7 +33206,7 @@ func (o GetGuardrailsDataOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGuardrailsData) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Array of model canonicalSlugs to exclude from routing
+// Array of model canonicalSlugs to exclude from routing. `["all"]` blocks every model.
 func (o GetGuardrailsDataOutput) IgnoredModels() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetGuardrailsData) []string { return v.IgnoredModels }).(pulumi.StringArrayOutput)
 }
@@ -23147,6 +33273,8 @@ type GetGuardrailsDataContentFilter struct {
 	IsEnforced bool `pulumi:"isEnforced"`
 	// Optional label used in redaction placeholders or error messages
 	Label string `pulumi:"label"`
+	// Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+	Name string `pulumi:"name"`
 	// A regex pattern to match against request content
 	Pattern string `pulumi:"pattern"`
 }
@@ -23169,6 +33297,8 @@ type GetGuardrailsDataContentFilterArgs struct {
 	IsEnforced pulumi.BoolInput `pulumi:"isEnforced"`
 	// Optional label used in redaction placeholders or error messages
 	Label pulumi.StringInput `pulumi:"label"`
+	// Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+	Name pulumi.StringInput `pulumi:"name"`
 	// A regex pattern to match against request content
 	Pattern pulumi.StringInput `pulumi:"pattern"`
 }
@@ -23237,6 +33367,11 @@ func (o GetGuardrailsDataContentFilterOutput) IsEnforced() pulumi.BoolOutput {
 // Optional label used in redaction placeholders or error messages
 func (o GetGuardrailsDataContentFilterOutput) Label() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGuardrailsDataContentFilter) string { return v.Label }).(pulumi.StringOutput)
+}
+
+// Optional name for this pattern, reported in guardrail events as `customPatternsDetected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+func (o GetGuardrailsDataContentFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetGuardrailsDataContentFilter) string { return v.Name }).(pulumi.StringOutput)
 }
 
 // A regex pattern to match against request content
@@ -23413,6 +33548,8 @@ type GetModelData struct {
 	HuggingFaceId string `pulumi:"huggingFaceId"`
 	// Unique identifier for the model
 	Id string `pulumi:"id"`
+	// Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.
+	IsOpenWeight bool `pulumi:"isOpenWeight"`
 	// The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.
 	KnowledgeCutoff string `pulumi:"knowledgeCutoff"`
 	// Related API endpoints and resources for this model.
@@ -23421,7 +33558,7 @@ type GetModelData struct {
 	Name string `pulumi:"name"`
 	// Per-request token limits
 	PerRequestLimits GetModelDataPerRequestLimits `pulumi:"perRequestLimits"`
-	// Pricing information for the model
+	// Pricing information for the model. A prompt and completion of "-1" mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.
 	Pricing GetModelDataPricing `pulumi:"pricing"`
 	// Reasoning effort configuration. Omitted for non-reasoning models and dynamic router models.
 	Reasoning GetModelDataReasoning `pulumi:"reasoning"`
@@ -23469,6 +33606,8 @@ type GetModelDataArgs struct {
 	HuggingFaceId pulumi.StringInput `pulumi:"huggingFaceId"`
 	// Unique identifier for the model
 	Id pulumi.StringInput `pulumi:"id"`
+	// Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.
+	IsOpenWeight pulumi.BoolInput `pulumi:"isOpenWeight"`
 	// The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.
 	KnowledgeCutoff pulumi.StringInput `pulumi:"knowledgeCutoff"`
 	// Related API endpoints and resources for this model.
@@ -23477,7 +33616,7 @@ type GetModelDataArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// Per-request token limits
 	PerRequestLimits GetModelDataPerRequestLimitsInput `pulumi:"perRequestLimits"`
-	// Pricing information for the model
+	// Pricing information for the model. A prompt and completion of "-1" mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.
 	Pricing GetModelDataPricingInput `pulumi:"pricing"`
 	// Reasoning effort configuration. Omitted for non-reasoning models and dynamic router models.
 	Reasoning GetModelDataReasoningInput `pulumi:"reasoning"`
@@ -23575,6 +33714,11 @@ func (o GetModelDataOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelData) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.
+func (o GetModelDataOutput) IsOpenWeight() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetModelData) bool { return v.IsOpenWeight }).(pulumi.BoolOutput)
+}
+
 // The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.
 func (o GetModelDataOutput) KnowledgeCutoff() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelData) string { return v.KnowledgeCutoff }).(pulumi.StringOutput)
@@ -23595,7 +33739,7 @@ func (o GetModelDataOutput) PerRequestLimits() GetModelDataPerRequestLimitsOutpu
 	return o.ApplyT(func(v GetModelData) GetModelDataPerRequestLimits { return v.PerRequestLimits }).(GetModelDataPerRequestLimitsOutput)
 }
 
-// Pricing information for the model
+// Pricing information for the model. A prompt and completion of "-1" mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.
 func (o GetModelDataOutput) Pricing() GetModelDataPricingOutput {
 	return o.ApplyT(func(v GetModelData) GetModelDataPricing { return v.Pricing }).(GetModelDataPricingOutput)
 }
@@ -23770,7 +33914,7 @@ func (o GetModelDataArchitectureOutput) Tokenizer() pulumi.StringOutput {
 }
 
 type GetModelDataBenchmarks struct {
-	// Artificial Analysis benchmark index scores.
+	// Benchmark index scores published by Artificial Analysis (artificialanalysis.ai), one field per index. Each score is the model's best on that index across the configurations Artificial Analysis evaluated (for example reasoning levels), so two indexes of one model can come from different configurations. The deprecated Coding Index and Agentic Index fields are null for every model: Artificial Analysis has retired those indexes. Attribute Artificial Analysis when you republish them. Omitted when Artificial Analysis has scored the model on none of them.
 	ArtificialAnalysis GetModelDataBenchmarksArtificialAnalysis `pulumi:"artificialAnalysis"`
 	// Design Arena ELO rankings across arena+category pairs.
 	DesignArenas []GetModelDataBenchmarksDesignArena `pulumi:"designArenas"`
@@ -23788,7 +33932,7 @@ type GetModelDataBenchmarksInput interface {
 }
 
 type GetModelDataBenchmarksArgs struct {
-	// Artificial Analysis benchmark index scores.
+	// Benchmark index scores published by Artificial Analysis (artificialanalysis.ai), one field per index. Each score is the model's best on that index across the configurations Artificial Analysis evaluated (for example reasoning levels), so two indexes of one model can come from different configurations. The deprecated Coding Index and Agentic Index fields are null for every model: Artificial Analysis has retired those indexes. Attribute Artificial Analysis when you republish them. Omitted when Artificial Analysis has scored the model on none of them.
 	ArtificialAnalysis GetModelDataBenchmarksArtificialAnalysisInput `pulumi:"artificialAnalysis"`
 	// Design Arena ELO rankings across arena+category pairs.
 	DesignArenas GetModelDataBenchmarksDesignArenaArrayInput `pulumi:"designArenas"`
@@ -23820,7 +33964,7 @@ func (o GetModelDataBenchmarksOutput) ToGetModelDataBenchmarksOutputWithContext(
 	return o
 }
 
-// Artificial Analysis benchmark index scores.
+// Benchmark index scores published by Artificial Analysis (artificialanalysis.ai), one field per index. Each score is the model's best on that index across the configurations Artificial Analysis evaluated (for example reasoning levels), so two indexes of one model can come from different configurations. The deprecated Coding Index and Agentic Index fields are null for every model: Artificial Analysis has retired those indexes. Attribute Artificial Analysis when you republish them. Omitted when Artificial Analysis has scored the model on none of them.
 func (o GetModelDataBenchmarksOutput) ArtificialAnalysis() GetModelDataBenchmarksArtificialAnalysisOutput {
 	return o.ApplyT(func(v GetModelDataBenchmarks) GetModelDataBenchmarksArtificialAnalysis { return v.ArtificialAnalysis }).(GetModelDataBenchmarksArtificialAnalysisOutput)
 }
@@ -23831,12 +33975,38 @@ func (o GetModelDataBenchmarksOutput) DesignArenas() GetModelDataBenchmarksDesig
 }
 
 type GetModelDataBenchmarksArtificialAnalysis struct {
-	// Artificial Analysis Agentic Index score
+	// Deprecated: Artificial Analysis has retired its Agentic Index and no longer publishes it. Always null.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
 	AgenticIndex float64 `pulumi:"agenticIndex"`
-	// Artificial Analysis Coding Index score
+	// Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.
+	CodingAgentIndex float64 `pulumi:"codingAgentIndex"`
+	// Deprecated: Artificial Analysis has retired its Coding Index and no longer publishes it. Always null.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
 	CodingIndex float64 `pulumi:"codingIndex"`
-	// Artificial Analysis Intelligence Index score
+	// Artificial Analysis Cyber Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+	CyberIndex float64 `pulumi:"cyberIndex"`
+	// Artificial Analysis Decision Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Published for decision models and for the language models Artificial Analysis evaluates on decision tasks. Null when Artificial Analysis has not published a score for the model.
+	DecisionIndex float64 `pulumi:"decisionIndex"`
+	// Artificial Analysis Economics Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+	EconomicsIndex float64 `pulumi:"economicsIndex"`
+	// Artificial Analysis Engineering Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+	EngineeringIndex float64 `pulumi:"engineeringIndex"`
+	// Artificial Analysis Finance & Accounting Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+	FinanceAndAccountingIndex float64 `pulumi:"financeAndAccountingIndex"`
+	// Artificial Analysis Healthcare & Medical Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+	HealthcareAndMedicalIndex float64 `pulumi:"healthcareAndMedicalIndex"`
+	// Artificial Analysis Intelligence Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
 	IntelligenceIndex float64 `pulumi:"intelligenceIndex"`
+	// Artificial Analysis Legal Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+	LegalIndex float64 `pulumi:"legalIndex"`
+	// Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+	MultilingualIndex float64 `pulumi:"multilingualIndex"`
+	// Artificial Analysis Openness Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+	OpennessIndex float64 `pulumi:"opennessIndex"`
+	// Artificial Analysis Strategy & Ops Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+	StrategyAndOpsIndex float64 `pulumi:"strategyAndOpsIndex"`
 }
 
 // GetModelDataBenchmarksArtificialAnalysisInput is an input type that accepts GetModelDataBenchmarksArtificialAnalysisArgs and GetModelDataBenchmarksArtificialAnalysisOutput values.
@@ -23851,12 +34021,38 @@ type GetModelDataBenchmarksArtificialAnalysisInput interface {
 }
 
 type GetModelDataBenchmarksArtificialAnalysisArgs struct {
-	// Artificial Analysis Agentic Index score
+	// Deprecated: Artificial Analysis has retired its Agentic Index and no longer publishes it. Always null.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
 	AgenticIndex pulumi.Float64Input `pulumi:"agenticIndex"`
-	// Artificial Analysis Coding Index score
+	// Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.
+	CodingAgentIndex pulumi.Float64Input `pulumi:"codingAgentIndex"`
+	// Deprecated: Artificial Analysis has retired its Coding Index and no longer publishes it. Always null.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
 	CodingIndex pulumi.Float64Input `pulumi:"codingIndex"`
-	// Artificial Analysis Intelligence Index score
+	// Artificial Analysis Cyber Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+	CyberIndex pulumi.Float64Input `pulumi:"cyberIndex"`
+	// Artificial Analysis Decision Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Published for decision models and for the language models Artificial Analysis evaluates on decision tasks. Null when Artificial Analysis has not published a score for the model.
+	DecisionIndex pulumi.Float64Input `pulumi:"decisionIndex"`
+	// Artificial Analysis Economics Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+	EconomicsIndex pulumi.Float64Input `pulumi:"economicsIndex"`
+	// Artificial Analysis Engineering Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+	EngineeringIndex pulumi.Float64Input `pulumi:"engineeringIndex"`
+	// Artificial Analysis Finance & Accounting Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+	FinanceAndAccountingIndex pulumi.Float64Input `pulumi:"financeAndAccountingIndex"`
+	// Artificial Analysis Healthcare & Medical Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+	HealthcareAndMedicalIndex pulumi.Float64Input `pulumi:"healthcareAndMedicalIndex"`
+	// Artificial Analysis Intelligence Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
 	IntelligenceIndex pulumi.Float64Input `pulumi:"intelligenceIndex"`
+	// Artificial Analysis Legal Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+	LegalIndex pulumi.Float64Input `pulumi:"legalIndex"`
+	// Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+	MultilingualIndex pulumi.Float64Input `pulumi:"multilingualIndex"`
+	// Artificial Analysis Openness Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+	OpennessIndex pulumi.Float64Input `pulumi:"opennessIndex"`
+	// Artificial Analysis Strategy & Ops Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+	StrategyAndOpsIndex pulumi.Float64Input `pulumi:"strategyAndOpsIndex"`
 }
 
 func (GetModelDataBenchmarksArtificialAnalysisArgs) ElementType() reflect.Type {
@@ -23885,19 +34081,78 @@ func (o GetModelDataBenchmarksArtificialAnalysisOutput) ToGetModelDataBenchmarks
 	return o
 }
 
-// Artificial Analysis Agentic Index score
+// Deprecated: Artificial Analysis has retired its Agentic Index and no longer publishes it. Always null.
+//
+// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
 func (o GetModelDataBenchmarksArtificialAnalysisOutput) AgenticIndex() pulumi.Float64Output {
 	return o.ApplyT(func(v GetModelDataBenchmarksArtificialAnalysis) float64 { return v.AgenticIndex }).(pulumi.Float64Output)
 }
 
-// Artificial Analysis Coding Index score
+// Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.
+func (o GetModelDataBenchmarksArtificialAnalysisOutput) CodingAgentIndex() pulumi.Float64Output {
+	return o.ApplyT(func(v GetModelDataBenchmarksArtificialAnalysis) float64 { return v.CodingAgentIndex }).(pulumi.Float64Output)
+}
+
+// Deprecated: Artificial Analysis has retired its Coding Index and no longer publishes it. Always null.
+//
+// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
 func (o GetModelDataBenchmarksArtificialAnalysisOutput) CodingIndex() pulumi.Float64Output {
 	return o.ApplyT(func(v GetModelDataBenchmarksArtificialAnalysis) float64 { return v.CodingIndex }).(pulumi.Float64Output)
 }
 
-// Artificial Analysis Intelligence Index score
+// Artificial Analysis Cyber Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+func (o GetModelDataBenchmarksArtificialAnalysisOutput) CyberIndex() pulumi.Float64Output {
+	return o.ApplyT(func(v GetModelDataBenchmarksArtificialAnalysis) float64 { return v.CyberIndex }).(pulumi.Float64Output)
+}
+
+// Artificial Analysis Decision Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Published for decision models and for the language models Artificial Analysis evaluates on decision tasks. Null when Artificial Analysis has not published a score for the model.
+func (o GetModelDataBenchmarksArtificialAnalysisOutput) DecisionIndex() pulumi.Float64Output {
+	return o.ApplyT(func(v GetModelDataBenchmarksArtificialAnalysis) float64 { return v.DecisionIndex }).(pulumi.Float64Output)
+}
+
+// Artificial Analysis Economics Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+func (o GetModelDataBenchmarksArtificialAnalysisOutput) EconomicsIndex() pulumi.Float64Output {
+	return o.ApplyT(func(v GetModelDataBenchmarksArtificialAnalysis) float64 { return v.EconomicsIndex }).(pulumi.Float64Output)
+}
+
+// Artificial Analysis Engineering Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+func (o GetModelDataBenchmarksArtificialAnalysisOutput) EngineeringIndex() pulumi.Float64Output {
+	return o.ApplyT(func(v GetModelDataBenchmarksArtificialAnalysis) float64 { return v.EngineeringIndex }).(pulumi.Float64Output)
+}
+
+// Artificial Analysis Finance & Accounting Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+func (o GetModelDataBenchmarksArtificialAnalysisOutput) FinanceAndAccountingIndex() pulumi.Float64Output {
+	return o.ApplyT(func(v GetModelDataBenchmarksArtificialAnalysis) float64 { return v.FinanceAndAccountingIndex }).(pulumi.Float64Output)
+}
+
+// Artificial Analysis Healthcare & Medical Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+func (o GetModelDataBenchmarksArtificialAnalysisOutput) HealthcareAndMedicalIndex() pulumi.Float64Output {
+	return o.ApplyT(func(v GetModelDataBenchmarksArtificialAnalysis) float64 { return v.HealthcareAndMedicalIndex }).(pulumi.Float64Output)
+}
+
+// Artificial Analysis Intelligence Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
 func (o GetModelDataBenchmarksArtificialAnalysisOutput) IntelligenceIndex() pulumi.Float64Output {
 	return o.ApplyT(func(v GetModelDataBenchmarksArtificialAnalysis) float64 { return v.IntelligenceIndex }).(pulumi.Float64Output)
+}
+
+// Artificial Analysis Legal Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+func (o GetModelDataBenchmarksArtificialAnalysisOutput) LegalIndex() pulumi.Float64Output {
+	return o.ApplyT(func(v GetModelDataBenchmarksArtificialAnalysis) float64 { return v.LegalIndex }).(pulumi.Float64Output)
+}
+
+// Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+func (o GetModelDataBenchmarksArtificialAnalysisOutput) MultilingualIndex() pulumi.Float64Output {
+	return o.ApplyT(func(v GetModelDataBenchmarksArtificialAnalysis) float64 { return v.MultilingualIndex }).(pulumi.Float64Output)
+}
+
+// Artificial Analysis Openness Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+func (o GetModelDataBenchmarksArtificialAnalysisOutput) OpennessIndex() pulumi.Float64Output {
+	return o.ApplyT(func(v GetModelDataBenchmarksArtificialAnalysis) float64 { return v.OpennessIndex }).(pulumi.Float64Output)
+}
+
+// Artificial Analysis Strategy & Ops Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+func (o GetModelDataBenchmarksArtificialAnalysisOutput) StrategyAndOpsIndex() pulumi.Float64Output {
+	return o.ApplyT(func(v GetModelDataBenchmarksArtificialAnalysis) float64 { return v.StrategyAndOpsIndex }).(pulumi.Float64Output)
 }
 
 type GetModelDataBenchmarksDesignArena struct {
@@ -24250,11 +34505,11 @@ type GetModelDataPricing struct {
 	InputCacheWrite1h string `pulumi:"inputCacheWrite1h"`
 	// Price in USD per internal reasoning token
 	InternalReasoning string `pulumi:"internalReasoning"`
-	// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+	// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without minPromptTokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
 	Overrides []GetModelDataPricingOverride `pulumi:"overrides"`
 	// Price in USD per token for prompt (input) processing
 	Prompt string `pulumi:"prompt"`
-	// Price in USD per request
+	// Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
 	Request string `pulumi:"request"`
 	// Price in USD per web search
 	WebSearch string `pulumi:"webSearch"`
@@ -24296,11 +34551,11 @@ type GetModelDataPricingArgs struct {
 	InputCacheWrite1h pulumi.StringInput `pulumi:"inputCacheWrite1h"`
 	// Price in USD per internal reasoning token
 	InternalReasoning pulumi.StringInput `pulumi:"internalReasoning"`
-	// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+	// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without minPromptTokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
 	Overrides GetModelDataPricingOverrideArrayInput `pulumi:"overrides"`
 	// Price in USD per token for prompt (input) processing
 	Prompt pulumi.StringInput `pulumi:"prompt"`
-	// Price in USD per request
+	// Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
 	Request pulumi.StringInput `pulumi:"request"`
 	// Price in USD per web search
 	WebSearch pulumi.StringInput `pulumi:"webSearch"`
@@ -24392,7 +34647,7 @@ func (o GetModelDataPricingOutput) InternalReasoning() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelDataPricing) string { return v.InternalReasoning }).(pulumi.StringOutput)
 }
 
-// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without minPromptTokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
 func (o GetModelDataPricingOutput) Overrides() GetModelDataPricingOverrideArrayOutput {
 	return o.ApplyT(func(v GetModelDataPricing) []GetModelDataPricingOverride { return v.Overrides }).(GetModelDataPricingOverrideArrayOutput)
 }
@@ -24402,7 +34657,7 @@ func (o GetModelDataPricingOutput) Prompt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelDataPricing) string { return v.Prompt }).(pulumi.StringOutput)
 }
 
-// Price in USD per request
+// Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
 func (o GetModelDataPricingOutput) Request() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelDataPricing) string { return v.Request }).(pulumi.StringOutput)
 }
@@ -24605,6 +34860,8 @@ type GetModelDataReasoning struct {
 	DefaultEnabled bool `pulumi:"defaultEnabled"`
 	// When true, reasoning cannot be disabled and effort "none" is rejected.
 	Mandatory bool `pulumi:"mandatory"`
+	// Present and `true` when the model supports Persistent reasoning in Codex. This is a separate mode, not a `reasoning.effort` value.
+	Persistent bool `pulumi:"persistent"`
 	// Allowed reasoning effort values for this model, in descending effort order (highest first). Null means no allowlist — all gateway effort values are accepted.
 	SupportedEfforts []string `pulumi:"supportedEfforts"`
 	// Present and `true` when the model accepts `reasoning.max_tokens` in requests (Anthropic-style) instead of or in addition to `reasoning.effort`. Omitted otherwise.
@@ -24628,6 +34885,8 @@ type GetModelDataReasoningArgs struct {
 	DefaultEnabled pulumi.BoolInput `pulumi:"defaultEnabled"`
 	// When true, reasoning cannot be disabled and effort "none" is rejected.
 	Mandatory pulumi.BoolInput `pulumi:"mandatory"`
+	// Present and `true` when the model supports Persistent reasoning in Codex. This is a separate mode, not a `reasoning.effort` value.
+	Persistent pulumi.BoolInput `pulumi:"persistent"`
 	// Allowed reasoning effort values for this model, in descending effort order (highest first). Null means no allowlist — all gateway effort values are accepted.
 	SupportedEfforts pulumi.StringArrayInput `pulumi:"supportedEfforts"`
 	// Present and `true` when the model accepts `reasoning.max_tokens` in requests (Anthropic-style) instead of or in addition to `reasoning.effort`. Omitted otherwise.
@@ -24672,6 +34931,11 @@ func (o GetModelDataReasoningOutput) DefaultEnabled() pulumi.BoolOutput {
 // When true, reasoning cannot be disabled and effort "none" is rejected.
 func (o GetModelDataReasoningOutput) Mandatory() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetModelDataReasoning) bool { return v.Mandatory }).(pulumi.BoolOutput)
+}
+
+// Present and `true` when the model supports Persistent reasoning in Codex. This is a separate mode, not a `reasoning.effort` value.
+func (o GetModelDataReasoningOutput) Persistent() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetModelDataReasoning) bool { return v.Persistent }).(pulumi.BoolOutput)
 }
 
 // Allowed reasoning effort values for this model, in descending effort order (highest first). Null means no allowlist — all gateway effort values are accepted.
@@ -24779,6 +35043,8 @@ type GetModelsData struct {
 	HuggingFaceId string `pulumi:"huggingFaceId"`
 	// Unique identifier for the model
 	Id string `pulumi:"id"`
+	// Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.
+	IsOpenWeight bool `pulumi:"isOpenWeight"`
 	// The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.
 	KnowledgeCutoff string `pulumi:"knowledgeCutoff"`
 	// Related API endpoints and resources for this model.
@@ -24787,7 +35053,7 @@ type GetModelsData struct {
 	Name string `pulumi:"name"`
 	// Per-request token limits
 	PerRequestLimits GetModelsDataPerRequestLimits `pulumi:"perRequestLimits"`
-	// Pricing information for the model
+	// Pricing information for the model. A prompt and completion of "-1" mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.
 	Pricing GetModelsDataPricing `pulumi:"pricing"`
 	// Reasoning effort configuration. Omitted for non-reasoning models and dynamic router models.
 	Reasoning GetModelsDataReasoning `pulumi:"reasoning"`
@@ -24835,6 +35101,8 @@ type GetModelsDataArgs struct {
 	HuggingFaceId pulumi.StringInput `pulumi:"huggingFaceId"`
 	// Unique identifier for the model
 	Id pulumi.StringInput `pulumi:"id"`
+	// Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.
+	IsOpenWeight pulumi.BoolInput `pulumi:"isOpenWeight"`
 	// The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.
 	KnowledgeCutoff pulumi.StringInput `pulumi:"knowledgeCutoff"`
 	// Related API endpoints and resources for this model.
@@ -24843,7 +35111,7 @@ type GetModelsDataArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// Per-request token limits
 	PerRequestLimits GetModelsDataPerRequestLimitsInput `pulumi:"perRequestLimits"`
-	// Pricing information for the model
+	// Pricing information for the model. A prompt and completion of "-1" mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.
 	Pricing GetModelsDataPricingInput `pulumi:"pricing"`
 	// Reasoning effort configuration. Omitted for non-reasoning models and dynamic router models.
 	Reasoning GetModelsDataReasoningInput `pulumi:"reasoning"`
@@ -24966,6 +35234,11 @@ func (o GetModelsDataOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelsData) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.
+func (o GetModelsDataOutput) IsOpenWeight() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetModelsData) bool { return v.IsOpenWeight }).(pulumi.BoolOutput)
+}
+
 // The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.
 func (o GetModelsDataOutput) KnowledgeCutoff() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelsData) string { return v.KnowledgeCutoff }).(pulumi.StringOutput)
@@ -24986,7 +35259,7 @@ func (o GetModelsDataOutput) PerRequestLimits() GetModelsDataPerRequestLimitsOut
 	return o.ApplyT(func(v GetModelsData) GetModelsDataPerRequestLimits { return v.PerRequestLimits }).(GetModelsDataPerRequestLimitsOutput)
 }
 
-// Pricing information for the model
+// Pricing information for the model. A prompt and completion of "-1" mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.
 func (o GetModelsDataOutput) Pricing() GetModelsDataPricingOutput {
 	return o.ApplyT(func(v GetModelsData) GetModelsDataPricing { return v.Pricing }).(GetModelsDataPricingOutput)
 }
@@ -25181,7 +35454,7 @@ func (o GetModelsDataArchitectureOutput) Tokenizer() pulumi.StringOutput {
 }
 
 type GetModelsDataBenchmarks struct {
-	// Artificial Analysis benchmark index scores.
+	// Benchmark index scores published by Artificial Analysis (artificialanalysis.ai), one field per index. Each score is the model's best on that index across the configurations Artificial Analysis evaluated (for example reasoning levels), so two indexes of one model can come from different configurations. The deprecated Coding Index and Agentic Index fields are null for every model: Artificial Analysis has retired those indexes. Attribute Artificial Analysis when you republish them. Omitted when Artificial Analysis has scored the model on none of them.
 	ArtificialAnalysis GetModelsDataBenchmarksArtificialAnalysis `pulumi:"artificialAnalysis"`
 	// Design Arena ELO rankings across arena+category pairs.
 	DesignArenas []GetModelsDataBenchmarksDesignArena `pulumi:"designArenas"`
@@ -25199,7 +35472,7 @@ type GetModelsDataBenchmarksInput interface {
 }
 
 type GetModelsDataBenchmarksArgs struct {
-	// Artificial Analysis benchmark index scores.
+	// Benchmark index scores published by Artificial Analysis (artificialanalysis.ai), one field per index. Each score is the model's best on that index across the configurations Artificial Analysis evaluated (for example reasoning levels), so two indexes of one model can come from different configurations. The deprecated Coding Index and Agentic Index fields are null for every model: Artificial Analysis has retired those indexes. Attribute Artificial Analysis when you republish them. Omitted when Artificial Analysis has scored the model on none of them.
 	ArtificialAnalysis GetModelsDataBenchmarksArtificialAnalysisInput `pulumi:"artificialAnalysis"`
 	// Design Arena ELO rankings across arena+category pairs.
 	DesignArenas GetModelsDataBenchmarksDesignArenaArrayInput `pulumi:"designArenas"`
@@ -25231,7 +35504,7 @@ func (o GetModelsDataBenchmarksOutput) ToGetModelsDataBenchmarksOutputWithContex
 	return o
 }
 
-// Artificial Analysis benchmark index scores.
+// Benchmark index scores published by Artificial Analysis (artificialanalysis.ai), one field per index. Each score is the model's best on that index across the configurations Artificial Analysis evaluated (for example reasoning levels), so two indexes of one model can come from different configurations. The deprecated Coding Index and Agentic Index fields are null for every model: Artificial Analysis has retired those indexes. Attribute Artificial Analysis when you republish them. Omitted when Artificial Analysis has scored the model on none of them.
 func (o GetModelsDataBenchmarksOutput) ArtificialAnalysis() GetModelsDataBenchmarksArtificialAnalysisOutput {
 	return o.ApplyT(func(v GetModelsDataBenchmarks) GetModelsDataBenchmarksArtificialAnalysis { return v.ArtificialAnalysis }).(GetModelsDataBenchmarksArtificialAnalysisOutput)
 }
@@ -25242,12 +35515,38 @@ func (o GetModelsDataBenchmarksOutput) DesignArenas() GetModelsDataBenchmarksDes
 }
 
 type GetModelsDataBenchmarksArtificialAnalysis struct {
-	// Artificial Analysis Agentic Index score
+	// Deprecated: Artificial Analysis has retired its Agentic Index and no longer publishes it. Always null.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
 	AgenticIndex float64 `pulumi:"agenticIndex"`
-	// Artificial Analysis Coding Index score
+	// Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.
+	CodingAgentIndex float64 `pulumi:"codingAgentIndex"`
+	// Deprecated: Artificial Analysis has retired its Coding Index and no longer publishes it. Always null.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
 	CodingIndex float64 `pulumi:"codingIndex"`
-	// Artificial Analysis Intelligence Index score
+	// Artificial Analysis Cyber Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+	CyberIndex float64 `pulumi:"cyberIndex"`
+	// Artificial Analysis Decision Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Published for decision models and for the language models Artificial Analysis evaluates on decision tasks. Null when Artificial Analysis has not published a score for the model.
+	DecisionIndex float64 `pulumi:"decisionIndex"`
+	// Artificial Analysis Economics Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+	EconomicsIndex float64 `pulumi:"economicsIndex"`
+	// Artificial Analysis Engineering Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+	EngineeringIndex float64 `pulumi:"engineeringIndex"`
+	// Artificial Analysis Finance & Accounting Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+	FinanceAndAccountingIndex float64 `pulumi:"financeAndAccountingIndex"`
+	// Artificial Analysis Healthcare & Medical Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+	HealthcareAndMedicalIndex float64 `pulumi:"healthcareAndMedicalIndex"`
+	// Artificial Analysis Intelligence Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
 	IntelligenceIndex float64 `pulumi:"intelligenceIndex"`
+	// Artificial Analysis Legal Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+	LegalIndex float64 `pulumi:"legalIndex"`
+	// Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+	MultilingualIndex float64 `pulumi:"multilingualIndex"`
+	// Artificial Analysis Openness Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+	OpennessIndex float64 `pulumi:"opennessIndex"`
+	// Artificial Analysis Strategy & Ops Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+	StrategyAndOpsIndex float64 `pulumi:"strategyAndOpsIndex"`
 }
 
 // GetModelsDataBenchmarksArtificialAnalysisInput is an input type that accepts GetModelsDataBenchmarksArtificialAnalysisArgs and GetModelsDataBenchmarksArtificialAnalysisOutput values.
@@ -25262,12 +35561,38 @@ type GetModelsDataBenchmarksArtificialAnalysisInput interface {
 }
 
 type GetModelsDataBenchmarksArtificialAnalysisArgs struct {
-	// Artificial Analysis Agentic Index score
+	// Deprecated: Artificial Analysis has retired its Agentic Index and no longer publishes it. Always null.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
 	AgenticIndex pulumi.Float64Input `pulumi:"agenticIndex"`
-	// Artificial Analysis Coding Index score
+	// Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.
+	CodingAgentIndex pulumi.Float64Input `pulumi:"codingAgentIndex"`
+	// Deprecated: Artificial Analysis has retired its Coding Index and no longer publishes it. Always null.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
 	CodingIndex pulumi.Float64Input `pulumi:"codingIndex"`
-	// Artificial Analysis Intelligence Index score
+	// Artificial Analysis Cyber Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+	CyberIndex pulumi.Float64Input `pulumi:"cyberIndex"`
+	// Artificial Analysis Decision Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Published for decision models and for the language models Artificial Analysis evaluates on decision tasks. Null when Artificial Analysis has not published a score for the model.
+	DecisionIndex pulumi.Float64Input `pulumi:"decisionIndex"`
+	// Artificial Analysis Economics Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+	EconomicsIndex pulumi.Float64Input `pulumi:"economicsIndex"`
+	// Artificial Analysis Engineering Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+	EngineeringIndex pulumi.Float64Input `pulumi:"engineeringIndex"`
+	// Artificial Analysis Finance & Accounting Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+	FinanceAndAccountingIndex pulumi.Float64Input `pulumi:"financeAndAccountingIndex"`
+	// Artificial Analysis Healthcare & Medical Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+	HealthcareAndMedicalIndex pulumi.Float64Input `pulumi:"healthcareAndMedicalIndex"`
+	// Artificial Analysis Intelligence Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
 	IntelligenceIndex pulumi.Float64Input `pulumi:"intelligenceIndex"`
+	// Artificial Analysis Legal Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+	LegalIndex pulumi.Float64Input `pulumi:"legalIndex"`
+	// Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+	MultilingualIndex pulumi.Float64Input `pulumi:"multilingualIndex"`
+	// Artificial Analysis Openness Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+	OpennessIndex pulumi.Float64Input `pulumi:"opennessIndex"`
+	// Artificial Analysis Strategy & Ops Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+	StrategyAndOpsIndex pulumi.Float64Input `pulumi:"strategyAndOpsIndex"`
 }
 
 func (GetModelsDataBenchmarksArtificialAnalysisArgs) ElementType() reflect.Type {
@@ -25296,19 +35621,78 @@ func (o GetModelsDataBenchmarksArtificialAnalysisOutput) ToGetModelsDataBenchmar
 	return o
 }
 
-// Artificial Analysis Agentic Index score
+// Deprecated: Artificial Analysis has retired its Agentic Index and no longer publishes it. Always null.
+//
+// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
 func (o GetModelsDataBenchmarksArtificialAnalysisOutput) AgenticIndex() pulumi.Float64Output {
 	return o.ApplyT(func(v GetModelsDataBenchmarksArtificialAnalysis) float64 { return v.AgenticIndex }).(pulumi.Float64Output)
 }
 
-// Artificial Analysis Coding Index score
+// Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.
+func (o GetModelsDataBenchmarksArtificialAnalysisOutput) CodingAgentIndex() pulumi.Float64Output {
+	return o.ApplyT(func(v GetModelsDataBenchmarksArtificialAnalysis) float64 { return v.CodingAgentIndex }).(pulumi.Float64Output)
+}
+
+// Deprecated: Artificial Analysis has retired its Coding Index and no longer publishes it. Always null.
+//
+// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
 func (o GetModelsDataBenchmarksArtificialAnalysisOutput) CodingIndex() pulumi.Float64Output {
 	return o.ApplyT(func(v GetModelsDataBenchmarksArtificialAnalysis) float64 { return v.CodingIndex }).(pulumi.Float64Output)
 }
 
-// Artificial Analysis Intelligence Index score
+// Artificial Analysis Cyber Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+func (o GetModelsDataBenchmarksArtificialAnalysisOutput) CyberIndex() pulumi.Float64Output {
+	return o.ApplyT(func(v GetModelsDataBenchmarksArtificialAnalysis) float64 { return v.CyberIndex }).(pulumi.Float64Output)
+}
+
+// Artificial Analysis Decision Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Published for decision models and for the language models Artificial Analysis evaluates on decision tasks. Null when Artificial Analysis has not published a score for the model.
+func (o GetModelsDataBenchmarksArtificialAnalysisOutput) DecisionIndex() pulumi.Float64Output {
+	return o.ApplyT(func(v GetModelsDataBenchmarksArtificialAnalysis) float64 { return v.DecisionIndex }).(pulumi.Float64Output)
+}
+
+// Artificial Analysis Economics Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+func (o GetModelsDataBenchmarksArtificialAnalysisOutput) EconomicsIndex() pulumi.Float64Output {
+	return o.ApplyT(func(v GetModelsDataBenchmarksArtificialAnalysis) float64 { return v.EconomicsIndex }).(pulumi.Float64Output)
+}
+
+// Artificial Analysis Engineering Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+func (o GetModelsDataBenchmarksArtificialAnalysisOutput) EngineeringIndex() pulumi.Float64Output {
+	return o.ApplyT(func(v GetModelsDataBenchmarksArtificialAnalysis) float64 { return v.EngineeringIndex }).(pulumi.Float64Output)
+}
+
+// Artificial Analysis Finance & Accounting Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+func (o GetModelsDataBenchmarksArtificialAnalysisOutput) FinanceAndAccountingIndex() pulumi.Float64Output {
+	return o.ApplyT(func(v GetModelsDataBenchmarksArtificialAnalysis) float64 { return v.FinanceAndAccountingIndex }).(pulumi.Float64Output)
+}
+
+// Artificial Analysis Healthcare & Medical Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+func (o GetModelsDataBenchmarksArtificialAnalysisOutput) HealthcareAndMedicalIndex() pulumi.Float64Output {
+	return o.ApplyT(func(v GetModelsDataBenchmarksArtificialAnalysis) float64 { return v.HealthcareAndMedicalIndex }).(pulumi.Float64Output)
+}
+
+// Artificial Analysis Intelligence Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
 func (o GetModelsDataBenchmarksArtificialAnalysisOutput) IntelligenceIndex() pulumi.Float64Output {
 	return o.ApplyT(func(v GetModelsDataBenchmarksArtificialAnalysis) float64 { return v.IntelligenceIndex }).(pulumi.Float64Output)
+}
+
+// Artificial Analysis Legal Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+func (o GetModelsDataBenchmarksArtificialAnalysisOutput) LegalIndex() pulumi.Float64Output {
+	return o.ApplyT(func(v GetModelsDataBenchmarksArtificialAnalysis) float64 { return v.LegalIndex }).(pulumi.Float64Output)
+}
+
+// Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+func (o GetModelsDataBenchmarksArtificialAnalysisOutput) MultilingualIndex() pulumi.Float64Output {
+	return o.ApplyT(func(v GetModelsDataBenchmarksArtificialAnalysis) float64 { return v.MultilingualIndex }).(pulumi.Float64Output)
+}
+
+// Artificial Analysis Openness Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+func (o GetModelsDataBenchmarksArtificialAnalysisOutput) OpennessIndex() pulumi.Float64Output {
+	return o.ApplyT(func(v GetModelsDataBenchmarksArtificialAnalysis) float64 { return v.OpennessIndex }).(pulumi.Float64Output)
+}
+
+// Artificial Analysis Strategy & Ops Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
+func (o GetModelsDataBenchmarksArtificialAnalysisOutput) StrategyAndOpsIndex() pulumi.Float64Output {
+	return o.ApplyT(func(v GetModelsDataBenchmarksArtificialAnalysis) float64 { return v.StrategyAndOpsIndex }).(pulumi.Float64Output)
 }
 
 type GetModelsDataBenchmarksDesignArena struct {
@@ -25661,11 +36045,11 @@ type GetModelsDataPricing struct {
 	InputCacheWrite1h string `pulumi:"inputCacheWrite1h"`
 	// Price in USD per internal reasoning token
 	InternalReasoning string `pulumi:"internalReasoning"`
-	// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+	// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without minPromptTokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
 	Overrides []GetModelsDataPricingOverride `pulumi:"overrides"`
 	// Price in USD per token for prompt (input) processing
 	Prompt string `pulumi:"prompt"`
-	// Price in USD per request
+	// Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
 	Request string `pulumi:"request"`
 	// Price in USD per web search
 	WebSearch string `pulumi:"webSearch"`
@@ -25707,11 +36091,11 @@ type GetModelsDataPricingArgs struct {
 	InputCacheWrite1h pulumi.StringInput `pulumi:"inputCacheWrite1h"`
 	// Price in USD per internal reasoning token
 	InternalReasoning pulumi.StringInput `pulumi:"internalReasoning"`
-	// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+	// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without minPromptTokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
 	Overrides GetModelsDataPricingOverrideArrayInput `pulumi:"overrides"`
 	// Price in USD per token for prompt (input) processing
 	Prompt pulumi.StringInput `pulumi:"prompt"`
-	// Price in USD per request
+	// Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
 	Request pulumi.StringInput `pulumi:"request"`
 	// Price in USD per web search
 	WebSearch pulumi.StringInput `pulumi:"webSearch"`
@@ -25803,7 +36187,7 @@ func (o GetModelsDataPricingOutput) InternalReasoning() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelsDataPricing) string { return v.InternalReasoning }).(pulumi.StringOutput)
 }
 
-// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without minPromptTokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
 func (o GetModelsDataPricingOutput) Overrides() GetModelsDataPricingOverrideArrayOutput {
 	return o.ApplyT(func(v GetModelsDataPricing) []GetModelsDataPricingOverride { return v.Overrides }).(GetModelsDataPricingOverrideArrayOutput)
 }
@@ -25813,7 +36197,7 @@ func (o GetModelsDataPricingOutput) Prompt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelsDataPricing) string { return v.Prompt }).(pulumi.StringOutput)
 }
 
-// Price in USD per request
+// Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
 func (o GetModelsDataPricingOutput) Request() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelsDataPricing) string { return v.Request }).(pulumi.StringOutput)
 }
@@ -26016,6 +36400,8 @@ type GetModelsDataReasoning struct {
 	DefaultEnabled bool `pulumi:"defaultEnabled"`
 	// When true, reasoning cannot be disabled and effort "none" is rejected.
 	Mandatory bool `pulumi:"mandatory"`
+	// Present and `true` when the model supports Persistent reasoning in Codex. This is a separate mode, not a `reasoning.effort` value.
+	Persistent bool `pulumi:"persistent"`
 	// Allowed reasoning effort values for this model, in descending effort order (highest first). Null means no allowlist — all gateway effort values are accepted.
 	SupportedEfforts []string `pulumi:"supportedEfforts"`
 	// Present and `true` when the model accepts `reasoning.max_tokens` in requests (Anthropic-style) instead of or in addition to `reasoning.effort`. Omitted otherwise.
@@ -26039,6 +36425,8 @@ type GetModelsDataReasoningArgs struct {
 	DefaultEnabled pulumi.BoolInput `pulumi:"defaultEnabled"`
 	// When true, reasoning cannot be disabled and effort "none" is rejected.
 	Mandatory pulumi.BoolInput `pulumi:"mandatory"`
+	// Present and `true` when the model supports Persistent reasoning in Codex. This is a separate mode, not a `reasoning.effort` value.
+	Persistent pulumi.BoolInput `pulumi:"persistent"`
 	// Allowed reasoning effort values for this model, in descending effort order (highest first). Null means no allowlist — all gateway effort values are accepted.
 	SupportedEfforts pulumi.StringArrayInput `pulumi:"supportedEfforts"`
 	// Present and `true` when the model accepts `reasoning.max_tokens` in requests (Anthropic-style) instead of or in addition to `reasoning.effort`. Omitted otherwise.
@@ -26083,6 +36471,11 @@ func (o GetModelsDataReasoningOutput) DefaultEnabled() pulumi.BoolOutput {
 // When true, reasoning cannot be disabled and effort "none" is rejected.
 func (o GetModelsDataReasoningOutput) Mandatory() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetModelsDataReasoning) bool { return v.Mandatory }).(pulumi.BoolOutput)
+}
+
+// Present and `true` when the model supports Persistent reasoning in Codex. This is a separate mode, not a `reasoning.effort` value.
+func (o GetModelsDataReasoningOutput) Persistent() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetModelsDataReasoning) bool { return v.Persistent }).(pulumi.BoolOutput)
 }
 
 // Allowed reasoning effort values for this model, in descending effort order (highest first). Null means no allowlist — all gateway effort values are accepted.
@@ -33401,7 +43794,7 @@ type GetObservabilityDestinationS3Config struct {
 	ExternalId string `pulumi:"externalId"`
 	// Custom HTTP headers to include in requests to this destination.
 	Headers map[string]string `pulumi:"headers"`
-	// Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
+	// Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
 	PathTemplate string `pulumi:"pathTemplate"`
 	Prefix       string `pulumi:"prefix"`
 	// The object storage service that hosts the bucket. AWS S3 supports IAM role authentication; the other providers use access keys.
@@ -33436,7 +43829,7 @@ type GetObservabilityDestinationS3ConfigArgs struct {
 	ExternalId pulumi.StringInput `pulumi:"externalId"`
 	// Custom HTTP headers to include in requests to this destination.
 	Headers pulumi.StringMapInput `pulumi:"headers"`
-	// Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
+	// Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
 	PathTemplate pulumi.StringInput `pulumi:"pathTemplate"`
 	Prefix       pulumi.StringInput `pulumi:"prefix"`
 	// The object storage service that hosts the bucket. AWS S3 supports IAM role authentication; the other providers use access keys.
@@ -33503,7 +43896,7 @@ func (o GetObservabilityDestinationS3ConfigOutput) Headers() pulumi.StringMapOut
 	return o.ApplyT(func(v GetObservabilityDestinationS3Config) map[string]string { return v.Headers }).(pulumi.StringMapOutput)
 }
 
-// Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
+// Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
 func (o GetObservabilityDestinationS3ConfigOutput) PathTemplate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetObservabilityDestinationS3Config) string { return v.PathTemplate }).(pulumi.StringOutput)
 }
@@ -43589,7 +53982,7 @@ type GetObservabilityDestinationsDataS3Config struct {
 	ExternalId string `pulumi:"externalId"`
 	// Custom HTTP headers to include in requests to this destination.
 	Headers map[string]string `pulumi:"headers"`
-	// Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
+	// Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
 	PathTemplate string `pulumi:"pathTemplate"`
 	Prefix       string `pulumi:"prefix"`
 	// The object storage service that hosts the bucket. AWS S3 supports IAM role authentication; the other providers use access keys.
@@ -43624,7 +54017,7 @@ type GetObservabilityDestinationsDataS3ConfigArgs struct {
 	ExternalId pulumi.StringInput `pulumi:"externalId"`
 	// Custom HTTP headers to include in requests to this destination.
 	Headers pulumi.StringMapInput `pulumi:"headers"`
-	// Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
+	// Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
 	PathTemplate pulumi.StringInput `pulumi:"pathTemplate"`
 	Prefix       pulumi.StringInput `pulumi:"prefix"`
 	// The object storage service that hosts the bucket. AWS S3 supports IAM role authentication; the other providers use access keys.
@@ -43691,7 +54084,7 @@ func (o GetObservabilityDestinationsDataS3ConfigOutput) Headers() pulumi.StringM
 	return o.ApplyT(func(v GetObservabilityDestinationsDataS3Config) map[string]string { return v.Headers }).(pulumi.StringMapOutput)
 }
 
-// Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
+// Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
 func (o GetObservabilityDestinationsDataS3ConfigOutput) PathTemplate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetObservabilityDestinationsDataS3Config) string { return v.PathTemplate }).(pulumi.StringOutput)
 }
@@ -46386,6 +56779,8 @@ func (o GetObservabilityDestinationsDataWebhookFilterRulesGroupRuleValueOutput) 
 type GetOrganizationMembersData struct {
 	// Email address of the member
 	Email string `pulumi:"email"`
+	// The member's user ID at your identity provider. When OpenRouter has set your organization's SSO connection to copy a SCIM attribute (for Entra, the object ID), it is that value, recorded when your SCIM directory provisions the member. Otherwise it is the user ID your identity provider sends when the member signs in through that connection (for Okta, `id` = `user.id`; for other identity providers, contact support), recorded after that sign-in. Set for members your organization's SCIM directory provisioned, once OpenRouter syncs them. Null before then, or when this organization's directory did not provision the member. Members can keep their last synced value after the directory is removed.
+	ExternalId string `pulumi:"externalId"`
 	// First name of the member
 	FirstName string `pulumi:"firstName"`
 	// User ID of the organization member
@@ -46410,6 +56805,8 @@ type GetOrganizationMembersDataInput interface {
 type GetOrganizationMembersDataArgs struct {
 	// Email address of the member
 	Email pulumi.StringInput `pulumi:"email"`
+	// The member's user ID at your identity provider. When OpenRouter has set your organization's SSO connection to copy a SCIM attribute (for Entra, the object ID), it is that value, recorded when your SCIM directory provisions the member. Otherwise it is the user ID your identity provider sends when the member signs in through that connection (for Okta, `id` = `user.id`; for other identity providers, contact support), recorded after that sign-in. Set for members your organization's SCIM directory provisioned, once OpenRouter syncs them. Null before then, or when this organization's directory did not provision the member. Members can keep their last synced value after the directory is removed.
+	ExternalId pulumi.StringInput `pulumi:"externalId"`
 	// First name of the member
 	FirstName pulumi.StringInput `pulumi:"firstName"`
 	// User ID of the organization member
@@ -46476,6 +56873,11 @@ func (o GetOrganizationMembersDataOutput) Email() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOrganizationMembersData) string { return v.Email }).(pulumi.StringOutput)
 }
 
+// The member's user ID at your identity provider. When OpenRouter has set your organization's SSO connection to copy a SCIM attribute (for Entra, the object ID), it is that value, recorded when your SCIM directory provisions the member. Otherwise it is the user ID your identity provider sends when the member signs in through that connection (for Okta, `id` = `user.id`; for other identity providers, contact support), recorded after that sign-in. Set for members your organization's SCIM directory provisioned, once OpenRouter syncs them. Null before then, or when this organization's directory did not provision the member. Members can keep their last synced value after the directory is removed.
+func (o GetOrganizationMembersDataOutput) ExternalId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOrganizationMembersData) string { return v.ExternalId }).(pulumi.StringOutput)
+}
+
 // First name of the member
 func (o GetOrganizationMembersDataOutput) FirstName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOrganizationMembersData) string { return v.FirstName }).(pulumi.StringOutput)
@@ -46514,6 +56916,76 @@ func (o GetOrganizationMembersDataArrayOutput) Index(i pulumi.IntInput) GetOrgan
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOrganizationMembersData {
 		return vs[0].([]GetOrganizationMembersData)[vs[1].(int)]
 	}).(GetOrganizationMembersDataOutput)
+}
+
+type GetOrganizationSettingsApiKeyTagPolicy struct {
+	// When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
+	IsAdminDefinedKeysOnly bool `pulumi:"isAdminDefinedKeysOnly"`
+	// When true, every new API key must carry at least one tag, plus each key in `requiredTagKeys`.
+	IsTagsRequiredOnNewKeys bool `pulumi:"isTagsRequiredOnNewKeys"`
+	// Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `isTagsRequiredOnNewKeys` is true. At most 5, including the organization's own required keys.
+	RequiredTagKeys []string `pulumi:"requiredTagKeys"`
+}
+
+// GetOrganizationSettingsApiKeyTagPolicyInput is an input type that accepts GetOrganizationSettingsApiKeyTagPolicyArgs and GetOrganizationSettingsApiKeyTagPolicyOutput values.
+// You can construct a concrete instance of `GetOrganizationSettingsApiKeyTagPolicyInput` via:
+//
+//	GetOrganizationSettingsApiKeyTagPolicyArgs{...}
+type GetOrganizationSettingsApiKeyTagPolicyInput interface {
+	pulumi.Input
+
+	ToGetOrganizationSettingsApiKeyTagPolicyOutput() GetOrganizationSettingsApiKeyTagPolicyOutput
+	ToGetOrganizationSettingsApiKeyTagPolicyOutputWithContext(context.Context) GetOrganizationSettingsApiKeyTagPolicyOutput
+}
+
+type GetOrganizationSettingsApiKeyTagPolicyArgs struct {
+	// When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
+	IsAdminDefinedKeysOnly pulumi.BoolInput `pulumi:"isAdminDefinedKeysOnly"`
+	// When true, every new API key must carry at least one tag, plus each key in `requiredTagKeys`.
+	IsTagsRequiredOnNewKeys pulumi.BoolInput `pulumi:"isTagsRequiredOnNewKeys"`
+	// Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `isTagsRequiredOnNewKeys` is true. At most 5, including the organization's own required keys.
+	RequiredTagKeys pulumi.StringArrayInput `pulumi:"requiredTagKeys"`
+}
+
+func (GetOrganizationSettingsApiKeyTagPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOrganizationSettingsApiKeyTagPolicy)(nil)).Elem()
+}
+
+func (i GetOrganizationSettingsApiKeyTagPolicyArgs) ToGetOrganizationSettingsApiKeyTagPolicyOutput() GetOrganizationSettingsApiKeyTagPolicyOutput {
+	return i.ToGetOrganizationSettingsApiKeyTagPolicyOutputWithContext(context.Background())
+}
+
+func (i GetOrganizationSettingsApiKeyTagPolicyArgs) ToGetOrganizationSettingsApiKeyTagPolicyOutputWithContext(ctx context.Context) GetOrganizationSettingsApiKeyTagPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOrganizationSettingsApiKeyTagPolicyOutput)
+}
+
+type GetOrganizationSettingsApiKeyTagPolicyOutput struct{ *pulumi.OutputState }
+
+func (GetOrganizationSettingsApiKeyTagPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOrganizationSettingsApiKeyTagPolicy)(nil)).Elem()
+}
+
+func (o GetOrganizationSettingsApiKeyTagPolicyOutput) ToGetOrganizationSettingsApiKeyTagPolicyOutput() GetOrganizationSettingsApiKeyTagPolicyOutput {
+	return o
+}
+
+func (o GetOrganizationSettingsApiKeyTagPolicyOutput) ToGetOrganizationSettingsApiKeyTagPolicyOutputWithContext(ctx context.Context) GetOrganizationSettingsApiKeyTagPolicyOutput {
+	return o
+}
+
+// When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
+func (o GetOrganizationSettingsApiKeyTagPolicyOutput) IsAdminDefinedKeysOnly() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetOrganizationSettingsApiKeyTagPolicy) bool { return v.IsAdminDefinedKeysOnly }).(pulumi.BoolOutput)
+}
+
+// When true, every new API key must carry at least one tag, plus each key in `requiredTagKeys`.
+func (o GetOrganizationSettingsApiKeyTagPolicyOutput) IsTagsRequiredOnNewKeys() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetOrganizationSettingsApiKeyTagPolicy) bool { return v.IsTagsRequiredOnNewKeys }).(pulumi.BoolOutput)
+}
+
+// Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `isTagsRequiredOnNewKeys` is true. At most 5, including the organization's own required keys.
+func (o GetOrganizationSettingsApiKeyTagPolicyOutput) RequiredTagKeys() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetOrganizationSettingsApiKeyTagPolicy) []string { return v.RequiredTagKeys }).(pulumi.StringArrayOutput)
 }
 
 type GetPresetData struct {
@@ -46975,6 +57447,8 @@ type GetPrivateEndpointSettings struct {
 	MaxCompletionTokens int `pulumi:"maxCompletionTokens"`
 	// Longest prompt, in tokens, or `null` for no cap below the context length. Cannot exceed `contextLength`, or the model context length while `contextLength` is `null`.
 	MaxPromptTokens int `pulumi:"maxPromptTokens"`
+	// Prompt-caching controls for an OpenAI-compatible private endpoint. Accepted fields default on after validation; explicit owner settings override the defaults.
+	PromptCaching GetPrivateEndpointSettingsPromptCaching `pulumi:"promptCaching"`
 	// Weight precision the deployment runs at; `unknown` when not stated.
 	Quantization string                               `pulumi:"quantization"`
 	Reasoning    GetPrivateEndpointSettingsReasoning  `pulumi:"reasoning"`
@@ -47003,6 +57477,8 @@ type GetPrivateEndpointSettingsArgs struct {
 	MaxCompletionTokens pulumi.IntInput `pulumi:"maxCompletionTokens"`
 	// Longest prompt, in tokens, or `null` for no cap below the context length. Cannot exceed `contextLength`, or the model context length while `contextLength` is `null`.
 	MaxPromptTokens pulumi.IntInput `pulumi:"maxPromptTokens"`
+	// Prompt-caching controls for an OpenAI-compatible private endpoint. Accepted fields default on after validation; explicit owner settings override the defaults.
+	PromptCaching GetPrivateEndpointSettingsPromptCachingInput `pulumi:"promptCaching"`
 	// Weight precision the deployment runs at; `unknown` when not stated.
 	Quantization pulumi.StringInput                        `pulumi:"quantization"`
 	Reasoning    GetPrivateEndpointSettingsReasoningInput  `pulumi:"reasoning"`
@@ -47061,6 +57537,11 @@ func (o GetPrivateEndpointSettingsOutput) MaxCompletionTokens() pulumi.IntOutput
 // Longest prompt, in tokens, or `null` for no cap below the context length. Cannot exceed `contextLength`, or the model context length while `contextLength` is `null`.
 func (o GetPrivateEndpointSettingsOutput) MaxPromptTokens() pulumi.IntOutput {
 	return o.ApplyT(func(v GetPrivateEndpointSettings) int { return v.MaxPromptTokens }).(pulumi.IntOutput)
+}
+
+// Prompt-caching controls for an OpenAI-compatible private endpoint. Accepted fields default on after validation; explicit owner settings override the defaults.
+func (o GetPrivateEndpointSettingsOutput) PromptCaching() GetPrivateEndpointSettingsPromptCachingOutput {
+	return o.ApplyT(func(v GetPrivateEndpointSettings) GetPrivateEndpointSettingsPromptCaching { return v.PromptCaching }).(GetPrivateEndpointSettingsPromptCachingOutput)
 }
 
 // Weight precision the deployment runs at; `unknown` when not stated.
@@ -47223,6 +57704,67 @@ func (o GetPrivateEndpointSettingsInputsOutput) FileUrls() pulumi.BoolOutput {
 // Accepts image URLs. `null` keeps the provider default.
 func (o GetPrivateEndpointSettingsInputsOutput) ImageUrls() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetPrivateEndpointSettingsInputs) bool { return v.ImageUrls }).(pulumi.BoolOutput)
+}
+
+type GetPrivateEndpointSettingsPromptCaching struct {
+	// Forward top-level, message, and tool cacheControl markers. Defaults on after endpoint validation accepts these fields; otherwise off. Set false to opt out, or true to declare support explicitly.
+	CacheControl bool `pulumi:"cacheControl"`
+	// Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
+	PromptCacheKey bool `pulumi:"promptCacheKey"`
+}
+
+// GetPrivateEndpointSettingsPromptCachingInput is an input type that accepts GetPrivateEndpointSettingsPromptCachingArgs and GetPrivateEndpointSettingsPromptCachingOutput values.
+// You can construct a concrete instance of `GetPrivateEndpointSettingsPromptCachingInput` via:
+//
+//	GetPrivateEndpointSettingsPromptCachingArgs{...}
+type GetPrivateEndpointSettingsPromptCachingInput interface {
+	pulumi.Input
+
+	ToGetPrivateEndpointSettingsPromptCachingOutput() GetPrivateEndpointSettingsPromptCachingOutput
+	ToGetPrivateEndpointSettingsPromptCachingOutputWithContext(context.Context) GetPrivateEndpointSettingsPromptCachingOutput
+}
+
+type GetPrivateEndpointSettingsPromptCachingArgs struct {
+	// Forward top-level, message, and tool cacheControl markers. Defaults on after endpoint validation accepts these fields; otherwise off. Set false to opt out, or true to declare support explicitly.
+	CacheControl pulumi.BoolInput `pulumi:"cacheControl"`
+	// Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
+	PromptCacheKey pulumi.BoolInput `pulumi:"promptCacheKey"`
+}
+
+func (GetPrivateEndpointSettingsPromptCachingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPrivateEndpointSettingsPromptCaching)(nil)).Elem()
+}
+
+func (i GetPrivateEndpointSettingsPromptCachingArgs) ToGetPrivateEndpointSettingsPromptCachingOutput() GetPrivateEndpointSettingsPromptCachingOutput {
+	return i.ToGetPrivateEndpointSettingsPromptCachingOutputWithContext(context.Background())
+}
+
+func (i GetPrivateEndpointSettingsPromptCachingArgs) ToGetPrivateEndpointSettingsPromptCachingOutputWithContext(ctx context.Context) GetPrivateEndpointSettingsPromptCachingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPrivateEndpointSettingsPromptCachingOutput)
+}
+
+type GetPrivateEndpointSettingsPromptCachingOutput struct{ *pulumi.OutputState }
+
+func (GetPrivateEndpointSettingsPromptCachingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPrivateEndpointSettingsPromptCaching)(nil)).Elem()
+}
+
+func (o GetPrivateEndpointSettingsPromptCachingOutput) ToGetPrivateEndpointSettingsPromptCachingOutput() GetPrivateEndpointSettingsPromptCachingOutput {
+	return o
+}
+
+func (o GetPrivateEndpointSettingsPromptCachingOutput) ToGetPrivateEndpointSettingsPromptCachingOutputWithContext(ctx context.Context) GetPrivateEndpointSettingsPromptCachingOutput {
+	return o
+}
+
+// Forward top-level, message, and tool cacheControl markers. Defaults on after endpoint validation accepts these fields; otherwise off. Set false to opt out, or true to declare support explicitly.
+func (o GetPrivateEndpointSettingsPromptCachingOutput) CacheControl() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetPrivateEndpointSettingsPromptCaching) bool { return v.CacheControl }).(pulumi.BoolOutput)
+}
+
+// Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
+func (o GetPrivateEndpointSettingsPromptCachingOutput) PromptCacheKey() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetPrivateEndpointSettingsPromptCaching) bool { return v.PromptCacheKey }).(pulumi.BoolOutput)
 }
 
 type GetPrivateEndpointSettingsReasoning struct {
@@ -47516,6 +58058,139 @@ func (o GetProvidersDataArrayOutput) Index(i pulumi.IntInput) GetProvidersDataOu
 	}).(GetProvidersDataOutput)
 }
 
+type GetScimGroupMappingsData struct {
+	CreatedAt      string `pulumi:"createdAt"`
+	Id             string `pulumi:"id"`
+	OrganizationId string `pulumi:"organizationId"`
+	// Workspace role granted to members of the SCIM group. `viewer` and `restrictedViewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restrictedViewer` is read-only for the member’s own activity).
+	Role        string `pulumi:"role"`
+	ScimGroupId string `pulumi:"scimGroupId"`
+	UpdatedAt   string `pulumi:"updatedAt"`
+	WorkspaceId string `pulumi:"workspaceId"`
+}
+
+// GetScimGroupMappingsDataInput is an input type that accepts GetScimGroupMappingsDataArgs and GetScimGroupMappingsDataOutput values.
+// You can construct a concrete instance of `GetScimGroupMappingsDataInput` via:
+//
+//	GetScimGroupMappingsDataArgs{...}
+type GetScimGroupMappingsDataInput interface {
+	pulumi.Input
+
+	ToGetScimGroupMappingsDataOutput() GetScimGroupMappingsDataOutput
+	ToGetScimGroupMappingsDataOutputWithContext(context.Context) GetScimGroupMappingsDataOutput
+}
+
+type GetScimGroupMappingsDataArgs struct {
+	CreatedAt      pulumi.StringInput `pulumi:"createdAt"`
+	Id             pulumi.StringInput `pulumi:"id"`
+	OrganizationId pulumi.StringInput `pulumi:"organizationId"`
+	// Workspace role granted to members of the SCIM group. `viewer` and `restrictedViewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restrictedViewer` is read-only for the member’s own activity).
+	Role        pulumi.StringInput `pulumi:"role"`
+	ScimGroupId pulumi.StringInput `pulumi:"scimGroupId"`
+	UpdatedAt   pulumi.StringInput `pulumi:"updatedAt"`
+	WorkspaceId pulumi.StringInput `pulumi:"workspaceId"`
+}
+
+func (GetScimGroupMappingsDataArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetScimGroupMappingsData)(nil)).Elem()
+}
+
+func (i GetScimGroupMappingsDataArgs) ToGetScimGroupMappingsDataOutput() GetScimGroupMappingsDataOutput {
+	return i.ToGetScimGroupMappingsDataOutputWithContext(context.Background())
+}
+
+func (i GetScimGroupMappingsDataArgs) ToGetScimGroupMappingsDataOutputWithContext(ctx context.Context) GetScimGroupMappingsDataOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetScimGroupMappingsDataOutput)
+}
+
+// GetScimGroupMappingsDataArrayInput is an input type that accepts GetScimGroupMappingsDataArray and GetScimGroupMappingsDataArrayOutput values.
+// You can construct a concrete instance of `GetScimGroupMappingsDataArrayInput` via:
+//
+//	GetScimGroupMappingsDataArray{ GetScimGroupMappingsDataArgs{...} }
+type GetScimGroupMappingsDataArrayInput interface {
+	pulumi.Input
+
+	ToGetScimGroupMappingsDataArrayOutput() GetScimGroupMappingsDataArrayOutput
+	ToGetScimGroupMappingsDataArrayOutputWithContext(context.Context) GetScimGroupMappingsDataArrayOutput
+}
+
+type GetScimGroupMappingsDataArray []GetScimGroupMappingsDataInput
+
+func (GetScimGroupMappingsDataArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetScimGroupMappingsData)(nil)).Elem()
+}
+
+func (i GetScimGroupMappingsDataArray) ToGetScimGroupMappingsDataArrayOutput() GetScimGroupMappingsDataArrayOutput {
+	return i.ToGetScimGroupMappingsDataArrayOutputWithContext(context.Background())
+}
+
+func (i GetScimGroupMappingsDataArray) ToGetScimGroupMappingsDataArrayOutputWithContext(ctx context.Context) GetScimGroupMappingsDataArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetScimGroupMappingsDataArrayOutput)
+}
+
+type GetScimGroupMappingsDataOutput struct{ *pulumi.OutputState }
+
+func (GetScimGroupMappingsDataOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetScimGroupMappingsData)(nil)).Elem()
+}
+
+func (o GetScimGroupMappingsDataOutput) ToGetScimGroupMappingsDataOutput() GetScimGroupMappingsDataOutput {
+	return o
+}
+
+func (o GetScimGroupMappingsDataOutput) ToGetScimGroupMappingsDataOutputWithContext(ctx context.Context) GetScimGroupMappingsDataOutput {
+	return o
+}
+
+func (o GetScimGroupMappingsDataOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScimGroupMappingsData) string { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+func (o GetScimGroupMappingsDataOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScimGroupMappingsData) string { return v.Id }).(pulumi.StringOutput)
+}
+
+func (o GetScimGroupMappingsDataOutput) OrganizationId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScimGroupMappingsData) string { return v.OrganizationId }).(pulumi.StringOutput)
+}
+
+// Workspace role granted to members of the SCIM group. `viewer` and `restrictedViewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restrictedViewer` is read-only for the member’s own activity).
+func (o GetScimGroupMappingsDataOutput) Role() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScimGroupMappingsData) string { return v.Role }).(pulumi.StringOutput)
+}
+
+func (o GetScimGroupMappingsDataOutput) ScimGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScimGroupMappingsData) string { return v.ScimGroupId }).(pulumi.StringOutput)
+}
+
+func (o GetScimGroupMappingsDataOutput) UpdatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScimGroupMappingsData) string { return v.UpdatedAt }).(pulumi.StringOutput)
+}
+
+func (o GetScimGroupMappingsDataOutput) WorkspaceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScimGroupMappingsData) string { return v.WorkspaceId }).(pulumi.StringOutput)
+}
+
+type GetScimGroupMappingsDataArrayOutput struct{ *pulumi.OutputState }
+
+func (GetScimGroupMappingsDataArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetScimGroupMappingsData)(nil)).Elem()
+}
+
+func (o GetScimGroupMappingsDataArrayOutput) ToGetScimGroupMappingsDataArrayOutput() GetScimGroupMappingsDataArrayOutput {
+	return o
+}
+
+func (o GetScimGroupMappingsDataArrayOutput) ToGetScimGroupMappingsDataArrayOutputWithContext(ctx context.Context) GetScimGroupMappingsDataArrayOutput {
+	return o
+}
+
+func (o GetScimGroupMappingsDataArrayOutput) Index(i pulumi.IntInput) GetScimGroupMappingsDataOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetScimGroupMappingsData {
+		return vs[0].([]GetScimGroupMappingsData)[vs[1].(int)]
+	}).(GetScimGroupMappingsDataOutput)
+}
+
 type GetScimGroupsData struct {
 	CreatedAt      string `pulumi:"createdAt"`
 	DisplayName    string `pulumi:"displayName"`
@@ -47638,6 +58313,686 @@ func (o GetScimGroupsDataArrayOutput) Index(i pulumi.IntInput) GetScimGroupsData
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetScimGroupsData {
 		return vs[0].([]GetScimGroupsData)[vs[1].(int)]
 	}).(GetScimGroupsDataOutput)
+}
+
+type GetScimOrganizationRoleMappingsData struct {
+	CreatedAt string `pulumi:"createdAt"`
+	Id        string `pulumi:"id"`
+	// Resolution order when a user is in several mapped groups; lower wins.
+	Precedence int `pulumi:"precedence"`
+	// Organization role granted to members of the mapped SCIM group.
+	Role                 string `pulumi:"role"`
+	ScimGroupDisplayName string `pulumi:"scimGroupDisplayName"`
+	// ID of the SCIM group (from `GET /scim/groups`). `null` when the identity provider group has not been synced yet.
+	ScimGroupId string `pulumi:"scimGroupId"`
+	UpdatedAt   string `pulumi:"updatedAt"`
+}
+
+// GetScimOrganizationRoleMappingsDataInput is an input type that accepts GetScimOrganizationRoleMappingsDataArgs and GetScimOrganizationRoleMappingsDataOutput values.
+// You can construct a concrete instance of `GetScimOrganizationRoleMappingsDataInput` via:
+//
+//	GetScimOrganizationRoleMappingsDataArgs{...}
+type GetScimOrganizationRoleMappingsDataInput interface {
+	pulumi.Input
+
+	ToGetScimOrganizationRoleMappingsDataOutput() GetScimOrganizationRoleMappingsDataOutput
+	ToGetScimOrganizationRoleMappingsDataOutputWithContext(context.Context) GetScimOrganizationRoleMappingsDataOutput
+}
+
+type GetScimOrganizationRoleMappingsDataArgs struct {
+	CreatedAt pulumi.StringInput `pulumi:"createdAt"`
+	Id        pulumi.StringInput `pulumi:"id"`
+	// Resolution order when a user is in several mapped groups; lower wins.
+	Precedence pulumi.IntInput `pulumi:"precedence"`
+	// Organization role granted to members of the mapped SCIM group.
+	Role                 pulumi.StringInput `pulumi:"role"`
+	ScimGroupDisplayName pulumi.StringInput `pulumi:"scimGroupDisplayName"`
+	// ID of the SCIM group (from `GET /scim/groups`). `null` when the identity provider group has not been synced yet.
+	ScimGroupId pulumi.StringInput `pulumi:"scimGroupId"`
+	UpdatedAt   pulumi.StringInput `pulumi:"updatedAt"`
+}
+
+func (GetScimOrganizationRoleMappingsDataArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetScimOrganizationRoleMappingsData)(nil)).Elem()
+}
+
+func (i GetScimOrganizationRoleMappingsDataArgs) ToGetScimOrganizationRoleMappingsDataOutput() GetScimOrganizationRoleMappingsDataOutput {
+	return i.ToGetScimOrganizationRoleMappingsDataOutputWithContext(context.Background())
+}
+
+func (i GetScimOrganizationRoleMappingsDataArgs) ToGetScimOrganizationRoleMappingsDataOutputWithContext(ctx context.Context) GetScimOrganizationRoleMappingsDataOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetScimOrganizationRoleMappingsDataOutput)
+}
+
+// GetScimOrganizationRoleMappingsDataArrayInput is an input type that accepts GetScimOrganizationRoleMappingsDataArray and GetScimOrganizationRoleMappingsDataArrayOutput values.
+// You can construct a concrete instance of `GetScimOrganizationRoleMappingsDataArrayInput` via:
+//
+//	GetScimOrganizationRoleMappingsDataArray{ GetScimOrganizationRoleMappingsDataArgs{...} }
+type GetScimOrganizationRoleMappingsDataArrayInput interface {
+	pulumi.Input
+
+	ToGetScimOrganizationRoleMappingsDataArrayOutput() GetScimOrganizationRoleMappingsDataArrayOutput
+	ToGetScimOrganizationRoleMappingsDataArrayOutputWithContext(context.Context) GetScimOrganizationRoleMappingsDataArrayOutput
+}
+
+type GetScimOrganizationRoleMappingsDataArray []GetScimOrganizationRoleMappingsDataInput
+
+func (GetScimOrganizationRoleMappingsDataArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetScimOrganizationRoleMappingsData)(nil)).Elem()
+}
+
+func (i GetScimOrganizationRoleMappingsDataArray) ToGetScimOrganizationRoleMappingsDataArrayOutput() GetScimOrganizationRoleMappingsDataArrayOutput {
+	return i.ToGetScimOrganizationRoleMappingsDataArrayOutputWithContext(context.Background())
+}
+
+func (i GetScimOrganizationRoleMappingsDataArray) ToGetScimOrganizationRoleMappingsDataArrayOutputWithContext(ctx context.Context) GetScimOrganizationRoleMappingsDataArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetScimOrganizationRoleMappingsDataArrayOutput)
+}
+
+type GetScimOrganizationRoleMappingsDataOutput struct{ *pulumi.OutputState }
+
+func (GetScimOrganizationRoleMappingsDataOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetScimOrganizationRoleMappingsData)(nil)).Elem()
+}
+
+func (o GetScimOrganizationRoleMappingsDataOutput) ToGetScimOrganizationRoleMappingsDataOutput() GetScimOrganizationRoleMappingsDataOutput {
+	return o
+}
+
+func (o GetScimOrganizationRoleMappingsDataOutput) ToGetScimOrganizationRoleMappingsDataOutputWithContext(ctx context.Context) GetScimOrganizationRoleMappingsDataOutput {
+	return o
+}
+
+func (o GetScimOrganizationRoleMappingsDataOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScimOrganizationRoleMappingsData) string { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+func (o GetScimOrganizationRoleMappingsDataOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScimOrganizationRoleMappingsData) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Resolution order when a user is in several mapped groups; lower wins.
+func (o GetScimOrganizationRoleMappingsDataOutput) Precedence() pulumi.IntOutput {
+	return o.ApplyT(func(v GetScimOrganizationRoleMappingsData) int { return v.Precedence }).(pulumi.IntOutput)
+}
+
+// Organization role granted to members of the mapped SCIM group.
+func (o GetScimOrganizationRoleMappingsDataOutput) Role() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScimOrganizationRoleMappingsData) string { return v.Role }).(pulumi.StringOutput)
+}
+
+func (o GetScimOrganizationRoleMappingsDataOutput) ScimGroupDisplayName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScimOrganizationRoleMappingsData) string { return v.ScimGroupDisplayName }).(pulumi.StringOutput)
+}
+
+// ID of the SCIM group (from `GET /scim/groups`). `null` when the identity provider group has not been synced yet.
+func (o GetScimOrganizationRoleMappingsDataOutput) ScimGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScimOrganizationRoleMappingsData) string { return v.ScimGroupId }).(pulumi.StringOutput)
+}
+
+func (o GetScimOrganizationRoleMappingsDataOutput) UpdatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScimOrganizationRoleMappingsData) string { return v.UpdatedAt }).(pulumi.StringOutput)
+}
+
+type GetScimOrganizationRoleMappingsDataArrayOutput struct{ *pulumi.OutputState }
+
+func (GetScimOrganizationRoleMappingsDataArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetScimOrganizationRoleMappingsData)(nil)).Elem()
+}
+
+func (o GetScimOrganizationRoleMappingsDataArrayOutput) ToGetScimOrganizationRoleMappingsDataArrayOutput() GetScimOrganizationRoleMappingsDataArrayOutput {
+	return o
+}
+
+func (o GetScimOrganizationRoleMappingsDataArrayOutput) ToGetScimOrganizationRoleMappingsDataArrayOutputWithContext(ctx context.Context) GetScimOrganizationRoleMappingsDataArrayOutput {
+	return o
+}
+
+func (o GetScimOrganizationRoleMappingsDataArrayOutput) Index(i pulumi.IntInput) GetScimOrganizationRoleMappingsDataOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetScimOrganizationRoleMappingsData {
+		return vs[0].([]GetScimOrganizationRoleMappingsData)[vs[1].(int)]
+	}).(GetScimOrganizationRoleMappingsDataOutput)
+}
+
+type GetShadowRuleTargetsByokKey struct {
+	// Models allowed by the key, or null if unrestricted.
+	AllowedModels []string `pulumi:"allowedModels"`
+	// Public key UUID.
+	Id string `pulumi:"id"`
+	// Key name.
+	Name string `pulumi:"name"`
+}
+
+// GetShadowRuleTargetsByokKeyInput is an input type that accepts GetShadowRuleTargetsByokKeyArgs and GetShadowRuleTargetsByokKeyOutput values.
+// You can construct a concrete instance of `GetShadowRuleTargetsByokKeyInput` via:
+//
+//	GetShadowRuleTargetsByokKeyArgs{...}
+type GetShadowRuleTargetsByokKeyInput interface {
+	pulumi.Input
+
+	ToGetShadowRuleTargetsByokKeyOutput() GetShadowRuleTargetsByokKeyOutput
+	ToGetShadowRuleTargetsByokKeyOutputWithContext(context.Context) GetShadowRuleTargetsByokKeyOutput
+}
+
+type GetShadowRuleTargetsByokKeyArgs struct {
+	// Models allowed by the key, or null if unrestricted.
+	AllowedModels pulumi.StringArrayInput `pulumi:"allowedModels"`
+	// Public key UUID.
+	Id pulumi.StringInput `pulumi:"id"`
+	// Key name.
+	Name pulumi.StringInput `pulumi:"name"`
+}
+
+func (GetShadowRuleTargetsByokKeyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetShadowRuleTargetsByokKey)(nil)).Elem()
+}
+
+func (i GetShadowRuleTargetsByokKeyArgs) ToGetShadowRuleTargetsByokKeyOutput() GetShadowRuleTargetsByokKeyOutput {
+	return i.ToGetShadowRuleTargetsByokKeyOutputWithContext(context.Background())
+}
+
+func (i GetShadowRuleTargetsByokKeyArgs) ToGetShadowRuleTargetsByokKeyOutputWithContext(ctx context.Context) GetShadowRuleTargetsByokKeyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetShadowRuleTargetsByokKeyOutput)
+}
+
+// GetShadowRuleTargetsByokKeyArrayInput is an input type that accepts GetShadowRuleTargetsByokKeyArray and GetShadowRuleTargetsByokKeyArrayOutput values.
+// You can construct a concrete instance of `GetShadowRuleTargetsByokKeyArrayInput` via:
+//
+//	GetShadowRuleTargetsByokKeyArray{ GetShadowRuleTargetsByokKeyArgs{...} }
+type GetShadowRuleTargetsByokKeyArrayInput interface {
+	pulumi.Input
+
+	ToGetShadowRuleTargetsByokKeyArrayOutput() GetShadowRuleTargetsByokKeyArrayOutput
+	ToGetShadowRuleTargetsByokKeyArrayOutputWithContext(context.Context) GetShadowRuleTargetsByokKeyArrayOutput
+}
+
+type GetShadowRuleTargetsByokKeyArray []GetShadowRuleTargetsByokKeyInput
+
+func (GetShadowRuleTargetsByokKeyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetShadowRuleTargetsByokKey)(nil)).Elem()
+}
+
+func (i GetShadowRuleTargetsByokKeyArray) ToGetShadowRuleTargetsByokKeyArrayOutput() GetShadowRuleTargetsByokKeyArrayOutput {
+	return i.ToGetShadowRuleTargetsByokKeyArrayOutputWithContext(context.Background())
+}
+
+func (i GetShadowRuleTargetsByokKeyArray) ToGetShadowRuleTargetsByokKeyArrayOutputWithContext(ctx context.Context) GetShadowRuleTargetsByokKeyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetShadowRuleTargetsByokKeyArrayOutput)
+}
+
+type GetShadowRuleTargetsByokKeyOutput struct{ *pulumi.OutputState }
+
+func (GetShadowRuleTargetsByokKeyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetShadowRuleTargetsByokKey)(nil)).Elem()
+}
+
+func (o GetShadowRuleTargetsByokKeyOutput) ToGetShadowRuleTargetsByokKeyOutput() GetShadowRuleTargetsByokKeyOutput {
+	return o
+}
+
+func (o GetShadowRuleTargetsByokKeyOutput) ToGetShadowRuleTargetsByokKeyOutputWithContext(ctx context.Context) GetShadowRuleTargetsByokKeyOutput {
+	return o
+}
+
+// Models allowed by the key, or null if unrestricted.
+func (o GetShadowRuleTargetsByokKeyOutput) AllowedModels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetShadowRuleTargetsByokKey) []string { return v.AllowedModels }).(pulumi.StringArrayOutput)
+}
+
+// Public key UUID.
+func (o GetShadowRuleTargetsByokKeyOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetShadowRuleTargetsByokKey) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Key name.
+func (o GetShadowRuleTargetsByokKeyOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetShadowRuleTargetsByokKey) string { return v.Name }).(pulumi.StringOutput)
+}
+
+type GetShadowRuleTargetsByokKeyArrayOutput struct{ *pulumi.OutputState }
+
+func (GetShadowRuleTargetsByokKeyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetShadowRuleTargetsByokKey)(nil)).Elem()
+}
+
+func (o GetShadowRuleTargetsByokKeyArrayOutput) ToGetShadowRuleTargetsByokKeyArrayOutput() GetShadowRuleTargetsByokKeyArrayOutput {
+	return o
+}
+
+func (o GetShadowRuleTargetsByokKeyArrayOutput) ToGetShadowRuleTargetsByokKeyArrayOutputWithContext(ctx context.Context) GetShadowRuleTargetsByokKeyArrayOutput {
+	return o
+}
+
+func (o GetShadowRuleTargetsByokKeyArrayOutput) Index(i pulumi.IntInput) GetShadowRuleTargetsByokKeyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetShadowRuleTargetsByokKey {
+		return vs[0].([]GetShadowRuleTargetsByokKey)[vs[1].(int)]
+	}).(GetShadowRuleTargetsByokKeyOutput)
+}
+
+type GetShadowRuleTargetsEndpoint struct {
+	// Endpoint UUID.
+	Id string `pulumi:"id"`
+	// Reasons this endpoint cannot receive shadow traffic.
+	IneligibilityReasons []string `pulumi:"ineligibilityReasons"`
+	// Whether this endpoint is a draft.
+	IsDraft bool `pulumi:"isDraft"`
+	// Whether this endpoint is private.
+	IsPrivate bool `pulumi:"isPrivate"`
+	// Model variant permaslug.
+	Model string `pulumi:"model"`
+	// Provider name.
+	ProviderName string `pulumi:"providerName"`
+	// Provider region.
+	ProviderRegion string `pulumi:"providerRegion"`
+	// Endpoint quantization.
+	Quantization string `pulumi:"quantization"`
+	// Endpoint service tier.
+	ServiceTier string `pulumi:"serviceTier"`
+}
+
+// GetShadowRuleTargetsEndpointInput is an input type that accepts GetShadowRuleTargetsEndpointArgs and GetShadowRuleTargetsEndpointOutput values.
+// You can construct a concrete instance of `GetShadowRuleTargetsEndpointInput` via:
+//
+//	GetShadowRuleTargetsEndpointArgs{...}
+type GetShadowRuleTargetsEndpointInput interface {
+	pulumi.Input
+
+	ToGetShadowRuleTargetsEndpointOutput() GetShadowRuleTargetsEndpointOutput
+	ToGetShadowRuleTargetsEndpointOutputWithContext(context.Context) GetShadowRuleTargetsEndpointOutput
+}
+
+type GetShadowRuleTargetsEndpointArgs struct {
+	// Endpoint UUID.
+	Id pulumi.StringInput `pulumi:"id"`
+	// Reasons this endpoint cannot receive shadow traffic.
+	IneligibilityReasons pulumi.StringArrayInput `pulumi:"ineligibilityReasons"`
+	// Whether this endpoint is a draft.
+	IsDraft pulumi.BoolInput `pulumi:"isDraft"`
+	// Whether this endpoint is private.
+	IsPrivate pulumi.BoolInput `pulumi:"isPrivate"`
+	// Model variant permaslug.
+	Model pulumi.StringInput `pulumi:"model"`
+	// Provider name.
+	ProviderName pulumi.StringInput `pulumi:"providerName"`
+	// Provider region.
+	ProviderRegion pulumi.StringInput `pulumi:"providerRegion"`
+	// Endpoint quantization.
+	Quantization pulumi.StringInput `pulumi:"quantization"`
+	// Endpoint service tier.
+	ServiceTier pulumi.StringInput `pulumi:"serviceTier"`
+}
+
+func (GetShadowRuleTargetsEndpointArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetShadowRuleTargetsEndpoint)(nil)).Elem()
+}
+
+func (i GetShadowRuleTargetsEndpointArgs) ToGetShadowRuleTargetsEndpointOutput() GetShadowRuleTargetsEndpointOutput {
+	return i.ToGetShadowRuleTargetsEndpointOutputWithContext(context.Background())
+}
+
+func (i GetShadowRuleTargetsEndpointArgs) ToGetShadowRuleTargetsEndpointOutputWithContext(ctx context.Context) GetShadowRuleTargetsEndpointOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetShadowRuleTargetsEndpointOutput)
+}
+
+// GetShadowRuleTargetsEndpointArrayInput is an input type that accepts GetShadowRuleTargetsEndpointArray and GetShadowRuleTargetsEndpointArrayOutput values.
+// You can construct a concrete instance of `GetShadowRuleTargetsEndpointArrayInput` via:
+//
+//	GetShadowRuleTargetsEndpointArray{ GetShadowRuleTargetsEndpointArgs{...} }
+type GetShadowRuleTargetsEndpointArrayInput interface {
+	pulumi.Input
+
+	ToGetShadowRuleTargetsEndpointArrayOutput() GetShadowRuleTargetsEndpointArrayOutput
+	ToGetShadowRuleTargetsEndpointArrayOutputWithContext(context.Context) GetShadowRuleTargetsEndpointArrayOutput
+}
+
+type GetShadowRuleTargetsEndpointArray []GetShadowRuleTargetsEndpointInput
+
+func (GetShadowRuleTargetsEndpointArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetShadowRuleTargetsEndpoint)(nil)).Elem()
+}
+
+func (i GetShadowRuleTargetsEndpointArray) ToGetShadowRuleTargetsEndpointArrayOutput() GetShadowRuleTargetsEndpointArrayOutput {
+	return i.ToGetShadowRuleTargetsEndpointArrayOutputWithContext(context.Background())
+}
+
+func (i GetShadowRuleTargetsEndpointArray) ToGetShadowRuleTargetsEndpointArrayOutputWithContext(ctx context.Context) GetShadowRuleTargetsEndpointArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetShadowRuleTargetsEndpointArrayOutput)
+}
+
+type GetShadowRuleTargetsEndpointOutput struct{ *pulumi.OutputState }
+
+func (GetShadowRuleTargetsEndpointOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetShadowRuleTargetsEndpoint)(nil)).Elem()
+}
+
+func (o GetShadowRuleTargetsEndpointOutput) ToGetShadowRuleTargetsEndpointOutput() GetShadowRuleTargetsEndpointOutput {
+	return o
+}
+
+func (o GetShadowRuleTargetsEndpointOutput) ToGetShadowRuleTargetsEndpointOutputWithContext(ctx context.Context) GetShadowRuleTargetsEndpointOutput {
+	return o
+}
+
+// Endpoint UUID.
+func (o GetShadowRuleTargetsEndpointOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetShadowRuleTargetsEndpoint) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Reasons this endpoint cannot receive shadow traffic.
+func (o GetShadowRuleTargetsEndpointOutput) IneligibilityReasons() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetShadowRuleTargetsEndpoint) []string { return v.IneligibilityReasons }).(pulumi.StringArrayOutput)
+}
+
+// Whether this endpoint is a draft.
+func (o GetShadowRuleTargetsEndpointOutput) IsDraft() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetShadowRuleTargetsEndpoint) bool { return v.IsDraft }).(pulumi.BoolOutput)
+}
+
+// Whether this endpoint is private.
+func (o GetShadowRuleTargetsEndpointOutput) IsPrivate() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetShadowRuleTargetsEndpoint) bool { return v.IsPrivate }).(pulumi.BoolOutput)
+}
+
+// Model variant permaslug.
+func (o GetShadowRuleTargetsEndpointOutput) Model() pulumi.StringOutput {
+	return o.ApplyT(func(v GetShadowRuleTargetsEndpoint) string { return v.Model }).(pulumi.StringOutput)
+}
+
+// Provider name.
+func (o GetShadowRuleTargetsEndpointOutput) ProviderName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetShadowRuleTargetsEndpoint) string { return v.ProviderName }).(pulumi.StringOutput)
+}
+
+// Provider region.
+func (o GetShadowRuleTargetsEndpointOutput) ProviderRegion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetShadowRuleTargetsEndpoint) string { return v.ProviderRegion }).(pulumi.StringOutput)
+}
+
+// Endpoint quantization.
+func (o GetShadowRuleTargetsEndpointOutput) Quantization() pulumi.StringOutput {
+	return o.ApplyT(func(v GetShadowRuleTargetsEndpoint) string { return v.Quantization }).(pulumi.StringOutput)
+}
+
+// Endpoint service tier.
+func (o GetShadowRuleTargetsEndpointOutput) ServiceTier() pulumi.StringOutput {
+	return o.ApplyT(func(v GetShadowRuleTargetsEndpoint) string { return v.ServiceTier }).(pulumi.StringOutput)
+}
+
+type GetShadowRuleTargetsEndpointArrayOutput struct{ *pulumi.OutputState }
+
+func (GetShadowRuleTargetsEndpointArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetShadowRuleTargetsEndpoint)(nil)).Elem()
+}
+
+func (o GetShadowRuleTargetsEndpointArrayOutput) ToGetShadowRuleTargetsEndpointArrayOutput() GetShadowRuleTargetsEndpointArrayOutput {
+	return o
+}
+
+func (o GetShadowRuleTargetsEndpointArrayOutput) ToGetShadowRuleTargetsEndpointArrayOutputWithContext(ctx context.Context) GetShadowRuleTargetsEndpointArrayOutput {
+	return o
+}
+
+func (o GetShadowRuleTargetsEndpointArrayOutput) Index(i pulumi.IntInput) GetShadowRuleTargetsEndpointOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetShadowRuleTargetsEndpoint {
+		return vs[0].([]GetShadowRuleTargetsEndpoint)[vs[1].(int)]
+	}).(GetShadowRuleTargetsEndpointOutput)
+}
+
+type GetShadowRulesRule struct {
+	// Creation timestamp.
+	CreatedAt string `pulumi:"createdAt"`
+	// Whether the rule is enabled.
+	Enabled bool `pulumi:"enabled"`
+	// Rule UUID.
+	Id string `pulumi:"id"`
+	// Sampling percentage, or null for all matching traffic.
+	SamplePercent int `pulumi:"samplePercent"`
+	// Model variant to match.
+	SourceModel string `pulumi:"sourceModel"`
+	// Public BYOK key UUID, if used.
+	TargetByokKeyId string `pulumi:"targetByokKeyId"`
+	// Pinned endpoint UUID, if used.
+	TargetEndpointId string `pulumi:"targetEndpointId"`
+	// Model override, or null to use the source model.
+	TargetModel string `pulumi:"targetModel"`
+	// Last update timestamp.
+	UpdatedAt string `pulumi:"updatedAt"`
+	// Workspace UUID.
+	WorkspaceId string `pulumi:"workspaceId"`
+}
+
+// GetShadowRulesRuleInput is an input type that accepts GetShadowRulesRuleArgs and GetShadowRulesRuleOutput values.
+// You can construct a concrete instance of `GetShadowRulesRuleInput` via:
+//
+//	GetShadowRulesRuleArgs{...}
+type GetShadowRulesRuleInput interface {
+	pulumi.Input
+
+	ToGetShadowRulesRuleOutput() GetShadowRulesRuleOutput
+	ToGetShadowRulesRuleOutputWithContext(context.Context) GetShadowRulesRuleOutput
+}
+
+type GetShadowRulesRuleArgs struct {
+	// Creation timestamp.
+	CreatedAt pulumi.StringInput `pulumi:"createdAt"`
+	// Whether the rule is enabled.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// Rule UUID.
+	Id pulumi.StringInput `pulumi:"id"`
+	// Sampling percentage, or null for all matching traffic.
+	SamplePercent pulumi.IntInput `pulumi:"samplePercent"`
+	// Model variant to match.
+	SourceModel pulumi.StringInput `pulumi:"sourceModel"`
+	// Public BYOK key UUID, if used.
+	TargetByokKeyId pulumi.StringInput `pulumi:"targetByokKeyId"`
+	// Pinned endpoint UUID, if used.
+	TargetEndpointId pulumi.StringInput `pulumi:"targetEndpointId"`
+	// Model override, or null to use the source model.
+	TargetModel pulumi.StringInput `pulumi:"targetModel"`
+	// Last update timestamp.
+	UpdatedAt pulumi.StringInput `pulumi:"updatedAt"`
+	// Workspace UUID.
+	WorkspaceId pulumi.StringInput `pulumi:"workspaceId"`
+}
+
+func (GetShadowRulesRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetShadowRulesRule)(nil)).Elem()
+}
+
+func (i GetShadowRulesRuleArgs) ToGetShadowRulesRuleOutput() GetShadowRulesRuleOutput {
+	return i.ToGetShadowRulesRuleOutputWithContext(context.Background())
+}
+
+func (i GetShadowRulesRuleArgs) ToGetShadowRulesRuleOutputWithContext(ctx context.Context) GetShadowRulesRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetShadowRulesRuleOutput)
+}
+
+// GetShadowRulesRuleArrayInput is an input type that accepts GetShadowRulesRuleArray and GetShadowRulesRuleArrayOutput values.
+// You can construct a concrete instance of `GetShadowRulesRuleArrayInput` via:
+//
+//	GetShadowRulesRuleArray{ GetShadowRulesRuleArgs{...} }
+type GetShadowRulesRuleArrayInput interface {
+	pulumi.Input
+
+	ToGetShadowRulesRuleArrayOutput() GetShadowRulesRuleArrayOutput
+	ToGetShadowRulesRuleArrayOutputWithContext(context.Context) GetShadowRulesRuleArrayOutput
+}
+
+type GetShadowRulesRuleArray []GetShadowRulesRuleInput
+
+func (GetShadowRulesRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetShadowRulesRule)(nil)).Elem()
+}
+
+func (i GetShadowRulesRuleArray) ToGetShadowRulesRuleArrayOutput() GetShadowRulesRuleArrayOutput {
+	return i.ToGetShadowRulesRuleArrayOutputWithContext(context.Background())
+}
+
+func (i GetShadowRulesRuleArray) ToGetShadowRulesRuleArrayOutputWithContext(ctx context.Context) GetShadowRulesRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetShadowRulesRuleArrayOutput)
+}
+
+type GetShadowRulesRuleOutput struct{ *pulumi.OutputState }
+
+func (GetShadowRulesRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetShadowRulesRule)(nil)).Elem()
+}
+
+func (o GetShadowRulesRuleOutput) ToGetShadowRulesRuleOutput() GetShadowRulesRuleOutput {
+	return o
+}
+
+func (o GetShadowRulesRuleOutput) ToGetShadowRulesRuleOutputWithContext(ctx context.Context) GetShadowRulesRuleOutput {
+	return o
+}
+
+// Creation timestamp.
+func (o GetShadowRulesRuleOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetShadowRulesRule) string { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+// Whether the rule is enabled.
+func (o GetShadowRulesRuleOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetShadowRulesRule) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// Rule UUID.
+func (o GetShadowRulesRuleOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetShadowRulesRule) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Sampling percentage, or null for all matching traffic.
+func (o GetShadowRulesRuleOutput) SamplePercent() pulumi.IntOutput {
+	return o.ApplyT(func(v GetShadowRulesRule) int { return v.SamplePercent }).(pulumi.IntOutput)
+}
+
+// Model variant to match.
+func (o GetShadowRulesRuleOutput) SourceModel() pulumi.StringOutput {
+	return o.ApplyT(func(v GetShadowRulesRule) string { return v.SourceModel }).(pulumi.StringOutput)
+}
+
+// Public BYOK key UUID, if used.
+func (o GetShadowRulesRuleOutput) TargetByokKeyId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetShadowRulesRule) string { return v.TargetByokKeyId }).(pulumi.StringOutput)
+}
+
+// Pinned endpoint UUID, if used.
+func (o GetShadowRulesRuleOutput) TargetEndpointId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetShadowRulesRule) string { return v.TargetEndpointId }).(pulumi.StringOutput)
+}
+
+// Model override, or null to use the source model.
+func (o GetShadowRulesRuleOutput) TargetModel() pulumi.StringOutput {
+	return o.ApplyT(func(v GetShadowRulesRule) string { return v.TargetModel }).(pulumi.StringOutput)
+}
+
+// Last update timestamp.
+func (o GetShadowRulesRuleOutput) UpdatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetShadowRulesRule) string { return v.UpdatedAt }).(pulumi.StringOutput)
+}
+
+// Workspace UUID.
+func (o GetShadowRulesRuleOutput) WorkspaceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetShadowRulesRule) string { return v.WorkspaceId }).(pulumi.StringOutput)
+}
+
+type GetShadowRulesRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (GetShadowRulesRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetShadowRulesRule)(nil)).Elem()
+}
+
+func (o GetShadowRulesRuleArrayOutput) ToGetShadowRulesRuleArrayOutput() GetShadowRulesRuleArrayOutput {
+	return o
+}
+
+func (o GetShadowRulesRuleArrayOutput) ToGetShadowRulesRuleArrayOutputWithContext(ctx context.Context) GetShadowRulesRuleArrayOutput {
+	return o
+}
+
+func (o GetShadowRulesRuleArrayOutput) Index(i pulumi.IntInput) GetShadowRulesRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetShadowRulesRule {
+		return vs[0].([]GetShadowRulesRule)[vs[1].(int)]
+	}).(GetShadowRulesRuleOutput)
+}
+
+type GetWorkspaceApiKeyTagPolicy struct {
+	// Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.
+	EffectiveRequiredTagKeys []string `pulumi:"effectiveRequiredTagKeys"`
+	// When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
+	IsAdminDefinedKeysOnly bool `pulumi:"isAdminDefinedKeysOnly"`
+	// When true, every new API key must carry at least one tag, plus each key in `requiredTagKeys`.
+	IsTagsRequiredOnNewKeys bool `pulumi:"isTagsRequiredOnNewKeys"`
+	// Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `isTagsRequiredOnNewKeys` is true. At most 5, including the organization's own required keys.
+	RequiredTagKeys []string `pulumi:"requiredTagKeys"`
+}
+
+// GetWorkspaceApiKeyTagPolicyInput is an input type that accepts GetWorkspaceApiKeyTagPolicyArgs and GetWorkspaceApiKeyTagPolicyOutput values.
+// You can construct a concrete instance of `GetWorkspaceApiKeyTagPolicyInput` via:
+//
+//	GetWorkspaceApiKeyTagPolicyArgs{...}
+type GetWorkspaceApiKeyTagPolicyInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceApiKeyTagPolicyOutput() GetWorkspaceApiKeyTagPolicyOutput
+	ToGetWorkspaceApiKeyTagPolicyOutputWithContext(context.Context) GetWorkspaceApiKeyTagPolicyOutput
+}
+
+type GetWorkspaceApiKeyTagPolicyArgs struct {
+	// Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.
+	EffectiveRequiredTagKeys pulumi.StringArrayInput `pulumi:"effectiveRequiredTagKeys"`
+	// When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
+	IsAdminDefinedKeysOnly pulumi.BoolInput `pulumi:"isAdminDefinedKeysOnly"`
+	// When true, every new API key must carry at least one tag, plus each key in `requiredTagKeys`.
+	IsTagsRequiredOnNewKeys pulumi.BoolInput `pulumi:"isTagsRequiredOnNewKeys"`
+	// Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `isTagsRequiredOnNewKeys` is true. At most 5, including the organization's own required keys.
+	RequiredTagKeys pulumi.StringArrayInput `pulumi:"requiredTagKeys"`
+}
+
+func (GetWorkspaceApiKeyTagPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceApiKeyTagPolicy)(nil)).Elem()
+}
+
+func (i GetWorkspaceApiKeyTagPolicyArgs) ToGetWorkspaceApiKeyTagPolicyOutput() GetWorkspaceApiKeyTagPolicyOutput {
+	return i.ToGetWorkspaceApiKeyTagPolicyOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceApiKeyTagPolicyArgs) ToGetWorkspaceApiKeyTagPolicyOutputWithContext(ctx context.Context) GetWorkspaceApiKeyTagPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceApiKeyTagPolicyOutput)
+}
+
+type GetWorkspaceApiKeyTagPolicyOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceApiKeyTagPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceApiKeyTagPolicy)(nil)).Elem()
+}
+
+func (o GetWorkspaceApiKeyTagPolicyOutput) ToGetWorkspaceApiKeyTagPolicyOutput() GetWorkspaceApiKeyTagPolicyOutput {
+	return o
+}
+
+func (o GetWorkspaceApiKeyTagPolicyOutput) ToGetWorkspaceApiKeyTagPolicyOutputWithContext(ctx context.Context) GetWorkspaceApiKeyTagPolicyOutput {
+	return o
+}
+
+// Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.
+func (o GetWorkspaceApiKeyTagPolicyOutput) EffectiveRequiredTagKeys() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWorkspaceApiKeyTagPolicy) []string { return v.EffectiveRequiredTagKeys }).(pulumi.StringArrayOutput)
+}
+
+// When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
+func (o GetWorkspaceApiKeyTagPolicyOutput) IsAdminDefinedKeysOnly() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWorkspaceApiKeyTagPolicy) bool { return v.IsAdminDefinedKeysOnly }).(pulumi.BoolOutput)
+}
+
+// When true, every new API key must carry at least one tag, plus each key in `requiredTagKeys`.
+func (o GetWorkspaceApiKeyTagPolicyOutput) IsTagsRequiredOnNewKeys() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWorkspaceApiKeyTagPolicy) bool { return v.IsTagsRequiredOnNewKeys }).(pulumi.BoolOutput)
+}
+
+// Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `isTagsRequiredOnNewKeys` is true. At most 5, including the organization's own required keys.
+func (o GetWorkspaceApiKeyTagPolicyOutput) RequiredTagKeys() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWorkspaceApiKeyTagPolicy) []string { return v.RequiredTagKeys }).(pulumi.StringArrayOutput)
 }
 
 type GetWorkspaceBudgetsData struct {
@@ -47915,7 +59270,1540 @@ func (o GetWorkspaceMembersDataArrayOutput) Index(i pulumi.IntInput) GetWorkspac
 	}).(GetWorkspaceMembersDataOutput)
 }
 
+type GetWorkspaceRoutingConfigDefault struct {
+	Provider string                                  `pulumi:"provider"`
+	Splits   []GetWorkspaceRoutingConfigDefaultSplit `pulumi:"splits"`
+	Type     string                                  `pulumi:"type"`
+}
+
+// GetWorkspaceRoutingConfigDefaultInput is an input type that accepts GetWorkspaceRoutingConfigDefaultArgs and GetWorkspaceRoutingConfigDefaultOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigDefaultInput` via:
+//
+//	GetWorkspaceRoutingConfigDefaultArgs{...}
+type GetWorkspaceRoutingConfigDefaultInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigDefaultOutput() GetWorkspaceRoutingConfigDefaultOutput
+	ToGetWorkspaceRoutingConfigDefaultOutputWithContext(context.Context) GetWorkspaceRoutingConfigDefaultOutput
+}
+
+type GetWorkspaceRoutingConfigDefaultArgs struct {
+	Provider pulumi.StringInput                              `pulumi:"provider"`
+	Splits   GetWorkspaceRoutingConfigDefaultSplitArrayInput `pulumi:"splits"`
+	Type     pulumi.StringInput                              `pulumi:"type"`
+}
+
+func (GetWorkspaceRoutingConfigDefaultArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigDefault)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigDefaultArgs) ToGetWorkspaceRoutingConfigDefaultOutput() GetWorkspaceRoutingConfigDefaultOutput {
+	return i.ToGetWorkspaceRoutingConfigDefaultOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigDefaultArgs) ToGetWorkspaceRoutingConfigDefaultOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigDefaultOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigDefaultOutput)
+}
+
+// GetWorkspaceRoutingConfigDefaultArrayInput is an input type that accepts GetWorkspaceRoutingConfigDefaultArray and GetWorkspaceRoutingConfigDefaultArrayOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigDefaultArrayInput` via:
+//
+//	GetWorkspaceRoutingConfigDefaultArray{ GetWorkspaceRoutingConfigDefaultArgs{...} }
+type GetWorkspaceRoutingConfigDefaultArrayInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigDefaultArrayOutput() GetWorkspaceRoutingConfigDefaultArrayOutput
+	ToGetWorkspaceRoutingConfigDefaultArrayOutputWithContext(context.Context) GetWorkspaceRoutingConfigDefaultArrayOutput
+}
+
+type GetWorkspaceRoutingConfigDefaultArray []GetWorkspaceRoutingConfigDefaultInput
+
+func (GetWorkspaceRoutingConfigDefaultArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigDefault)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigDefaultArray) ToGetWorkspaceRoutingConfigDefaultArrayOutput() GetWorkspaceRoutingConfigDefaultArrayOutput {
+	return i.ToGetWorkspaceRoutingConfigDefaultArrayOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigDefaultArray) ToGetWorkspaceRoutingConfigDefaultArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigDefaultArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigDefaultArrayOutput)
+}
+
+type GetWorkspaceRoutingConfigDefaultOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigDefaultOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigDefault)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigDefaultOutput) ToGetWorkspaceRoutingConfigDefaultOutput() GetWorkspaceRoutingConfigDefaultOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigDefaultOutput) ToGetWorkspaceRoutingConfigDefaultOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigDefaultOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigDefaultOutput) Provider() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigDefault) string { return v.Provider }).(pulumi.StringOutput)
+}
+
+func (o GetWorkspaceRoutingConfigDefaultOutput) Splits() GetWorkspaceRoutingConfigDefaultSplitArrayOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigDefault) []GetWorkspaceRoutingConfigDefaultSplit { return v.Splits }).(GetWorkspaceRoutingConfigDefaultSplitArrayOutput)
+}
+
+func (o GetWorkspaceRoutingConfigDefaultOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigDefault) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetWorkspaceRoutingConfigDefaultArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigDefaultArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigDefault)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigDefaultArrayOutput) ToGetWorkspaceRoutingConfigDefaultArrayOutput() GetWorkspaceRoutingConfigDefaultArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigDefaultArrayOutput) ToGetWorkspaceRoutingConfigDefaultArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigDefaultArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigDefaultArrayOutput) Index(i pulumi.IntInput) GetWorkspaceRoutingConfigDefaultOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWorkspaceRoutingConfigDefault {
+		return vs[0].([]GetWorkspaceRoutingConfigDefault)[vs[1].(int)]
+	}).(GetWorkspaceRoutingConfigDefaultOutput)
+}
+
+type GetWorkspaceRoutingConfigDefaultSplit struct {
+	Provider string `pulumi:"provider"`
+	Share    int    `pulumi:"share"`
+	Type     string `pulumi:"type"`
+}
+
+// GetWorkspaceRoutingConfigDefaultSplitInput is an input type that accepts GetWorkspaceRoutingConfigDefaultSplitArgs and GetWorkspaceRoutingConfigDefaultSplitOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigDefaultSplitInput` via:
+//
+//	GetWorkspaceRoutingConfigDefaultSplitArgs{...}
+type GetWorkspaceRoutingConfigDefaultSplitInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigDefaultSplitOutput() GetWorkspaceRoutingConfigDefaultSplitOutput
+	ToGetWorkspaceRoutingConfigDefaultSplitOutputWithContext(context.Context) GetWorkspaceRoutingConfigDefaultSplitOutput
+}
+
+type GetWorkspaceRoutingConfigDefaultSplitArgs struct {
+	Provider pulumi.StringInput `pulumi:"provider"`
+	Share    pulumi.IntInput    `pulumi:"share"`
+	Type     pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetWorkspaceRoutingConfigDefaultSplitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigDefaultSplit)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigDefaultSplitArgs) ToGetWorkspaceRoutingConfigDefaultSplitOutput() GetWorkspaceRoutingConfigDefaultSplitOutput {
+	return i.ToGetWorkspaceRoutingConfigDefaultSplitOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigDefaultSplitArgs) ToGetWorkspaceRoutingConfigDefaultSplitOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigDefaultSplitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigDefaultSplitOutput)
+}
+
+// GetWorkspaceRoutingConfigDefaultSplitArrayInput is an input type that accepts GetWorkspaceRoutingConfigDefaultSplitArray and GetWorkspaceRoutingConfigDefaultSplitArrayOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigDefaultSplitArrayInput` via:
+//
+//	GetWorkspaceRoutingConfigDefaultSplitArray{ GetWorkspaceRoutingConfigDefaultSplitArgs{...} }
+type GetWorkspaceRoutingConfigDefaultSplitArrayInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigDefaultSplitArrayOutput() GetWorkspaceRoutingConfigDefaultSplitArrayOutput
+	ToGetWorkspaceRoutingConfigDefaultSplitArrayOutputWithContext(context.Context) GetWorkspaceRoutingConfigDefaultSplitArrayOutput
+}
+
+type GetWorkspaceRoutingConfigDefaultSplitArray []GetWorkspaceRoutingConfigDefaultSplitInput
+
+func (GetWorkspaceRoutingConfigDefaultSplitArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigDefaultSplit)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigDefaultSplitArray) ToGetWorkspaceRoutingConfigDefaultSplitArrayOutput() GetWorkspaceRoutingConfigDefaultSplitArrayOutput {
+	return i.ToGetWorkspaceRoutingConfigDefaultSplitArrayOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigDefaultSplitArray) ToGetWorkspaceRoutingConfigDefaultSplitArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigDefaultSplitArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigDefaultSplitArrayOutput)
+}
+
+type GetWorkspaceRoutingConfigDefaultSplitOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigDefaultSplitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigDefaultSplit)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigDefaultSplitOutput) ToGetWorkspaceRoutingConfigDefaultSplitOutput() GetWorkspaceRoutingConfigDefaultSplitOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigDefaultSplitOutput) ToGetWorkspaceRoutingConfigDefaultSplitOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigDefaultSplitOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigDefaultSplitOutput) Provider() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigDefaultSplit) string { return v.Provider }).(pulumi.StringOutput)
+}
+
+func (o GetWorkspaceRoutingConfigDefaultSplitOutput) Share() pulumi.IntOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigDefaultSplit) int { return v.Share }).(pulumi.IntOutput)
+}
+
+func (o GetWorkspaceRoutingConfigDefaultSplitOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigDefaultSplit) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetWorkspaceRoutingConfigDefaultSplitArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigDefaultSplitArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigDefaultSplit)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigDefaultSplitArrayOutput) ToGetWorkspaceRoutingConfigDefaultSplitArrayOutput() GetWorkspaceRoutingConfigDefaultSplitArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigDefaultSplitArrayOutput) ToGetWorkspaceRoutingConfigDefaultSplitArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigDefaultSplitArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigDefaultSplitArrayOutput) Index(i pulumi.IntInput) GetWorkspaceRoutingConfigDefaultSplitOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWorkspaceRoutingConfigDefaultSplit {
+		return vs[0].([]GetWorkspaceRoutingConfigDefaultSplit)[vs[1].(int)]
+	}).(GetWorkspaceRoutingConfigDefaultSplitOutput)
+}
+
+type GetWorkspaceRoutingConfigModels struct {
+	Entries []GetWorkspaceRoutingConfigModelsEntry `pulumi:"entries"`
+}
+
+// GetWorkspaceRoutingConfigModelsInput is an input type that accepts GetWorkspaceRoutingConfigModelsArgs and GetWorkspaceRoutingConfigModelsOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigModelsInput` via:
+//
+//	GetWorkspaceRoutingConfigModelsArgs{...}
+type GetWorkspaceRoutingConfigModelsInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigModelsOutput() GetWorkspaceRoutingConfigModelsOutput
+	ToGetWorkspaceRoutingConfigModelsOutputWithContext(context.Context) GetWorkspaceRoutingConfigModelsOutput
+}
+
+type GetWorkspaceRoutingConfigModelsArgs struct {
+	Entries GetWorkspaceRoutingConfigModelsEntryArrayInput `pulumi:"entries"`
+}
+
+func (GetWorkspaceRoutingConfigModelsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigModels)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigModelsArgs) ToGetWorkspaceRoutingConfigModelsOutput() GetWorkspaceRoutingConfigModelsOutput {
+	return i.ToGetWorkspaceRoutingConfigModelsOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigModelsArgs) ToGetWorkspaceRoutingConfigModelsOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigModelsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigModelsOutput)
+}
+
+// GetWorkspaceRoutingConfigModelsMapInput is an input type that accepts GetWorkspaceRoutingConfigModelsMap and GetWorkspaceRoutingConfigModelsMapOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigModelsMapInput` via:
+//
+//	GetWorkspaceRoutingConfigModelsMap{ "key": GetWorkspaceRoutingConfigModelsArgs{...} }
+type GetWorkspaceRoutingConfigModelsMapInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigModelsMapOutput() GetWorkspaceRoutingConfigModelsMapOutput
+	ToGetWorkspaceRoutingConfigModelsMapOutputWithContext(context.Context) GetWorkspaceRoutingConfigModelsMapOutput
+}
+
+type GetWorkspaceRoutingConfigModelsMap map[string]GetWorkspaceRoutingConfigModelsInput
+
+func (GetWorkspaceRoutingConfigModelsMap) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]GetWorkspaceRoutingConfigModels)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigModelsMap) ToGetWorkspaceRoutingConfigModelsMapOutput() GetWorkspaceRoutingConfigModelsMapOutput {
+	return i.ToGetWorkspaceRoutingConfigModelsMapOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigModelsMap) ToGetWorkspaceRoutingConfigModelsMapOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigModelsMapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigModelsMapOutput)
+}
+
+type GetWorkspaceRoutingConfigModelsOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigModelsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigModels)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigModelsOutput) ToGetWorkspaceRoutingConfigModelsOutput() GetWorkspaceRoutingConfigModelsOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigModelsOutput) ToGetWorkspaceRoutingConfigModelsOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigModelsOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigModelsOutput) Entries() GetWorkspaceRoutingConfigModelsEntryArrayOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigModels) []GetWorkspaceRoutingConfigModelsEntry { return v.Entries }).(GetWorkspaceRoutingConfigModelsEntryArrayOutput)
+}
+
+type GetWorkspaceRoutingConfigModelsMapOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigModelsMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]GetWorkspaceRoutingConfigModels)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigModelsMapOutput) ToGetWorkspaceRoutingConfigModelsMapOutput() GetWorkspaceRoutingConfigModelsMapOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigModelsMapOutput) ToGetWorkspaceRoutingConfigModelsMapOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigModelsMapOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigModelsMapOutput) MapIndex(k pulumi.StringInput) GetWorkspaceRoutingConfigModelsOutput {
+	return pulumi.All(o, k).ApplyT(func(vs []interface{}) GetWorkspaceRoutingConfigModels {
+		return vs[0].(map[string]GetWorkspaceRoutingConfigModels)[vs[1].(string)]
+	}).(GetWorkspaceRoutingConfigModelsOutput)
+}
+
+type GetWorkspaceRoutingConfigModelsEntry struct {
+	Provider string                                      `pulumi:"provider"`
+	Splits   []GetWorkspaceRoutingConfigModelsEntrySplit `pulumi:"splits"`
+	Type     string                                      `pulumi:"type"`
+}
+
+// GetWorkspaceRoutingConfigModelsEntryInput is an input type that accepts GetWorkspaceRoutingConfigModelsEntryArgs and GetWorkspaceRoutingConfigModelsEntryOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigModelsEntryInput` via:
+//
+//	GetWorkspaceRoutingConfigModelsEntryArgs{...}
+type GetWorkspaceRoutingConfigModelsEntryInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigModelsEntryOutput() GetWorkspaceRoutingConfigModelsEntryOutput
+	ToGetWorkspaceRoutingConfigModelsEntryOutputWithContext(context.Context) GetWorkspaceRoutingConfigModelsEntryOutput
+}
+
+type GetWorkspaceRoutingConfigModelsEntryArgs struct {
+	Provider pulumi.StringInput                                  `pulumi:"provider"`
+	Splits   GetWorkspaceRoutingConfigModelsEntrySplitArrayInput `pulumi:"splits"`
+	Type     pulumi.StringInput                                  `pulumi:"type"`
+}
+
+func (GetWorkspaceRoutingConfigModelsEntryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigModelsEntry)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigModelsEntryArgs) ToGetWorkspaceRoutingConfigModelsEntryOutput() GetWorkspaceRoutingConfigModelsEntryOutput {
+	return i.ToGetWorkspaceRoutingConfigModelsEntryOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigModelsEntryArgs) ToGetWorkspaceRoutingConfigModelsEntryOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigModelsEntryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigModelsEntryOutput)
+}
+
+// GetWorkspaceRoutingConfigModelsEntryArrayInput is an input type that accepts GetWorkspaceRoutingConfigModelsEntryArray and GetWorkspaceRoutingConfigModelsEntryArrayOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigModelsEntryArrayInput` via:
+//
+//	GetWorkspaceRoutingConfigModelsEntryArray{ GetWorkspaceRoutingConfigModelsEntryArgs{...} }
+type GetWorkspaceRoutingConfigModelsEntryArrayInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigModelsEntryArrayOutput() GetWorkspaceRoutingConfigModelsEntryArrayOutput
+	ToGetWorkspaceRoutingConfigModelsEntryArrayOutputWithContext(context.Context) GetWorkspaceRoutingConfigModelsEntryArrayOutput
+}
+
+type GetWorkspaceRoutingConfigModelsEntryArray []GetWorkspaceRoutingConfigModelsEntryInput
+
+func (GetWorkspaceRoutingConfigModelsEntryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigModelsEntry)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigModelsEntryArray) ToGetWorkspaceRoutingConfigModelsEntryArrayOutput() GetWorkspaceRoutingConfigModelsEntryArrayOutput {
+	return i.ToGetWorkspaceRoutingConfigModelsEntryArrayOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigModelsEntryArray) ToGetWorkspaceRoutingConfigModelsEntryArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigModelsEntryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigModelsEntryArrayOutput)
+}
+
+type GetWorkspaceRoutingConfigModelsEntryOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigModelsEntryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigModelsEntry)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigModelsEntryOutput) ToGetWorkspaceRoutingConfigModelsEntryOutput() GetWorkspaceRoutingConfigModelsEntryOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigModelsEntryOutput) ToGetWorkspaceRoutingConfigModelsEntryOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigModelsEntryOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigModelsEntryOutput) Provider() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigModelsEntry) string { return v.Provider }).(pulumi.StringOutput)
+}
+
+func (o GetWorkspaceRoutingConfigModelsEntryOutput) Splits() GetWorkspaceRoutingConfigModelsEntrySplitArrayOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigModelsEntry) []GetWorkspaceRoutingConfigModelsEntrySplit {
+		return v.Splits
+	}).(GetWorkspaceRoutingConfigModelsEntrySplitArrayOutput)
+}
+
+func (o GetWorkspaceRoutingConfigModelsEntryOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigModelsEntry) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetWorkspaceRoutingConfigModelsEntryArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigModelsEntryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigModelsEntry)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigModelsEntryArrayOutput) ToGetWorkspaceRoutingConfigModelsEntryArrayOutput() GetWorkspaceRoutingConfigModelsEntryArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigModelsEntryArrayOutput) ToGetWorkspaceRoutingConfigModelsEntryArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigModelsEntryArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigModelsEntryArrayOutput) Index(i pulumi.IntInput) GetWorkspaceRoutingConfigModelsEntryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWorkspaceRoutingConfigModelsEntry {
+		return vs[0].([]GetWorkspaceRoutingConfigModelsEntry)[vs[1].(int)]
+	}).(GetWorkspaceRoutingConfigModelsEntryOutput)
+}
+
+type GetWorkspaceRoutingConfigModelsEntrySplit struct {
+	Provider string `pulumi:"provider"`
+	Share    int    `pulumi:"share"`
+	Type     string `pulumi:"type"`
+}
+
+// GetWorkspaceRoutingConfigModelsEntrySplitInput is an input type that accepts GetWorkspaceRoutingConfigModelsEntrySplitArgs and GetWorkspaceRoutingConfigModelsEntrySplitOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigModelsEntrySplitInput` via:
+//
+//	GetWorkspaceRoutingConfigModelsEntrySplitArgs{...}
+type GetWorkspaceRoutingConfigModelsEntrySplitInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigModelsEntrySplitOutput() GetWorkspaceRoutingConfigModelsEntrySplitOutput
+	ToGetWorkspaceRoutingConfigModelsEntrySplitOutputWithContext(context.Context) GetWorkspaceRoutingConfigModelsEntrySplitOutput
+}
+
+type GetWorkspaceRoutingConfigModelsEntrySplitArgs struct {
+	Provider pulumi.StringInput `pulumi:"provider"`
+	Share    pulumi.IntInput    `pulumi:"share"`
+	Type     pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetWorkspaceRoutingConfigModelsEntrySplitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigModelsEntrySplit)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigModelsEntrySplitArgs) ToGetWorkspaceRoutingConfigModelsEntrySplitOutput() GetWorkspaceRoutingConfigModelsEntrySplitOutput {
+	return i.ToGetWorkspaceRoutingConfigModelsEntrySplitOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigModelsEntrySplitArgs) ToGetWorkspaceRoutingConfigModelsEntrySplitOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigModelsEntrySplitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigModelsEntrySplitOutput)
+}
+
+// GetWorkspaceRoutingConfigModelsEntrySplitArrayInput is an input type that accepts GetWorkspaceRoutingConfigModelsEntrySplitArray and GetWorkspaceRoutingConfigModelsEntrySplitArrayOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigModelsEntrySplitArrayInput` via:
+//
+//	GetWorkspaceRoutingConfigModelsEntrySplitArray{ GetWorkspaceRoutingConfigModelsEntrySplitArgs{...} }
+type GetWorkspaceRoutingConfigModelsEntrySplitArrayInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigModelsEntrySplitArrayOutput() GetWorkspaceRoutingConfigModelsEntrySplitArrayOutput
+	ToGetWorkspaceRoutingConfigModelsEntrySplitArrayOutputWithContext(context.Context) GetWorkspaceRoutingConfigModelsEntrySplitArrayOutput
+}
+
+type GetWorkspaceRoutingConfigModelsEntrySplitArray []GetWorkspaceRoutingConfigModelsEntrySplitInput
+
+func (GetWorkspaceRoutingConfigModelsEntrySplitArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigModelsEntrySplit)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigModelsEntrySplitArray) ToGetWorkspaceRoutingConfigModelsEntrySplitArrayOutput() GetWorkspaceRoutingConfigModelsEntrySplitArrayOutput {
+	return i.ToGetWorkspaceRoutingConfigModelsEntrySplitArrayOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigModelsEntrySplitArray) ToGetWorkspaceRoutingConfigModelsEntrySplitArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigModelsEntrySplitArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigModelsEntrySplitArrayOutput)
+}
+
+type GetWorkspaceRoutingConfigModelsEntrySplitOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigModelsEntrySplitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigModelsEntrySplit)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigModelsEntrySplitOutput) ToGetWorkspaceRoutingConfigModelsEntrySplitOutput() GetWorkspaceRoutingConfigModelsEntrySplitOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigModelsEntrySplitOutput) ToGetWorkspaceRoutingConfigModelsEntrySplitOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigModelsEntrySplitOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigModelsEntrySplitOutput) Provider() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigModelsEntrySplit) string { return v.Provider }).(pulumi.StringOutput)
+}
+
+func (o GetWorkspaceRoutingConfigModelsEntrySplitOutput) Share() pulumi.IntOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigModelsEntrySplit) int { return v.Share }).(pulumi.IntOutput)
+}
+
+func (o GetWorkspaceRoutingConfigModelsEntrySplitOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigModelsEntrySplit) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetWorkspaceRoutingConfigModelsEntrySplitArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigModelsEntrySplitArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigModelsEntrySplit)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigModelsEntrySplitArrayOutput) ToGetWorkspaceRoutingConfigModelsEntrySplitArrayOutput() GetWorkspaceRoutingConfigModelsEntrySplitArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigModelsEntrySplitArrayOutput) ToGetWorkspaceRoutingConfigModelsEntrySplitArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigModelsEntrySplitArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigModelsEntrySplitArrayOutput) Index(i pulumi.IntInput) GetWorkspaceRoutingConfigModelsEntrySplitOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWorkspaceRoutingConfigModelsEntrySplit {
+		return vs[0].([]GetWorkspaceRoutingConfigModelsEntrySplit)[vs[1].(int)]
+	}).(GetWorkspaceRoutingConfigModelsEntrySplitOutput)
+}
+
+type GetWorkspaceRoutingConfigProblem struct {
+	Code  string                                `pulumi:"code"`
+	Entry GetWorkspaceRoutingConfigProblemEntry `pulumi:"entry"`
+	List  GetWorkspaceRoutingConfigProblemList  `pulumi:"list"`
+	Model string                                `pulumi:"model"`
+}
+
+// GetWorkspaceRoutingConfigProblemInput is an input type that accepts GetWorkspaceRoutingConfigProblemArgs and GetWorkspaceRoutingConfigProblemOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigProblemInput` via:
+//
+//	GetWorkspaceRoutingConfigProblemArgs{...}
+type GetWorkspaceRoutingConfigProblemInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigProblemOutput() GetWorkspaceRoutingConfigProblemOutput
+	ToGetWorkspaceRoutingConfigProblemOutputWithContext(context.Context) GetWorkspaceRoutingConfigProblemOutput
+}
+
+type GetWorkspaceRoutingConfigProblemArgs struct {
+	Code  pulumi.StringInput                         `pulumi:"code"`
+	Entry GetWorkspaceRoutingConfigProblemEntryInput `pulumi:"entry"`
+	List  GetWorkspaceRoutingConfigProblemListInput  `pulumi:"list"`
+	Model pulumi.StringInput                         `pulumi:"model"`
+}
+
+func (GetWorkspaceRoutingConfigProblemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigProblem)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigProblemArgs) ToGetWorkspaceRoutingConfigProblemOutput() GetWorkspaceRoutingConfigProblemOutput {
+	return i.ToGetWorkspaceRoutingConfigProblemOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigProblemArgs) ToGetWorkspaceRoutingConfigProblemOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigProblemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigProblemOutput)
+}
+
+// GetWorkspaceRoutingConfigProblemArrayInput is an input type that accepts GetWorkspaceRoutingConfigProblemArray and GetWorkspaceRoutingConfigProblemArrayOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigProblemArrayInput` via:
+//
+//	GetWorkspaceRoutingConfigProblemArray{ GetWorkspaceRoutingConfigProblemArgs{...} }
+type GetWorkspaceRoutingConfigProblemArrayInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigProblemArrayOutput() GetWorkspaceRoutingConfigProblemArrayOutput
+	ToGetWorkspaceRoutingConfigProblemArrayOutputWithContext(context.Context) GetWorkspaceRoutingConfigProblemArrayOutput
+}
+
+type GetWorkspaceRoutingConfigProblemArray []GetWorkspaceRoutingConfigProblemInput
+
+func (GetWorkspaceRoutingConfigProblemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigProblem)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigProblemArray) ToGetWorkspaceRoutingConfigProblemArrayOutput() GetWorkspaceRoutingConfigProblemArrayOutput {
+	return i.ToGetWorkspaceRoutingConfigProblemArrayOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigProblemArray) ToGetWorkspaceRoutingConfigProblemArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigProblemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigProblemArrayOutput)
+}
+
+type GetWorkspaceRoutingConfigProblemOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigProblemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigProblem)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigProblemOutput) ToGetWorkspaceRoutingConfigProblemOutput() GetWorkspaceRoutingConfigProblemOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigProblemOutput) ToGetWorkspaceRoutingConfigProblemOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigProblemOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigProblemOutput) Code() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigProblem) string { return v.Code }).(pulumi.StringOutput)
+}
+
+func (o GetWorkspaceRoutingConfigProblemOutput) Entry() GetWorkspaceRoutingConfigProblemEntryOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigProblem) GetWorkspaceRoutingConfigProblemEntry { return v.Entry }).(GetWorkspaceRoutingConfigProblemEntryOutput)
+}
+
+func (o GetWorkspaceRoutingConfigProblemOutput) List() GetWorkspaceRoutingConfigProblemListOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigProblem) GetWorkspaceRoutingConfigProblemList { return v.List }).(GetWorkspaceRoutingConfigProblemListOutput)
+}
+
+func (o GetWorkspaceRoutingConfigProblemOutput) Model() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigProblem) string { return v.Model }).(pulumi.StringOutput)
+}
+
+type GetWorkspaceRoutingConfigProblemArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigProblemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigProblem)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigProblemArrayOutput) ToGetWorkspaceRoutingConfigProblemArrayOutput() GetWorkspaceRoutingConfigProblemArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigProblemArrayOutput) ToGetWorkspaceRoutingConfigProblemArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigProblemArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigProblemArrayOutput) Index(i pulumi.IntInput) GetWorkspaceRoutingConfigProblemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWorkspaceRoutingConfigProblem {
+		return vs[0].([]GetWorkspaceRoutingConfigProblem)[vs[1].(int)]
+	}).(GetWorkspaceRoutingConfigProblemOutput)
+}
+
+type GetWorkspaceRoutingConfigProblemEntry struct {
+	Provider string `pulumi:"provider"`
+	Type     string `pulumi:"type"`
+}
+
+// GetWorkspaceRoutingConfigProblemEntryInput is an input type that accepts GetWorkspaceRoutingConfigProblemEntryArgs and GetWorkspaceRoutingConfigProblemEntryOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigProblemEntryInput` via:
+//
+//	GetWorkspaceRoutingConfigProblemEntryArgs{...}
+type GetWorkspaceRoutingConfigProblemEntryInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigProblemEntryOutput() GetWorkspaceRoutingConfigProblemEntryOutput
+	ToGetWorkspaceRoutingConfigProblemEntryOutputWithContext(context.Context) GetWorkspaceRoutingConfigProblemEntryOutput
+}
+
+type GetWorkspaceRoutingConfigProblemEntryArgs struct {
+	Provider pulumi.StringInput `pulumi:"provider"`
+	Type     pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetWorkspaceRoutingConfigProblemEntryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigProblemEntry)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigProblemEntryArgs) ToGetWorkspaceRoutingConfigProblemEntryOutput() GetWorkspaceRoutingConfigProblemEntryOutput {
+	return i.ToGetWorkspaceRoutingConfigProblemEntryOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigProblemEntryArgs) ToGetWorkspaceRoutingConfigProblemEntryOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigProblemEntryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigProblemEntryOutput)
+}
+
+type GetWorkspaceRoutingConfigProblemEntryOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigProblemEntryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigProblemEntry)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigProblemEntryOutput) ToGetWorkspaceRoutingConfigProblemEntryOutput() GetWorkspaceRoutingConfigProblemEntryOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigProblemEntryOutput) ToGetWorkspaceRoutingConfigProblemEntryOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigProblemEntryOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigProblemEntryOutput) Provider() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigProblemEntry) string { return v.Provider }).(pulumi.StringOutput)
+}
+
+func (o GetWorkspaceRoutingConfigProblemEntryOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigProblemEntry) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetWorkspaceRoutingConfigProblemList struct {
+	Key   string `pulumi:"key"`
+	Level string `pulumi:"level"`
+}
+
+// GetWorkspaceRoutingConfigProblemListInput is an input type that accepts GetWorkspaceRoutingConfigProblemListArgs and GetWorkspaceRoutingConfigProblemListOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigProblemListInput` via:
+//
+//	GetWorkspaceRoutingConfigProblemListArgs{...}
+type GetWorkspaceRoutingConfigProblemListInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigProblemListOutput() GetWorkspaceRoutingConfigProblemListOutput
+	ToGetWorkspaceRoutingConfigProblemListOutputWithContext(context.Context) GetWorkspaceRoutingConfigProblemListOutput
+}
+
+type GetWorkspaceRoutingConfigProblemListArgs struct {
+	Key   pulumi.StringInput `pulumi:"key"`
+	Level pulumi.StringInput `pulumi:"level"`
+}
+
+func (GetWorkspaceRoutingConfigProblemListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigProblemList)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigProblemListArgs) ToGetWorkspaceRoutingConfigProblemListOutput() GetWorkspaceRoutingConfigProblemListOutput {
+	return i.ToGetWorkspaceRoutingConfigProblemListOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigProblemListArgs) ToGetWorkspaceRoutingConfigProblemListOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigProblemListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigProblemListOutput)
+}
+
+type GetWorkspaceRoutingConfigProblemListOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigProblemListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigProblemList)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigProblemListOutput) ToGetWorkspaceRoutingConfigProblemListOutput() GetWorkspaceRoutingConfigProblemListOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigProblemListOutput) ToGetWorkspaceRoutingConfigProblemListOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigProblemListOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigProblemListOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigProblemList) string { return v.Key }).(pulumi.StringOutput)
+}
+
+func (o GetWorkspaceRoutingConfigProblemListOutput) Level() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigProblemList) string { return v.Level }).(pulumi.StringOutput)
+}
+
+type GetWorkspaceRoutingConfigRequestOverrides struct {
+	DefaultAction string            `pulumi:"defaultAction"`
+	Fields        map[string]string `pulumi:"fields"`
+}
+
+// GetWorkspaceRoutingConfigRequestOverridesInput is an input type that accepts GetWorkspaceRoutingConfigRequestOverridesArgs and GetWorkspaceRoutingConfigRequestOverridesOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigRequestOverridesInput` via:
+//
+//	GetWorkspaceRoutingConfigRequestOverridesArgs{...}
+type GetWorkspaceRoutingConfigRequestOverridesInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigRequestOverridesOutput() GetWorkspaceRoutingConfigRequestOverridesOutput
+	ToGetWorkspaceRoutingConfigRequestOverridesOutputWithContext(context.Context) GetWorkspaceRoutingConfigRequestOverridesOutput
+}
+
+type GetWorkspaceRoutingConfigRequestOverridesArgs struct {
+	DefaultAction pulumi.StringInput    `pulumi:"defaultAction"`
+	Fields        pulumi.StringMapInput `pulumi:"fields"`
+}
+
+func (GetWorkspaceRoutingConfigRequestOverridesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigRequestOverrides)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigRequestOverridesArgs) ToGetWorkspaceRoutingConfigRequestOverridesOutput() GetWorkspaceRoutingConfigRequestOverridesOutput {
+	return i.ToGetWorkspaceRoutingConfigRequestOverridesOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigRequestOverridesArgs) ToGetWorkspaceRoutingConfigRequestOverridesOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigRequestOverridesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigRequestOverridesOutput)
+}
+
+type GetWorkspaceRoutingConfigRequestOverridesOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigRequestOverridesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigRequestOverrides)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigRequestOverridesOutput) ToGetWorkspaceRoutingConfigRequestOverridesOutput() GetWorkspaceRoutingConfigRequestOverridesOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigRequestOverridesOutput) ToGetWorkspaceRoutingConfigRequestOverridesOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigRequestOverridesOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigRequestOverridesOutput) DefaultAction() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigRequestOverrides) string { return v.DefaultAction }).(pulumi.StringOutput)
+}
+
+func (o GetWorkspaceRoutingConfigRequestOverridesOutput) Fields() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigRequestOverrides) map[string]string { return v.Fields }).(pulumi.StringMapOutput)
+}
+
+type GetWorkspaceRoutingConfigsData struct {
+	// Time when the API created the configuration (RFC 3339).
+	CreatedAt string `pulumi:"createdAt"`
+	// OpenRouter uses this ordered list when the model has no list of its own.
+	Defaults []GetWorkspaceRoutingConfigsDataDefault `pulumi:"defaults"`
+	// Routing configuration ID.
+	Id string `pulumi:"id"`
+	// Lists by model permaslug, the model's permanent API identifier. Each model has an `entries` list. The data source returns an empty map when the workspace has no model lists.
+	Models map[string]GetWorkspaceRoutingConfigsDataModels `pulumi:"models"`
+	// Rules for routing options that clients send with a request, such as `provider.order`.
+	RequestOverrides GetWorkspaceRoutingConfigsDataRequestOverrides `pulumi:"requestOverrides"`
+	// Time of the last update (RFC 3339).
+	UpdatedAt string `pulumi:"updatedAt"`
+	// Workspace UUID.
+	WorkspaceId string `pulumi:"workspaceId"`
+}
+
+// GetWorkspaceRoutingConfigsDataInput is an input type that accepts GetWorkspaceRoutingConfigsDataArgs and GetWorkspaceRoutingConfigsDataOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigsDataInput` via:
+//
+//	GetWorkspaceRoutingConfigsDataArgs{...}
+type GetWorkspaceRoutingConfigsDataInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigsDataOutput() GetWorkspaceRoutingConfigsDataOutput
+	ToGetWorkspaceRoutingConfigsDataOutputWithContext(context.Context) GetWorkspaceRoutingConfigsDataOutput
+}
+
+type GetWorkspaceRoutingConfigsDataArgs struct {
+	// Time when the API created the configuration (RFC 3339).
+	CreatedAt pulumi.StringInput `pulumi:"createdAt"`
+	// OpenRouter uses this ordered list when the model has no list of its own.
+	Defaults GetWorkspaceRoutingConfigsDataDefaultArrayInput `pulumi:"defaults"`
+	// Routing configuration ID.
+	Id pulumi.StringInput `pulumi:"id"`
+	// Lists by model permaslug, the model's permanent API identifier. Each model has an `entries` list. The data source returns an empty map when the workspace has no model lists.
+	Models GetWorkspaceRoutingConfigsDataModelsMapInput `pulumi:"models"`
+	// Rules for routing options that clients send with a request, such as `provider.order`.
+	RequestOverrides GetWorkspaceRoutingConfigsDataRequestOverridesInput `pulumi:"requestOverrides"`
+	// Time of the last update (RFC 3339).
+	UpdatedAt pulumi.StringInput `pulumi:"updatedAt"`
+	// Workspace UUID.
+	WorkspaceId pulumi.StringInput `pulumi:"workspaceId"`
+}
+
+func (GetWorkspaceRoutingConfigsDataArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigsData)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigsDataArgs) ToGetWorkspaceRoutingConfigsDataOutput() GetWorkspaceRoutingConfigsDataOutput {
+	return i.ToGetWorkspaceRoutingConfigsDataOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigsDataArgs) ToGetWorkspaceRoutingConfigsDataOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigsDataOutput)
+}
+
+// GetWorkspaceRoutingConfigsDataArrayInput is an input type that accepts GetWorkspaceRoutingConfigsDataArray and GetWorkspaceRoutingConfigsDataArrayOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigsDataArrayInput` via:
+//
+//	GetWorkspaceRoutingConfigsDataArray{ GetWorkspaceRoutingConfigsDataArgs{...} }
+type GetWorkspaceRoutingConfigsDataArrayInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigsDataArrayOutput() GetWorkspaceRoutingConfigsDataArrayOutput
+	ToGetWorkspaceRoutingConfigsDataArrayOutputWithContext(context.Context) GetWorkspaceRoutingConfigsDataArrayOutput
+}
+
+type GetWorkspaceRoutingConfigsDataArray []GetWorkspaceRoutingConfigsDataInput
+
+func (GetWorkspaceRoutingConfigsDataArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigsData)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigsDataArray) ToGetWorkspaceRoutingConfigsDataArrayOutput() GetWorkspaceRoutingConfigsDataArrayOutput {
+	return i.ToGetWorkspaceRoutingConfigsDataArrayOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigsDataArray) ToGetWorkspaceRoutingConfigsDataArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigsDataArrayOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigsDataOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigsData)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigsDataOutput) ToGetWorkspaceRoutingConfigsDataOutput() GetWorkspaceRoutingConfigsDataOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataOutput) ToGetWorkspaceRoutingConfigsDataOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataOutput {
+	return o
+}
+
+// Time when the API created the configuration (RFC 3339).
+func (o GetWorkspaceRoutingConfigsDataOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsData) string { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+// OpenRouter uses this ordered list when the model has no list of its own.
+func (o GetWorkspaceRoutingConfigsDataOutput) Defaults() GetWorkspaceRoutingConfigsDataDefaultArrayOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsData) []GetWorkspaceRoutingConfigsDataDefault { return v.Defaults }).(GetWorkspaceRoutingConfigsDataDefaultArrayOutput)
+}
+
+// Routing configuration ID.
+func (o GetWorkspaceRoutingConfigsDataOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsData) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Lists by model permaslug, the model's permanent API identifier. Each model has an `entries` list. The data source returns an empty map when the workspace has no model lists.
+func (o GetWorkspaceRoutingConfigsDataOutput) Models() GetWorkspaceRoutingConfigsDataModelsMapOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsData) map[string]GetWorkspaceRoutingConfigsDataModels {
+		return v.Models
+	}).(GetWorkspaceRoutingConfigsDataModelsMapOutput)
+}
+
+// Rules for routing options that clients send with a request, such as `provider.order`.
+func (o GetWorkspaceRoutingConfigsDataOutput) RequestOverrides() GetWorkspaceRoutingConfigsDataRequestOverridesOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsData) GetWorkspaceRoutingConfigsDataRequestOverrides {
+		return v.RequestOverrides
+	}).(GetWorkspaceRoutingConfigsDataRequestOverridesOutput)
+}
+
+// Time of the last update (RFC 3339).
+func (o GetWorkspaceRoutingConfigsDataOutput) UpdatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsData) string { return v.UpdatedAt }).(pulumi.StringOutput)
+}
+
+// Workspace UUID.
+func (o GetWorkspaceRoutingConfigsDataOutput) WorkspaceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsData) string { return v.WorkspaceId }).(pulumi.StringOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigsDataArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigsData)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigsDataArrayOutput) ToGetWorkspaceRoutingConfigsDataArrayOutput() GetWorkspaceRoutingConfigsDataArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataArrayOutput) ToGetWorkspaceRoutingConfigsDataArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataArrayOutput) Index(i pulumi.IntInput) GetWorkspaceRoutingConfigsDataOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWorkspaceRoutingConfigsData {
+		return vs[0].([]GetWorkspaceRoutingConfigsData)[vs[1].(int)]
+	}).(GetWorkspaceRoutingConfigsDataOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataDefault struct {
+	Provider string                                       `pulumi:"provider"`
+	Splits   []GetWorkspaceRoutingConfigsDataDefaultSplit `pulumi:"splits"`
+	Type     string                                       `pulumi:"type"`
+}
+
+// GetWorkspaceRoutingConfigsDataDefaultInput is an input type that accepts GetWorkspaceRoutingConfigsDataDefaultArgs and GetWorkspaceRoutingConfigsDataDefaultOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigsDataDefaultInput` via:
+//
+//	GetWorkspaceRoutingConfigsDataDefaultArgs{...}
+type GetWorkspaceRoutingConfigsDataDefaultInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigsDataDefaultOutput() GetWorkspaceRoutingConfigsDataDefaultOutput
+	ToGetWorkspaceRoutingConfigsDataDefaultOutputWithContext(context.Context) GetWorkspaceRoutingConfigsDataDefaultOutput
+}
+
+type GetWorkspaceRoutingConfigsDataDefaultArgs struct {
+	Provider pulumi.StringInput                                   `pulumi:"provider"`
+	Splits   GetWorkspaceRoutingConfigsDataDefaultSplitArrayInput `pulumi:"splits"`
+	Type     pulumi.StringInput                                   `pulumi:"type"`
+}
+
+func (GetWorkspaceRoutingConfigsDataDefaultArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigsDataDefault)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigsDataDefaultArgs) ToGetWorkspaceRoutingConfigsDataDefaultOutput() GetWorkspaceRoutingConfigsDataDefaultOutput {
+	return i.ToGetWorkspaceRoutingConfigsDataDefaultOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigsDataDefaultArgs) ToGetWorkspaceRoutingConfigsDataDefaultOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataDefaultOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigsDataDefaultOutput)
+}
+
+// GetWorkspaceRoutingConfigsDataDefaultArrayInput is an input type that accepts GetWorkspaceRoutingConfigsDataDefaultArray and GetWorkspaceRoutingConfigsDataDefaultArrayOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigsDataDefaultArrayInput` via:
+//
+//	GetWorkspaceRoutingConfigsDataDefaultArray{ GetWorkspaceRoutingConfigsDataDefaultArgs{...} }
+type GetWorkspaceRoutingConfigsDataDefaultArrayInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigsDataDefaultArrayOutput() GetWorkspaceRoutingConfigsDataDefaultArrayOutput
+	ToGetWorkspaceRoutingConfigsDataDefaultArrayOutputWithContext(context.Context) GetWorkspaceRoutingConfigsDataDefaultArrayOutput
+}
+
+type GetWorkspaceRoutingConfigsDataDefaultArray []GetWorkspaceRoutingConfigsDataDefaultInput
+
+func (GetWorkspaceRoutingConfigsDataDefaultArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigsDataDefault)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigsDataDefaultArray) ToGetWorkspaceRoutingConfigsDataDefaultArrayOutput() GetWorkspaceRoutingConfigsDataDefaultArrayOutput {
+	return i.ToGetWorkspaceRoutingConfigsDataDefaultArrayOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigsDataDefaultArray) ToGetWorkspaceRoutingConfigsDataDefaultArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataDefaultArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigsDataDefaultArrayOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataDefaultOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigsDataDefaultOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigsDataDefault)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigsDataDefaultOutput) ToGetWorkspaceRoutingConfigsDataDefaultOutput() GetWorkspaceRoutingConfigsDataDefaultOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataDefaultOutput) ToGetWorkspaceRoutingConfigsDataDefaultOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataDefaultOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataDefaultOutput) Provider() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsDataDefault) string { return v.Provider }).(pulumi.StringOutput)
+}
+
+func (o GetWorkspaceRoutingConfigsDataDefaultOutput) Splits() GetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsDataDefault) []GetWorkspaceRoutingConfigsDataDefaultSplit {
+		return v.Splits
+	}).(GetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput)
+}
+
+func (o GetWorkspaceRoutingConfigsDataDefaultOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsDataDefault) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataDefaultArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigsDataDefaultArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigsDataDefault)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigsDataDefaultArrayOutput) ToGetWorkspaceRoutingConfigsDataDefaultArrayOutput() GetWorkspaceRoutingConfigsDataDefaultArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataDefaultArrayOutput) ToGetWorkspaceRoutingConfigsDataDefaultArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataDefaultArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataDefaultArrayOutput) Index(i pulumi.IntInput) GetWorkspaceRoutingConfigsDataDefaultOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWorkspaceRoutingConfigsDataDefault {
+		return vs[0].([]GetWorkspaceRoutingConfigsDataDefault)[vs[1].(int)]
+	}).(GetWorkspaceRoutingConfigsDataDefaultOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataDefaultSplit struct {
+	Provider string `pulumi:"provider"`
+	Share    int    `pulumi:"share"`
+	Type     string `pulumi:"type"`
+}
+
+// GetWorkspaceRoutingConfigsDataDefaultSplitInput is an input type that accepts GetWorkspaceRoutingConfigsDataDefaultSplitArgs and GetWorkspaceRoutingConfigsDataDefaultSplitOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigsDataDefaultSplitInput` via:
+//
+//	GetWorkspaceRoutingConfigsDataDefaultSplitArgs{...}
+type GetWorkspaceRoutingConfigsDataDefaultSplitInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigsDataDefaultSplitOutput() GetWorkspaceRoutingConfigsDataDefaultSplitOutput
+	ToGetWorkspaceRoutingConfigsDataDefaultSplitOutputWithContext(context.Context) GetWorkspaceRoutingConfigsDataDefaultSplitOutput
+}
+
+type GetWorkspaceRoutingConfigsDataDefaultSplitArgs struct {
+	Provider pulumi.StringInput `pulumi:"provider"`
+	Share    pulumi.IntInput    `pulumi:"share"`
+	Type     pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetWorkspaceRoutingConfigsDataDefaultSplitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigsDataDefaultSplit)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigsDataDefaultSplitArgs) ToGetWorkspaceRoutingConfigsDataDefaultSplitOutput() GetWorkspaceRoutingConfigsDataDefaultSplitOutput {
+	return i.ToGetWorkspaceRoutingConfigsDataDefaultSplitOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigsDataDefaultSplitArgs) ToGetWorkspaceRoutingConfigsDataDefaultSplitOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataDefaultSplitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigsDataDefaultSplitOutput)
+}
+
+// GetWorkspaceRoutingConfigsDataDefaultSplitArrayInput is an input type that accepts GetWorkspaceRoutingConfigsDataDefaultSplitArray and GetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigsDataDefaultSplitArrayInput` via:
+//
+//	GetWorkspaceRoutingConfigsDataDefaultSplitArray{ GetWorkspaceRoutingConfigsDataDefaultSplitArgs{...} }
+type GetWorkspaceRoutingConfigsDataDefaultSplitArrayInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput() GetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput
+	ToGetWorkspaceRoutingConfigsDataDefaultSplitArrayOutputWithContext(context.Context) GetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput
+}
+
+type GetWorkspaceRoutingConfigsDataDefaultSplitArray []GetWorkspaceRoutingConfigsDataDefaultSplitInput
+
+func (GetWorkspaceRoutingConfigsDataDefaultSplitArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigsDataDefaultSplit)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigsDataDefaultSplitArray) ToGetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput() GetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput {
+	return i.ToGetWorkspaceRoutingConfigsDataDefaultSplitArrayOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigsDataDefaultSplitArray) ToGetWorkspaceRoutingConfigsDataDefaultSplitArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataDefaultSplitOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigsDataDefaultSplitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigsDataDefaultSplit)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigsDataDefaultSplitOutput) ToGetWorkspaceRoutingConfigsDataDefaultSplitOutput() GetWorkspaceRoutingConfigsDataDefaultSplitOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataDefaultSplitOutput) ToGetWorkspaceRoutingConfigsDataDefaultSplitOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataDefaultSplitOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataDefaultSplitOutput) Provider() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsDataDefaultSplit) string { return v.Provider }).(pulumi.StringOutput)
+}
+
+func (o GetWorkspaceRoutingConfigsDataDefaultSplitOutput) Share() pulumi.IntOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsDataDefaultSplit) int { return v.Share }).(pulumi.IntOutput)
+}
+
+func (o GetWorkspaceRoutingConfigsDataDefaultSplitOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsDataDefaultSplit) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigsDataDefaultSplit)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput) ToGetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput() GetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput) ToGetWorkspaceRoutingConfigsDataDefaultSplitArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput) Index(i pulumi.IntInput) GetWorkspaceRoutingConfigsDataDefaultSplitOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWorkspaceRoutingConfigsDataDefaultSplit {
+		return vs[0].([]GetWorkspaceRoutingConfigsDataDefaultSplit)[vs[1].(int)]
+	}).(GetWorkspaceRoutingConfigsDataDefaultSplitOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataModels struct {
+	Entries []GetWorkspaceRoutingConfigsDataModelsEntry `pulumi:"entries"`
+}
+
+// GetWorkspaceRoutingConfigsDataModelsInput is an input type that accepts GetWorkspaceRoutingConfigsDataModelsArgs and GetWorkspaceRoutingConfigsDataModelsOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigsDataModelsInput` via:
+//
+//	GetWorkspaceRoutingConfigsDataModelsArgs{...}
+type GetWorkspaceRoutingConfigsDataModelsInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigsDataModelsOutput() GetWorkspaceRoutingConfigsDataModelsOutput
+	ToGetWorkspaceRoutingConfigsDataModelsOutputWithContext(context.Context) GetWorkspaceRoutingConfigsDataModelsOutput
+}
+
+type GetWorkspaceRoutingConfigsDataModelsArgs struct {
+	Entries GetWorkspaceRoutingConfigsDataModelsEntryArrayInput `pulumi:"entries"`
+}
+
+func (GetWorkspaceRoutingConfigsDataModelsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigsDataModels)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigsDataModelsArgs) ToGetWorkspaceRoutingConfigsDataModelsOutput() GetWorkspaceRoutingConfigsDataModelsOutput {
+	return i.ToGetWorkspaceRoutingConfigsDataModelsOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigsDataModelsArgs) ToGetWorkspaceRoutingConfigsDataModelsOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataModelsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigsDataModelsOutput)
+}
+
+// GetWorkspaceRoutingConfigsDataModelsMapInput is an input type that accepts GetWorkspaceRoutingConfigsDataModelsMap and GetWorkspaceRoutingConfigsDataModelsMapOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigsDataModelsMapInput` via:
+//
+//	GetWorkspaceRoutingConfigsDataModelsMap{ "key": GetWorkspaceRoutingConfigsDataModelsArgs{...} }
+type GetWorkspaceRoutingConfigsDataModelsMapInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigsDataModelsMapOutput() GetWorkspaceRoutingConfigsDataModelsMapOutput
+	ToGetWorkspaceRoutingConfigsDataModelsMapOutputWithContext(context.Context) GetWorkspaceRoutingConfigsDataModelsMapOutput
+}
+
+type GetWorkspaceRoutingConfigsDataModelsMap map[string]GetWorkspaceRoutingConfigsDataModelsInput
+
+func (GetWorkspaceRoutingConfigsDataModelsMap) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]GetWorkspaceRoutingConfigsDataModels)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigsDataModelsMap) ToGetWorkspaceRoutingConfigsDataModelsMapOutput() GetWorkspaceRoutingConfigsDataModelsMapOutput {
+	return i.ToGetWorkspaceRoutingConfigsDataModelsMapOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigsDataModelsMap) ToGetWorkspaceRoutingConfigsDataModelsMapOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataModelsMapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigsDataModelsMapOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataModelsOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigsDataModelsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigsDataModels)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsOutput) ToGetWorkspaceRoutingConfigsDataModelsOutput() GetWorkspaceRoutingConfigsDataModelsOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsOutput) ToGetWorkspaceRoutingConfigsDataModelsOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataModelsOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsOutput) Entries() GetWorkspaceRoutingConfigsDataModelsEntryArrayOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsDataModels) []GetWorkspaceRoutingConfigsDataModelsEntry {
+		return v.Entries
+	}).(GetWorkspaceRoutingConfigsDataModelsEntryArrayOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataModelsMapOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigsDataModelsMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]GetWorkspaceRoutingConfigsDataModels)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsMapOutput) ToGetWorkspaceRoutingConfigsDataModelsMapOutput() GetWorkspaceRoutingConfigsDataModelsMapOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsMapOutput) ToGetWorkspaceRoutingConfigsDataModelsMapOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataModelsMapOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsMapOutput) MapIndex(k pulumi.StringInput) GetWorkspaceRoutingConfigsDataModelsOutput {
+	return pulumi.All(o, k).ApplyT(func(vs []interface{}) GetWorkspaceRoutingConfigsDataModels {
+		return vs[0].(map[string]GetWorkspaceRoutingConfigsDataModels)[vs[1].(string)]
+	}).(GetWorkspaceRoutingConfigsDataModelsOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataModelsEntry struct {
+	Provider string                                           `pulumi:"provider"`
+	Splits   []GetWorkspaceRoutingConfigsDataModelsEntrySplit `pulumi:"splits"`
+	Type     string                                           `pulumi:"type"`
+}
+
+// GetWorkspaceRoutingConfigsDataModelsEntryInput is an input type that accepts GetWorkspaceRoutingConfigsDataModelsEntryArgs and GetWorkspaceRoutingConfigsDataModelsEntryOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigsDataModelsEntryInput` via:
+//
+//	GetWorkspaceRoutingConfigsDataModelsEntryArgs{...}
+type GetWorkspaceRoutingConfigsDataModelsEntryInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigsDataModelsEntryOutput() GetWorkspaceRoutingConfigsDataModelsEntryOutput
+	ToGetWorkspaceRoutingConfigsDataModelsEntryOutputWithContext(context.Context) GetWorkspaceRoutingConfigsDataModelsEntryOutput
+}
+
+type GetWorkspaceRoutingConfigsDataModelsEntryArgs struct {
+	Provider pulumi.StringInput                                       `pulumi:"provider"`
+	Splits   GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayInput `pulumi:"splits"`
+	Type     pulumi.StringInput                                       `pulumi:"type"`
+}
+
+func (GetWorkspaceRoutingConfigsDataModelsEntryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigsDataModelsEntry)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigsDataModelsEntryArgs) ToGetWorkspaceRoutingConfigsDataModelsEntryOutput() GetWorkspaceRoutingConfigsDataModelsEntryOutput {
+	return i.ToGetWorkspaceRoutingConfigsDataModelsEntryOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigsDataModelsEntryArgs) ToGetWorkspaceRoutingConfigsDataModelsEntryOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataModelsEntryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigsDataModelsEntryOutput)
+}
+
+// GetWorkspaceRoutingConfigsDataModelsEntryArrayInput is an input type that accepts GetWorkspaceRoutingConfigsDataModelsEntryArray and GetWorkspaceRoutingConfigsDataModelsEntryArrayOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigsDataModelsEntryArrayInput` via:
+//
+//	GetWorkspaceRoutingConfigsDataModelsEntryArray{ GetWorkspaceRoutingConfigsDataModelsEntryArgs{...} }
+type GetWorkspaceRoutingConfigsDataModelsEntryArrayInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigsDataModelsEntryArrayOutput() GetWorkspaceRoutingConfigsDataModelsEntryArrayOutput
+	ToGetWorkspaceRoutingConfigsDataModelsEntryArrayOutputWithContext(context.Context) GetWorkspaceRoutingConfigsDataModelsEntryArrayOutput
+}
+
+type GetWorkspaceRoutingConfigsDataModelsEntryArray []GetWorkspaceRoutingConfigsDataModelsEntryInput
+
+func (GetWorkspaceRoutingConfigsDataModelsEntryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigsDataModelsEntry)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigsDataModelsEntryArray) ToGetWorkspaceRoutingConfigsDataModelsEntryArrayOutput() GetWorkspaceRoutingConfigsDataModelsEntryArrayOutput {
+	return i.ToGetWorkspaceRoutingConfigsDataModelsEntryArrayOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigsDataModelsEntryArray) ToGetWorkspaceRoutingConfigsDataModelsEntryArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataModelsEntryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigsDataModelsEntryArrayOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataModelsEntryOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigsDataModelsEntryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigsDataModelsEntry)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsEntryOutput) ToGetWorkspaceRoutingConfigsDataModelsEntryOutput() GetWorkspaceRoutingConfigsDataModelsEntryOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsEntryOutput) ToGetWorkspaceRoutingConfigsDataModelsEntryOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataModelsEntryOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsEntryOutput) Provider() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsDataModelsEntry) string { return v.Provider }).(pulumi.StringOutput)
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsEntryOutput) Splits() GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsDataModelsEntry) []GetWorkspaceRoutingConfigsDataModelsEntrySplit {
+		return v.Splits
+	}).(GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput)
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsEntryOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsDataModelsEntry) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataModelsEntryArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigsDataModelsEntryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigsDataModelsEntry)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsEntryArrayOutput) ToGetWorkspaceRoutingConfigsDataModelsEntryArrayOutput() GetWorkspaceRoutingConfigsDataModelsEntryArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsEntryArrayOutput) ToGetWorkspaceRoutingConfigsDataModelsEntryArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataModelsEntryArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsEntryArrayOutput) Index(i pulumi.IntInput) GetWorkspaceRoutingConfigsDataModelsEntryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWorkspaceRoutingConfigsDataModelsEntry {
+		return vs[0].([]GetWorkspaceRoutingConfigsDataModelsEntry)[vs[1].(int)]
+	}).(GetWorkspaceRoutingConfigsDataModelsEntryOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataModelsEntrySplit struct {
+	Provider string `pulumi:"provider"`
+	Share    int    `pulumi:"share"`
+	Type     string `pulumi:"type"`
+}
+
+// GetWorkspaceRoutingConfigsDataModelsEntrySplitInput is an input type that accepts GetWorkspaceRoutingConfigsDataModelsEntrySplitArgs and GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigsDataModelsEntrySplitInput` via:
+//
+//	GetWorkspaceRoutingConfigsDataModelsEntrySplitArgs{...}
+type GetWorkspaceRoutingConfigsDataModelsEntrySplitInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigsDataModelsEntrySplitOutput() GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput
+	ToGetWorkspaceRoutingConfigsDataModelsEntrySplitOutputWithContext(context.Context) GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput
+}
+
+type GetWorkspaceRoutingConfigsDataModelsEntrySplitArgs struct {
+	Provider pulumi.StringInput `pulumi:"provider"`
+	Share    pulumi.IntInput    `pulumi:"share"`
+	Type     pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetWorkspaceRoutingConfigsDataModelsEntrySplitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigsDataModelsEntrySplit)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigsDataModelsEntrySplitArgs) ToGetWorkspaceRoutingConfigsDataModelsEntrySplitOutput() GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput {
+	return i.ToGetWorkspaceRoutingConfigsDataModelsEntrySplitOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigsDataModelsEntrySplitArgs) ToGetWorkspaceRoutingConfigsDataModelsEntrySplitOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput)
+}
+
+// GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayInput is an input type that accepts GetWorkspaceRoutingConfigsDataModelsEntrySplitArray and GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayInput` via:
+//
+//	GetWorkspaceRoutingConfigsDataModelsEntrySplitArray{ GetWorkspaceRoutingConfigsDataModelsEntrySplitArgs{...} }
+type GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput() GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput
+	ToGetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutputWithContext(context.Context) GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput
+}
+
+type GetWorkspaceRoutingConfigsDataModelsEntrySplitArray []GetWorkspaceRoutingConfigsDataModelsEntrySplitInput
+
+func (GetWorkspaceRoutingConfigsDataModelsEntrySplitArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigsDataModelsEntrySplit)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigsDataModelsEntrySplitArray) ToGetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput() GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput {
+	return i.ToGetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigsDataModelsEntrySplitArray) ToGetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigsDataModelsEntrySplit)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput) ToGetWorkspaceRoutingConfigsDataModelsEntrySplitOutput() GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput) ToGetWorkspaceRoutingConfigsDataModelsEntrySplitOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput) Provider() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsDataModelsEntrySplit) string { return v.Provider }).(pulumi.StringOutput)
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput) Share() pulumi.IntOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsDataModelsEntrySplit) int { return v.Share }).(pulumi.IntOutput)
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsDataModelsEntrySplit) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkspaceRoutingConfigsDataModelsEntrySplit)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput) ToGetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput() GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput) ToGetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput) Index(i pulumi.IntInput) GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWorkspaceRoutingConfigsDataModelsEntrySplit {
+		return vs[0].([]GetWorkspaceRoutingConfigsDataModelsEntrySplit)[vs[1].(int)]
+	}).(GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataRequestOverrides struct {
+	DefaultAction string            `pulumi:"defaultAction"`
+	Fields        map[string]string `pulumi:"fields"`
+}
+
+// GetWorkspaceRoutingConfigsDataRequestOverridesInput is an input type that accepts GetWorkspaceRoutingConfigsDataRequestOverridesArgs and GetWorkspaceRoutingConfigsDataRequestOverridesOutput values.
+// You can construct a concrete instance of `GetWorkspaceRoutingConfigsDataRequestOverridesInput` via:
+//
+//	GetWorkspaceRoutingConfigsDataRequestOverridesArgs{...}
+type GetWorkspaceRoutingConfigsDataRequestOverridesInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRoutingConfigsDataRequestOverridesOutput() GetWorkspaceRoutingConfigsDataRequestOverridesOutput
+	ToGetWorkspaceRoutingConfigsDataRequestOverridesOutputWithContext(context.Context) GetWorkspaceRoutingConfigsDataRequestOverridesOutput
+}
+
+type GetWorkspaceRoutingConfigsDataRequestOverridesArgs struct {
+	DefaultAction pulumi.StringInput    `pulumi:"defaultAction"`
+	Fields        pulumi.StringMapInput `pulumi:"fields"`
+}
+
+func (GetWorkspaceRoutingConfigsDataRequestOverridesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigsDataRequestOverrides)(nil)).Elem()
+}
+
+func (i GetWorkspaceRoutingConfigsDataRequestOverridesArgs) ToGetWorkspaceRoutingConfigsDataRequestOverridesOutput() GetWorkspaceRoutingConfigsDataRequestOverridesOutput {
+	return i.ToGetWorkspaceRoutingConfigsDataRequestOverridesOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRoutingConfigsDataRequestOverridesArgs) ToGetWorkspaceRoutingConfigsDataRequestOverridesOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataRequestOverridesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRoutingConfigsDataRequestOverridesOutput)
+}
+
+type GetWorkspaceRoutingConfigsDataRequestOverridesOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRoutingConfigsDataRequestOverridesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRoutingConfigsDataRequestOverrides)(nil)).Elem()
+}
+
+func (o GetWorkspaceRoutingConfigsDataRequestOverridesOutput) ToGetWorkspaceRoutingConfigsDataRequestOverridesOutput() GetWorkspaceRoutingConfigsDataRequestOverridesOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataRequestOverridesOutput) ToGetWorkspaceRoutingConfigsDataRequestOverridesOutputWithContext(ctx context.Context) GetWorkspaceRoutingConfigsDataRequestOverridesOutput {
+	return o
+}
+
+func (o GetWorkspaceRoutingConfigsDataRequestOverridesOutput) DefaultAction() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsDataRequestOverrides) string { return v.DefaultAction }).(pulumi.StringOutput)
+}
+
+func (o GetWorkspaceRoutingConfigsDataRequestOverridesOutput) Fields() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetWorkspaceRoutingConfigsDataRequestOverrides) map[string]string { return v.Fields }).(pulumi.StringMapOutput)
+}
+
 type GetWorkspacesData struct {
+	// This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.
+	ApiKeyTagPolicy GetWorkspacesDataApiKeyTagPolicy `pulumi:"apiKeyTagPolicy"`
 	// ISO 8601 timestamp of when the workspace was created
 	CreatedAt string `pulumi:"createdAt"`
 	// User ID of the workspace creator
@@ -47934,9 +60822,9 @@ type GetWorkspacesData struct {
 	DisabledServerTools []string `pulumi:"disabledServerTools"`
 	// Unique identifier for the workspace
 	Id string `pulumi:"id"`
-	// Whether BYOK (bring-your-own-key) spend counts toward this workspace's budgets. Set it via the workspace budget endpoints.
+	// Whether BYOK (bring-your-own-key) spend counts toward this workspace's budgets. Omitted without settings and budget visibility. Set it via the workspace budget endpoints.
 	IncludeByokInBudgets bool `pulumi:"includeByokInBudgets"`
-	// Optional array of API key IDs to filter I/O logging. Null means all keys are logged.
+	// API key IDs used to filter I/O logging. Null means all keys are logged. Omitted without access to workspace settings and API key identifiers.
 	IoLoggingApiKeyIds []int `pulumi:"ioLoggingApiKeyIds"`
 	// Sampling rate for I/O logging (0.0001-1). 1 means 100% of requests are logged.
 	IoLoggingSamplingRate float64 `pulumi:"ioLoggingSamplingRate"`
@@ -47948,6 +60836,8 @@ type GetWorkspacesData struct {
 	IsObservabilityIoLoggingEnabled bool `pulumi:"isObservabilityIoLoggingEnabled"`
 	// Name of the workspace
 	Name string `pulumi:"name"`
+	// Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted.
+	ShadowApiKeyHash string `pulumi:"shadowApiKeyHash"`
 	// URL-friendly slug for the workspace
 	Slug string `pulumi:"slug"`
 	// ISO 8601 timestamp of when the workspace was last updated
@@ -47966,6 +60856,8 @@ type GetWorkspacesDataInput interface {
 }
 
 type GetWorkspacesDataArgs struct {
+	// This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.
+	ApiKeyTagPolicy GetWorkspacesDataApiKeyTagPolicyInput `pulumi:"apiKeyTagPolicy"`
 	// ISO 8601 timestamp of when the workspace was created
 	CreatedAt pulumi.StringInput `pulumi:"createdAt"`
 	// User ID of the workspace creator
@@ -47984,9 +60876,9 @@ type GetWorkspacesDataArgs struct {
 	DisabledServerTools pulumi.StringArrayInput `pulumi:"disabledServerTools"`
 	// Unique identifier for the workspace
 	Id pulumi.StringInput `pulumi:"id"`
-	// Whether BYOK (bring-your-own-key) spend counts toward this workspace's budgets. Set it via the workspace budget endpoints.
+	// Whether BYOK (bring-your-own-key) spend counts toward this workspace's budgets. Omitted without settings and budget visibility. Set it via the workspace budget endpoints.
 	IncludeByokInBudgets pulumi.BoolInput `pulumi:"includeByokInBudgets"`
-	// Optional array of API key IDs to filter I/O logging. Null means all keys are logged.
+	// API key IDs used to filter I/O logging. Null means all keys are logged. Omitted without access to workspace settings and API key identifiers.
 	IoLoggingApiKeyIds pulumi.IntArrayInput `pulumi:"ioLoggingApiKeyIds"`
 	// Sampling rate for I/O logging (0.0001-1). 1 means 100% of requests are logged.
 	IoLoggingSamplingRate pulumi.Float64Input `pulumi:"ioLoggingSamplingRate"`
@@ -47998,6 +60890,8 @@ type GetWorkspacesDataArgs struct {
 	IsObservabilityIoLoggingEnabled pulumi.BoolInput `pulumi:"isObservabilityIoLoggingEnabled"`
 	// Name of the workspace
 	Name pulumi.StringInput `pulumi:"name"`
+	// Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted.
+	ShadowApiKeyHash pulumi.StringInput `pulumi:"shadowApiKeyHash"`
 	// URL-friendly slug for the workspace
 	Slug pulumi.StringInput `pulumi:"slug"`
 	// ISO 8601 timestamp of when the workspace was last updated
@@ -48055,6 +60949,11 @@ func (o GetWorkspacesDataOutput) ToGetWorkspacesDataOutputWithContext(ctx contex
 	return o
 }
 
+// This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.
+func (o GetWorkspacesDataOutput) ApiKeyTagPolicy() GetWorkspacesDataApiKeyTagPolicyOutput {
+	return o.ApplyT(func(v GetWorkspacesData) GetWorkspacesDataApiKeyTagPolicy { return v.ApiKeyTagPolicy }).(GetWorkspacesDataApiKeyTagPolicyOutput)
+}
+
 // ISO 8601 timestamp of when the workspace was created
 func (o GetWorkspacesDataOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWorkspacesData) string { return v.CreatedAt }).(pulumi.StringOutput)
@@ -48100,12 +60999,12 @@ func (o GetWorkspacesDataOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWorkspacesData) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Whether BYOK (bring-your-own-key) spend counts toward this workspace's budgets. Set it via the workspace budget endpoints.
+// Whether BYOK (bring-your-own-key) spend counts toward this workspace's budgets. Omitted without settings and budget visibility. Set it via the workspace budget endpoints.
 func (o GetWorkspacesDataOutput) IncludeByokInBudgets() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetWorkspacesData) bool { return v.IncludeByokInBudgets }).(pulumi.BoolOutput)
 }
 
-// Optional array of API key IDs to filter I/O logging. Null means all keys are logged.
+// API key IDs used to filter I/O logging. Null means all keys are logged. Omitted without access to workspace settings and API key identifiers.
 func (o GetWorkspacesDataOutput) IoLoggingApiKeyIds() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v GetWorkspacesData) []int { return v.IoLoggingApiKeyIds }).(pulumi.IntArrayOutput)
 }
@@ -48133,6 +61032,11 @@ func (o GetWorkspacesDataOutput) IsObservabilityIoLoggingEnabled() pulumi.BoolOu
 // Name of the workspace
 func (o GetWorkspacesDataOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWorkspacesData) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted.
+func (o GetWorkspacesDataOutput) ShadowApiKeyHash() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkspacesData) string { return v.ShadowApiKeyHash }).(pulumi.StringOutput)
 }
 
 // URL-friendly slug for the workspace
@@ -48165,13 +61069,164 @@ func (o GetWorkspacesDataArrayOutput) Index(i pulumi.IntInput) GetWorkspacesData
 	}).(GetWorkspacesDataOutput)
 }
 
+type GetWorkspacesDataApiKeyTagPolicy struct {
+	// Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.
+	EffectiveRequiredTagKeys []string `pulumi:"effectiveRequiredTagKeys"`
+	// When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
+	IsAdminDefinedKeysOnly bool `pulumi:"isAdminDefinedKeysOnly"`
+	// When true, every new API key must carry at least one tag, plus each key in `requiredTagKeys`.
+	IsTagsRequiredOnNewKeys bool `pulumi:"isTagsRequiredOnNewKeys"`
+	// Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `isTagsRequiredOnNewKeys` is true. At most 5, including the organization's own required keys.
+	RequiredTagKeys []string `pulumi:"requiredTagKeys"`
+}
+
+// GetWorkspacesDataApiKeyTagPolicyInput is an input type that accepts GetWorkspacesDataApiKeyTagPolicyArgs and GetWorkspacesDataApiKeyTagPolicyOutput values.
+// You can construct a concrete instance of `GetWorkspacesDataApiKeyTagPolicyInput` via:
+//
+//	GetWorkspacesDataApiKeyTagPolicyArgs{...}
+type GetWorkspacesDataApiKeyTagPolicyInput interface {
+	pulumi.Input
+
+	ToGetWorkspacesDataApiKeyTagPolicyOutput() GetWorkspacesDataApiKeyTagPolicyOutput
+	ToGetWorkspacesDataApiKeyTagPolicyOutputWithContext(context.Context) GetWorkspacesDataApiKeyTagPolicyOutput
+}
+
+type GetWorkspacesDataApiKeyTagPolicyArgs struct {
+	// Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.
+	EffectiveRequiredTagKeys pulumi.StringArrayInput `pulumi:"effectiveRequiredTagKeys"`
+	// When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
+	IsAdminDefinedKeysOnly pulumi.BoolInput `pulumi:"isAdminDefinedKeysOnly"`
+	// When true, every new API key must carry at least one tag, plus each key in `requiredTagKeys`.
+	IsTagsRequiredOnNewKeys pulumi.BoolInput `pulumi:"isTagsRequiredOnNewKeys"`
+	// Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `isTagsRequiredOnNewKeys` is true. At most 5, including the organization's own required keys.
+	RequiredTagKeys pulumi.StringArrayInput `pulumi:"requiredTagKeys"`
+}
+
+func (GetWorkspacesDataApiKeyTagPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspacesDataApiKeyTagPolicy)(nil)).Elem()
+}
+
+func (i GetWorkspacesDataApiKeyTagPolicyArgs) ToGetWorkspacesDataApiKeyTagPolicyOutput() GetWorkspacesDataApiKeyTagPolicyOutput {
+	return i.ToGetWorkspacesDataApiKeyTagPolicyOutputWithContext(context.Background())
+}
+
+func (i GetWorkspacesDataApiKeyTagPolicyArgs) ToGetWorkspacesDataApiKeyTagPolicyOutputWithContext(ctx context.Context) GetWorkspacesDataApiKeyTagPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspacesDataApiKeyTagPolicyOutput)
+}
+
+type GetWorkspacesDataApiKeyTagPolicyOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspacesDataApiKeyTagPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspacesDataApiKeyTagPolicy)(nil)).Elem()
+}
+
+func (o GetWorkspacesDataApiKeyTagPolicyOutput) ToGetWorkspacesDataApiKeyTagPolicyOutput() GetWorkspacesDataApiKeyTagPolicyOutput {
+	return o
+}
+
+func (o GetWorkspacesDataApiKeyTagPolicyOutput) ToGetWorkspacesDataApiKeyTagPolicyOutputWithContext(ctx context.Context) GetWorkspacesDataApiKeyTagPolicyOutput {
+	return o
+}
+
+// Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.
+func (o GetWorkspacesDataApiKeyTagPolicyOutput) EffectiveRequiredTagKeys() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWorkspacesDataApiKeyTagPolicy) []string { return v.EffectiveRequiredTagKeys }).(pulumi.StringArrayOutput)
+}
+
+// When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
+func (o GetWorkspacesDataApiKeyTagPolicyOutput) IsAdminDefinedKeysOnly() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWorkspacesDataApiKeyTagPolicy) bool { return v.IsAdminDefinedKeysOnly }).(pulumi.BoolOutput)
+}
+
+// When true, every new API key must carry at least one tag, plus each key in `requiredTagKeys`.
+func (o GetWorkspacesDataApiKeyTagPolicyOutput) IsTagsRequiredOnNewKeys() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetWorkspacesDataApiKeyTagPolicy) bool { return v.IsTagsRequiredOnNewKeys }).(pulumi.BoolOutput)
+}
+
+// Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `isTagsRequiredOnNewKeys` is true. At most 5, including the organization's own required keys.
+func (o GetWorkspacesDataApiKeyTagPolicyOutput) RequiredTagKeys() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWorkspacesDataApiKeyTagPolicy) []string { return v.RequiredTagKeys }).(pulumi.StringArrayOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ApiKeyExternalInput)(nil)).Elem(), ApiKeyExternalArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ApiKeyExternalPtrInput)(nil)).Elem(), ApiKeyExternalArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ApiKeyTagInput)(nil)).Elem(), ApiKeyTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ApiKeyTagArrayInput)(nil)).Elem(), ApiKeyTagArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailContentFilterInput)(nil)).Elem(), GuardrailContentFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailContentFilterArrayInput)(nil)).Elem(), GuardrailContentFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailContentFilterBuiltinInput)(nil)).Elem(), GuardrailContentFilterBuiltinArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailContentFilterBuiltinArrayInput)(nil)).Elem(), GuardrailContentFilterBuiltinArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountBudgetConfigInput)(nil)).Elem(), GuardrailPolicyAccountBudgetConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountBudgetConfigPtrInput)(nil)).Elem(), GuardrailPolicyAccountBudgetConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountModelAvailabilityConfigInput)(nil)).Elem(), GuardrailPolicyAccountModelAvailabilityConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountModelAvailabilityConfigPtrInput)(nil)).Elem(), GuardrailPolicyAccountModelAvailabilityConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountModerationConfigInput)(nil)).Elem(), GuardrailPolicyAccountModerationConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountModerationConfigPtrInput)(nil)).Elem(), GuardrailPolicyAccountModerationConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorInput)(nil)).Elem(), GuardrailPolicyAccountModerationConfigArmorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorPtrInput)(nil)).Elem(), GuardrailPolicyAccountModerationConfigArmorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextInput)(nil)).Elem(), GuardrailPolicyAccountModerationConfigArmorClassifierContextArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextPtrInput)(nil)).Elem(), GuardrailPolicyAccountModerationConfigArmorClassifierContextArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeInput)(nil)).Elem(), GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrInput)(nil)).Elem(), GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowInput)(nil)).Elem(), GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArrayInput)(nil)).Elem(), GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleInput)(nil)).Elem(), GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrInput)(nil)).Elem(), GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentInput)(nil)).Elem(), GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArrayInput)(nil)).Elem(), GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryInput)(nil)).Elem(), GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrInput)(nil)).Elem(), GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyInput)(nil)).Elem(), GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArrayInput)(nil)).Elem(), GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleInput)(nil)).Elem(), GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrInput)(nil)).Elem(), GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyInput)(nil)).Elem(), GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArrayInput)(nil)).Elem(), GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleInput)(nil)).Elem(), GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrInput)(nil)).Elem(), GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountModerationConfigContentFilterInput)(nil)).Elem(), GuardrailPolicyAccountModerationConfigContentFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountModerationConfigContentFilterArrayInput)(nil)).Elem(), GuardrailPolicyAccountModerationConfigContentFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountModerationConfigContentFilterBuiltinInput)(nil)).Elem(), GuardrailPolicyAccountModerationConfigContentFilterBuiltinArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyAccountModerationConfigContentFilterBuiltinArrayInput)(nil)).Elem(), GuardrailPolicyAccountModerationConfigContentFilterBuiltinArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyBudgetConfigInput)(nil)).Elem(), GuardrailPolicyBudgetConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyBudgetConfigPtrInput)(nil)).Elem(), GuardrailPolicyBudgetConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyCapacityConfigInput)(nil)).Elem(), GuardrailPolicyCapacityConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyCapacityConfigPtrInput)(nil)).Elem(), GuardrailPolicyCapacityConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyCapacityConfigLimitInput)(nil)).Elem(), GuardrailPolicyCapacityConfigLimitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyCapacityConfigLimitArrayInput)(nil)).Elem(), GuardrailPolicyCapacityConfigLimitArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyCapacityConfigLimitModelsInput)(nil)).Elem(), GuardrailPolicyCapacityConfigLimitModelsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyCapacityConfigLimitModelsPtrInput)(nil)).Elem(), GuardrailPolicyCapacityConfigLimitModelsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModelAvailabilityConfigInput)(nil)).Elem(), GuardrailPolicyModelAvailabilityConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModelAvailabilityConfigPtrInput)(nil)).Elem(), GuardrailPolicyModelAvailabilityConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModerationConfigInput)(nil)).Elem(), GuardrailPolicyModerationConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModerationConfigPtrInput)(nil)).Elem(), GuardrailPolicyModerationConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModerationConfigArmorInput)(nil)).Elem(), GuardrailPolicyModerationConfigArmorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModerationConfigArmorPtrInput)(nil)).Elem(), GuardrailPolicyModerationConfigArmorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextInput)(nil)).Elem(), GuardrailPolicyModerationConfigArmorClassifierContextArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextPtrInput)(nil)).Elem(), GuardrailPolicyModerationConfigArmorClassifierContextArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeInput)(nil)).Elem(), GuardrailPolicyModerationConfigArmorClassifierContextAutoModeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrInput)(nil)).Elem(), GuardrailPolicyModerationConfigArmorClassifierContextAutoModeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowInput)(nil)).Elem(), GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayInput)(nil)).Elem(), GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleInput)(nil)).Elem(), GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrInput)(nil)).Elem(), GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentInput)(nil)).Elem(), GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayInput)(nil)).Elem(), GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryInput)(nil)).Elem(), GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrInput)(nil)).Elem(), GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyInput)(nil)).Elem(), GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayInput)(nil)).Elem(), GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleInput)(nil)).Elem(), GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrInput)(nil)).Elem(), GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyInput)(nil)).Elem(), GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayInput)(nil)).Elem(), GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleInput)(nil)).Elem(), GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrInput)(nil)).Elem(), GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModerationConfigContentFilterInput)(nil)).Elem(), GuardrailPolicyModerationConfigContentFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModerationConfigContentFilterArrayInput)(nil)).Elem(), GuardrailPolicyModerationConfigContentFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModerationConfigContentFilterBuiltinInput)(nil)).Elem(), GuardrailPolicyModerationConfigContentFilterBuiltinArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GuardrailPolicyModerationConfigContentFilterBuiltinArrayInput)(nil)).Elem(), GuardrailPolicyModerationConfigContentFilterBuiltinArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityDestinationArizeInput)(nil)).Elem(), ObservabilityDestinationArizeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityDestinationArizePtrInput)(nil)).Elem(), ObservabilityDestinationArizeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityDestinationArizeConfigInput)(nil)).Elem(), ObservabilityDestinationArizeConfigArgs{})
@@ -48384,6 +61439,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityDestinationWebhookFilterRulesGroupRuleArrayInput)(nil)).Elem(), ObservabilityDestinationWebhookFilterRulesGroupRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityDestinationWebhookFilterRulesGroupRuleValueInput)(nil)).Elem(), ObservabilityDestinationWebhookFilterRulesGroupRuleValueArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObservabilityDestinationWebhookFilterRulesGroupRuleValuePtrInput)(nil)).Elem(), ObservabilityDestinationWebhookFilterRulesGroupRuleValueArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationSettingsApiKeyTagPolicyInput)(nil)).Elem(), OrganizationSettingsApiKeyTagPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationSettingsApiKeyTagPolicyPtrInput)(nil)).Elem(), OrganizationSettingsApiKeyTagPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PrivateEndpointActivateInput)(nil)).Elem(), PrivateEndpointActivateArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PrivateEndpointActivatePtrInput)(nil)).Elem(), PrivateEndpointActivateArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PrivateEndpointPricingInput)(nil)).Elem(), PrivateEndpointPricingArgs{})
@@ -48394,16 +61451,40 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*PrivateEndpointSettingsCompletionsPtrInput)(nil)).Elem(), PrivateEndpointSettingsCompletionsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PrivateEndpointSettingsInputsInput)(nil)).Elem(), PrivateEndpointSettingsInputsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PrivateEndpointSettingsInputsPtrInput)(nil)).Elem(), PrivateEndpointSettingsInputsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PrivateEndpointSettingsPromptCachingInput)(nil)).Elem(), PrivateEndpointSettingsPromptCachingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PrivateEndpointSettingsPromptCachingPtrInput)(nil)).Elem(), PrivateEndpointSettingsPromptCachingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PrivateEndpointSettingsReasoningInput)(nil)).Elem(), PrivateEndpointSettingsReasoningArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PrivateEndpointSettingsReasoningPtrInput)(nil)).Elem(), PrivateEndpointSettingsReasoningArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PrivateEndpointSettingsToolChoiceInput)(nil)).Elem(), PrivateEndpointSettingsToolChoiceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PrivateEndpointSettingsToolChoicePtrInput)(nil)).Elem(), PrivateEndpointSettingsToolChoiceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceApiKeyTagPolicyInput)(nil)).Elem(), WorkspaceApiKeyTagPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceApiKeyTagPolicyPtrInput)(nil)).Elem(), WorkspaceApiKeyTagPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceDefaultGuardrailContentFilterInput)(nil)).Elem(), WorkspaceDefaultGuardrailContentFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceDefaultGuardrailContentFilterArrayInput)(nil)).Elem(), WorkspaceDefaultGuardrailContentFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceDefaultGuardrailContentFilterBuiltinInput)(nil)).Elem(), WorkspaceDefaultGuardrailContentFilterBuiltinArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceDefaultGuardrailContentFilterBuiltinArrayInput)(nil)).Elem(), WorkspaceDefaultGuardrailContentFilterBuiltinArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceRoutingConfigDefaultInput)(nil)).Elem(), WorkspaceRoutingConfigDefaultArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceRoutingConfigDefaultArrayInput)(nil)).Elem(), WorkspaceRoutingConfigDefaultArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceRoutingConfigDefaultSplitInput)(nil)).Elem(), WorkspaceRoutingConfigDefaultSplitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceRoutingConfigDefaultSplitArrayInput)(nil)).Elem(), WorkspaceRoutingConfigDefaultSplitArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceRoutingConfigModelsInput)(nil)).Elem(), WorkspaceRoutingConfigModelsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceRoutingConfigModelsMapInput)(nil)).Elem(), WorkspaceRoutingConfigModelsMap{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceRoutingConfigModelsEntryInput)(nil)).Elem(), WorkspaceRoutingConfigModelsEntryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceRoutingConfigModelsEntryArrayInput)(nil)).Elem(), WorkspaceRoutingConfigModelsEntryArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceRoutingConfigModelsEntrySplitInput)(nil)).Elem(), WorkspaceRoutingConfigModelsEntrySplitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceRoutingConfigModelsEntrySplitArrayInput)(nil)).Elem(), WorkspaceRoutingConfigModelsEntrySplitArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceRoutingConfigProblemInput)(nil)).Elem(), WorkspaceRoutingConfigProblemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceRoutingConfigProblemArrayInput)(nil)).Elem(), WorkspaceRoutingConfigProblemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceRoutingConfigProblemEntryInput)(nil)).Elem(), WorkspaceRoutingConfigProblemEntryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceRoutingConfigProblemListInput)(nil)).Elem(), WorkspaceRoutingConfigProblemListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceRoutingConfigRequestOverridesInput)(nil)).Elem(), WorkspaceRoutingConfigRequestOverridesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceRoutingConfigRequestOverridesPtrInput)(nil)).Elem(), WorkspaceRoutingConfigRequestOverridesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetApiKeyTagInput)(nil)).Elem(), GetApiKeyTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetApiKeyTagArrayInput)(nil)).Elem(), GetApiKeyTagArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetApiKeysDataInput)(nil)).Elem(), GetApiKeysDataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetApiKeysDataArrayInput)(nil)).Elem(), GetApiKeysDataArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetApiKeysDataTagInput)(nil)).Elem(), GetApiKeysDataTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetApiKeysDataTagArrayInput)(nil)).Elem(), GetApiKeysDataTagArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetByokKeysDataInput)(nil)).Elem(), GetByokKeysDataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetByokKeysDataArrayInput)(nil)).Elem(), GetByokKeysDataArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCreditsDataInput)(nil)).Elem(), GetCreditsDataArgs{})
@@ -48415,6 +61496,36 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailKeyAssignmentsDataArrayInput)(nil)).Elem(), GetGuardrailKeyAssignmentsDataArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailMemberAssignmentsDataInput)(nil)).Elem(), GetGuardrailMemberAssignmentsDataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailMemberAssignmentsDataArrayInput)(nil)).Elem(), GetGuardrailMemberAssignmentsDataArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyBudgetConfigInput)(nil)).Elem(), GetGuardrailPolicyBudgetConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyCapacityConfigInput)(nil)).Elem(), GetGuardrailPolicyCapacityConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyCapacityConfigLimitInput)(nil)).Elem(), GetGuardrailPolicyCapacityConfigLimitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyCapacityConfigLimitArrayInput)(nil)).Elem(), GetGuardrailPolicyCapacityConfigLimitArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyCapacityConfigLimitModelsInput)(nil)).Elem(), GetGuardrailPolicyCapacityConfigLimitModelsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyModelAvailabilityConfigInput)(nil)).Elem(), GetGuardrailPolicyModelAvailabilityConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyModerationConfigInput)(nil)).Elem(), GetGuardrailPolicyModerationConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorInput)(nil)).Elem(), GetGuardrailPolicyModerationConfigArmorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContextInput)(nil)).Elem(), GetGuardrailPolicyModerationConfigArmorClassifierContextArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeInput)(nil)).Elem(), GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowInput)(nil)).Elem(), GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayInput)(nil)).Elem(), GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleInput)(nil)).Elem(), GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentInput)(nil)).Elem(), GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayInput)(nil)).Elem(), GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryInput)(nil)).Elem(), GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyInput)(nil)).Elem(), GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayInput)(nil)).Elem(), GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleInput)(nil)).Elem(), GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyInput)(nil)).Elem(), GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayInput)(nil)).Elem(), GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleInput)(nil)).Elem(), GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyModerationConfigContentFilterInput)(nil)).Elem(), GetGuardrailPolicyModerationConfigContentFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyModerationConfigContentFilterArrayInput)(nil)).Elem(), GetGuardrailPolicyModerationConfigContentFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyModerationConfigContentFilterBuiltinInput)(nil)).Elem(), GetGuardrailPolicyModerationConfigContentFilterBuiltinArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyModerationConfigContentFilterBuiltinArrayInput)(nil)).Elem(), GetGuardrailPolicyModerationConfigContentFilterBuiltinArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyScimGroupAssignmentsDataInput)(nil)).Elem(), GetGuardrailPolicyScimGroupAssignmentsDataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyScimGroupAssignmentsDataArrayInput)(nil)).Elem(), GetGuardrailPolicyScimGroupAssignmentsDataArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyScimGroupOptOutsDataInput)(nil)).Elem(), GetGuardrailPolicyScimGroupOptOutsDataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailPolicyScimGroupOptOutsDataArrayInput)(nil)).Elem(), GetGuardrailPolicyScimGroupOptOutsDataArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailsDataInput)(nil)).Elem(), GetGuardrailsDataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailsDataArrayInput)(nil)).Elem(), GetGuardrailsDataArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailsDataContentFilterInput)(nil)).Elem(), GetGuardrailsDataContentFilterArgs{})
@@ -48729,6 +61840,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetObservabilityDestinationsDataWebhookFilterRulesGroupRuleValueInput)(nil)).Elem(), GetObservabilityDestinationsDataWebhookFilterRulesGroupRuleValueArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationMembersDataInput)(nil)).Elem(), GetOrganizationMembersDataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationMembersDataArrayInput)(nil)).Elem(), GetOrganizationMembersDataArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationSettingsApiKeyTagPolicyInput)(nil)).Elem(), GetOrganizationSettingsApiKeyTagPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPresetDataInput)(nil)).Elem(), GetPresetDataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPresetDataDesignatedVersionInput)(nil)).Elem(), GetPresetDataDesignatedVersionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPresetsDataInput)(nil)).Elem(), GetPresetsDataArgs{})
@@ -48737,24 +61849,137 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPrivateEndpointSettingsInput)(nil)).Elem(), GetPrivateEndpointSettingsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPrivateEndpointSettingsCompletionsInput)(nil)).Elem(), GetPrivateEndpointSettingsCompletionsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPrivateEndpointSettingsInputsInput)(nil)).Elem(), GetPrivateEndpointSettingsInputsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPrivateEndpointSettingsPromptCachingInput)(nil)).Elem(), GetPrivateEndpointSettingsPromptCachingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPrivateEndpointSettingsReasoningInput)(nil)).Elem(), GetPrivateEndpointSettingsReasoningArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPrivateEndpointSettingsToolChoiceInput)(nil)).Elem(), GetPrivateEndpointSettingsToolChoiceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetProvidersDataInput)(nil)).Elem(), GetProvidersDataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetProvidersDataArrayInput)(nil)).Elem(), GetProvidersDataArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetScimGroupMappingsDataInput)(nil)).Elem(), GetScimGroupMappingsDataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetScimGroupMappingsDataArrayInput)(nil)).Elem(), GetScimGroupMappingsDataArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetScimGroupsDataInput)(nil)).Elem(), GetScimGroupsDataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetScimGroupsDataArrayInput)(nil)).Elem(), GetScimGroupsDataArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetScimOrganizationRoleMappingsDataInput)(nil)).Elem(), GetScimOrganizationRoleMappingsDataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetScimOrganizationRoleMappingsDataArrayInput)(nil)).Elem(), GetScimOrganizationRoleMappingsDataArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetShadowRuleTargetsByokKeyInput)(nil)).Elem(), GetShadowRuleTargetsByokKeyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetShadowRuleTargetsByokKeyArrayInput)(nil)).Elem(), GetShadowRuleTargetsByokKeyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetShadowRuleTargetsEndpointInput)(nil)).Elem(), GetShadowRuleTargetsEndpointArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetShadowRuleTargetsEndpointArrayInput)(nil)).Elem(), GetShadowRuleTargetsEndpointArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetShadowRulesRuleInput)(nil)).Elem(), GetShadowRulesRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetShadowRulesRuleArrayInput)(nil)).Elem(), GetShadowRulesRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceApiKeyTagPolicyInput)(nil)).Elem(), GetWorkspaceApiKeyTagPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceBudgetsDataInput)(nil)).Elem(), GetWorkspaceBudgetsDataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceBudgetsDataArrayInput)(nil)).Elem(), GetWorkspaceBudgetsDataArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceMembersDataInput)(nil)).Elem(), GetWorkspaceMembersDataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceMembersDataArrayInput)(nil)).Elem(), GetWorkspaceMembersDataArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigDefaultInput)(nil)).Elem(), GetWorkspaceRoutingConfigDefaultArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigDefaultArrayInput)(nil)).Elem(), GetWorkspaceRoutingConfigDefaultArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigDefaultSplitInput)(nil)).Elem(), GetWorkspaceRoutingConfigDefaultSplitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigDefaultSplitArrayInput)(nil)).Elem(), GetWorkspaceRoutingConfigDefaultSplitArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigModelsInput)(nil)).Elem(), GetWorkspaceRoutingConfigModelsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigModelsMapInput)(nil)).Elem(), GetWorkspaceRoutingConfigModelsMap{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigModelsEntryInput)(nil)).Elem(), GetWorkspaceRoutingConfigModelsEntryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigModelsEntryArrayInput)(nil)).Elem(), GetWorkspaceRoutingConfigModelsEntryArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigModelsEntrySplitInput)(nil)).Elem(), GetWorkspaceRoutingConfigModelsEntrySplitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigModelsEntrySplitArrayInput)(nil)).Elem(), GetWorkspaceRoutingConfigModelsEntrySplitArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigProblemInput)(nil)).Elem(), GetWorkspaceRoutingConfigProblemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigProblemArrayInput)(nil)).Elem(), GetWorkspaceRoutingConfigProblemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigProblemEntryInput)(nil)).Elem(), GetWorkspaceRoutingConfigProblemEntryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigProblemListInput)(nil)).Elem(), GetWorkspaceRoutingConfigProblemListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigRequestOverridesInput)(nil)).Elem(), GetWorkspaceRoutingConfigRequestOverridesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigsDataInput)(nil)).Elem(), GetWorkspaceRoutingConfigsDataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigsDataArrayInput)(nil)).Elem(), GetWorkspaceRoutingConfigsDataArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigsDataDefaultInput)(nil)).Elem(), GetWorkspaceRoutingConfigsDataDefaultArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigsDataDefaultArrayInput)(nil)).Elem(), GetWorkspaceRoutingConfigsDataDefaultArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigsDataDefaultSplitInput)(nil)).Elem(), GetWorkspaceRoutingConfigsDataDefaultSplitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigsDataDefaultSplitArrayInput)(nil)).Elem(), GetWorkspaceRoutingConfigsDataDefaultSplitArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigsDataModelsInput)(nil)).Elem(), GetWorkspaceRoutingConfigsDataModelsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigsDataModelsMapInput)(nil)).Elem(), GetWorkspaceRoutingConfigsDataModelsMap{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigsDataModelsEntryInput)(nil)).Elem(), GetWorkspaceRoutingConfigsDataModelsEntryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigsDataModelsEntryArrayInput)(nil)).Elem(), GetWorkspaceRoutingConfigsDataModelsEntryArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigsDataModelsEntrySplitInput)(nil)).Elem(), GetWorkspaceRoutingConfigsDataModelsEntrySplitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayInput)(nil)).Elem(), GetWorkspaceRoutingConfigsDataModelsEntrySplitArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRoutingConfigsDataRequestOverridesInput)(nil)).Elem(), GetWorkspaceRoutingConfigsDataRequestOverridesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspacesDataInput)(nil)).Elem(), GetWorkspacesDataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspacesDataArrayInput)(nil)).Elem(), GetWorkspacesDataArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspacesDataApiKeyTagPolicyInput)(nil)).Elem(), GetWorkspacesDataApiKeyTagPolicyArgs{})
 	pulumi.RegisterOutputType(ApiKeyExternalOutput{})
 	pulumi.RegisterOutputType(ApiKeyExternalPtrOutput{})
+	pulumi.RegisterOutputType(ApiKeyTagOutput{})
+	pulumi.RegisterOutputType(ApiKeyTagArrayOutput{})
 	pulumi.RegisterOutputType(GuardrailContentFilterOutput{})
 	pulumi.RegisterOutputType(GuardrailContentFilterArrayOutput{})
 	pulumi.RegisterOutputType(GuardrailContentFilterBuiltinOutput{})
 	pulumi.RegisterOutputType(GuardrailContentFilterBuiltinArrayOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyAccountBudgetConfigOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyAccountBudgetConfigPtrOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyAccountModelAvailabilityConfigOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyAccountModelAvailabilityConfigPtrOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyAccountModerationConfigOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyAccountModerationConfigPtrOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyAccountModerationConfigArmorOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyAccountModerationConfigArmorPtrOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyAccountModerationConfigArmorClassifierContextOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyAccountModerationConfigArmorClassifierContextPtrOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModePtrOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArrayOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyAccountModerationConfigContentFilterOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyAccountModerationConfigContentFilterArrayOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyAccountModerationConfigContentFilterBuiltinOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyAccountModerationConfigContentFilterBuiltinArrayOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyBudgetConfigOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyBudgetConfigPtrOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyCapacityConfigOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyCapacityConfigPtrOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyCapacityConfigLimitOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyCapacityConfigLimitArrayOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyCapacityConfigLimitModelsOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyCapacityConfigLimitModelsPtrOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyModelAvailabilityConfigOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyModelAvailabilityConfigPtrOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyModerationConfigOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyModerationConfigPtrOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyModerationConfigArmorOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyModerationConfigArmorPtrOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyModerationConfigArmorClassifierContextOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyModerationConfigArmorClassifierContextPtrOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyModerationConfigArmorClassifierContextAutoModePtrOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRulePtrOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryPtrOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRulePtrOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRulePtrOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyModerationConfigContentFilterOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyModerationConfigContentFilterArrayOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyModerationConfigContentFilterBuiltinOutput{})
+	pulumi.RegisterOutputType(GuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput{})
 	pulumi.RegisterOutputType(ObservabilityDestinationArizeOutput{})
 	pulumi.RegisterOutputType(ObservabilityDestinationArizePtrOutput{})
 	pulumi.RegisterOutputType(ObservabilityDestinationArizeConfigOutput{})
@@ -48967,6 +62192,8 @@ func init() {
 	pulumi.RegisterOutputType(ObservabilityDestinationWebhookFilterRulesGroupRuleArrayOutput{})
 	pulumi.RegisterOutputType(ObservabilityDestinationWebhookFilterRulesGroupRuleValueOutput{})
 	pulumi.RegisterOutputType(ObservabilityDestinationWebhookFilterRulesGroupRuleValuePtrOutput{})
+	pulumi.RegisterOutputType(OrganizationSettingsApiKeyTagPolicyOutput{})
+	pulumi.RegisterOutputType(OrganizationSettingsApiKeyTagPolicyPtrOutput{})
 	pulumi.RegisterOutputType(PrivateEndpointActivateOutput{})
 	pulumi.RegisterOutputType(PrivateEndpointActivatePtrOutput{})
 	pulumi.RegisterOutputType(PrivateEndpointPricingOutput{})
@@ -48977,16 +62204,40 @@ func init() {
 	pulumi.RegisterOutputType(PrivateEndpointSettingsCompletionsPtrOutput{})
 	pulumi.RegisterOutputType(PrivateEndpointSettingsInputsOutput{})
 	pulumi.RegisterOutputType(PrivateEndpointSettingsInputsPtrOutput{})
+	pulumi.RegisterOutputType(PrivateEndpointSettingsPromptCachingOutput{})
+	pulumi.RegisterOutputType(PrivateEndpointSettingsPromptCachingPtrOutput{})
 	pulumi.RegisterOutputType(PrivateEndpointSettingsReasoningOutput{})
 	pulumi.RegisterOutputType(PrivateEndpointSettingsReasoningPtrOutput{})
 	pulumi.RegisterOutputType(PrivateEndpointSettingsToolChoiceOutput{})
 	pulumi.RegisterOutputType(PrivateEndpointSettingsToolChoicePtrOutput{})
+	pulumi.RegisterOutputType(WorkspaceApiKeyTagPolicyOutput{})
+	pulumi.RegisterOutputType(WorkspaceApiKeyTagPolicyPtrOutput{})
 	pulumi.RegisterOutputType(WorkspaceDefaultGuardrailContentFilterOutput{})
 	pulumi.RegisterOutputType(WorkspaceDefaultGuardrailContentFilterArrayOutput{})
 	pulumi.RegisterOutputType(WorkspaceDefaultGuardrailContentFilterBuiltinOutput{})
 	pulumi.RegisterOutputType(WorkspaceDefaultGuardrailContentFilterBuiltinArrayOutput{})
+	pulumi.RegisterOutputType(WorkspaceRoutingConfigDefaultOutput{})
+	pulumi.RegisterOutputType(WorkspaceRoutingConfigDefaultArrayOutput{})
+	pulumi.RegisterOutputType(WorkspaceRoutingConfigDefaultSplitOutput{})
+	pulumi.RegisterOutputType(WorkspaceRoutingConfigDefaultSplitArrayOutput{})
+	pulumi.RegisterOutputType(WorkspaceRoutingConfigModelsOutput{})
+	pulumi.RegisterOutputType(WorkspaceRoutingConfigModelsMapOutput{})
+	pulumi.RegisterOutputType(WorkspaceRoutingConfigModelsEntryOutput{})
+	pulumi.RegisterOutputType(WorkspaceRoutingConfigModelsEntryArrayOutput{})
+	pulumi.RegisterOutputType(WorkspaceRoutingConfigModelsEntrySplitOutput{})
+	pulumi.RegisterOutputType(WorkspaceRoutingConfigModelsEntrySplitArrayOutput{})
+	pulumi.RegisterOutputType(WorkspaceRoutingConfigProblemOutput{})
+	pulumi.RegisterOutputType(WorkspaceRoutingConfigProblemArrayOutput{})
+	pulumi.RegisterOutputType(WorkspaceRoutingConfigProblemEntryOutput{})
+	pulumi.RegisterOutputType(WorkspaceRoutingConfigProblemListOutput{})
+	pulumi.RegisterOutputType(WorkspaceRoutingConfigRequestOverridesOutput{})
+	pulumi.RegisterOutputType(WorkspaceRoutingConfigRequestOverridesPtrOutput{})
+	pulumi.RegisterOutputType(GetApiKeyTagOutput{})
+	pulumi.RegisterOutputType(GetApiKeyTagArrayOutput{})
 	pulumi.RegisterOutputType(GetApiKeysDataOutput{})
 	pulumi.RegisterOutputType(GetApiKeysDataArrayOutput{})
+	pulumi.RegisterOutputType(GetApiKeysDataTagOutput{})
+	pulumi.RegisterOutputType(GetApiKeysDataTagArrayOutput{})
 	pulumi.RegisterOutputType(GetByokKeysDataOutput{})
 	pulumi.RegisterOutputType(GetByokKeysDataArrayOutput{})
 	pulumi.RegisterOutputType(GetCreditsDataOutput{})
@@ -48998,6 +62249,36 @@ func init() {
 	pulumi.RegisterOutputType(GetGuardrailKeyAssignmentsDataArrayOutput{})
 	pulumi.RegisterOutputType(GetGuardrailMemberAssignmentsDataOutput{})
 	pulumi.RegisterOutputType(GetGuardrailMemberAssignmentsDataArrayOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyBudgetConfigOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyCapacityConfigOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyCapacityConfigLimitOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyCapacityConfigLimitArrayOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyCapacityConfigLimitModelsOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyModelAvailabilityConfigOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyModerationConfigOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyModerationConfigArmorOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyModerationConfigArmorClassifierContextOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArrayOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArrayOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArrayOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArrayOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyModerationConfigContentFilterOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyModerationConfigContentFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyModerationConfigContentFilterBuiltinOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyModerationConfigContentFilterBuiltinArrayOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyScimGroupAssignmentsDataOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyScimGroupAssignmentsDataArrayOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyScimGroupOptOutsDataOutput{})
+	pulumi.RegisterOutputType(GetGuardrailPolicyScimGroupOptOutsDataArrayOutput{})
 	pulumi.RegisterOutputType(GetGuardrailsDataOutput{})
 	pulumi.RegisterOutputType(GetGuardrailsDataArrayOutput{})
 	pulumi.RegisterOutputType(GetGuardrailsDataContentFilterOutput{})
@@ -49312,6 +62593,7 @@ func init() {
 	pulumi.RegisterOutputType(GetObservabilityDestinationsDataWebhookFilterRulesGroupRuleValueOutput{})
 	pulumi.RegisterOutputType(GetOrganizationMembersDataOutput{})
 	pulumi.RegisterOutputType(GetOrganizationMembersDataArrayOutput{})
+	pulumi.RegisterOutputType(GetOrganizationSettingsApiKeyTagPolicyOutput{})
 	pulumi.RegisterOutputType(GetPresetDataOutput{})
 	pulumi.RegisterOutputType(GetPresetDataDesignatedVersionOutput{})
 	pulumi.RegisterOutputType(GetPresetsDataOutput{})
@@ -49320,16 +62602,57 @@ func init() {
 	pulumi.RegisterOutputType(GetPrivateEndpointSettingsOutput{})
 	pulumi.RegisterOutputType(GetPrivateEndpointSettingsCompletionsOutput{})
 	pulumi.RegisterOutputType(GetPrivateEndpointSettingsInputsOutput{})
+	pulumi.RegisterOutputType(GetPrivateEndpointSettingsPromptCachingOutput{})
 	pulumi.RegisterOutputType(GetPrivateEndpointSettingsReasoningOutput{})
 	pulumi.RegisterOutputType(GetPrivateEndpointSettingsToolChoiceOutput{})
 	pulumi.RegisterOutputType(GetProvidersDataOutput{})
 	pulumi.RegisterOutputType(GetProvidersDataArrayOutput{})
+	pulumi.RegisterOutputType(GetScimGroupMappingsDataOutput{})
+	pulumi.RegisterOutputType(GetScimGroupMappingsDataArrayOutput{})
 	pulumi.RegisterOutputType(GetScimGroupsDataOutput{})
 	pulumi.RegisterOutputType(GetScimGroupsDataArrayOutput{})
+	pulumi.RegisterOutputType(GetScimOrganizationRoleMappingsDataOutput{})
+	pulumi.RegisterOutputType(GetScimOrganizationRoleMappingsDataArrayOutput{})
+	pulumi.RegisterOutputType(GetShadowRuleTargetsByokKeyOutput{})
+	pulumi.RegisterOutputType(GetShadowRuleTargetsByokKeyArrayOutput{})
+	pulumi.RegisterOutputType(GetShadowRuleTargetsEndpointOutput{})
+	pulumi.RegisterOutputType(GetShadowRuleTargetsEndpointArrayOutput{})
+	pulumi.RegisterOutputType(GetShadowRulesRuleOutput{})
+	pulumi.RegisterOutputType(GetShadowRulesRuleArrayOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceApiKeyTagPolicyOutput{})
 	pulumi.RegisterOutputType(GetWorkspaceBudgetsDataOutput{})
 	pulumi.RegisterOutputType(GetWorkspaceBudgetsDataArrayOutput{})
 	pulumi.RegisterOutputType(GetWorkspaceMembersDataOutput{})
 	pulumi.RegisterOutputType(GetWorkspaceMembersDataArrayOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigDefaultOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigDefaultArrayOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigDefaultSplitOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigDefaultSplitArrayOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigModelsOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigModelsMapOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigModelsEntryOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigModelsEntryArrayOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigModelsEntrySplitOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigModelsEntrySplitArrayOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigProblemOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigProblemArrayOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigProblemEntryOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigProblemListOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigRequestOverridesOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigsDataOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigsDataArrayOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigsDataDefaultOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigsDataDefaultArrayOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigsDataDefaultSplitOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigsDataDefaultSplitArrayOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigsDataModelsOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigsDataModelsMapOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigsDataModelsEntryOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigsDataModelsEntryArrayOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigsDataModelsEntrySplitOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigsDataModelsEntrySplitArrayOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRoutingConfigsDataRequestOverridesOutput{})
 	pulumi.RegisterOutputType(GetWorkspacesDataOutput{})
 	pulumi.RegisterOutputType(GetWorkspacesDataArrayOutput{})
+	pulumi.RegisterOutputType(GetWorkspacesDataApiKeyTagPolicyOutput{})
 }

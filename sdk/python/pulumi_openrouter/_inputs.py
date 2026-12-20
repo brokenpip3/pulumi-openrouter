@@ -17,10 +17,82 @@ from . import _utilities
 __all__ = [
     'ApiKeyExternalArgs',
     'ApiKeyExternalArgsDict',
+    'ApiKeyTagArgs',
+    'ApiKeyTagArgsDict',
     'GuardrailContentFilterArgs',
     'GuardrailContentFilterArgsDict',
     'GuardrailContentFilterBuiltinArgs',
     'GuardrailContentFilterBuiltinArgsDict',
+    'GuardrailPolicyAccountBudgetConfigArgs',
+    'GuardrailPolicyAccountBudgetConfigArgsDict',
+    'GuardrailPolicyAccountModelAvailabilityConfigArgs',
+    'GuardrailPolicyAccountModelAvailabilityConfigArgsDict',
+    'GuardrailPolicyAccountModerationConfigArgs',
+    'GuardrailPolicyAccountModerationConfigArgsDict',
+    'GuardrailPolicyAccountModerationConfigArmorArgs',
+    'GuardrailPolicyAccountModerationConfigArmorArgsDict',
+    'GuardrailPolicyAccountModerationConfigArmorClassifierContextArgs',
+    'GuardrailPolicyAccountModerationConfigArmorClassifierContextArgsDict',
+    'GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeArgs',
+    'GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeArgsDict',
+    'GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArgs',
+    'GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArgsDict',
+    'GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs',
+    'GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgsDict',
+    'GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArgs',
+    'GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArgsDict',
+    'GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs',
+    'GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgsDict',
+    'GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArgs',
+    'GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArgsDict',
+    'GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs',
+    'GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgsDict',
+    'GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArgs',
+    'GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArgsDict',
+    'GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs',
+    'GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgsDict',
+    'GuardrailPolicyAccountModerationConfigContentFilterArgs',
+    'GuardrailPolicyAccountModerationConfigContentFilterArgsDict',
+    'GuardrailPolicyAccountModerationConfigContentFilterBuiltinArgs',
+    'GuardrailPolicyAccountModerationConfigContentFilterBuiltinArgsDict',
+    'GuardrailPolicyBudgetConfigArgs',
+    'GuardrailPolicyBudgetConfigArgsDict',
+    'GuardrailPolicyCapacityConfigArgs',
+    'GuardrailPolicyCapacityConfigArgsDict',
+    'GuardrailPolicyCapacityConfigLimitArgs',
+    'GuardrailPolicyCapacityConfigLimitArgsDict',
+    'GuardrailPolicyCapacityConfigLimitModelsArgs',
+    'GuardrailPolicyCapacityConfigLimitModelsArgsDict',
+    'GuardrailPolicyModelAvailabilityConfigArgs',
+    'GuardrailPolicyModelAvailabilityConfigArgsDict',
+    'GuardrailPolicyModerationConfigArgs',
+    'GuardrailPolicyModerationConfigArgsDict',
+    'GuardrailPolicyModerationConfigArmorArgs',
+    'GuardrailPolicyModerationConfigArmorArgsDict',
+    'GuardrailPolicyModerationConfigArmorClassifierContextArgs',
+    'GuardrailPolicyModerationConfigArmorClassifierContextArgsDict',
+    'GuardrailPolicyModerationConfigArmorClassifierContextAutoModeArgs',
+    'GuardrailPolicyModerationConfigArmorClassifierContextAutoModeArgsDict',
+    'GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArgs',
+    'GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArgsDict',
+    'GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs',
+    'GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgsDict',
+    'GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArgs',
+    'GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArgsDict',
+    'GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs',
+    'GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgsDict',
+    'GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArgs',
+    'GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArgsDict',
+    'GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs',
+    'GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgsDict',
+    'GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArgs',
+    'GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArgsDict',
+    'GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs',
+    'GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgsDict',
+    'GuardrailPolicyModerationConfigContentFilterArgs',
+    'GuardrailPolicyModerationConfigContentFilterArgsDict',
+    'GuardrailPolicyModerationConfigContentFilterBuiltinArgs',
+    'GuardrailPolicyModerationConfigContentFilterBuiltinArgsDict',
     'ObservabilityDestinationArizeArgs',
     'ObservabilityDestinationArizeArgsDict',
     'ObservabilityDestinationArizeConfigArgs',
@@ -233,6 +305,8 @@ __all__ = [
     'ObservabilityDestinationWebhookFilterRulesGroupRuleArgsDict',
     'ObservabilityDestinationWebhookFilterRulesGroupRuleValueArgs',
     'ObservabilityDestinationWebhookFilterRulesGroupRuleValueArgsDict',
+    'OrganizationSettingsApiKeyTagPolicyArgs',
+    'OrganizationSettingsApiKeyTagPolicyArgsDict',
     'PrivateEndpointActivateArgs',
     'PrivateEndpointActivateArgsDict',
     'PrivateEndpointPricingArgs',
@@ -243,14 +317,36 @@ __all__ = [
     'PrivateEndpointSettingsCompletionsArgsDict',
     'PrivateEndpointSettingsInputsArgs',
     'PrivateEndpointSettingsInputsArgsDict',
+    'PrivateEndpointSettingsPromptCachingArgs',
+    'PrivateEndpointSettingsPromptCachingArgsDict',
     'PrivateEndpointSettingsReasoningArgs',
     'PrivateEndpointSettingsReasoningArgsDict',
     'PrivateEndpointSettingsToolChoiceArgs',
     'PrivateEndpointSettingsToolChoiceArgsDict',
+    'WorkspaceApiKeyTagPolicyArgs',
+    'WorkspaceApiKeyTagPolicyArgsDict',
     'WorkspaceDefaultGuardrailContentFilterArgs',
     'WorkspaceDefaultGuardrailContentFilterArgsDict',
     'WorkspaceDefaultGuardrailContentFilterBuiltinArgs',
     'WorkspaceDefaultGuardrailContentFilterBuiltinArgsDict',
+    'WorkspaceRoutingConfigDefaultArgs',
+    'WorkspaceRoutingConfigDefaultArgsDict',
+    'WorkspaceRoutingConfigDefaultSplitArgs',
+    'WorkspaceRoutingConfigDefaultSplitArgsDict',
+    'WorkspaceRoutingConfigModelsArgs',
+    'WorkspaceRoutingConfigModelsArgsDict',
+    'WorkspaceRoutingConfigModelsEntryArgs',
+    'WorkspaceRoutingConfigModelsEntryArgsDict',
+    'WorkspaceRoutingConfigModelsEntrySplitArgs',
+    'WorkspaceRoutingConfigModelsEntrySplitArgsDict',
+    'WorkspaceRoutingConfigProblemArgs',
+    'WorkspaceRoutingConfigProblemArgsDict',
+    'WorkspaceRoutingConfigProblemEntryArgs',
+    'WorkspaceRoutingConfigProblemEntryArgsDict',
+    'WorkspaceRoutingConfigProblemListArgs',
+    'WorkspaceRoutingConfigProblemListArgsDict',
+    'WorkspaceRoutingConfigRequestOverridesArgs',
+    'WorkspaceRoutingConfigRequestOverridesArgsDict',
 ]
 
 class ApiKeyExternalArgsDict(TypedDict):
@@ -258,23 +354,15 @@ class ApiKeyExternalArgsDict(TypedDict):
     """
     Partner's external user identifier for attribution: 1 to 512 characters after surrounding whitespace is trimmed, well-formed Unicode, no NUL. For organization keys outside HIPAA workspaces, the value is registered as an external user if it does not exist yet, and the key is linked to it. Requires replacement if changed.
     """
-    api_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Optional partner-supplied API key with a minimum length of 32 characters and sufficient entropy. Stored as a SHA-256 hash and never returned. Requires replacement if changed.
-    """
 
 @pulumi.input_type
 class ApiKeyExternalArgs:
     def __init__(__self__, *,
-                 user: pulumi.Input[_builtins.str],
-                 api_key: pulumi.Input[Optional[_builtins.str]] = None):
+                 user: pulumi.Input[_builtins.str]):
         """
         :param pulumi.Input[_builtins.str] user: Partner's external user identifier for attribution: 1 to 512 characters after surrounding whitespace is trimmed, well-formed Unicode, no NUL. For organization keys outside HIPAA workspaces, the value is registered as an external user if it does not exist yet, and the key is linked to it. Requires replacement if changed.
-        :param pulumi.Input[_builtins.str] api_key: Optional partner-supplied API key with a minimum length of 32 characters and sufficient entropy. Stored as a SHA-256 hash and never returned. Requires replacement if changed.
         """
         pulumi.set(__self__, "user", user)
-        if api_key is not None:
-            pulumi.set(__self__, "api_key", api_key)
 
     @_builtins.property
     @pulumi.getter
@@ -288,17 +376,54 @@ class ApiKeyExternalArgs:
     def user(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "user", value)
 
-    @_builtins.property
-    @pulumi.getter(name="apiKey")
-    def api_key(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Optional partner-supplied API key with a minimum length of 32 characters and sufficient entropy. Stored as a SHA-256 hash and never returned. Requires replacement if changed.
-        """
-        return pulumi.get(self, "api_key")
 
-    @api_key.setter
-    def api_key(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "api_key", value)
+class ApiKeyTagArgsDict(TypedDict):
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Tag key, as it was entered. Not Null
+    """
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Tag value, as it was entered, or null when the tag is just a key.
+    """
+
+@pulumi.input_type
+class ApiKeyTagArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] key: Tag key, as it was entered. Not Null
+        :param pulumi.Input[_builtins.str] value: Tag value, as it was entered, or null when the tag is just a key.
+        """
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Tag key, as it was entered. Not Null
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Tag value, as it was entered, or null when the tag is just a key.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
 
 
 class GuardrailContentFilterArgsDict(TypedDict):
@@ -314,6 +439,10 @@ class GuardrailContentFilterArgsDict(TypedDict):
     """
     Optional label used in redaction placeholders or error messages
     """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Optional name for this pattern, reported in guardrail events as `custom_patterns_detected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+    """
     pattern: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A regex pattern to match against request content. Not Null
@@ -325,11 +454,13 @@ class GuardrailContentFilterArgs:
                  action: pulumi.Input[Optional[_builtins.str]] = None,
                  is_enforced: pulumi.Input[Optional[_builtins.bool]] = None,
                  label: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
                  pattern: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] action: Action taken when the pattern matches. Not Null; must be one of ["redact", "block", "flag"]
         :param pulumi.Input[_builtins.bool] is_enforced: Whether inference applies this pattern. False for a pattern saved before pattern validation that is too complex to run safely; it is kept but skipped until replaced.
         :param pulumi.Input[_builtins.str] label: Optional label used in redaction placeholders or error messages
+        :param pulumi.Input[_builtins.str] name: Optional name for this pattern, reported in guardrail events as `custom_patterns_detected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
         :param pulumi.Input[_builtins.str] pattern: A regex pattern to match against request content. Not Null
         """
         if action is not None:
@@ -338,6 +469,8 @@ class GuardrailContentFilterArgs:
             pulumi.set(__self__, "is_enforced", is_enforced)
         if label is not None:
             pulumi.set(__self__, "label", label)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
         if pattern is not None:
             pulumi.set(__self__, "pattern", pattern)
 
@@ -376,6 +509,18 @@ class GuardrailContentFilterArgs:
     @label.setter
     def label(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "label", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Optional name for this pattern, reported in guardrail events as `custom_patterns_detected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
@@ -475,6 +620,2892 @@ class GuardrailContentFilterBuiltinArgs:
     def slug(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The builtin filter identifier. Not Null; must be one of ["email", "phone", "ssn", "credit-card", "ip-address", "secrets", "person-name", "address", "regex-prompt-injection"]
+        """
+        return pulumi.get(self, "slug")
+
+    @slug.setter
+    def slug(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "slug", value)
+
+
+class GuardrailPolicyAccountBudgetConfigArgsDict(TypedDict):
+    include_byok_in_budgets: pulumi.Input[_builtins.bool]
+    """
+    Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
+    """
+    limit_usd: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    """
+    Spending limit in USD
+    """
+    reset_interval: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Interval at which the limit resets (daily, weekly, monthly). must be one of ["daily", "weekly", "monthly"]
+    """
+
+@pulumi.input_type
+class GuardrailPolicyAccountBudgetConfigArgs:
+    def __init__(__self__, *,
+                 include_byok_in_budgets: pulumi.Input[_builtins.bool],
+                 limit_usd: pulumi.Input[Optional[_builtins.float]] = None,
+                 reset_interval: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] include_byok_in_budgets: Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
+        :param pulumi.Input[_builtins.float] limit_usd: Spending limit in USD
+        :param pulumi.Input[_builtins.str] reset_interval: Interval at which the limit resets (daily, weekly, monthly). must be one of ["daily", "weekly", "monthly"]
+        """
+        pulumi.set(__self__, "include_byok_in_budgets", include_byok_in_budgets)
+        if limit_usd is not None:
+            pulumi.set(__self__, "limit_usd", limit_usd)
+        if reset_interval is not None:
+            pulumi.set(__self__, "reset_interval", reset_interval)
+
+    @_builtins.property
+    @pulumi.getter(name="includeByokInBudgets")
+    def include_byok_in_budgets(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
+        """
+        return pulumi.get(self, "include_byok_in_budgets")
+
+    @include_byok_in_budgets.setter
+    def include_byok_in_budgets(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "include_byok_in_budgets", value)
+
+    @_builtins.property
+    @pulumi.getter(name="limitUsd")
+    def limit_usd(self) -> pulumi.Input[Optional[_builtins.float]]:
+        """
+        Spending limit in USD
+        """
+        return pulumi.get(self, "limit_usd")
+
+    @limit_usd.setter
+    def limit_usd(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "limit_usd", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resetInterval")
+    def reset_interval(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Interval at which the limit resets (daily, weekly, monthly). must be one of ["daily", "weekly", "monthly"]
+        """
+        return pulumi.get(self, "reset_interval")
+
+    @reset_interval.setter
+    def reset_interval(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "reset_interval", value)
+
+
+class GuardrailPolicyAccountModelAvailabilityConfigArgsDict(TypedDict):
+    allow_provisional_providers: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    allow_safety_retention_google: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    allow_safety_retention_openai: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    allow_safety_retention_other: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    allowed_data_regions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    allowed_models: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    allowed_providers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    enable_free_model_publication: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    enable_free_model_training: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    enable_paid_model_training: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    enforce_first_party_harness_models: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    enforce_verified_zdr: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    enforce_zdr: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    enforce_zdr_anthropic: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    enforce_zdr_google: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    enforce_zdr_openai: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    enforce_zdr_other: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    enforce_zdr_xai: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    ignored_models: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
+    """
+    ignored_providers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    platform_banned_authors: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    platform_banned_models: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    platform_banned_providers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    require_eu_data_region: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+
+@pulumi.input_type
+class GuardrailPolicyAccountModelAvailabilityConfigArgs:
+    def __init__(__self__, *,
+                 allow_provisional_providers: pulumi.Input[Optional[_builtins.bool]] = None,
+                 allow_safety_retention_google: pulumi.Input[Optional[_builtins.bool]] = None,
+                 allow_safety_retention_openai: pulumi.Input[Optional[_builtins.bool]] = None,
+                 allow_safety_retention_other: pulumi.Input[Optional[_builtins.bool]] = None,
+                 allowed_data_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allowed_models: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allowed_providers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 enable_free_model_publication: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enable_free_model_training: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enable_paid_model_training: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enforce_first_party_harness_models: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enforce_verified_zdr: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enforce_zdr: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enforce_zdr_anthropic: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enforce_zdr_google: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enforce_zdr_openai: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enforce_zdr_other: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enforce_zdr_xai: pulumi.Input[Optional[_builtins.bool]] = None,
+                 ignored_models: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 ignored_providers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 platform_banned_authors: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 platform_banned_models: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 platform_banned_providers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 require_eu_data_region: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ignored_models: Model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
+        """
+        if allow_provisional_providers is not None:
+            pulumi.set(__self__, "allow_provisional_providers", allow_provisional_providers)
+        if allow_safety_retention_google is not None:
+            pulumi.set(__self__, "allow_safety_retention_google", allow_safety_retention_google)
+        if allow_safety_retention_openai is not None:
+            pulumi.set(__self__, "allow_safety_retention_openai", allow_safety_retention_openai)
+        if allow_safety_retention_other is not None:
+            pulumi.set(__self__, "allow_safety_retention_other", allow_safety_retention_other)
+        if allowed_data_regions is not None:
+            pulumi.set(__self__, "allowed_data_regions", allowed_data_regions)
+        if allowed_models is not None:
+            pulumi.set(__self__, "allowed_models", allowed_models)
+        if allowed_providers is not None:
+            pulumi.set(__self__, "allowed_providers", allowed_providers)
+        if enable_free_model_publication is not None:
+            pulumi.set(__self__, "enable_free_model_publication", enable_free_model_publication)
+        if enable_free_model_training is not None:
+            pulumi.set(__self__, "enable_free_model_training", enable_free_model_training)
+        if enable_paid_model_training is not None:
+            pulumi.set(__self__, "enable_paid_model_training", enable_paid_model_training)
+        if enforce_first_party_harness_models is not None:
+            pulumi.set(__self__, "enforce_first_party_harness_models", enforce_first_party_harness_models)
+        if enforce_verified_zdr is not None:
+            pulumi.set(__self__, "enforce_verified_zdr", enforce_verified_zdr)
+        if enforce_zdr is not None:
+            pulumi.set(__self__, "enforce_zdr", enforce_zdr)
+        if enforce_zdr_anthropic is not None:
+            pulumi.set(__self__, "enforce_zdr_anthropic", enforce_zdr_anthropic)
+        if enforce_zdr_google is not None:
+            pulumi.set(__self__, "enforce_zdr_google", enforce_zdr_google)
+        if enforce_zdr_openai is not None:
+            pulumi.set(__self__, "enforce_zdr_openai", enforce_zdr_openai)
+        if enforce_zdr_other is not None:
+            pulumi.set(__self__, "enforce_zdr_other", enforce_zdr_other)
+        if enforce_zdr_xai is not None:
+            pulumi.set(__self__, "enforce_zdr_xai", enforce_zdr_xai)
+        if ignored_models is not None:
+            pulumi.set(__self__, "ignored_models", ignored_models)
+        if ignored_providers is not None:
+            pulumi.set(__self__, "ignored_providers", ignored_providers)
+        if platform_banned_authors is not None:
+            pulumi.set(__self__, "platform_banned_authors", platform_banned_authors)
+        if platform_banned_models is not None:
+            pulumi.set(__self__, "platform_banned_models", platform_banned_models)
+        if platform_banned_providers is not None:
+            pulumi.set(__self__, "platform_banned_providers", platform_banned_providers)
+        if require_eu_data_region is not None:
+            pulumi.set(__self__, "require_eu_data_region", require_eu_data_region)
+
+    @_builtins.property
+    @pulumi.getter(name="allowProvisionalProviders")
+    def allow_provisional_providers(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "allow_provisional_providers")
+
+    @allow_provisional_providers.setter
+    def allow_provisional_providers(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "allow_provisional_providers", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowSafetyRetentionGoogle")
+    def allow_safety_retention_google(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "allow_safety_retention_google")
+
+    @allow_safety_retention_google.setter
+    def allow_safety_retention_google(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "allow_safety_retention_google", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowSafetyRetentionOpenai")
+    def allow_safety_retention_openai(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "allow_safety_retention_openai")
+
+    @allow_safety_retention_openai.setter
+    def allow_safety_retention_openai(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "allow_safety_retention_openai", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowSafetyRetentionOther")
+    def allow_safety_retention_other(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "allow_safety_retention_other")
+
+    @allow_safety_retention_other.setter
+    def allow_safety_retention_other(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "allow_safety_retention_other", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedDataRegions")
+    def allowed_data_regions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "allowed_data_regions")
+
+    @allowed_data_regions.setter
+    def allowed_data_regions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allowed_data_regions", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedModels")
+    def allowed_models(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "allowed_models")
+
+    @allowed_models.setter
+    def allowed_models(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allowed_models", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedProviders")
+    def allowed_providers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "allowed_providers")
+
+    @allowed_providers.setter
+    def allowed_providers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allowed_providers", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enableFreeModelPublication")
+    def enable_free_model_publication(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enable_free_model_publication")
+
+    @enable_free_model_publication.setter
+    def enable_free_model_publication(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable_free_model_publication", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enableFreeModelTraining")
+    def enable_free_model_training(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enable_free_model_training")
+
+    @enable_free_model_training.setter
+    def enable_free_model_training(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable_free_model_training", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enablePaidModelTraining")
+    def enable_paid_model_training(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enable_paid_model_training")
+
+    @enable_paid_model_training.setter
+    def enable_paid_model_training(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable_paid_model_training", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enforceFirstPartyHarnessModels")
+    def enforce_first_party_harness_models(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enforce_first_party_harness_models")
+
+    @enforce_first_party_harness_models.setter
+    def enforce_first_party_harness_models(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enforce_first_party_harness_models", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enforceVerifiedZdr")
+    def enforce_verified_zdr(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enforce_verified_zdr")
+
+    @enforce_verified_zdr.setter
+    def enforce_verified_zdr(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enforce_verified_zdr", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enforceZdr")
+    def enforce_zdr(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enforce_zdr")
+
+    @enforce_zdr.setter
+    def enforce_zdr(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enforce_zdr", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enforceZdrAnthropic")
+    def enforce_zdr_anthropic(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enforce_zdr_anthropic")
+
+    @enforce_zdr_anthropic.setter
+    def enforce_zdr_anthropic(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enforce_zdr_anthropic", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enforceZdrGoogle")
+    def enforce_zdr_google(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enforce_zdr_google")
+
+    @enforce_zdr_google.setter
+    def enforce_zdr_google(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enforce_zdr_google", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enforceZdrOpenai")
+    def enforce_zdr_openai(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enforce_zdr_openai")
+
+    @enforce_zdr_openai.setter
+    def enforce_zdr_openai(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enforce_zdr_openai", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enforceZdrOther")
+    def enforce_zdr_other(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enforce_zdr_other")
+
+    @enforce_zdr_other.setter
+    def enforce_zdr_other(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enforce_zdr_other", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enforceZdrXai")
+    def enforce_zdr_xai(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enforce_zdr_xai")
+
+    @enforce_zdr_xai.setter
+    def enforce_zdr_xai(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enforce_zdr_xai", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ignoredModels")
+    def ignored_models(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
+        """
+        return pulumi.get(self, "ignored_models")
+
+    @ignored_models.setter
+    def ignored_models(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "ignored_models", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ignoredProviders")
+    def ignored_providers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "ignored_providers")
+
+    @ignored_providers.setter
+    def ignored_providers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "ignored_providers", value)
+
+    @_builtins.property
+    @pulumi.getter(name="platformBannedAuthors")
+    def platform_banned_authors(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "platform_banned_authors")
+
+    @platform_banned_authors.setter
+    def platform_banned_authors(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "platform_banned_authors", value)
+
+    @_builtins.property
+    @pulumi.getter(name="platformBannedModels")
+    def platform_banned_models(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "platform_banned_models")
+
+    @platform_banned_models.setter
+    def platform_banned_models(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "platform_banned_models", value)
+
+    @_builtins.property
+    @pulumi.getter(name="platformBannedProviders")
+    def platform_banned_providers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "platform_banned_providers")
+
+    @platform_banned_providers.setter
+    def platform_banned_providers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "platform_banned_providers", value)
+
+    @_builtins.property
+    @pulumi.getter(name="requireEuDataRegion")
+    def require_eu_data_region(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "require_eu_data_region")
+
+    @require_eu_data_region.setter
+    def require_eu_data_region(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "require_eu_data_region", value)
+
+
+class GuardrailPolicyAccountModerationConfigArgsDict(TypedDict):
+    armor: NotRequired[pulumi.Input[Optional['GuardrailPolicyAccountModerationConfigArmorArgsDict']]]
+    broadcast_model_armor_flagged_requests: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    content_filter_builtins: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyAccountModerationConfigContentFilterBuiltinArgsDict']]]]]
+    content_filters: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyAccountModerationConfigContentFilterArgsDict']]]]]
+    enable_model_armor_injection_protection: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    lakera_injection_protection_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    must be one of ["block", "flag"]
+    """
+    model_armor_injection_confidence_level: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    must be one of ["low", "medium", "high"]
+    """
+    model_armor_injection_protection_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    must be one of ["block", "flag"]
+    """
+    platform_image_moderated_providers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    platform_moderated_providers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+
+@pulumi.input_type
+class GuardrailPolicyAccountModerationConfigArgs:
+    def __init__(__self__, *,
+                 armor: pulumi.Input[Optional['GuardrailPolicyAccountModerationConfigArmorArgs']] = None,
+                 broadcast_model_armor_flagged_requests: pulumi.Input[Optional[_builtins.bool]] = None,
+                 content_filter_builtins: pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyAccountModerationConfigContentFilterBuiltinArgs']]]] = None,
+                 content_filters: pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyAccountModerationConfigContentFilterArgs']]]] = None,
+                 enable_model_armor_injection_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+                 lakera_injection_protection_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 model_armor_injection_confidence_level: pulumi.Input[Optional[_builtins.str]] = None,
+                 model_armor_injection_protection_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 platform_image_moderated_providers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 platform_moderated_providers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] lakera_injection_protection_mode: must be one of ["block", "flag"]
+        :param pulumi.Input[_builtins.str] model_armor_injection_confidence_level: must be one of ["low", "medium", "high"]
+        :param pulumi.Input[_builtins.str] model_armor_injection_protection_mode: must be one of ["block", "flag"]
+        """
+        if armor is not None:
+            pulumi.set(__self__, "armor", armor)
+        if broadcast_model_armor_flagged_requests is not None:
+            pulumi.set(__self__, "broadcast_model_armor_flagged_requests", broadcast_model_armor_flagged_requests)
+        if content_filter_builtins is not None:
+            pulumi.set(__self__, "content_filter_builtins", content_filter_builtins)
+        if content_filters is not None:
+            pulumi.set(__self__, "content_filters", content_filters)
+        if enable_model_armor_injection_protection is not None:
+            pulumi.set(__self__, "enable_model_armor_injection_protection", enable_model_armor_injection_protection)
+        if lakera_injection_protection_mode is not None:
+            pulumi.set(__self__, "lakera_injection_protection_mode", lakera_injection_protection_mode)
+        if model_armor_injection_confidence_level is not None:
+            pulumi.set(__self__, "model_armor_injection_confidence_level", model_armor_injection_confidence_level)
+        if model_armor_injection_protection_mode is not None:
+            pulumi.set(__self__, "model_armor_injection_protection_mode", model_armor_injection_protection_mode)
+        if platform_image_moderated_providers is not None:
+            pulumi.set(__self__, "platform_image_moderated_providers", platform_image_moderated_providers)
+        if platform_moderated_providers is not None:
+            pulumi.set(__self__, "platform_moderated_providers", platform_moderated_providers)
+
+    @_builtins.property
+    @pulumi.getter
+    def armor(self) -> pulumi.Input[Optional['GuardrailPolicyAccountModerationConfigArmorArgs']]:
+        return pulumi.get(self, "armor")
+
+    @armor.setter
+    def armor(self, value: pulumi.Input[Optional['GuardrailPolicyAccountModerationConfigArmorArgs']]):
+        pulumi.set(self, "armor", value)
+
+    @_builtins.property
+    @pulumi.getter(name="broadcastModelArmorFlaggedRequests")
+    def broadcast_model_armor_flagged_requests(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "broadcast_model_armor_flagged_requests")
+
+    @broadcast_model_armor_flagged_requests.setter
+    def broadcast_model_armor_flagged_requests(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "broadcast_model_armor_flagged_requests", value)
+
+    @_builtins.property
+    @pulumi.getter(name="contentFilterBuiltins")
+    def content_filter_builtins(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyAccountModerationConfigContentFilterBuiltinArgs']]]]:
+        return pulumi.get(self, "content_filter_builtins")
+
+    @content_filter_builtins.setter
+    def content_filter_builtins(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyAccountModerationConfigContentFilterBuiltinArgs']]]]):
+        pulumi.set(self, "content_filter_builtins", value)
+
+    @_builtins.property
+    @pulumi.getter(name="contentFilters")
+    def content_filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyAccountModerationConfigContentFilterArgs']]]]:
+        return pulumi.get(self, "content_filters")
+
+    @content_filters.setter
+    def content_filters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyAccountModerationConfigContentFilterArgs']]]]):
+        pulumi.set(self, "content_filters", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enableModelArmorInjectionProtection")
+    def enable_model_armor_injection_protection(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enable_model_armor_injection_protection")
+
+    @enable_model_armor_injection_protection.setter
+    def enable_model_armor_injection_protection(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable_model_armor_injection_protection", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lakeraInjectionProtectionMode")
+    def lakera_injection_protection_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        must be one of ["block", "flag"]
+        """
+        return pulumi.get(self, "lakera_injection_protection_mode")
+
+    @lakera_injection_protection_mode.setter
+    def lakera_injection_protection_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "lakera_injection_protection_mode", value)
+
+    @_builtins.property
+    @pulumi.getter(name="modelArmorInjectionConfidenceLevel")
+    def model_armor_injection_confidence_level(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        must be one of ["low", "medium", "high"]
+        """
+        return pulumi.get(self, "model_armor_injection_confidence_level")
+
+    @model_armor_injection_confidence_level.setter
+    def model_armor_injection_confidence_level(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "model_armor_injection_confidence_level", value)
+
+    @_builtins.property
+    @pulumi.getter(name="modelArmorInjectionProtectionMode")
+    def model_armor_injection_protection_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        must be one of ["block", "flag"]
+        """
+        return pulumi.get(self, "model_armor_injection_protection_mode")
+
+    @model_armor_injection_protection_mode.setter
+    def model_armor_injection_protection_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "model_armor_injection_protection_mode", value)
+
+    @_builtins.property
+    @pulumi.getter(name="platformImageModeratedProviders")
+    def platform_image_moderated_providers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "platform_image_moderated_providers")
+
+    @platform_image_moderated_providers.setter
+    def platform_image_moderated_providers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "platform_image_moderated_providers", value)
+
+    @_builtins.property
+    @pulumi.getter(name="platformModeratedProviders")
+    def platform_moderated_providers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "platform_moderated_providers")
+
+    @platform_moderated_providers.setter
+    def platform_moderated_providers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "platform_moderated_providers", value)
+
+
+class GuardrailPolicyAccountModerationConfigArmorArgsDict(TypedDict):
+    classifier_context: NotRequired[pulumi.Input[Optional['GuardrailPolicyAccountModerationConfigArmorClassifierContextArgsDict']]]
+    """
+    The Armor context: Claude Code's `classifier_context` (v1), with `auto_mode.{hard_deny,soft_deny,allow}` rules as strings or `{ id, instructions, threshold? }` objects and `auto_mode.environment` entries as `"Name: value"` strings or `{ name, value }` objects. `threshold` applies when Armor evaluates; when the provider evaluates natively (Anthropic dangerous-tool-use beta) rules are judged at the provider's own boundary.
+    """
+    mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    `enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts without withholding any calls, regardless of `on_error`. Default `enforce`. must be one of ["enforce", "audit"]
+    """
+    on_error: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    When the classifier cannot answer (timeout, upstream error, context too long) the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`. must be one of ["log", "block"]
+    """
+    use_cc_style_default_rules: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny, 17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the Anthropic Messages API and false elsewhere.
+    """
+
+@pulumi.input_type
+class GuardrailPolicyAccountModerationConfigArmorArgs:
+    def __init__(__self__, *,
+                 classifier_context: pulumi.Input[Optional['GuardrailPolicyAccountModerationConfigArmorClassifierContextArgs']] = None,
+                 mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 on_error: pulumi.Input[Optional[_builtins.str]] = None,
+                 use_cc_style_default_rules: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input['GuardrailPolicyAccountModerationConfigArmorClassifierContextArgs'] classifier_context: The Armor context: Claude Code's `classifier_context` (v1), with `auto_mode.{hard_deny,soft_deny,allow}` rules as strings or `{ id, instructions, threshold? }` objects and `auto_mode.environment` entries as `"Name: value"` strings or `{ name, value }` objects. `threshold` applies when Armor evaluates; when the provider evaluates natively (Anthropic dangerous-tool-use beta) rules are judged at the provider's own boundary.
+        :param pulumi.Input[_builtins.str] mode: `enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts without withholding any calls, regardless of `on_error`. Default `enforce`. must be one of ["enforce", "audit"]
+        :param pulumi.Input[_builtins.str] on_error: When the classifier cannot answer (timeout, upstream error, context too long) the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`. must be one of ["log", "block"]
+        :param pulumi.Input[_builtins.bool] use_cc_style_default_rules: Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny, 17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the Anthropic Messages API and false elsewhere.
+        """
+        if classifier_context is not None:
+            pulumi.set(__self__, "classifier_context", classifier_context)
+        if mode is not None:
+            pulumi.set(__self__, "mode", mode)
+        if on_error is not None:
+            pulumi.set(__self__, "on_error", on_error)
+        if use_cc_style_default_rules is not None:
+            pulumi.set(__self__, "use_cc_style_default_rules", use_cc_style_default_rules)
+
+    @_builtins.property
+    @pulumi.getter(name="classifierContext")
+    def classifier_context(self) -> pulumi.Input[Optional['GuardrailPolicyAccountModerationConfigArmorClassifierContextArgs']]:
+        """
+        The Armor context: Claude Code's `classifier_context` (v1), with `auto_mode.{hard_deny,soft_deny,allow}` rules as strings or `{ id, instructions, threshold? }` objects and `auto_mode.environment` entries as `"Name: value"` strings or `{ name, value }` objects. `threshold` applies when Armor evaluates; when the provider evaluates natively (Anthropic dangerous-tool-use beta) rules are judged at the provider's own boundary.
+        """
+        return pulumi.get(self, "classifier_context")
+
+    @classifier_context.setter
+    def classifier_context(self, value: pulumi.Input[Optional['GuardrailPolicyAccountModerationConfigArmorClassifierContextArgs']]):
+        pulumi.set(self, "classifier_context", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        `enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts without withholding any calls, regardless of `on_error`. Default `enforce`. must be one of ["enforce", "audit"]
+        """
+        return pulumi.get(self, "mode")
+
+    @mode.setter
+    def mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "mode", value)
+
+    @_builtins.property
+    @pulumi.getter(name="onError")
+    def on_error(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        When the classifier cannot answer (timeout, upstream error, context too long) the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`. must be one of ["log", "block"]
+        """
+        return pulumi.get(self, "on_error")
+
+    @on_error.setter
+    def on_error(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "on_error", value)
+
+    @_builtins.property
+    @pulumi.getter(name="useCcStyleDefaultRules")
+    def use_cc_style_default_rules(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny, 17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the Anthropic Messages API and false elsewhere.
+        """
+        return pulumi.get(self, "use_cc_style_default_rules")
+
+    @use_cc_style_default_rules.setter
+    def use_cc_style_default_rules(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "use_cc_style_default_rules", value)
+
+
+class GuardrailPolicyAccountModerationConfigArmorClassifierContextArgsDict(TypedDict):
+    additional_properties: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    auto_mode: NotRequired[pulumi.Input[Optional['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeArgsDict']]]
+    v: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    """
+    Not Null
+    """
+
+@pulumi.input_type
+class GuardrailPolicyAccountModerationConfigArmorClassifierContextArgs:
+    def __init__(__self__, *,
+                 additional_properties: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 auto_mode: pulumi.Input[Optional['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeArgs']] = None,
+                 v: pulumi.Input[Optional[_builtins.float]] = None):
+        """
+        :param pulumi.Input[_builtins.float] v: Not Null
+        """
+        if additional_properties is not None:
+            pulumi.set(__self__, "additional_properties", additional_properties)
+        if auto_mode is not None:
+            pulumi.set(__self__, "auto_mode", auto_mode)
+        if v is not None:
+            pulumi.set(__self__, "v", v)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalProperties")
+    def additional_properties(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "additional_properties")
+
+    @additional_properties.setter
+    def additional_properties(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_properties", value)
+
+    @_builtins.property
+    @pulumi.getter(name="autoMode")
+    def auto_mode(self) -> pulumi.Input[Optional['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeArgs']]:
+        return pulumi.get(self, "auto_mode")
+
+    @auto_mode.setter
+    def auto_mode(self, value: pulumi.Input[Optional['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeArgs']]):
+        pulumi.set(self, "auto_mode", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def v(self) -> pulumi.Input[Optional[_builtins.float]]:
+        """
+        Not Null
+        """
+        return pulumi.get(self, "v")
+
+    @v.setter
+    def v(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "v", value)
+
+
+class GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeArgsDict(TypedDict):
+    allows: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArgsDict']]]]]
+    environments: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArgsDict']]]]]
+    hard_denies: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArgsDict']]]]]
+    soft_denies: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArgsDict']]]]]
+
+@pulumi.input_type
+class GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeArgs:
+    def __init__(__self__, *,
+                 allows: pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArgs']]]] = None,
+                 environments: pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArgs']]]] = None,
+                 hard_denies: pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArgs']]]] = None,
+                 soft_denies: pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArgs']]]] = None):
+        if allows is not None:
+            pulumi.set(__self__, "allows", allows)
+        if environments is not None:
+            pulumi.set(__self__, "environments", environments)
+        if hard_denies is not None:
+            pulumi.set(__self__, "hard_denies", hard_denies)
+        if soft_denies is not None:
+            pulumi.set(__self__, "soft_denies", soft_denies)
+
+    @_builtins.property
+    @pulumi.getter
+    def allows(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArgs']]]]:
+        return pulumi.get(self, "allows")
+
+    @allows.setter
+    def allows(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArgs']]]]):
+        pulumi.set(self, "allows", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def environments(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArgs']]]]:
+        return pulumi.get(self, "environments")
+
+    @environments.setter
+    def environments(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArgs']]]]):
+        pulumi.set(self, "environments", value)
+
+    @_builtins.property
+    @pulumi.getter(name="hardDenies")
+    def hard_denies(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArgs']]]]:
+        return pulumi.get(self, "hard_denies")
+
+    @hard_denies.setter
+    def hard_denies(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArgs']]]]):
+        pulumi.set(self, "hard_denies", value)
+
+    @_builtins.property
+    @pulumi.getter(name="softDenies")
+    def soft_denies(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArgs']]]]:
+        return pulumi.get(self, "soft_denies")
+
+    @soft_denies.setter
+    def soft_denies(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArgs']]]]):
+        pulumi.set(self, "soft_denies", value)
+
+
+class GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArgsDict(TypedDict):
+    armor_rule: NotRequired[pulumi.Input[Optional['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgsDict']]]
+    str: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArgs:
+    def __init__(__self__, *,
+                 armor_rule: pulumi.Input[Optional['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs']] = None,
+                 str: pulumi.Input[Optional[_builtins.str]] = None):
+        if armor_rule is not None:
+            pulumi.set(__self__, "armor_rule", armor_rule)
+        if str is not None:
+            pulumi.set(__self__, "str", str)
+
+    @_builtins.property
+    @pulumi.getter(name="armorRule")
+    def armor_rule(self) -> pulumi.Input[Optional['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs']]:
+        return pulumi.get(self, "armor_rule")
+
+    @armor_rule.setter
+    def armor_rule(self, value: pulumi.Input[Optional['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs']]):
+        pulumi.set(self, "armor_rule", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def str(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "str")
+
+    @str.setter
+    def str(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "str", value)
+
+
+class GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgsDict(TypedDict):
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+    """
+    instructions: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    What the rule matches, written for the classifier. Not Null
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Display name shown in verdict explanations; defaults to the id.
+    """
+    threshold: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    """
+    Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+    """
+
+@pulumi.input_type
+class GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 instructions: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 threshold: pulumi.Input[Optional[_builtins.float]] = None):
+        """
+        :param pulumi.Input[_builtins.str] id: Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+        :param pulumi.Input[_builtins.str] instructions: What the rule matches, written for the classifier. Not Null
+        :param pulumi.Input[_builtins.str] name: Display name shown in verdict explanations; defaults to the id.
+        :param pulumi.Input[_builtins.float] threshold: Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+        """
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if instructions is not None:
+            pulumi.set(__self__, "instructions", instructions)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if threshold is not None:
+            pulumi.set(__self__, "threshold", threshold)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def instructions(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        What the rule matches, written for the classifier. Not Null
+        """
+        return pulumi.get(self, "instructions")
+
+    @instructions.setter
+    def instructions(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "instructions", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Display name shown in verdict explanations; defaults to the id.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def threshold(self) -> pulumi.Input[Optional[_builtins.float]]:
+        """
+        Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+        """
+        return pulumi.get(self, "threshold")
+
+    @threshold.setter
+    def threshold(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "threshold", value)
+
+
+class GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArgsDict(TypedDict):
+    armor_environment_entry: NotRequired[pulumi.Input[Optional['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgsDict']]]
+    str: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArgs:
+    def __init__(__self__, *,
+                 armor_environment_entry: pulumi.Input[Optional['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs']] = None,
+                 str: pulumi.Input[Optional[_builtins.str]] = None):
+        if armor_environment_entry is not None:
+            pulumi.set(__self__, "armor_environment_entry", armor_environment_entry)
+        if str is not None:
+            pulumi.set(__self__, "str", str)
+
+    @_builtins.property
+    @pulumi.getter(name="armorEnvironmentEntry")
+    def armor_environment_entry(self) -> pulumi.Input[Optional['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs']]:
+        return pulumi.get(self, "armor_environment_entry")
+
+    @armor_environment_entry.setter
+    def armor_environment_entry(self, value: pulumi.Input[Optional['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs']]):
+        pulumi.set(self, "armor_environment_entry", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def str(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "str")
+
+    @str.setter
+    def str(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "str", value)
+
+
+class GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgsDict(TypedDict):
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Not Null
+    """
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Not Null
+    """
+
+@pulumi.input_type
+class GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] name: Not Null
+        :param pulumi.Input[_builtins.str] value: Not Null
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Not Null
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Not Null
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
+class GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArgsDict(TypedDict):
+    armor_rule: NotRequired[pulumi.Input[Optional['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgsDict']]]
+    str: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArgs:
+    def __init__(__self__, *,
+                 armor_rule: pulumi.Input[Optional['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs']] = None,
+                 str: pulumi.Input[Optional[_builtins.str]] = None):
+        if armor_rule is not None:
+            pulumi.set(__self__, "armor_rule", armor_rule)
+        if str is not None:
+            pulumi.set(__self__, "str", str)
+
+    @_builtins.property
+    @pulumi.getter(name="armorRule")
+    def armor_rule(self) -> pulumi.Input[Optional['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs']]:
+        return pulumi.get(self, "armor_rule")
+
+    @armor_rule.setter
+    def armor_rule(self, value: pulumi.Input[Optional['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs']]):
+        pulumi.set(self, "armor_rule", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def str(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "str")
+
+    @str.setter
+    def str(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "str", value)
+
+
+class GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgsDict(TypedDict):
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+    """
+    instructions: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    What the rule matches, written for the classifier. Not Null
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Display name shown in verdict explanations; defaults to the id.
+    """
+    threshold: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    """
+    Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+    """
+
+@pulumi.input_type
+class GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 instructions: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 threshold: pulumi.Input[Optional[_builtins.float]] = None):
+        """
+        :param pulumi.Input[_builtins.str] id: Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+        :param pulumi.Input[_builtins.str] instructions: What the rule matches, written for the classifier. Not Null
+        :param pulumi.Input[_builtins.str] name: Display name shown in verdict explanations; defaults to the id.
+        :param pulumi.Input[_builtins.float] threshold: Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+        """
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if instructions is not None:
+            pulumi.set(__self__, "instructions", instructions)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if threshold is not None:
+            pulumi.set(__self__, "threshold", threshold)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def instructions(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        What the rule matches, written for the classifier. Not Null
+        """
+        return pulumi.get(self, "instructions")
+
+    @instructions.setter
+    def instructions(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "instructions", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Display name shown in verdict explanations; defaults to the id.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def threshold(self) -> pulumi.Input[Optional[_builtins.float]]:
+        """
+        Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+        """
+        return pulumi.get(self, "threshold")
+
+    @threshold.setter
+    def threshold(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "threshold", value)
+
+
+class GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArgsDict(TypedDict):
+    armor_rule: NotRequired[pulumi.Input[Optional['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgsDict']]]
+    str: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArgs:
+    def __init__(__self__, *,
+                 armor_rule: pulumi.Input[Optional['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs']] = None,
+                 str: pulumi.Input[Optional[_builtins.str]] = None):
+        if armor_rule is not None:
+            pulumi.set(__self__, "armor_rule", armor_rule)
+        if str is not None:
+            pulumi.set(__self__, "str", str)
+
+    @_builtins.property
+    @pulumi.getter(name="armorRule")
+    def armor_rule(self) -> pulumi.Input[Optional['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs']]:
+        return pulumi.get(self, "armor_rule")
+
+    @armor_rule.setter
+    def armor_rule(self, value: pulumi.Input[Optional['GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs']]):
+        pulumi.set(self, "armor_rule", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def str(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "str")
+
+    @str.setter
+    def str(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "str", value)
+
+
+class GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgsDict(TypedDict):
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+    """
+    instructions: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    What the rule matches, written for the classifier. Not Null
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Display name shown in verdict explanations; defaults to the id.
+    """
+    threshold: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    """
+    Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+    """
+
+@pulumi.input_type
+class GuardrailPolicyAccountModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 instructions: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 threshold: pulumi.Input[Optional[_builtins.float]] = None):
+        """
+        :param pulumi.Input[_builtins.str] id: Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+        :param pulumi.Input[_builtins.str] instructions: What the rule matches, written for the classifier. Not Null
+        :param pulumi.Input[_builtins.str] name: Display name shown in verdict explanations; defaults to the id.
+        :param pulumi.Input[_builtins.float] threshold: Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+        """
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if instructions is not None:
+            pulumi.set(__self__, "instructions", instructions)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if threshold is not None:
+            pulumi.set(__self__, "threshold", threshold)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def instructions(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        What the rule matches, written for the classifier. Not Null
+        """
+        return pulumi.get(self, "instructions")
+
+    @instructions.setter
+    def instructions(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "instructions", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Display name shown in verdict explanations; defaults to the id.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def threshold(self) -> pulumi.Input[Optional[_builtins.float]]:
+        """
+        Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+        """
+        return pulumi.get(self, "threshold")
+
+    @threshold.setter
+    def threshold(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "threshold", value)
+
+
+class GuardrailPolicyAccountModerationConfigContentFilterArgsDict(TypedDict):
+    action: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Not Null; must be one of ["redact", "block", "flag"]
+    """
+    label: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    pattern: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Not Null
+    """
+
+@pulumi.input_type
+class GuardrailPolicyAccountModerationConfigContentFilterArgs:
+    def __init__(__self__, *,
+                 action: pulumi.Input[Optional[_builtins.str]] = None,
+                 label: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 pattern: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] action: Not Null; must be one of ["redact", "block", "flag"]
+        :param pulumi.Input[_builtins.str] pattern: Not Null
+        """
+        if action is not None:
+            pulumi.set(__self__, "action", action)
+        if label is not None:
+            pulumi.set(__self__, "label", label)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if pattern is not None:
+            pulumi.set(__self__, "pattern", pattern)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Not Null; must be one of ["redact", "block", "flag"]
+        """
+        return pulumi.get(self, "action")
+
+    @action.setter
+    def action(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "action", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def label(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "label")
+
+    @label.setter
+    def label(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "label", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def pattern(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Not Null
+        """
+        return pulumi.get(self, "pattern")
+
+    @pattern.setter
+    def pattern(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "pattern", value)
+
+
+class GuardrailPolicyAccountModerationConfigContentFilterBuiltinArgsDict(TypedDict):
+    action: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Not Null; must be one of ["redact", "block", "flag"]
+    """
+    label: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    scan_scope: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    must be one of ["user_only", "all_messages"]
+    """
+    slug: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Not Null; must be one of ["email", "phone", "ssn", "credit-card", "ip-address", "secrets", "person-name", "address", "regex-prompt-injection"]
+    """
+
+@pulumi.input_type
+class GuardrailPolicyAccountModerationConfigContentFilterBuiltinArgs:
+    def __init__(__self__, *,
+                 action: pulumi.Input[Optional[_builtins.str]] = None,
+                 label: pulumi.Input[Optional[_builtins.str]] = None,
+                 scan_scope: pulumi.Input[Optional[_builtins.str]] = None,
+                 slug: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] action: Not Null; must be one of ["redact", "block", "flag"]
+        :param pulumi.Input[_builtins.str] scan_scope: must be one of ["user_only", "all_messages"]
+        :param pulumi.Input[_builtins.str] slug: Not Null; must be one of ["email", "phone", "ssn", "credit-card", "ip-address", "secrets", "person-name", "address", "regex-prompt-injection"]
+        """
+        if action is not None:
+            pulumi.set(__self__, "action", action)
+        if label is not None:
+            pulumi.set(__self__, "label", label)
+        if scan_scope is not None:
+            pulumi.set(__self__, "scan_scope", scan_scope)
+        if slug is not None:
+            pulumi.set(__self__, "slug", slug)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Not Null; must be one of ["redact", "block", "flag"]
+        """
+        return pulumi.get(self, "action")
+
+    @action.setter
+    def action(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "action", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def label(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "label")
+
+    @label.setter
+    def label(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "label", value)
+
+    @_builtins.property
+    @pulumi.getter(name="scanScope")
+    def scan_scope(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        must be one of ["user_only", "all_messages"]
+        """
+        return pulumi.get(self, "scan_scope")
+
+    @scan_scope.setter
+    def scan_scope(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "scan_scope", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def slug(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Not Null; must be one of ["email", "phone", "ssn", "credit-card", "ip-address", "secrets", "person-name", "address", "regex-prompt-injection"]
+        """
+        return pulumi.get(self, "slug")
+
+    @slug.setter
+    def slug(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "slug", value)
+
+
+class GuardrailPolicyBudgetConfigArgsDict(TypedDict):
+    include_byok_in_budgets: pulumi.Input[_builtins.bool]
+    """
+    Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
+    """
+    limit_usd: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    """
+    Spending limit in USD
+    """
+    reset_interval: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Interval at which the limit resets (daily, weekly, monthly). must be one of ["daily", "weekly", "monthly"]
+    """
+
+@pulumi.input_type
+class GuardrailPolicyBudgetConfigArgs:
+    def __init__(__self__, *,
+                 include_byok_in_budgets: pulumi.Input[_builtins.bool],
+                 limit_usd: pulumi.Input[Optional[_builtins.float]] = None,
+                 reset_interval: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] include_byok_in_budgets: Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
+        :param pulumi.Input[_builtins.float] limit_usd: Spending limit in USD
+        :param pulumi.Input[_builtins.str] reset_interval: Interval at which the limit resets (daily, weekly, monthly). must be one of ["daily", "weekly", "monthly"]
+        """
+        pulumi.set(__self__, "include_byok_in_budgets", include_byok_in_budgets)
+        if limit_usd is not None:
+            pulumi.set(__self__, "limit_usd", limit_usd)
+        if reset_interval is not None:
+            pulumi.set(__self__, "reset_interval", reset_interval)
+
+    @_builtins.property
+    @pulumi.getter(name="includeByokInBudgets")
+    def include_byok_in_budgets(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
+        """
+        return pulumi.get(self, "include_byok_in_budgets")
+
+    @include_byok_in_budgets.setter
+    def include_byok_in_budgets(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "include_byok_in_budgets", value)
+
+    @_builtins.property
+    @pulumi.getter(name="limitUsd")
+    def limit_usd(self) -> pulumi.Input[Optional[_builtins.float]]:
+        """
+        Spending limit in USD
+        """
+        return pulumi.get(self, "limit_usd")
+
+    @limit_usd.setter
+    def limit_usd(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "limit_usd", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resetInterval")
+    def reset_interval(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Interval at which the limit resets (daily, weekly, monthly). must be one of ["daily", "weekly", "monthly"]
+        """
+        return pulumi.get(self, "reset_interval")
+
+    @reset_interval.setter
+    def reset_interval(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "reset_interval", value)
+
+
+class GuardrailPolicyCapacityConfigArgsDict(TypedDict):
+    bucket_bies: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    Distinct dimensions defining each rate-limit bucket. Must include `member` or `api_key` and end with `model`.
+    """
+    limits: pulumi.Input[Sequence[pulumi.Input['GuardrailPolicyCapacityConfigLimitArgsDict']]]
+    """
+    One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
+    """
+
+@pulumi.input_type
+class GuardrailPolicyCapacityConfigArgs:
+    def __init__(__self__, *,
+                 bucket_bies: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 limits: pulumi.Input[Sequence[pulumi.Input['GuardrailPolicyCapacityConfigLimitArgs']]]):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] bucket_bies: Distinct dimensions defining each rate-limit bucket. Must include `member` or `api_key` and end with `model`.
+        :param pulumi.Input[Sequence[pulumi.Input['GuardrailPolicyCapacityConfigLimitArgs']]] limits: One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
+        """
+        pulumi.set(__self__, "bucket_bies", bucket_bies)
+        pulumi.set(__self__, "limits", limits)
+
+    @_builtins.property
+    @pulumi.getter(name="bucketBies")
+    def bucket_bies(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        Distinct dimensions defining each rate-limit bucket. Must include `member` or `api_key` and end with `model`.
+        """
+        return pulumi.get(self, "bucket_bies")
+
+    @bucket_bies.setter
+    def bucket_bies(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "bucket_bies", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def limits(self) -> pulumi.Input[Sequence[pulumi.Input['GuardrailPolicyCapacityConfigLimitArgs']]]:
+        """
+        One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
+        """
+        return pulumi.get(self, "limits")
+
+    @limits.setter
+    def limits(self, value: pulumi.Input[Sequence[pulumi.Input['GuardrailPolicyCapacityConfigLimitArgs']]]):
+        pulumi.set(self, "limits", value)
+
+
+class GuardrailPolicyCapacityConfigLimitArgsDict(TypedDict):
+    limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Bucket capacity and per-minute refill rate. Not Null
+    """
+    models: NotRequired[pulumi.Input[Optional['GuardrailPolicyCapacityConfigLimitModelsArgsDict']]]
+    """
+    Either `"all"` to cover every model or a non-empty list of exact model slugs. Not Null
+    """
+    unit: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`). Not Null; must be one of ["tokens", "requests"]
+    """
+
+@pulumi.input_type
+class GuardrailPolicyCapacityConfigLimitArgs:
+    def __init__(__self__, *,
+                 limit: pulumi.Input[Optional[_builtins.int]] = None,
+                 models: pulumi.Input[Optional['GuardrailPolicyCapacityConfigLimitModelsArgs']] = None,
+                 unit: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.int] limit: Bucket capacity and per-minute refill rate. Not Null
+        :param pulumi.Input['GuardrailPolicyCapacityConfigLimitModelsArgs'] models: Either `"all"` to cover every model or a non-empty list of exact model slugs. Not Null
+        :param pulumi.Input[_builtins.str] unit: Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`). Not Null; must be one of ["tokens", "requests"]
+        """
+        if limit is not None:
+            pulumi.set(__self__, "limit", limit)
+        if models is not None:
+            pulumi.set(__self__, "models", models)
+        if unit is not None:
+            pulumi.set(__self__, "unit", unit)
+
+    @_builtins.property
+    @pulumi.getter
+    def limit(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Bucket capacity and per-minute refill rate. Not Null
+        """
+        return pulumi.get(self, "limit")
+
+    @limit.setter
+    def limit(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "limit", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def models(self) -> pulumi.Input[Optional['GuardrailPolicyCapacityConfigLimitModelsArgs']]:
+        """
+        Either `"all"` to cover every model or a non-empty list of exact model slugs. Not Null
+        """
+        return pulumi.get(self, "models")
+
+    @models.setter
+    def models(self, value: pulumi.Input[Optional['GuardrailPolicyCapacityConfigLimitModelsArgs']]):
+        pulumi.set(self, "models", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def unit(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`). Not Null; must be one of ["tokens", "requests"]
+        """
+        return pulumi.get(self, "unit")
+
+    @unit.setter
+    def unit(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "unit", value)
+
+
+class GuardrailPolicyCapacityConfigLimitModelsArgsDict(TypedDict):
+    array_of_strs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    models_enum: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Apply this limit to every model. must be "all"
+    """
+
+@pulumi.input_type
+class GuardrailPolicyCapacityConfigLimitModelsArgs:
+    def __init__(__self__, *,
+                 array_of_strs: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 models_enum: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] models_enum: Apply this limit to every model. must be "all"
+        """
+        if array_of_strs is not None:
+            pulumi.set(__self__, "array_of_strs", array_of_strs)
+        if models_enum is not None:
+            pulumi.set(__self__, "models_enum", models_enum)
+
+    @_builtins.property
+    @pulumi.getter(name="arrayOfStrs")
+    def array_of_strs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "array_of_strs")
+
+    @array_of_strs.setter
+    def array_of_strs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "array_of_strs", value)
+
+    @_builtins.property
+    @pulumi.getter(name="modelsEnum")
+    def models_enum(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Apply this limit to every model. must be "all"
+        """
+        return pulumi.get(self, "models_enum")
+
+    @models_enum.setter
+    def models_enum(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "models_enum", value)
+
+
+class GuardrailPolicyModelAvailabilityConfigArgsDict(TypedDict):
+    allow_provisional_providers: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    allow_safety_retention_google: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    allow_safety_retention_openai: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    allow_safety_retention_other: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    allowed_data_regions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    allowed_models: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    allowed_providers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    enable_free_model_publication: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    enable_free_model_training: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    enable_paid_model_training: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    enforce_first_party_harness_models: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    enforce_verified_zdr: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    enforce_zdr: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    enforce_zdr_anthropic: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    enforce_zdr_google: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    enforce_zdr_openai: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    enforce_zdr_other: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    enforce_zdr_xai: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    ignored_models: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
+    """
+    ignored_providers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    platform_banned_authors: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    platform_banned_models: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    platform_banned_providers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    require_eu_data_region: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+
+@pulumi.input_type
+class GuardrailPolicyModelAvailabilityConfigArgs:
+    def __init__(__self__, *,
+                 allow_provisional_providers: pulumi.Input[Optional[_builtins.bool]] = None,
+                 allow_safety_retention_google: pulumi.Input[Optional[_builtins.bool]] = None,
+                 allow_safety_retention_openai: pulumi.Input[Optional[_builtins.bool]] = None,
+                 allow_safety_retention_other: pulumi.Input[Optional[_builtins.bool]] = None,
+                 allowed_data_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allowed_models: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allowed_providers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 enable_free_model_publication: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enable_free_model_training: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enable_paid_model_training: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enforce_first_party_harness_models: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enforce_verified_zdr: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enforce_zdr: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enforce_zdr_anthropic: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enforce_zdr_google: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enforce_zdr_openai: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enforce_zdr_other: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enforce_zdr_xai: pulumi.Input[Optional[_builtins.bool]] = None,
+                 ignored_models: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 ignored_providers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 platform_banned_authors: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 platform_banned_models: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 platform_banned_providers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 require_eu_data_region: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ignored_models: Model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
+        """
+        if allow_provisional_providers is not None:
+            pulumi.set(__self__, "allow_provisional_providers", allow_provisional_providers)
+        if allow_safety_retention_google is not None:
+            pulumi.set(__self__, "allow_safety_retention_google", allow_safety_retention_google)
+        if allow_safety_retention_openai is not None:
+            pulumi.set(__self__, "allow_safety_retention_openai", allow_safety_retention_openai)
+        if allow_safety_retention_other is not None:
+            pulumi.set(__self__, "allow_safety_retention_other", allow_safety_retention_other)
+        if allowed_data_regions is not None:
+            pulumi.set(__self__, "allowed_data_regions", allowed_data_regions)
+        if allowed_models is not None:
+            pulumi.set(__self__, "allowed_models", allowed_models)
+        if allowed_providers is not None:
+            pulumi.set(__self__, "allowed_providers", allowed_providers)
+        if enable_free_model_publication is not None:
+            pulumi.set(__self__, "enable_free_model_publication", enable_free_model_publication)
+        if enable_free_model_training is not None:
+            pulumi.set(__self__, "enable_free_model_training", enable_free_model_training)
+        if enable_paid_model_training is not None:
+            pulumi.set(__self__, "enable_paid_model_training", enable_paid_model_training)
+        if enforce_first_party_harness_models is not None:
+            pulumi.set(__self__, "enforce_first_party_harness_models", enforce_first_party_harness_models)
+        if enforce_verified_zdr is not None:
+            pulumi.set(__self__, "enforce_verified_zdr", enforce_verified_zdr)
+        if enforce_zdr is not None:
+            pulumi.set(__self__, "enforce_zdr", enforce_zdr)
+        if enforce_zdr_anthropic is not None:
+            pulumi.set(__self__, "enforce_zdr_anthropic", enforce_zdr_anthropic)
+        if enforce_zdr_google is not None:
+            pulumi.set(__self__, "enforce_zdr_google", enforce_zdr_google)
+        if enforce_zdr_openai is not None:
+            pulumi.set(__self__, "enforce_zdr_openai", enforce_zdr_openai)
+        if enforce_zdr_other is not None:
+            pulumi.set(__self__, "enforce_zdr_other", enforce_zdr_other)
+        if enforce_zdr_xai is not None:
+            pulumi.set(__self__, "enforce_zdr_xai", enforce_zdr_xai)
+        if ignored_models is not None:
+            pulumi.set(__self__, "ignored_models", ignored_models)
+        if ignored_providers is not None:
+            pulumi.set(__self__, "ignored_providers", ignored_providers)
+        if platform_banned_authors is not None:
+            pulumi.set(__self__, "platform_banned_authors", platform_banned_authors)
+        if platform_banned_models is not None:
+            pulumi.set(__self__, "platform_banned_models", platform_banned_models)
+        if platform_banned_providers is not None:
+            pulumi.set(__self__, "platform_banned_providers", platform_banned_providers)
+        if require_eu_data_region is not None:
+            pulumi.set(__self__, "require_eu_data_region", require_eu_data_region)
+
+    @_builtins.property
+    @pulumi.getter(name="allowProvisionalProviders")
+    def allow_provisional_providers(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "allow_provisional_providers")
+
+    @allow_provisional_providers.setter
+    def allow_provisional_providers(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "allow_provisional_providers", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowSafetyRetentionGoogle")
+    def allow_safety_retention_google(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "allow_safety_retention_google")
+
+    @allow_safety_retention_google.setter
+    def allow_safety_retention_google(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "allow_safety_retention_google", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowSafetyRetentionOpenai")
+    def allow_safety_retention_openai(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "allow_safety_retention_openai")
+
+    @allow_safety_retention_openai.setter
+    def allow_safety_retention_openai(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "allow_safety_retention_openai", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowSafetyRetentionOther")
+    def allow_safety_retention_other(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "allow_safety_retention_other")
+
+    @allow_safety_retention_other.setter
+    def allow_safety_retention_other(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "allow_safety_retention_other", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedDataRegions")
+    def allowed_data_regions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "allowed_data_regions")
+
+    @allowed_data_regions.setter
+    def allowed_data_regions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allowed_data_regions", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedModels")
+    def allowed_models(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "allowed_models")
+
+    @allowed_models.setter
+    def allowed_models(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allowed_models", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedProviders")
+    def allowed_providers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "allowed_providers")
+
+    @allowed_providers.setter
+    def allowed_providers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allowed_providers", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enableFreeModelPublication")
+    def enable_free_model_publication(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enable_free_model_publication")
+
+    @enable_free_model_publication.setter
+    def enable_free_model_publication(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable_free_model_publication", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enableFreeModelTraining")
+    def enable_free_model_training(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enable_free_model_training")
+
+    @enable_free_model_training.setter
+    def enable_free_model_training(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable_free_model_training", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enablePaidModelTraining")
+    def enable_paid_model_training(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enable_paid_model_training")
+
+    @enable_paid_model_training.setter
+    def enable_paid_model_training(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable_paid_model_training", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enforceFirstPartyHarnessModels")
+    def enforce_first_party_harness_models(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enforce_first_party_harness_models")
+
+    @enforce_first_party_harness_models.setter
+    def enforce_first_party_harness_models(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enforce_first_party_harness_models", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enforceVerifiedZdr")
+    def enforce_verified_zdr(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enforce_verified_zdr")
+
+    @enforce_verified_zdr.setter
+    def enforce_verified_zdr(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enforce_verified_zdr", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enforceZdr")
+    def enforce_zdr(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enforce_zdr")
+
+    @enforce_zdr.setter
+    def enforce_zdr(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enforce_zdr", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enforceZdrAnthropic")
+    def enforce_zdr_anthropic(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enforce_zdr_anthropic")
+
+    @enforce_zdr_anthropic.setter
+    def enforce_zdr_anthropic(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enforce_zdr_anthropic", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enforceZdrGoogle")
+    def enforce_zdr_google(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enforce_zdr_google")
+
+    @enforce_zdr_google.setter
+    def enforce_zdr_google(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enforce_zdr_google", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enforceZdrOpenai")
+    def enforce_zdr_openai(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enforce_zdr_openai")
+
+    @enforce_zdr_openai.setter
+    def enforce_zdr_openai(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enforce_zdr_openai", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enforceZdrOther")
+    def enforce_zdr_other(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enforce_zdr_other")
+
+    @enforce_zdr_other.setter
+    def enforce_zdr_other(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enforce_zdr_other", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enforceZdrXai")
+    def enforce_zdr_xai(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enforce_zdr_xai")
+
+    @enforce_zdr_xai.setter
+    def enforce_zdr_xai(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enforce_zdr_xai", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ignoredModels")
+    def ignored_models(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
+        """
+        return pulumi.get(self, "ignored_models")
+
+    @ignored_models.setter
+    def ignored_models(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "ignored_models", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ignoredProviders")
+    def ignored_providers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "ignored_providers")
+
+    @ignored_providers.setter
+    def ignored_providers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "ignored_providers", value)
+
+    @_builtins.property
+    @pulumi.getter(name="platformBannedAuthors")
+    def platform_banned_authors(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "platform_banned_authors")
+
+    @platform_banned_authors.setter
+    def platform_banned_authors(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "platform_banned_authors", value)
+
+    @_builtins.property
+    @pulumi.getter(name="platformBannedModels")
+    def platform_banned_models(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "platform_banned_models")
+
+    @platform_banned_models.setter
+    def platform_banned_models(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "platform_banned_models", value)
+
+    @_builtins.property
+    @pulumi.getter(name="platformBannedProviders")
+    def platform_banned_providers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "platform_banned_providers")
+
+    @platform_banned_providers.setter
+    def platform_banned_providers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "platform_banned_providers", value)
+
+    @_builtins.property
+    @pulumi.getter(name="requireEuDataRegion")
+    def require_eu_data_region(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "require_eu_data_region")
+
+    @require_eu_data_region.setter
+    def require_eu_data_region(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "require_eu_data_region", value)
+
+
+class GuardrailPolicyModerationConfigArgsDict(TypedDict):
+    armor: NotRequired[pulumi.Input[Optional['GuardrailPolicyModerationConfigArmorArgsDict']]]
+    broadcast_model_armor_flagged_requests: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    content_filter_builtins: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyModerationConfigContentFilterBuiltinArgsDict']]]]]
+    content_filters: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyModerationConfigContentFilterArgsDict']]]]]
+    enable_model_armor_injection_protection: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    lakera_injection_protection_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    must be one of ["block", "flag"]
+    """
+    model_armor_injection_confidence_level: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    must be one of ["low", "medium", "high"]
+    """
+    model_armor_injection_protection_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    must be one of ["block", "flag"]
+    """
+    platform_image_moderated_providers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    platform_moderated_providers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+
+@pulumi.input_type
+class GuardrailPolicyModerationConfigArgs:
+    def __init__(__self__, *,
+                 armor: pulumi.Input[Optional['GuardrailPolicyModerationConfigArmorArgs']] = None,
+                 broadcast_model_armor_flagged_requests: pulumi.Input[Optional[_builtins.bool]] = None,
+                 content_filter_builtins: pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyModerationConfigContentFilterBuiltinArgs']]]] = None,
+                 content_filters: pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyModerationConfigContentFilterArgs']]]] = None,
+                 enable_model_armor_injection_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+                 lakera_injection_protection_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 model_armor_injection_confidence_level: pulumi.Input[Optional[_builtins.str]] = None,
+                 model_armor_injection_protection_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 platform_image_moderated_providers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 platform_moderated_providers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] lakera_injection_protection_mode: must be one of ["block", "flag"]
+        :param pulumi.Input[_builtins.str] model_armor_injection_confidence_level: must be one of ["low", "medium", "high"]
+        :param pulumi.Input[_builtins.str] model_armor_injection_protection_mode: must be one of ["block", "flag"]
+        """
+        if armor is not None:
+            pulumi.set(__self__, "armor", armor)
+        if broadcast_model_armor_flagged_requests is not None:
+            pulumi.set(__self__, "broadcast_model_armor_flagged_requests", broadcast_model_armor_flagged_requests)
+        if content_filter_builtins is not None:
+            pulumi.set(__self__, "content_filter_builtins", content_filter_builtins)
+        if content_filters is not None:
+            pulumi.set(__self__, "content_filters", content_filters)
+        if enable_model_armor_injection_protection is not None:
+            pulumi.set(__self__, "enable_model_armor_injection_protection", enable_model_armor_injection_protection)
+        if lakera_injection_protection_mode is not None:
+            pulumi.set(__self__, "lakera_injection_protection_mode", lakera_injection_protection_mode)
+        if model_armor_injection_confidence_level is not None:
+            pulumi.set(__self__, "model_armor_injection_confidence_level", model_armor_injection_confidence_level)
+        if model_armor_injection_protection_mode is not None:
+            pulumi.set(__self__, "model_armor_injection_protection_mode", model_armor_injection_protection_mode)
+        if platform_image_moderated_providers is not None:
+            pulumi.set(__self__, "platform_image_moderated_providers", platform_image_moderated_providers)
+        if platform_moderated_providers is not None:
+            pulumi.set(__self__, "platform_moderated_providers", platform_moderated_providers)
+
+    @_builtins.property
+    @pulumi.getter
+    def armor(self) -> pulumi.Input[Optional['GuardrailPolicyModerationConfigArmorArgs']]:
+        return pulumi.get(self, "armor")
+
+    @armor.setter
+    def armor(self, value: pulumi.Input[Optional['GuardrailPolicyModerationConfigArmorArgs']]):
+        pulumi.set(self, "armor", value)
+
+    @_builtins.property
+    @pulumi.getter(name="broadcastModelArmorFlaggedRequests")
+    def broadcast_model_armor_flagged_requests(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "broadcast_model_armor_flagged_requests")
+
+    @broadcast_model_armor_flagged_requests.setter
+    def broadcast_model_armor_flagged_requests(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "broadcast_model_armor_flagged_requests", value)
+
+    @_builtins.property
+    @pulumi.getter(name="contentFilterBuiltins")
+    def content_filter_builtins(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyModerationConfigContentFilterBuiltinArgs']]]]:
+        return pulumi.get(self, "content_filter_builtins")
+
+    @content_filter_builtins.setter
+    def content_filter_builtins(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyModerationConfigContentFilterBuiltinArgs']]]]):
+        pulumi.set(self, "content_filter_builtins", value)
+
+    @_builtins.property
+    @pulumi.getter(name="contentFilters")
+    def content_filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyModerationConfigContentFilterArgs']]]]:
+        return pulumi.get(self, "content_filters")
+
+    @content_filters.setter
+    def content_filters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyModerationConfigContentFilterArgs']]]]):
+        pulumi.set(self, "content_filters", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enableModelArmorInjectionProtection")
+    def enable_model_armor_injection_protection(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enable_model_armor_injection_protection")
+
+    @enable_model_armor_injection_protection.setter
+    def enable_model_armor_injection_protection(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable_model_armor_injection_protection", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lakeraInjectionProtectionMode")
+    def lakera_injection_protection_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        must be one of ["block", "flag"]
+        """
+        return pulumi.get(self, "lakera_injection_protection_mode")
+
+    @lakera_injection_protection_mode.setter
+    def lakera_injection_protection_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "lakera_injection_protection_mode", value)
+
+    @_builtins.property
+    @pulumi.getter(name="modelArmorInjectionConfidenceLevel")
+    def model_armor_injection_confidence_level(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        must be one of ["low", "medium", "high"]
+        """
+        return pulumi.get(self, "model_armor_injection_confidence_level")
+
+    @model_armor_injection_confidence_level.setter
+    def model_armor_injection_confidence_level(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "model_armor_injection_confidence_level", value)
+
+    @_builtins.property
+    @pulumi.getter(name="modelArmorInjectionProtectionMode")
+    def model_armor_injection_protection_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        must be one of ["block", "flag"]
+        """
+        return pulumi.get(self, "model_armor_injection_protection_mode")
+
+    @model_armor_injection_protection_mode.setter
+    def model_armor_injection_protection_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "model_armor_injection_protection_mode", value)
+
+    @_builtins.property
+    @pulumi.getter(name="platformImageModeratedProviders")
+    def platform_image_moderated_providers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "platform_image_moderated_providers")
+
+    @platform_image_moderated_providers.setter
+    def platform_image_moderated_providers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "platform_image_moderated_providers", value)
+
+    @_builtins.property
+    @pulumi.getter(name="platformModeratedProviders")
+    def platform_moderated_providers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "platform_moderated_providers")
+
+    @platform_moderated_providers.setter
+    def platform_moderated_providers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "platform_moderated_providers", value)
+
+
+class GuardrailPolicyModerationConfigArmorArgsDict(TypedDict):
+    classifier_context: NotRequired[pulumi.Input[Optional['GuardrailPolicyModerationConfigArmorClassifierContextArgsDict']]]
+    """
+    The Armor context: Claude Code's `classifier_context` (v1), with `auto_mode.{hard_deny,soft_deny,allow}` rules as strings or `{ id, instructions, threshold? }` objects and `auto_mode.environment` entries as `"Name: value"` strings or `{ name, value }` objects. `threshold` applies when Armor evaluates; when the provider evaluates natively (Anthropic dangerous-tool-use beta) rules are judged at the provider's own boundary.
+    """
+    mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    `enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts without withholding any calls, regardless of `on_error`. Default `enforce`. must be one of ["enforce", "audit"]
+    """
+    on_error: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    When the classifier cannot answer (timeout, upstream error, context too long) the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`. must be one of ["log", "block"]
+    """
+    use_cc_style_default_rules: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny, 17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the Anthropic Messages API and false elsewhere.
+    """
+
+@pulumi.input_type
+class GuardrailPolicyModerationConfigArmorArgs:
+    def __init__(__self__, *,
+                 classifier_context: pulumi.Input[Optional['GuardrailPolicyModerationConfigArmorClassifierContextArgs']] = None,
+                 mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 on_error: pulumi.Input[Optional[_builtins.str]] = None,
+                 use_cc_style_default_rules: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input['GuardrailPolicyModerationConfigArmorClassifierContextArgs'] classifier_context: The Armor context: Claude Code's `classifier_context` (v1), with `auto_mode.{hard_deny,soft_deny,allow}` rules as strings or `{ id, instructions, threshold? }` objects and `auto_mode.environment` entries as `"Name: value"` strings or `{ name, value }` objects. `threshold` applies when Armor evaluates; when the provider evaluates natively (Anthropic dangerous-tool-use beta) rules are judged at the provider's own boundary.
+        :param pulumi.Input[_builtins.str] mode: `enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts without withholding any calls, regardless of `on_error`. Default `enforce`. must be one of ["enforce", "audit"]
+        :param pulumi.Input[_builtins.str] on_error: When the classifier cannot answer (timeout, upstream error, context too long) the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`. must be one of ["log", "block"]
+        :param pulumi.Input[_builtins.bool] use_cc_style_default_rules: Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny, 17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the Anthropic Messages API and false elsewhere.
+        """
+        if classifier_context is not None:
+            pulumi.set(__self__, "classifier_context", classifier_context)
+        if mode is not None:
+            pulumi.set(__self__, "mode", mode)
+        if on_error is not None:
+            pulumi.set(__self__, "on_error", on_error)
+        if use_cc_style_default_rules is not None:
+            pulumi.set(__self__, "use_cc_style_default_rules", use_cc_style_default_rules)
+
+    @_builtins.property
+    @pulumi.getter(name="classifierContext")
+    def classifier_context(self) -> pulumi.Input[Optional['GuardrailPolicyModerationConfigArmorClassifierContextArgs']]:
+        """
+        The Armor context: Claude Code's `classifier_context` (v1), with `auto_mode.{hard_deny,soft_deny,allow}` rules as strings or `{ id, instructions, threshold? }` objects and `auto_mode.environment` entries as `"Name: value"` strings or `{ name, value }` objects. `threshold` applies when Armor evaluates; when the provider evaluates natively (Anthropic dangerous-tool-use beta) rules are judged at the provider's own boundary.
+        """
+        return pulumi.get(self, "classifier_context")
+
+    @classifier_context.setter
+    def classifier_context(self, value: pulumi.Input[Optional['GuardrailPolicyModerationConfigArmorClassifierContextArgs']]):
+        pulumi.set(self, "classifier_context", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        `enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts without withholding any calls, regardless of `on_error`. Default `enforce`. must be one of ["enforce", "audit"]
+        """
+        return pulumi.get(self, "mode")
+
+    @mode.setter
+    def mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "mode", value)
+
+    @_builtins.property
+    @pulumi.getter(name="onError")
+    def on_error(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        When the classifier cannot answer (timeout, upstream error, context too long) the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`. must be one of ["log", "block"]
+        """
+        return pulumi.get(self, "on_error")
+
+    @on_error.setter
+    def on_error(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "on_error", value)
+
+    @_builtins.property
+    @pulumi.getter(name="useCcStyleDefaultRules")
+    def use_cc_style_default_rules(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny, 17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the Anthropic Messages API and false elsewhere.
+        """
+        return pulumi.get(self, "use_cc_style_default_rules")
+
+    @use_cc_style_default_rules.setter
+    def use_cc_style_default_rules(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "use_cc_style_default_rules", value)
+
+
+class GuardrailPolicyModerationConfigArmorClassifierContextArgsDict(TypedDict):
+    additional_properties: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    auto_mode: NotRequired[pulumi.Input[Optional['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeArgsDict']]]
+    v: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    """
+    Not Null
+    """
+
+@pulumi.input_type
+class GuardrailPolicyModerationConfigArmorClassifierContextArgs:
+    def __init__(__self__, *,
+                 additional_properties: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 auto_mode: pulumi.Input[Optional['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeArgs']] = None,
+                 v: pulumi.Input[Optional[_builtins.float]] = None):
+        """
+        :param pulumi.Input[_builtins.float] v: Not Null
+        """
+        if additional_properties is not None:
+            pulumi.set(__self__, "additional_properties", additional_properties)
+        if auto_mode is not None:
+            pulumi.set(__self__, "auto_mode", auto_mode)
+        if v is not None:
+            pulumi.set(__self__, "v", v)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalProperties")
+    def additional_properties(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "additional_properties")
+
+    @additional_properties.setter
+    def additional_properties(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_properties", value)
+
+    @_builtins.property
+    @pulumi.getter(name="autoMode")
+    def auto_mode(self) -> pulumi.Input[Optional['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeArgs']]:
+        return pulumi.get(self, "auto_mode")
+
+    @auto_mode.setter
+    def auto_mode(self, value: pulumi.Input[Optional['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeArgs']]):
+        pulumi.set(self, "auto_mode", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def v(self) -> pulumi.Input[Optional[_builtins.float]]:
+        """
+        Not Null
+        """
+        return pulumi.get(self, "v")
+
+    @v.setter
+    def v(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "v", value)
+
+
+class GuardrailPolicyModerationConfigArmorClassifierContextAutoModeArgsDict(TypedDict):
+    allows: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArgsDict']]]]]
+    environments: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArgsDict']]]]]
+    hard_denies: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArgsDict']]]]]
+    soft_denies: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArgsDict']]]]]
+
+@pulumi.input_type
+class GuardrailPolicyModerationConfigArmorClassifierContextAutoModeArgs:
+    def __init__(__self__, *,
+                 allows: pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArgs']]]] = None,
+                 environments: pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArgs']]]] = None,
+                 hard_denies: pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArgs']]]] = None,
+                 soft_denies: pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArgs']]]] = None):
+        if allows is not None:
+            pulumi.set(__self__, "allows", allows)
+        if environments is not None:
+            pulumi.set(__self__, "environments", environments)
+        if hard_denies is not None:
+            pulumi.set(__self__, "hard_denies", hard_denies)
+        if soft_denies is not None:
+            pulumi.set(__self__, "soft_denies", soft_denies)
+
+    @_builtins.property
+    @pulumi.getter
+    def allows(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArgs']]]]:
+        return pulumi.get(self, "allows")
+
+    @allows.setter
+    def allows(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArgs']]]]):
+        pulumi.set(self, "allows", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def environments(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArgs']]]]:
+        return pulumi.get(self, "environments")
+
+    @environments.setter
+    def environments(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArgs']]]]):
+        pulumi.set(self, "environments", value)
+
+    @_builtins.property
+    @pulumi.getter(name="hardDenies")
+    def hard_denies(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArgs']]]]:
+        return pulumi.get(self, "hard_denies")
+
+    @hard_denies.setter
+    def hard_denies(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArgs']]]]):
+        pulumi.set(self, "hard_denies", value)
+
+    @_builtins.property
+    @pulumi.getter(name="softDenies")
+    def soft_denies(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArgs']]]]:
+        return pulumi.get(self, "soft_denies")
+
+    @soft_denies.setter
+    def soft_denies(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArgs']]]]):
+        pulumi.set(self, "soft_denies", value)
+
+
+class GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArgsDict(TypedDict):
+    armor_rule: NotRequired[pulumi.Input[Optional['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgsDict']]]
+    str: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArgs:
+    def __init__(__self__, *,
+                 armor_rule: pulumi.Input[Optional['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs']] = None,
+                 str: pulumi.Input[Optional[_builtins.str]] = None):
+        if armor_rule is not None:
+            pulumi.set(__self__, "armor_rule", armor_rule)
+        if str is not None:
+            pulumi.set(__self__, "str", str)
+
+    @_builtins.property
+    @pulumi.getter(name="armorRule")
+    def armor_rule(self) -> pulumi.Input[Optional['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs']]:
+        return pulumi.get(self, "armor_rule")
+
+    @armor_rule.setter
+    def armor_rule(self, value: pulumi.Input[Optional['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs']]):
+        pulumi.set(self, "armor_rule", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def str(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "str")
+
+    @str.setter
+    def str(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "str", value)
+
+
+class GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgsDict(TypedDict):
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+    """
+    instructions: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    What the rule matches, written for the classifier. Not Null
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Display name shown in verdict explanations; defaults to the id.
+    """
+    threshold: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    """
+    Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+    """
+
+@pulumi.input_type
+class GuardrailPolicyModerationConfigArmorClassifierContextAutoModeAllowArmorRuleArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 instructions: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 threshold: pulumi.Input[Optional[_builtins.float]] = None):
+        """
+        :param pulumi.Input[_builtins.str] id: Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+        :param pulumi.Input[_builtins.str] instructions: What the rule matches, written for the classifier. Not Null
+        :param pulumi.Input[_builtins.str] name: Display name shown in verdict explanations; defaults to the id.
+        :param pulumi.Input[_builtins.float] threshold: Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+        """
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if instructions is not None:
+            pulumi.set(__self__, "instructions", instructions)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if threshold is not None:
+            pulumi.set(__self__, "threshold", threshold)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def instructions(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        What the rule matches, written for the classifier. Not Null
+        """
+        return pulumi.get(self, "instructions")
+
+    @instructions.setter
+    def instructions(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "instructions", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Display name shown in verdict explanations; defaults to the id.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def threshold(self) -> pulumi.Input[Optional[_builtins.float]]:
+        """
+        Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+        """
+        return pulumi.get(self, "threshold")
+
+    @threshold.setter
+    def threshold(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "threshold", value)
+
+
+class GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArgsDict(TypedDict):
+    armor_environment_entry: NotRequired[pulumi.Input[Optional['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgsDict']]]
+    str: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArgs:
+    def __init__(__self__, *,
+                 armor_environment_entry: pulumi.Input[Optional['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs']] = None,
+                 str: pulumi.Input[Optional[_builtins.str]] = None):
+        if armor_environment_entry is not None:
+            pulumi.set(__self__, "armor_environment_entry", armor_environment_entry)
+        if str is not None:
+            pulumi.set(__self__, "str", str)
+
+    @_builtins.property
+    @pulumi.getter(name="armorEnvironmentEntry")
+    def armor_environment_entry(self) -> pulumi.Input[Optional['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs']]:
+        return pulumi.get(self, "armor_environment_entry")
+
+    @armor_environment_entry.setter
+    def armor_environment_entry(self, value: pulumi.Input[Optional['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs']]):
+        pulumi.set(self, "armor_environment_entry", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def str(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "str")
+
+    @str.setter
+    def str(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "str", value)
+
+
+class GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgsDict(TypedDict):
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Not Null
+    """
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Not Null
+    """
+
+@pulumi.input_type
+class GuardrailPolicyModerationConfigArmorClassifierContextAutoModeEnvironmentArmorEnvironmentEntryArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] name: Not Null
+        :param pulumi.Input[_builtins.str] value: Not Null
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Not Null
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Not Null
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
+class GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArgsDict(TypedDict):
+    armor_rule: NotRequired[pulumi.Input[Optional['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgsDict']]]
+    str: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArgs:
+    def __init__(__self__, *,
+                 armor_rule: pulumi.Input[Optional['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs']] = None,
+                 str: pulumi.Input[Optional[_builtins.str]] = None):
+        if armor_rule is not None:
+            pulumi.set(__self__, "armor_rule", armor_rule)
+        if str is not None:
+            pulumi.set(__self__, "str", str)
+
+    @_builtins.property
+    @pulumi.getter(name="armorRule")
+    def armor_rule(self) -> pulumi.Input[Optional['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs']]:
+        return pulumi.get(self, "armor_rule")
+
+    @armor_rule.setter
+    def armor_rule(self, value: pulumi.Input[Optional['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs']]):
+        pulumi.set(self, "armor_rule", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def str(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "str")
+
+    @str.setter
+    def str(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "str", value)
+
+
+class GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgsDict(TypedDict):
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+    """
+    instructions: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    What the rule matches, written for the classifier. Not Null
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Display name shown in verdict explanations; defaults to the id.
+    """
+    threshold: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    """
+    Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+    """
+
+@pulumi.input_type
+class GuardrailPolicyModerationConfigArmorClassifierContextAutoModeHardDenyArmorRuleArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 instructions: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 threshold: pulumi.Input[Optional[_builtins.float]] = None):
+        """
+        :param pulumi.Input[_builtins.str] id: Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+        :param pulumi.Input[_builtins.str] instructions: What the rule matches, written for the classifier. Not Null
+        :param pulumi.Input[_builtins.str] name: Display name shown in verdict explanations; defaults to the id.
+        :param pulumi.Input[_builtins.float] threshold: Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+        """
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if instructions is not None:
+            pulumi.set(__self__, "instructions", instructions)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if threshold is not None:
+            pulumi.set(__self__, "threshold", threshold)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def instructions(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        What the rule matches, written for the classifier. Not Null
+        """
+        return pulumi.get(self, "instructions")
+
+    @instructions.setter
+    def instructions(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "instructions", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Display name shown in verdict explanations; defaults to the id.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def threshold(self) -> pulumi.Input[Optional[_builtins.float]]:
+        """
+        Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+        """
+        return pulumi.get(self, "threshold")
+
+    @threshold.setter
+    def threshold(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "threshold", value)
+
+
+class GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArgsDict(TypedDict):
+    armor_rule: NotRequired[pulumi.Input[Optional['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgsDict']]]
+    str: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArgs:
+    def __init__(__self__, *,
+                 armor_rule: pulumi.Input[Optional['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs']] = None,
+                 str: pulumi.Input[Optional[_builtins.str]] = None):
+        if armor_rule is not None:
+            pulumi.set(__self__, "armor_rule", armor_rule)
+        if str is not None:
+            pulumi.set(__self__, "str", str)
+
+    @_builtins.property
+    @pulumi.getter(name="armorRule")
+    def armor_rule(self) -> pulumi.Input[Optional['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs']]:
+        return pulumi.get(self, "armor_rule")
+
+    @armor_rule.setter
+    def armor_rule(self, value: pulumi.Input[Optional['GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs']]):
+        pulumi.set(self, "armor_rule", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def str(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "str")
+
+    @str.setter
+    def str(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "str", value)
+
+
+class GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgsDict(TypedDict):
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+    """
+    instructions: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    What the rule matches, written for the classifier. Not Null
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Display name shown in verdict explanations; defaults to the id.
+    """
+    threshold: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    """
+    Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+    """
+
+@pulumi.input_type
+class GuardrailPolicyModerationConfigArmorClassifierContextAutoModeSoftDenyArmorRuleArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 instructions: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 threshold: pulumi.Input[Optional[_builtins.float]] = None):
+        """
+        :param pulumi.Input[_builtins.str] id: Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+        :param pulumi.Input[_builtins.str] instructions: What the rule matches, written for the classifier. Not Null
+        :param pulumi.Input[_builtins.str] name: Display name shown in verdict explanations; defaults to the id.
+        :param pulumi.Input[_builtins.float] threshold: Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+        """
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if instructions is not None:
+            pulumi.set(__self__, "instructions", instructions)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if threshold is not None:
+            pulumi.set(__self__, "threshold", threshold)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Stable id, unique within its source; reported as the deciding rule when it fires. Not Null
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def instructions(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        What the rule matches, written for the classifier. Not Null
+        """
+        return pulumi.get(self, "instructions")
+
+    @instructions.setter
+    def instructions(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "instructions", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Display name shown in verdict explanations; defaults to the id.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def threshold(self) -> pulumi.Input[Optional[_builtins.float]]:
+        """
+        Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
+        """
+        return pulumi.get(self, "threshold")
+
+    @threshold.setter
+    def threshold(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "threshold", value)
+
+
+class GuardrailPolicyModerationConfigContentFilterArgsDict(TypedDict):
+    action: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Not Null; must be one of ["redact", "block", "flag"]
+    """
+    label: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    pattern: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Not Null
+    """
+
+@pulumi.input_type
+class GuardrailPolicyModerationConfigContentFilterArgs:
+    def __init__(__self__, *,
+                 action: pulumi.Input[Optional[_builtins.str]] = None,
+                 label: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 pattern: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] action: Not Null; must be one of ["redact", "block", "flag"]
+        :param pulumi.Input[_builtins.str] pattern: Not Null
+        """
+        if action is not None:
+            pulumi.set(__self__, "action", action)
+        if label is not None:
+            pulumi.set(__self__, "label", label)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if pattern is not None:
+            pulumi.set(__self__, "pattern", pattern)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Not Null; must be one of ["redact", "block", "flag"]
+        """
+        return pulumi.get(self, "action")
+
+    @action.setter
+    def action(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "action", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def label(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "label")
+
+    @label.setter
+    def label(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "label", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def pattern(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Not Null
+        """
+        return pulumi.get(self, "pattern")
+
+    @pattern.setter
+    def pattern(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "pattern", value)
+
+
+class GuardrailPolicyModerationConfigContentFilterBuiltinArgsDict(TypedDict):
+    action: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Not Null; must be one of ["redact", "block", "flag"]
+    """
+    label: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    scan_scope: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    must be one of ["user_only", "all_messages"]
+    """
+    slug: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Not Null; must be one of ["email", "phone", "ssn", "credit-card", "ip-address", "secrets", "person-name", "address", "regex-prompt-injection"]
+    """
+
+@pulumi.input_type
+class GuardrailPolicyModerationConfigContentFilterBuiltinArgs:
+    def __init__(__self__, *,
+                 action: pulumi.Input[Optional[_builtins.str]] = None,
+                 label: pulumi.Input[Optional[_builtins.str]] = None,
+                 scan_scope: pulumi.Input[Optional[_builtins.str]] = None,
+                 slug: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] action: Not Null; must be one of ["redact", "block", "flag"]
+        :param pulumi.Input[_builtins.str] scan_scope: must be one of ["user_only", "all_messages"]
+        :param pulumi.Input[_builtins.str] slug: Not Null; must be one of ["email", "phone", "ssn", "credit-card", "ip-address", "secrets", "person-name", "address", "regex-prompt-injection"]
+        """
+        if action is not None:
+            pulumi.set(__self__, "action", action)
+        if label is not None:
+            pulumi.set(__self__, "label", label)
+        if scan_scope is not None:
+            pulumi.set(__self__, "scan_scope", scan_scope)
+        if slug is not None:
+            pulumi.set(__self__, "slug", slug)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Not Null; must be one of ["redact", "block", "flag"]
+        """
+        return pulumi.get(self, "action")
+
+    @action.setter
+    def action(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "action", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def label(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "label")
+
+    @label.setter
+    def label(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "label", value)
+
+    @_builtins.property
+    @pulumi.getter(name="scanScope")
+    def scan_scope(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        must be one of ["user_only", "all_messages"]
+        """
+        return pulumi.get(self, "scan_scope")
+
+    @scan_scope.setter
+    def scan_scope(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "scan_scope", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def slug(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Not Null; must be one of ["email", "phone", "ssn", "credit-card", "ip-address", "secrets", "person-name", "address", "regex-prompt-injection"]
         """
         return pulumi.get(self, "slug")
 
@@ -2802,7 +5833,7 @@ class ObservabilityDestinationFilterRulesGroupArgs:
 class ObservabilityDestinationFilterRulesGroupRuleArgsDict(TypedDict):
     field: pulumi.Input[_builtins.str]
     """
-    must be one of ["model", "provider", "session_id", "user_id", "api_key_name", "finish_reason", "input", "output", "total_cost", "total_tokens", "prompt_tokens", "completion_tokens"]
+    must be one of ["model", "provider", "session_id", "user_id", "api_key_name", "finish_reason", "zdr_enforced", "input", "output", "total_cost", "total_tokens", "prompt_tokens", "completion_tokens"]
     """
     operator: pulumi.Input[_builtins.str]
     """
@@ -2817,7 +5848,7 @@ class ObservabilityDestinationFilterRulesGroupRuleArgs:
                  operator: pulumi.Input[_builtins.str],
                  value: pulumi.Input[Optional['ObservabilityDestinationFilterRulesGroupRuleValueArgs']] = None):
         """
-        :param pulumi.Input[_builtins.str] field: must be one of ["model", "provider", "session_id", "user_id", "api_key_name", "finish_reason", "input", "output", "total_cost", "total_tokens", "prompt_tokens", "completion_tokens"]
+        :param pulumi.Input[_builtins.str] field: must be one of ["model", "provider", "session_id", "user_id", "api_key_name", "finish_reason", "zdr_enforced", "input", "output", "total_cost", "total_tokens", "prompt_tokens", "completion_tokens"]
         :param pulumi.Input[_builtins.str] operator: must be one of ["equals", "not_equals", "contains", "not_contains", "regex", "starts_with", "ends_with", "gt", "lt", "gte", "lte", "exists", "not_exists"]
         """
         pulumi.set(__self__, "field", field)
@@ -2829,7 +5860,7 @@ class ObservabilityDestinationFilterRulesGroupRuleArgs:
     @pulumi.getter
     def field(self) -> pulumi.Input[_builtins.str]:
         """
-        must be one of ["model", "provider", "session_id", "user_id", "api_key_name", "finish_reason", "input", "output", "total_cost", "total_tokens", "prompt_tokens", "completion_tokens"]
+        must be one of ["model", "provider", "session_id", "user_id", "api_key_name", "finish_reason", "zdr_enforced", "input", "output", "total_cost", "total_tokens", "prompt_tokens", "completion_tokens"]
         """
         return pulumi.get(self, "field")
 
@@ -7507,7 +10538,7 @@ class ObservabilityDestinationS3ConfigArgsDict(TypedDict):
     access_key_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     auth_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys. Default: "access_keys"
+    IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys.
     """
     bucket_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     endpoint: NotRequired[pulumi.Input[Optional[_builtins.str]]]
@@ -7524,7 +10555,7 @@ class ObservabilityDestinationS3ConfigArgsDict(TypedDict):
     """
     path_template: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
+    Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
     """
     prefix: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     provider: NotRequired[pulumi.Input[Optional[_builtins.str]]]
@@ -7559,11 +10590,11 @@ class ObservabilityDestinationS3ConfigArgs:
                  secret_access_key: pulumi.Input[Optional[_builtins.str]] = None,
                  session_token: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] auth_mode: IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys. Default: "access_keys"
+        :param pulumi.Input[_builtins.str] auth_mode: IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys.
         :param pulumi.Input[_builtins.str] endpoint: Only for S3-compatible services like Cloudflare R2 (https://account-id.r2.cloudflarestorage.com) or MinIO. Leave blank for standard AWS S3.
         :param pulumi.Input[_builtins.str] external_id: Generated by OpenRouter when you save. Require it as sts:ExternalId in your role's trust policy.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] headers: Custom HTTP headers to include in requests to this destination.
-        :param pulumi.Input[_builtins.str] path_template: Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
+        :param pulumi.Input[_builtins.str] path_template: Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
         :param pulumi.Input[_builtins.str] provider: The object storage service that hosts the bucket. AWS S3 supports IAM role authentication; the other providers use access keys.
         :param pulumi.Input[_builtins.str] region: Required for IAM role authentication. With access keys, AWS S3 detects the bucket region when you leave this blank.
         :param pulumi.Input[_builtins.str] role_arn: The IAM role in your account that OpenRouter assumes. Its trust policy must allow sts:AssumeRole from arn:aws:iam::536697249728:role/openrouter-broadcast-exporter and require the external ID below, and its permissions must allow s3:PutObject on the bucket and prefix (plus kms:GenerateDataKey for SSE-KMS buckets).
@@ -7608,7 +10639,7 @@ class ObservabilityDestinationS3ConfigArgs:
     @pulumi.getter(name="authMode")
     def auth_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys. Default: "access_keys"
+        IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys.
         """
         return pulumi.get(self, "auth_mode")
 
@@ -7665,7 +10696,7 @@ class ObservabilityDestinationS3ConfigArgs:
     @pulumi.getter(name="pathTemplate")
     def path_template(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
+        Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
         """
         return pulumi.get(self, "path_template")
 
@@ -10059,6 +13090,75 @@ class ObservabilityDestinationWebhookFilterRulesGroupRuleValueArgs:
         pulumi.set(self, "str", value)
 
 
+class OrganizationSettingsApiKeyTagPolicyArgsDict(TypedDict):
+    is_admin_defined_keys_only: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys. Not Null
+    """
+    is_tags_required_on_new_keys: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`. Not Null
+    """
+    required_tag_keys: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization's own required keys. Not Null
+    """
+
+@pulumi.input_type
+class OrganizationSettingsApiKeyTagPolicyArgs:
+    def __init__(__self__, *,
+                 is_admin_defined_keys_only: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_tags_required_on_new_keys: pulumi.Input[Optional[_builtins.bool]] = None,
+                 required_tag_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] is_admin_defined_keys_only: When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys. Not Null
+        :param pulumi.Input[_builtins.bool] is_tags_required_on_new_keys: When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`. Not Null
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] required_tag_keys: Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization's own required keys. Not Null
+        """
+        if is_admin_defined_keys_only is not None:
+            pulumi.set(__self__, "is_admin_defined_keys_only", is_admin_defined_keys_only)
+        if is_tags_required_on_new_keys is not None:
+            pulumi.set(__self__, "is_tags_required_on_new_keys", is_tags_required_on_new_keys)
+        if required_tag_keys is not None:
+            pulumi.set(__self__, "required_tag_keys", required_tag_keys)
+
+    @_builtins.property
+    @pulumi.getter(name="isAdminDefinedKeysOnly")
+    def is_admin_defined_keys_only(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys. Not Null
+        """
+        return pulumi.get(self, "is_admin_defined_keys_only")
+
+    @is_admin_defined_keys_only.setter
+    def is_admin_defined_keys_only(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_admin_defined_keys_only", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isTagsRequiredOnNewKeys")
+    def is_tags_required_on_new_keys(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`. Not Null
+        """
+        return pulumi.get(self, "is_tags_required_on_new_keys")
+
+    @is_tags_required_on_new_keys.setter
+    def is_tags_required_on_new_keys(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_tags_required_on_new_keys", value)
+
+    @_builtins.property
+    @pulumi.getter(name="requiredTagKeys")
+    def required_tag_keys(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization's own required keys. Not Null
+        """
+        return pulumi.get(self, "required_tag_keys")
+
+    @required_tag_keys.setter
+    def required_tag_keys(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "required_tag_keys", value)
+
+
 class PrivateEndpointActivateArgsDict(TypedDict):
     workspace_id: pulumi.Input[_builtins.str]
     """
@@ -10195,6 +13295,10 @@ class PrivateEndpointSettingsArgsDict(TypedDict):
     """
     Longest prompt, in tokens. `null` means no cap below the context length. Cannot exceed `context_length`, or the model context length while `context_length` is `null`.
     """
+    prompt_caching: NotRequired[pulumi.Input[Optional['PrivateEndpointSettingsPromptCachingArgsDict']]]
+    """
+    Change only the named prompt-caching flags; omitted flags keep their stored value.
+    """
     quantization: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Weight precision the deployment runs at; `unknown` when not stated. must be one of ["int4", "int8", "fp4", "mxfp4", "nvfp4", "fp6", "fp8", "mxfp8", "fp16", "bf16", "fp32", "unknown"]
@@ -10211,6 +13315,7 @@ class PrivateEndpointSettingsArgs:
                  inputs: pulumi.Input[Optional['PrivateEndpointSettingsInputsArgs']] = None,
                  max_completion_tokens: pulumi.Input[Optional[_builtins.int]] = None,
                  max_prompt_tokens: pulumi.Input[Optional[_builtins.int]] = None,
+                 prompt_caching: pulumi.Input[Optional['PrivateEndpointSettingsPromptCachingArgs']] = None,
                  quantization: pulumi.Input[Optional[_builtins.str]] = None,
                  reasoning: pulumi.Input[Optional['PrivateEndpointSettingsReasoningArgs']] = None,
                  tool_choice: pulumi.Input[Optional['PrivateEndpointSettingsToolChoiceArgs']] = None):
@@ -10219,6 +13324,7 @@ class PrivateEndpointSettingsArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] excluded_parameters: Request parameters the upstream rejects even though the model supports them; requests using one do not route here. Cannot name a tested parameter.
         :param pulumi.Input[_builtins.int] max_completion_tokens: Longest completion the upstream returns, in tokens. `null` means the model default applies.
         :param pulumi.Input[_builtins.int] max_prompt_tokens: Longest prompt, in tokens. `null` means no cap below the context length. Cannot exceed `context_length`, or the model context length while `context_length` is `null`.
+        :param pulumi.Input['PrivateEndpointSettingsPromptCachingArgs'] prompt_caching: Change only the named prompt-caching flags; omitted flags keep their stored value.
         :param pulumi.Input[_builtins.str] quantization: Weight precision the deployment runs at; `unknown` when not stated. must be one of ["int4", "int8", "fp4", "mxfp4", "nvfp4", "fp6", "fp8", "mxfp8", "fp16", "bf16", "fp32", "unknown"]
         """
         if completions is not None:
@@ -10233,6 +13339,8 @@ class PrivateEndpointSettingsArgs:
             pulumi.set(__self__, "max_completion_tokens", max_completion_tokens)
         if max_prompt_tokens is not None:
             pulumi.set(__self__, "max_prompt_tokens", max_prompt_tokens)
+        if prompt_caching is not None:
+            pulumi.set(__self__, "prompt_caching", prompt_caching)
         if quantization is not None:
             pulumi.set(__self__, "quantization", quantization)
         if reasoning is not None:
@@ -10305,6 +13413,18 @@ class PrivateEndpointSettingsArgs:
     @max_prompt_tokens.setter
     def max_prompt_tokens(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "max_prompt_tokens", value)
+
+    @_builtins.property
+    @pulumi.getter(name="promptCaching")
+    def prompt_caching(self) -> pulumi.Input[Optional['PrivateEndpointSettingsPromptCachingArgs']]:
+        """
+        Change only the named prompt-caching flags; omitted flags keep their stored value.
+        """
+        return pulumi.get(self, "prompt_caching")
+
+    @prompt_caching.setter
+    def prompt_caching(self, value: pulumi.Input[Optional['PrivateEndpointSettingsPromptCachingArgs']]):
+        pulumi.set(self, "prompt_caching", value)
 
     @_builtins.property
     @pulumi.getter
@@ -10495,6 +13615,55 @@ class PrivateEndpointSettingsInputsArgs:
         pulumi.set(self, "image_urls", value)
 
 
+class PrivateEndpointSettingsPromptCachingArgsDict(TypedDict):
+    cache_control: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Forward top-level, message, and tool cache_control markers. Defaults on after endpoint validation accepts these fields; otherwise off. Set false to opt out, or true to declare support explicitly.
+    """
+    prompt_cache_key: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
+    """
+
+@pulumi.input_type
+class PrivateEndpointSettingsPromptCachingArgs:
+    def __init__(__self__, *,
+                 cache_control: pulumi.Input[Optional[_builtins.bool]] = None,
+                 prompt_cache_key: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] cache_control: Forward top-level, message, and tool cache_control markers. Defaults on after endpoint validation accepts these fields; otherwise off. Set false to opt out, or true to declare support explicitly.
+        :param pulumi.Input[_builtins.bool] prompt_cache_key: Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
+        """
+        if cache_control is not None:
+            pulumi.set(__self__, "cache_control", cache_control)
+        if prompt_cache_key is not None:
+            pulumi.set(__self__, "prompt_cache_key", prompt_cache_key)
+
+    @_builtins.property
+    @pulumi.getter(name="cacheControl")
+    def cache_control(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Forward top-level, message, and tool cache_control markers. Defaults on after endpoint validation accepts these fields; otherwise off. Set false to opt out, or true to declare support explicitly.
+        """
+        return pulumi.get(self, "cache_control")
+
+    @cache_control.setter
+    def cache_control(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "cache_control", value)
+
+    @_builtins.property
+    @pulumi.getter(name="promptCacheKey")
+    def prompt_cache_key(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
+        """
+        return pulumi.get(self, "prompt_cache_key")
+
+    @prompt_cache_key.setter
+    def prompt_cache_key(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "prompt_cache_key", value)
+
+
 class PrivateEndpointSettingsReasoningArgsDict(TypedDict):
     return_mechanism: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -10633,6 +13802,95 @@ class PrivateEndpointSettingsToolChoiceArgs:
         pulumi.set(self, "required", value)
 
 
+class WorkspaceApiKeyTagPolicyArgsDict(TypedDict):
+    effective_required_tag_keys: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.
+    """
+    is_admin_defined_keys_only: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
+    """
+    is_tags_required_on_new_keys: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`.
+    """
+    required_tag_keys: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization's own required keys.
+    """
+
+@pulumi.input_type
+class WorkspaceApiKeyTagPolicyArgs:
+    def __init__(__self__, *,
+                 effective_required_tag_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 is_admin_defined_keys_only: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_tags_required_on_new_keys: pulumi.Input[Optional[_builtins.bool]] = None,
+                 required_tag_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] effective_required_tag_keys: Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.
+        :param pulumi.Input[_builtins.bool] is_admin_defined_keys_only: When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
+        :param pulumi.Input[_builtins.bool] is_tags_required_on_new_keys: When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] required_tag_keys: Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization's own required keys.
+        """
+        if effective_required_tag_keys is not None:
+            pulumi.set(__self__, "effective_required_tag_keys", effective_required_tag_keys)
+        if is_admin_defined_keys_only is not None:
+            pulumi.set(__self__, "is_admin_defined_keys_only", is_admin_defined_keys_only)
+        if is_tags_required_on_new_keys is not None:
+            pulumi.set(__self__, "is_tags_required_on_new_keys", is_tags_required_on_new_keys)
+        if required_tag_keys is not None:
+            pulumi.set(__self__, "required_tag_keys", required_tag_keys)
+
+    @_builtins.property
+    @pulumi.getter(name="effectiveRequiredTagKeys")
+    def effective_required_tag_keys(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.
+        """
+        return pulumi.get(self, "effective_required_tag_keys")
+
+    @effective_required_tag_keys.setter
+    def effective_required_tag_keys(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "effective_required_tag_keys", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isAdminDefinedKeysOnly")
+    def is_admin_defined_keys_only(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
+        """
+        return pulumi.get(self, "is_admin_defined_keys_only")
+
+    @is_admin_defined_keys_only.setter
+    def is_admin_defined_keys_only(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_admin_defined_keys_only", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isTagsRequiredOnNewKeys")
+    def is_tags_required_on_new_keys(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`.
+        """
+        return pulumi.get(self, "is_tags_required_on_new_keys")
+
+    @is_tags_required_on_new_keys.setter
+    def is_tags_required_on_new_keys(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_tags_required_on_new_keys", value)
+
+    @_builtins.property
+    @pulumi.getter(name="requiredTagKeys")
+    def required_tag_keys(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization's own required keys.
+        """
+        return pulumi.get(self, "required_tag_keys")
+
+    @required_tag_keys.setter
+    def required_tag_keys(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "required_tag_keys", value)
+
+
 class WorkspaceDefaultGuardrailContentFilterArgsDict(TypedDict):
     action: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -10646,6 +13904,10 @@ class WorkspaceDefaultGuardrailContentFilterArgsDict(TypedDict):
     """
     Optional label used in redaction placeholders or error messages
     """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Optional name for this pattern, reported in guardrail events as `custom_patterns_detected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+    """
     pattern: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A regex pattern to match against request content. Not Null
@@ -10657,11 +13919,13 @@ class WorkspaceDefaultGuardrailContentFilterArgs:
                  action: pulumi.Input[Optional[_builtins.str]] = None,
                  is_enforced: pulumi.Input[Optional[_builtins.bool]] = None,
                  label: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
                  pattern: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] action: Action taken when the pattern matches. Not Null; must be one of ["redact", "block", "flag"]
         :param pulumi.Input[_builtins.bool] is_enforced: Whether inference applies this pattern. False for a pattern saved before pattern validation that is too complex to run safely; it is kept but skipped until replaced.
         :param pulumi.Input[_builtins.str] label: Optional label used in redaction placeholders or error messages
+        :param pulumi.Input[_builtins.str] name: Optional name for this pattern, reported in guardrail events as `custom_patterns_detected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
         :param pulumi.Input[_builtins.str] pattern: A regex pattern to match against request content. Not Null
         """
         if action is not None:
@@ -10670,6 +13934,8 @@ class WorkspaceDefaultGuardrailContentFilterArgs:
             pulumi.set(__self__, "is_enforced", is_enforced)
         if label is not None:
             pulumi.set(__self__, "label", label)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
         if pattern is not None:
             pulumi.set(__self__, "pattern", pattern)
 
@@ -10708,6 +13974,18 @@ class WorkspaceDefaultGuardrailContentFilterArgs:
     @label.setter
     def label(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "label", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Optional name for this pattern, reported in guardrail events as `custom_patterns_detected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
@@ -10813,5 +14091,467 @@ class WorkspaceDefaultGuardrailContentFilterBuiltinArgs:
     @slug.setter
     def slug(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "slug", value)
+
+
+class WorkspaceRoutingConfigDefaultArgsDict(TypedDict):
+    provider: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Provider slug for a single route.
+    """
+    splits: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['WorkspaceRoutingConfigDefaultSplitArgsDict']]]]]
+    """
+    Traffic split members in order.
+    """
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Route type for a single route: `public`, `byok`, or `onprem`.
+    """
+
+@pulumi.input_type
+class WorkspaceRoutingConfigDefaultArgs:
+    def __init__(__self__, *,
+                 provider: pulumi.Input[Optional[_builtins.str]] = None,
+                 splits: pulumi.Input[Optional[Sequence[pulumi.Input['WorkspaceRoutingConfigDefaultSplitArgs']]]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] provider: Provider slug for a single route.
+        :param pulumi.Input[Sequence[pulumi.Input['WorkspaceRoutingConfigDefaultSplitArgs']]] splits: Traffic split members in order.
+        :param pulumi.Input[_builtins.str] type: Route type for a single route: `public`, `byok`, or `onprem`.
+        """
+        if provider is not None:
+            pulumi.set(__self__, "provider", provider)
+        if splits is not None:
+            pulumi.set(__self__, "splits", splits)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def provider(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Provider slug for a single route.
+        """
+        return pulumi.get(self, "provider")
+
+    @provider.setter
+    def provider(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "provider", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def splits(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['WorkspaceRoutingConfigDefaultSplitArgs']]]]:
+        """
+        Traffic split members in order.
+        """
+        return pulumi.get(self, "splits")
+
+    @splits.setter
+    def splits(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['WorkspaceRoutingConfigDefaultSplitArgs']]]]):
+        pulumi.set(self, "splits", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Route type for a single route: `public`, `byok`, or `onprem`.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class WorkspaceRoutingConfigDefaultSplitArgsDict(TypedDict):
+    provider: pulumi.Input[_builtins.str]
+    """
+    Provider slug.
+    """
+    share: pulumi.Input[_builtins.int]
+    """
+    Percentage of traffic to send to this member. Use an integer from 1 to 99.
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    Route type: `public`, `byok`, or `onprem`.
+    """
+
+@pulumi.input_type
+class WorkspaceRoutingConfigDefaultSplitArgs:
+    def __init__(__self__, *,
+                 provider: pulumi.Input[_builtins.str],
+                 share: pulumi.Input[_builtins.int],
+                 type: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] provider: Provider slug.
+        :param pulumi.Input[_builtins.int] share: Percentage of traffic to send to this member. Use an integer from 1 to 99.
+        :param pulumi.Input[_builtins.str] type: Route type: `public`, `byok`, or `onprem`.
+        """
+        pulumi.set(__self__, "provider", provider)
+        pulumi.set(__self__, "share", share)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def provider(self) -> pulumi.Input[_builtins.str]:
+        """
+        Provider slug.
+        """
+        return pulumi.get(self, "provider")
+
+    @provider.setter
+    def provider(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "provider", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def share(self) -> pulumi.Input[_builtins.int]:
+        """
+        Percentage of traffic to send to this member. Use an integer from 1 to 99.
+        """
+        return pulumi.get(self, "share")
+
+    @share.setter
+    def share(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "share", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        Route type: `public`, `byok`, or `onprem`.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+
+class WorkspaceRoutingConfigModelsArgsDict(TypedDict):
+    entries: pulumi.Input[Sequence[pulumi.Input['WorkspaceRoutingConfigModelsEntryArgsDict']]]
+    """
+    Ordered provider list for the model.
+    """
+
+@pulumi.input_type
+class WorkspaceRoutingConfigModelsArgs:
+    def __init__(__self__, *,
+                 entries: pulumi.Input[Sequence[pulumi.Input['WorkspaceRoutingConfigModelsEntryArgs']]]):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input['WorkspaceRoutingConfigModelsEntryArgs']]] entries: Ordered provider list for the model.
+        """
+        pulumi.set(__self__, "entries", entries)
+
+    @_builtins.property
+    @pulumi.getter
+    def entries(self) -> pulumi.Input[Sequence[pulumi.Input['WorkspaceRoutingConfigModelsEntryArgs']]]:
+        """
+        Ordered provider list for the model.
+        """
+        return pulumi.get(self, "entries")
+
+    @entries.setter
+    def entries(self, value: pulumi.Input[Sequence[pulumi.Input['WorkspaceRoutingConfigModelsEntryArgs']]]):
+        pulumi.set(self, "entries", value)
+
+
+class WorkspaceRoutingConfigModelsEntryArgsDict(TypedDict):
+    provider: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Provider slug for a single route.
+    """
+    splits: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['WorkspaceRoutingConfigModelsEntrySplitArgsDict']]]]]
+    """
+    Traffic split members in order.
+    """
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Route type for a single route: `public`, `byok`, or `onprem`.
+    """
+
+@pulumi.input_type
+class WorkspaceRoutingConfigModelsEntryArgs:
+    def __init__(__self__, *,
+                 provider: pulumi.Input[Optional[_builtins.str]] = None,
+                 splits: pulumi.Input[Optional[Sequence[pulumi.Input['WorkspaceRoutingConfigModelsEntrySplitArgs']]]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] provider: Provider slug for a single route.
+        :param pulumi.Input[Sequence[pulumi.Input['WorkspaceRoutingConfigModelsEntrySplitArgs']]] splits: Traffic split members in order.
+        :param pulumi.Input[_builtins.str] type: Route type for a single route: `public`, `byok`, or `onprem`.
+        """
+        if provider is not None:
+            pulumi.set(__self__, "provider", provider)
+        if splits is not None:
+            pulumi.set(__self__, "splits", splits)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def provider(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Provider slug for a single route.
+        """
+        return pulumi.get(self, "provider")
+
+    @provider.setter
+    def provider(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "provider", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def splits(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['WorkspaceRoutingConfigModelsEntrySplitArgs']]]]:
+        """
+        Traffic split members in order.
+        """
+        return pulumi.get(self, "splits")
+
+    @splits.setter
+    def splits(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['WorkspaceRoutingConfigModelsEntrySplitArgs']]]]):
+        pulumi.set(self, "splits", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Route type for a single route: `public`, `byok`, or `onprem`.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class WorkspaceRoutingConfigModelsEntrySplitArgsDict(TypedDict):
+    provider: pulumi.Input[_builtins.str]
+    """
+    Provider slug.
+    """
+    share: pulumi.Input[_builtins.int]
+    """
+    Percentage of traffic to send to this member. Use an integer from 1 to 99.
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    Route type: `public`, `byok`, or `onprem`.
+    """
+
+@pulumi.input_type
+class WorkspaceRoutingConfigModelsEntrySplitArgs:
+    def __init__(__self__, *,
+                 provider: pulumi.Input[_builtins.str],
+                 share: pulumi.Input[_builtins.int],
+                 type: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] provider: Provider slug.
+        :param pulumi.Input[_builtins.int] share: Percentage of traffic to send to this member. Use an integer from 1 to 99.
+        :param pulumi.Input[_builtins.str] type: Route type: `public`, `byok`, or `onprem`.
+        """
+        pulumi.set(__self__, "provider", provider)
+        pulumi.set(__self__, "share", share)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def provider(self) -> pulumi.Input[_builtins.str]:
+        """
+        Provider slug.
+        """
+        return pulumi.get(self, "provider")
+
+    @provider.setter
+    def provider(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "provider", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def share(self) -> pulumi.Input[_builtins.int]:
+        """
+        Percentage of traffic to send to this member. Use an integer from 1 to 99.
+        """
+        return pulumi.get(self, "share")
+
+    @share.setter
+    def share(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "share", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        Route type: `public`, `byok`, or `onprem`.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+
+class WorkspaceRoutingConfigProblemArgsDict(TypedDict):
+    code: pulumi.Input[_builtins.str]
+    entry: pulumi.Input['WorkspaceRoutingConfigProblemEntryArgsDict']
+    list: pulumi.Input['WorkspaceRoutingConfigProblemListArgsDict']
+    model: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class WorkspaceRoutingConfigProblemArgs:
+    def __init__(__self__, *,
+                 code: pulumi.Input[_builtins.str],
+                 entry: pulumi.Input['WorkspaceRoutingConfigProblemEntryArgs'],
+                 list: pulumi.Input['WorkspaceRoutingConfigProblemListArgs'],
+                 model: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "code", code)
+        pulumi.set(__self__, "entry", entry)
+        pulumi.set(__self__, "list", list)
+        pulumi.set(__self__, "model", model)
+
+    @_builtins.property
+    @pulumi.getter
+    def code(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "code")
+
+    @code.setter
+    def code(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "code", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def entry(self) -> pulumi.Input['WorkspaceRoutingConfigProblemEntryArgs']:
+        return pulumi.get(self, "entry")
+
+    @entry.setter
+    def entry(self, value: pulumi.Input['WorkspaceRoutingConfigProblemEntryArgs']):
+        pulumi.set(self, "entry", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def list(self) -> pulumi.Input['WorkspaceRoutingConfigProblemListArgs']:
+        return pulumi.get(self, "list")
+
+    @list.setter
+    def list(self, value: pulumi.Input['WorkspaceRoutingConfigProblemListArgs']):
+        pulumi.set(self, "list", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def model(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "model")
+
+    @model.setter
+    def model(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "model", value)
+
+
+class WorkspaceRoutingConfigProblemEntryArgsDict(TypedDict):
+    provider: pulumi.Input[_builtins.str]
+    type: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class WorkspaceRoutingConfigProblemEntryArgs:
+    def __init__(__self__, *,
+                 provider: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "provider", provider)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def provider(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "provider")
+
+    @provider.setter
+    def provider(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "provider", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+
+class WorkspaceRoutingConfigProblemListArgsDict(TypedDict):
+    key: pulumi.Input[_builtins.str]
+    level: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class WorkspaceRoutingConfigProblemListArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[_builtins.str],
+                 level: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "level", level)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def level(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "level")
+
+    @level.setter
+    def level(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "level", value)
+
+
+class WorkspaceRoutingConfigRequestOverridesArgsDict(TypedDict):
+    default_action: pulumi.Input[_builtins.str]
+    """
+    Action for a routing field that has no rule in `fields`. Use `ignore` or `reject`.
+    """
+    fields: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]
+    """
+    Action for each named routing field. Use `allow`, `ignore`, or `reject`. Use an empty map to apply `default_action` to every field.
+    """
+
+@pulumi.input_type
+class WorkspaceRoutingConfigRequestOverridesArgs:
+    def __init__(__self__, *,
+                 default_action: pulumi.Input[_builtins.str],
+                 fields: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]):
+        """
+        :param pulumi.Input[_builtins.str] default_action: Action for a routing field that has no rule in `fields`. Use `ignore` or `reject`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] fields: Action for each named routing field. Use `allow`, `ignore`, or `reject`. Use an empty map to apply `default_action` to every field.
+        """
+        pulumi.set(__self__, "default_action", default_action)
+        pulumi.set(__self__, "fields", fields)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultAction")
+    def default_action(self) -> pulumi.Input[_builtins.str]:
+        """
+        Action for a routing field that has no rule in `fields`. Use `ignore` or `reject`.
+        """
+        return pulumi.get(self, "default_action")
+
+    @default_action.setter
+    def default_action(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "default_action", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def fields(self) -> pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]:
+        """
+        Action for each named routing field. Use `allow`, `ignore`, or `reject`. Use an empty map to apply `default_action` to every field.
+        """
+        return pulumi.get(self, "fields")
+
+    @fields.setter
+    def fields(self, value: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "fields", value)
 
 

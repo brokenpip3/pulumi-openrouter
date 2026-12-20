@@ -28,29 +28,30 @@ type LookupApiKeyArgs struct {
 
 // A collection of values returned by getApiKey.
 type LookupApiKeyResult struct {
-	ByokUsage          float64 `pulumi:"byokUsage"`
-	ByokUsageDaily     float64 `pulumi:"byokUsageDaily"`
-	ByokUsageMonthly   float64 `pulumi:"byokUsageMonthly"`
-	ByokUsageWeekly    float64 `pulumi:"byokUsageWeekly"`
-	CreatedAt          string  `pulumi:"createdAt"`
-	CreatorUserId      string  `pulumi:"creatorUserId"`
-	Disabled           bool    `pulumi:"disabled"`
-	ExpiresAt          string  `pulumi:"expiresAt"`
-	ExternalUser       string  `pulumi:"externalUser"`
-	Hash               string  `pulumi:"hash"`
-	IncludeByokInLimit bool    `pulumi:"includeByokInLimit"`
-	Label              string  `pulumi:"label"`
-	LastUsedAt         string  `pulumi:"lastUsedAt"`
-	Limit              float64 `pulumi:"limit"`
-	LimitRemaining     float64 `pulumi:"limitRemaining"`
-	LimitReset         string  `pulumi:"limitReset"`
-	Name               string  `pulumi:"name"`
-	UpdatedAt          string  `pulumi:"updatedAt"`
-	Usage              float64 `pulumi:"usage"`
-	UsageDaily         float64 `pulumi:"usageDaily"`
-	UsageMonthly       float64 `pulumi:"usageMonthly"`
-	UsageWeekly        float64 `pulumi:"usageWeekly"`
-	WorkspaceId        string  `pulumi:"workspaceId"`
+	ByokUsage          float64        `pulumi:"byokUsage"`
+	ByokUsageDaily     float64        `pulumi:"byokUsageDaily"`
+	ByokUsageMonthly   float64        `pulumi:"byokUsageMonthly"`
+	ByokUsageWeekly    float64        `pulumi:"byokUsageWeekly"`
+	CreatedAt          string         `pulumi:"createdAt"`
+	CreatorUserId      string         `pulumi:"creatorUserId"`
+	Disabled           bool           `pulumi:"disabled"`
+	ExpiresAt          string         `pulumi:"expiresAt"`
+	ExternalUser       string         `pulumi:"externalUser"`
+	Hash               string         `pulumi:"hash"`
+	IncludeByokInLimit bool           `pulumi:"includeByokInLimit"`
+	Label              string         `pulumi:"label"`
+	LastUsedAt         string         `pulumi:"lastUsedAt"`
+	Limit              float64        `pulumi:"limit"`
+	LimitRemaining     float64        `pulumi:"limitRemaining"`
+	LimitReset         string         `pulumi:"limitReset"`
+	Name               string         `pulumi:"name"`
+	Tags               []GetApiKeyTag `pulumi:"tags"`
+	UpdatedAt          string         `pulumi:"updatedAt"`
+	Usage              float64        `pulumi:"usage"`
+	UsageDaily         float64        `pulumi:"usageDaily"`
+	UsageMonthly       float64        `pulumi:"usageMonthly"`
+	UsageWeekly        float64        `pulumi:"usageWeekly"`
+	WorkspaceId        string         `pulumi:"workspaceId"`
 }
 
 func LookupApiKeyOutput(ctx *pulumi.Context, args LookupApiKeyOutputArgs, opts ...pulumi.InvokeOption) LookupApiKeyResultOutput {
@@ -148,6 +149,10 @@ func (o LookupApiKeyResultOutput) LimitReset() pulumi.StringOutput {
 
 func (o LookupApiKeyResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupApiKeyResult) string { return v.Name }).(pulumi.StringOutput)
+}
+
+func (o LookupApiKeyResultOutput) Tags() GetApiKeyTagArrayOutput {
+	return o.ApplyT(func(v LookupApiKeyResult) []GetApiKeyTag { return v.Tags }).(GetApiKeyTagArrayOutput)
 }
 
 func (o LookupApiKeyResultOutput) UpdatedAt() pulumi.StringOutput {

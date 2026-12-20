@@ -21,7 +21,9 @@ __all__ = ['GuardrailArgs', 'Guardrail']
 @pulumi.input_type
 class GuardrailArgs:
     def __init__(__self__, *,
+                 allow_provisional_providers: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_safety_retention_google: pulumi.Input[Optional[_builtins.bool]] = None,
+                 allow_safety_retention_openai: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_safety_retention_other: pulumi.Input[Optional[_builtins.bool]] = None,
                  allowed_data_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  allowed_models: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -33,6 +35,7 @@ class GuardrailArgs:
                  enable_free_model_training: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_paid_model_training: pulumi.Input[Optional[_builtins.bool]] = None,
                  enforce_first_party_harness_models: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enforce_verified_zdr: pulumi.Input[Optional[_builtins.bool]] = None,
                  enforce_zdr: pulumi.Input[Optional[_builtins.bool]] = None,
                  enforce_zdr_anthropic: pulumi.Input[Optional[_builtins.bool]] = None,
                  enforce_zdr_google: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -49,7 +52,9 @@ class GuardrailArgs:
         """
         The set of arguments for constructing a Guardrail resource.
 
+        :param pulumi.Input[_builtins.bool] allow_provisional_providers: Whether requests may use provisional providers, whose security practices have not been reviewed by OpenRouter. false excludes them. true and null never override an account that excludes them. Inherits the account setting when not provided.
         :param pulumi.Input[_builtins.bool] allow_safety_retention_google: Whether ZDR-only requests to google/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
+        :param pulumi.Input[_builtins.bool] allow_safety_retention_openai: Whether ZDR-only requests to openai/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. Applies only while OpenAI ZDR is on for the account or this guardrail; otherwise allow_safety_retention_other applies. Follows allow_safety_retention_other when null; on update, null clears a saved choice and omitting the field leaves it unchanged. While the account enforces ZDR for OpenAI or for other models, a guardrail can only be more restrictive than that account setting.
         :param pulumi.Input[_builtins.bool] allow_safety_retention_other: Whether ZDR-only requests to models outside the named providers (for example open-weight models on Vertex) may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_data_regions: Data regions through which requests governed by this guardrail must arrive. `global` is https://openrouter.ai, `europe` is https://eu.openrouter.ai, and `us` is https://us.openrouter.ai. Requests arriving through any other region are rejected. `null` leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value. An empty array is rejected.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_models: Array of model identifiers (slug or canonical_slug accepted)
@@ -61,13 +66,14 @@ class GuardrailArgs:
         :param pulumi.Input[_builtins.bool] enable_free_model_training: Whether this guardrail allows free endpoints that train on request data.
         :param pulumi.Input[_builtins.bool] enable_paid_model_training: Whether this guardrail allows paid endpoints that train on request data.
         :param pulumi.Input[_builtins.bool] enforce_first_party_harness_models: Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.
+        :param pulumi.Input[_builtins.bool] enforce_verified_zdr: Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
         :param pulumi.Input[_builtins.bool] enforce_zdr: Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforce_zdr_other instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
         :param pulumi.Input[_builtins.bool] enforce_zdr_anthropic: Whether to enforce zero data retention for Anthropic models. Falls back to enforce_zdr when not provided.
         :param pulumi.Input[_builtins.bool] enforce_zdr_google: Whether to enforce zero data retention for Google models. Falls back to enforce_zdr when not provided.
         :param pulumi.Input[_builtins.bool] enforce_zdr_openai: Whether to enforce zero data retention for OpenAI models. Falls back to enforce_zdr when not provided.
         :param pulumi.Input[_builtins.bool] enforce_zdr_other: Whether to enforce zero data retention for models that are not from Anthropic, OpenAI, Google, or xAI. Falls back to enforce_zdr when not provided.
         :param pulumi.Input[_builtins.bool] enforce_zdr_xai: Whether to enforce zero data retention for xAI models. Falls back to enforce_zdr when not provided.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ignored_models: Array of model identifiers to exclude from routing (slug or canonical_slug accepted)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ignored_models: Array of model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model; `all` must be the only entry.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ignored_providers: List of provider IDs to exclude from routing
         :param pulumi.Input[_builtins.bool] include_byok_in_budgets: Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend. Defaults to false.
         :param pulumi.Input[_builtins.float] limit_usd: Spending limit in USD. Must be provided together with `reset_interval`: a request that sets only one of the two is rejected with a 400.
@@ -75,8 +81,12 @@ class GuardrailArgs:
         :param pulumi.Input[_builtins.str] reset_interval: Interval at which the limit resets (daily, weekly, monthly). must be one of ["daily", "weekly", "monthly"]
         :param pulumi.Input[_builtins.str] workspace_id: The workspace to create the guardrail in. When omitted, an organization management key creates the guardrail in the default workspace (a 400 if that default has been deleted, so pass `workspace_id` explicitly) and a workspace-scoped key creates it in its own workspace. A workspace-scoped key gets a 403 for any other workspace. This only places the guardrail in the workspace; the created guardrail enforces nothing for that workspace's traffic until it is assigned to API keys or members. To restrict all traffic in a workspace, update the workspace's default guardrail instead. Requires replacement if changed.
         """
+        if allow_provisional_providers is not None:
+            pulumi.set(__self__, "allow_provisional_providers", allow_provisional_providers)
         if allow_safety_retention_google is not None:
             pulumi.set(__self__, "allow_safety_retention_google", allow_safety_retention_google)
+        if allow_safety_retention_openai is not None:
+            pulumi.set(__self__, "allow_safety_retention_openai", allow_safety_retention_openai)
         if allow_safety_retention_other is not None:
             pulumi.set(__self__, "allow_safety_retention_other", allow_safety_retention_other)
         if allowed_data_regions is not None:
@@ -99,6 +109,8 @@ class GuardrailArgs:
             pulumi.set(__self__, "enable_paid_model_training", enable_paid_model_training)
         if enforce_first_party_harness_models is not None:
             pulumi.set(__self__, "enforce_first_party_harness_models", enforce_first_party_harness_models)
+        if enforce_verified_zdr is not None:
+            pulumi.set(__self__, "enforce_verified_zdr", enforce_verified_zdr)
         if enforce_zdr is not None:
             warnings.warn("""This will be removed in a future release, please migrate away from it as soon as possible""", DeprecationWarning)
             pulumi.log.warn("""enforce_zdr is deprecated: This will be removed in a future release, please migrate away from it as soon as possible""")
@@ -130,6 +142,18 @@ class GuardrailArgs:
             pulumi.set(__self__, "workspace_id", workspace_id)
 
     @_builtins.property
+    @pulumi.getter(name="allowProvisionalProviders")
+    def allow_provisional_providers(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether requests may use provisional providers, whose security practices have not been reviewed by OpenRouter. false excludes them. true and null never override an account that excludes them. Inherits the account setting when not provided.
+        """
+        return pulumi.get(self, "allow_provisional_providers")
+
+    @allow_provisional_providers.setter
+    def allow_provisional_providers(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "allow_provisional_providers", value)
+
+    @_builtins.property
     @pulumi.getter(name="allowSafetyRetentionGoogle")
     def allow_safety_retention_google(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -140,6 +164,18 @@ class GuardrailArgs:
     @allow_safety_retention_google.setter
     def allow_safety_retention_google(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "allow_safety_retention_google", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowSafetyRetentionOpenai")
+    def allow_safety_retention_openai(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether ZDR-only requests to openai/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. Applies only while OpenAI ZDR is on for the account or this guardrail; otherwise allow_safety_retention_other applies. Follows allow_safety_retention_other when null; on update, null clears a saved choice and omitting the field leaves it unchanged. While the account enforces ZDR for OpenAI or for other models, a guardrail can only be more restrictive than that account setting.
+        """
+        return pulumi.get(self, "allow_safety_retention_openai")
+
+    @allow_safety_retention_openai.setter
+    def allow_safety_retention_openai(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "allow_safety_retention_openai", value)
 
     @_builtins.property
     @pulumi.getter(name="allowSafetyRetentionOther")
@@ -274,6 +310,18 @@ class GuardrailArgs:
         pulumi.set(self, "enforce_first_party_harness_models", value)
 
     @_builtins.property
+    @pulumi.getter(name="enforceVerifiedZdr")
+    def enforce_verified_zdr(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
+        """
+        return pulumi.get(self, "enforce_verified_zdr")
+
+    @enforce_verified_zdr.setter
+    def enforce_verified_zdr(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enforce_verified_zdr", value)
+
+    @_builtins.property
     @pulumi.getter(name="enforceZdr")
     @_utilities.deprecated("""This will be removed in a future release, please migrate away from it as soon as possible""")
     def enforce_zdr(self) -> pulumi.Input[Optional[_builtins.bool]]:
@@ -350,7 +398,7 @@ class GuardrailArgs:
     @pulumi.getter(name="ignoredModels")
     def ignored_models(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Array of model identifiers to exclude from routing (slug or canonical_slug accepted)
+        Array of model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model; `all` must be the only entry.
         """
         return pulumi.get(self, "ignored_models")
 
@@ -434,7 +482,9 @@ class GuardrailArgs:
 @pulumi.input_type
 class _GuardrailState:
     def __init__(__self__, *,
+                 allow_provisional_providers: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_safety_retention_google: pulumi.Input[Optional[_builtins.bool]] = None,
+                 allow_safety_retention_openai: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_safety_retention_other: pulumi.Input[Optional[_builtins.bool]] = None,
                  allowed_data_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  allowed_models: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -447,6 +497,7 @@ class _GuardrailState:
                  enable_free_model_training: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_paid_model_training: pulumi.Input[Optional[_builtins.bool]] = None,
                  enforce_first_party_harness_models: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enforce_verified_zdr: pulumi.Input[Optional[_builtins.bool]] = None,
                  enforce_zdr: pulumi.Input[Optional[_builtins.bool]] = None,
                  enforce_zdr_anthropic: pulumi.Input[Optional[_builtins.bool]] = None,
                  enforce_zdr_google: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -464,7 +515,9 @@ class _GuardrailState:
         """
         Input properties used for looking up and filtering Guardrail resources.
 
+        :param pulumi.Input[_builtins.bool] allow_provisional_providers: Whether requests may use provisional providers, whose security practices have not been reviewed by OpenRouter. false excludes them. true and null never override an account that excludes them. Inherits the account setting when not provided.
         :param pulumi.Input[_builtins.bool] allow_safety_retention_google: Whether ZDR-only requests to google/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
+        :param pulumi.Input[_builtins.bool] allow_safety_retention_openai: Whether ZDR-only requests to openai/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. Applies only while OpenAI ZDR is on for the account or this guardrail; otherwise allow_safety_retention_other applies. Follows allow_safety_retention_other when null; on update, null clears a saved choice and omitting the field leaves it unchanged. While the account enforces ZDR for OpenAI or for other models, a guardrail can only be more restrictive than that account setting.
         :param pulumi.Input[_builtins.bool] allow_safety_retention_other: Whether ZDR-only requests to models outside the named providers (for example open-weight models on Vertex) may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_data_regions: Data regions through which requests governed by this guardrail must arrive. `global` is https://openrouter.ai, `europe` is https://eu.openrouter.ai, and `us` is https://us.openrouter.ai. Requests arriving through any other region are rejected. `null` leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value. An empty array is rejected.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_models: Array of model identifiers (slug or canonical_slug accepted)
@@ -477,13 +530,14 @@ class _GuardrailState:
         :param pulumi.Input[_builtins.bool] enable_free_model_training: Whether this guardrail allows free endpoints that train on request data.
         :param pulumi.Input[_builtins.bool] enable_paid_model_training: Whether this guardrail allows paid endpoints that train on request data.
         :param pulumi.Input[_builtins.bool] enforce_first_party_harness_models: Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.
+        :param pulumi.Input[_builtins.bool] enforce_verified_zdr: Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
         :param pulumi.Input[_builtins.bool] enforce_zdr: Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforce_zdr_other instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
         :param pulumi.Input[_builtins.bool] enforce_zdr_anthropic: Whether to enforce zero data retention for Anthropic models. Falls back to enforce_zdr when not provided.
         :param pulumi.Input[_builtins.bool] enforce_zdr_google: Whether to enforce zero data retention for Google models. Falls back to enforce_zdr when not provided.
         :param pulumi.Input[_builtins.bool] enforce_zdr_openai: Whether to enforce zero data retention for OpenAI models. Falls back to enforce_zdr when not provided.
         :param pulumi.Input[_builtins.bool] enforce_zdr_other: Whether to enforce zero data retention for models that are not from Anthropic, OpenAI, Google, or xAI. Falls back to enforce_zdr when not provided.
         :param pulumi.Input[_builtins.bool] enforce_zdr_xai: Whether to enforce zero data retention for xAI models. Falls back to enforce_zdr when not provided.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ignored_models: Array of model identifiers to exclude from routing (slug or canonical_slug accepted)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ignored_models: Array of model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model; `all` must be the only entry.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ignored_providers: List of provider IDs to exclude from routing
         :param pulumi.Input[_builtins.bool] include_byok_in_budgets: Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend. Defaults to false.
         :param pulumi.Input[_builtins.float] limit_usd: Spending limit in USD. Must be provided together with `reset_interval`: a request that sets only one of the two is rejected with a 400.
@@ -492,8 +546,12 @@ class _GuardrailState:
         :param pulumi.Input[_builtins.str] updated_at: ISO 8601 timestamp of when the guardrail was last updated
         :param pulumi.Input[_builtins.str] workspace_id: The workspace to create the guardrail in. When omitted, an organization management key creates the guardrail in the default workspace (a 400 if that default has been deleted, so pass `workspace_id` explicitly) and a workspace-scoped key creates it in its own workspace. A workspace-scoped key gets a 403 for any other workspace. This only places the guardrail in the workspace; the created guardrail enforces nothing for that workspace's traffic until it is assigned to API keys or members. To restrict all traffic in a workspace, update the workspace's default guardrail instead. Requires replacement if changed.
         """
+        if allow_provisional_providers is not None:
+            pulumi.set(__self__, "allow_provisional_providers", allow_provisional_providers)
         if allow_safety_retention_google is not None:
             pulumi.set(__self__, "allow_safety_retention_google", allow_safety_retention_google)
+        if allow_safety_retention_openai is not None:
+            pulumi.set(__self__, "allow_safety_retention_openai", allow_safety_retention_openai)
         if allow_safety_retention_other is not None:
             pulumi.set(__self__, "allow_safety_retention_other", allow_safety_retention_other)
         if allowed_data_regions is not None:
@@ -518,6 +576,8 @@ class _GuardrailState:
             pulumi.set(__self__, "enable_paid_model_training", enable_paid_model_training)
         if enforce_first_party_harness_models is not None:
             pulumi.set(__self__, "enforce_first_party_harness_models", enforce_first_party_harness_models)
+        if enforce_verified_zdr is not None:
+            pulumi.set(__self__, "enforce_verified_zdr", enforce_verified_zdr)
         if enforce_zdr is not None:
             warnings.warn("""This will be removed in a future release, please migrate away from it as soon as possible""", DeprecationWarning)
             pulumi.log.warn("""enforce_zdr is deprecated: This will be removed in a future release, please migrate away from it as soon as possible""")
@@ -551,6 +611,18 @@ class _GuardrailState:
             pulumi.set(__self__, "workspace_id", workspace_id)
 
     @_builtins.property
+    @pulumi.getter(name="allowProvisionalProviders")
+    def allow_provisional_providers(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether requests may use provisional providers, whose security practices have not been reviewed by OpenRouter. false excludes them. true and null never override an account that excludes them. Inherits the account setting when not provided.
+        """
+        return pulumi.get(self, "allow_provisional_providers")
+
+    @allow_provisional_providers.setter
+    def allow_provisional_providers(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "allow_provisional_providers", value)
+
+    @_builtins.property
     @pulumi.getter(name="allowSafetyRetentionGoogle")
     def allow_safety_retention_google(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -561,6 +633,18 @@ class _GuardrailState:
     @allow_safety_retention_google.setter
     def allow_safety_retention_google(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "allow_safety_retention_google", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowSafetyRetentionOpenai")
+    def allow_safety_retention_openai(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether ZDR-only requests to openai/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. Applies only while OpenAI ZDR is on for the account or this guardrail; otherwise allow_safety_retention_other applies. Follows allow_safety_retention_other when null; on update, null clears a saved choice and omitting the field leaves it unchanged. While the account enforces ZDR for OpenAI or for other models, a guardrail can only be more restrictive than that account setting.
+        """
+        return pulumi.get(self, "allow_safety_retention_openai")
+
+    @allow_safety_retention_openai.setter
+    def allow_safety_retention_openai(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "allow_safety_retention_openai", value)
 
     @_builtins.property
     @pulumi.getter(name="allowSafetyRetentionOther")
@@ -707,6 +791,18 @@ class _GuardrailState:
         pulumi.set(self, "enforce_first_party_harness_models", value)
 
     @_builtins.property
+    @pulumi.getter(name="enforceVerifiedZdr")
+    def enforce_verified_zdr(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
+        """
+        return pulumi.get(self, "enforce_verified_zdr")
+
+    @enforce_verified_zdr.setter
+    def enforce_verified_zdr(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enforce_verified_zdr", value)
+
+    @_builtins.property
     @pulumi.getter(name="enforceZdr")
     @_utilities.deprecated("""This will be removed in a future release, please migrate away from it as soon as possible""")
     def enforce_zdr(self) -> pulumi.Input[Optional[_builtins.bool]]:
@@ -783,7 +879,7 @@ class _GuardrailState:
     @pulumi.getter(name="ignoredModels")
     def ignored_models(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Array of model identifiers to exclude from routing (slug or canonical_slug accepted)
+        Array of model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model; `all` must be the only entry.
         """
         return pulumi.get(self, "ignored_models")
 
@@ -882,7 +978,9 @@ class Guardrail(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 allow_provisional_providers: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_safety_retention_google: pulumi.Input[Optional[_builtins.bool]] = None,
+                 allow_safety_retention_openai: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_safety_retention_other: pulumi.Input[Optional[_builtins.bool]] = None,
                  allowed_data_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  allowed_models: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -894,6 +992,7 @@ class Guardrail(pulumi.CustomResource):
                  enable_free_model_training: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_paid_model_training: pulumi.Input[Optional[_builtins.bool]] = None,
                  enforce_first_party_harness_models: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enforce_verified_zdr: pulumi.Input[Optional[_builtins.bool]] = None,
                  enforce_zdr: pulumi.Input[Optional[_builtins.bool]] = None,
                  enforce_zdr_anthropic: pulumi.Input[Optional[_builtins.bool]] = None,
                  enforce_zdr_google: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -913,7 +1012,9 @@ class Guardrail(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.bool] allow_provisional_providers: Whether requests may use provisional providers, whose security practices have not been reviewed by OpenRouter. false excludes them. true and null never override an account that excludes them. Inherits the account setting when not provided.
         :param pulumi.Input[_builtins.bool] allow_safety_retention_google: Whether ZDR-only requests to google/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
+        :param pulumi.Input[_builtins.bool] allow_safety_retention_openai: Whether ZDR-only requests to openai/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. Applies only while OpenAI ZDR is on for the account or this guardrail; otherwise allow_safety_retention_other applies. Follows allow_safety_retention_other when null; on update, null clears a saved choice and omitting the field leaves it unchanged. While the account enforces ZDR for OpenAI or for other models, a guardrail can only be more restrictive than that account setting.
         :param pulumi.Input[_builtins.bool] allow_safety_retention_other: Whether ZDR-only requests to models outside the named providers (for example open-weight models on Vertex) may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_data_regions: Data regions through which requests governed by this guardrail must arrive. `global` is https://openrouter.ai, `europe` is https://eu.openrouter.ai, and `us` is https://us.openrouter.ai. Requests arriving through any other region are rejected. `null` leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value. An empty array is rejected.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_models: Array of model identifiers (slug or canonical_slug accepted)
@@ -925,13 +1026,14 @@ class Guardrail(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] enable_free_model_training: Whether this guardrail allows free endpoints that train on request data.
         :param pulumi.Input[_builtins.bool] enable_paid_model_training: Whether this guardrail allows paid endpoints that train on request data.
         :param pulumi.Input[_builtins.bool] enforce_first_party_harness_models: Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.
+        :param pulumi.Input[_builtins.bool] enforce_verified_zdr: Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
         :param pulumi.Input[_builtins.bool] enforce_zdr: Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforce_zdr_other instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
         :param pulumi.Input[_builtins.bool] enforce_zdr_anthropic: Whether to enforce zero data retention for Anthropic models. Falls back to enforce_zdr when not provided.
         :param pulumi.Input[_builtins.bool] enforce_zdr_google: Whether to enforce zero data retention for Google models. Falls back to enforce_zdr when not provided.
         :param pulumi.Input[_builtins.bool] enforce_zdr_openai: Whether to enforce zero data retention for OpenAI models. Falls back to enforce_zdr when not provided.
         :param pulumi.Input[_builtins.bool] enforce_zdr_other: Whether to enforce zero data retention for models that are not from Anthropic, OpenAI, Google, or xAI. Falls back to enforce_zdr when not provided.
         :param pulumi.Input[_builtins.bool] enforce_zdr_xai: Whether to enforce zero data retention for xAI models. Falls back to enforce_zdr when not provided.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ignored_models: Array of model identifiers to exclude from routing (slug or canonical_slug accepted)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ignored_models: Array of model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model; `all` must be the only entry.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ignored_providers: List of provider IDs to exclude from routing
         :param pulumi.Input[_builtins.bool] include_byok_in_budgets: Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend. Defaults to false.
         :param pulumi.Input[_builtins.float] limit_usd: Spending limit in USD. Must be provided together with `reset_interval`: a request that sets only one of the two is rejected with a 400.
@@ -963,7 +1065,9 @@ class Guardrail(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 allow_provisional_providers: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_safety_retention_google: pulumi.Input[Optional[_builtins.bool]] = None,
+                 allow_safety_retention_openai: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_safety_retention_other: pulumi.Input[Optional[_builtins.bool]] = None,
                  allowed_data_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  allowed_models: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -975,6 +1079,7 @@ class Guardrail(pulumi.CustomResource):
                  enable_free_model_training: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_paid_model_training: pulumi.Input[Optional[_builtins.bool]] = None,
                  enforce_first_party_harness_models: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enforce_verified_zdr: pulumi.Input[Optional[_builtins.bool]] = None,
                  enforce_zdr: pulumi.Input[Optional[_builtins.bool]] = None,
                  enforce_zdr_anthropic: pulumi.Input[Optional[_builtins.bool]] = None,
                  enforce_zdr_google: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -997,7 +1102,9 @@ class Guardrail(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = GuardrailArgs.__new__(GuardrailArgs)
 
+            __props__.__dict__["allow_provisional_providers"] = allow_provisional_providers
             __props__.__dict__["allow_safety_retention_google"] = allow_safety_retention_google
+            __props__.__dict__["allow_safety_retention_openai"] = allow_safety_retention_openai
             __props__.__dict__["allow_safety_retention_other"] = allow_safety_retention_other
             __props__.__dict__["allowed_data_regions"] = allowed_data_regions
             __props__.__dict__["allowed_models"] = allowed_models
@@ -1009,6 +1116,7 @@ class Guardrail(pulumi.CustomResource):
             __props__.__dict__["enable_free_model_training"] = enable_free_model_training
             __props__.__dict__["enable_paid_model_training"] = enable_paid_model_training
             __props__.__dict__["enforce_first_party_harness_models"] = enforce_first_party_harness_models
+            __props__.__dict__["enforce_verified_zdr"] = enforce_verified_zdr
             __props__.__dict__["enforce_zdr"] = enforce_zdr
             __props__.__dict__["enforce_zdr_anthropic"] = enforce_zdr_anthropic
             __props__.__dict__["enforce_zdr_google"] = enforce_zdr_google
@@ -1034,7 +1142,9 @@ class Guardrail(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            allow_provisional_providers: pulumi.Input[Optional[_builtins.bool]] = None,
             allow_safety_retention_google: pulumi.Input[Optional[_builtins.bool]] = None,
+            allow_safety_retention_openai: pulumi.Input[Optional[_builtins.bool]] = None,
             allow_safety_retention_other: pulumi.Input[Optional[_builtins.bool]] = None,
             allowed_data_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             allowed_models: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -1047,6 +1157,7 @@ class Guardrail(pulumi.CustomResource):
             enable_free_model_training: pulumi.Input[Optional[_builtins.bool]] = None,
             enable_paid_model_training: pulumi.Input[Optional[_builtins.bool]] = None,
             enforce_first_party_harness_models: pulumi.Input[Optional[_builtins.bool]] = None,
+            enforce_verified_zdr: pulumi.Input[Optional[_builtins.bool]] = None,
             enforce_zdr: pulumi.Input[Optional[_builtins.bool]] = None,
             enforce_zdr_anthropic: pulumi.Input[Optional[_builtins.bool]] = None,
             enforce_zdr_google: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1068,7 +1179,9 @@ class Guardrail(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.bool] allow_provisional_providers: Whether requests may use provisional providers, whose security practices have not been reviewed by OpenRouter. false excludes them. true and null never override an account that excludes them. Inherits the account setting when not provided.
         :param pulumi.Input[_builtins.bool] allow_safety_retention_google: Whether ZDR-only requests to google/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
+        :param pulumi.Input[_builtins.bool] allow_safety_retention_openai: Whether ZDR-only requests to openai/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. Applies only while OpenAI ZDR is on for the account or this guardrail; otherwise allow_safety_retention_other applies. Follows allow_safety_retention_other when null; on update, null clears a saved choice and omitting the field leaves it unchanged. While the account enforces ZDR for OpenAI or for other models, a guardrail can only be more restrictive than that account setting.
         :param pulumi.Input[_builtins.bool] allow_safety_retention_other: Whether ZDR-only requests to models outside the named providers (for example open-weight models on Vertex) may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_data_regions: Data regions through which requests governed by this guardrail must arrive. `global` is https://openrouter.ai, `europe` is https://eu.openrouter.ai, and `us` is https://us.openrouter.ai. Requests arriving through any other region are rejected. `null` leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value. An empty array is rejected.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_models: Array of model identifiers (slug or canonical_slug accepted)
@@ -1081,13 +1194,14 @@ class Guardrail(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] enable_free_model_training: Whether this guardrail allows free endpoints that train on request data.
         :param pulumi.Input[_builtins.bool] enable_paid_model_training: Whether this guardrail allows paid endpoints that train on request data.
         :param pulumi.Input[_builtins.bool] enforce_first_party_harness_models: Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.
+        :param pulumi.Input[_builtins.bool] enforce_verified_zdr: Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
         :param pulumi.Input[_builtins.bool] enforce_zdr: Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforce_zdr_other instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
         :param pulumi.Input[_builtins.bool] enforce_zdr_anthropic: Whether to enforce zero data retention for Anthropic models. Falls back to enforce_zdr when not provided.
         :param pulumi.Input[_builtins.bool] enforce_zdr_google: Whether to enforce zero data retention for Google models. Falls back to enforce_zdr when not provided.
         :param pulumi.Input[_builtins.bool] enforce_zdr_openai: Whether to enforce zero data retention for OpenAI models. Falls back to enforce_zdr when not provided.
         :param pulumi.Input[_builtins.bool] enforce_zdr_other: Whether to enforce zero data retention for models that are not from Anthropic, OpenAI, Google, or xAI. Falls back to enforce_zdr when not provided.
         :param pulumi.Input[_builtins.bool] enforce_zdr_xai: Whether to enforce zero data retention for xAI models. Falls back to enforce_zdr when not provided.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ignored_models: Array of model identifiers to exclude from routing (slug or canonical_slug accepted)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ignored_models: Array of model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model; `all` must be the only entry.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ignored_providers: List of provider IDs to exclude from routing
         :param pulumi.Input[_builtins.bool] include_byok_in_budgets: Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend. Defaults to false.
         :param pulumi.Input[_builtins.float] limit_usd: Spending limit in USD. Must be provided together with `reset_interval`: a request that sets only one of the two is rejected with a 400.
@@ -1100,7 +1214,9 @@ class Guardrail(pulumi.CustomResource):
 
         __props__ = _GuardrailState.__new__(_GuardrailState)
 
+        __props__.__dict__["allow_provisional_providers"] = allow_provisional_providers
         __props__.__dict__["allow_safety_retention_google"] = allow_safety_retention_google
+        __props__.__dict__["allow_safety_retention_openai"] = allow_safety_retention_openai
         __props__.__dict__["allow_safety_retention_other"] = allow_safety_retention_other
         __props__.__dict__["allowed_data_regions"] = allowed_data_regions
         __props__.__dict__["allowed_models"] = allowed_models
@@ -1113,6 +1229,7 @@ class Guardrail(pulumi.CustomResource):
         __props__.__dict__["enable_free_model_training"] = enable_free_model_training
         __props__.__dict__["enable_paid_model_training"] = enable_paid_model_training
         __props__.__dict__["enforce_first_party_harness_models"] = enforce_first_party_harness_models
+        __props__.__dict__["enforce_verified_zdr"] = enforce_verified_zdr
         __props__.__dict__["enforce_zdr"] = enforce_zdr
         __props__.__dict__["enforce_zdr_anthropic"] = enforce_zdr_anthropic
         __props__.__dict__["enforce_zdr_google"] = enforce_zdr_google
@@ -1132,7 +1249,9 @@ class Guardrail(pulumi.CustomResource):
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            allow_provisional_providers: pulumi.Input[Optional[_builtins.bool]] = None,
             allow_safety_retention_google: pulumi.Input[Optional[_builtins.bool]] = None,
+            allow_safety_retention_openai: pulumi.Input[Optional[_builtins.bool]] = None,
             allow_safety_retention_other: pulumi.Input[Optional[_builtins.bool]] = None,
             allowed_data_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             allowed_models: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -1145,6 +1264,7 @@ class Guardrail(pulumi.CustomResource):
             enable_free_model_training: pulumi.Input[Optional[_builtins.bool]] = None,
             enable_paid_model_training: pulumi.Input[Optional[_builtins.bool]] = None,
             enforce_first_party_harness_models: pulumi.Input[Optional[_builtins.bool]] = None,
+            enforce_verified_zdr: pulumi.Input[Optional[_builtins.bool]] = None,
             enforce_zdr: pulumi.Input[Optional[_builtins.bool]] = None,
             enforce_zdr_anthropic: pulumi.Input[Optional[_builtins.bool]] = None,
             enforce_zdr_google: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1160,7 +1280,9 @@ class Guardrail(pulumi.CustomResource):
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
             workspace_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
+        __props__["allowProvisionalProviders"] = allow_provisional_providers
         __props__["allowSafetyRetentionGoogle"] = allow_safety_retention_google
+        __props__["allowSafetyRetentionOpenai"] = allow_safety_retention_openai
         __props__["allowSafetyRetentionOther"] = allow_safety_retention_other
         __props__["allowedDataRegions"] = allowed_data_regions
         __props__["allowedModels"] = allowed_models
@@ -1173,6 +1295,7 @@ class Guardrail(pulumi.CustomResource):
         __props__["enableFreeModelTraining"] = enable_free_model_training
         __props__["enablePaidModelTraining"] = enable_paid_model_training
         __props__["enforceFirstPartyHarnessModels"] = enforce_first_party_harness_models
+        __props__["enforceVerifiedZdr"] = enforce_verified_zdr
         __props__["enforceZdr"] = enforce_zdr
         __props__["enforceZdrAnthropic"] = enforce_zdr_anthropic
         __props__["enforceZdrGoogle"] = enforce_zdr_google
@@ -1190,12 +1313,28 @@ class Guardrail(pulumi.CustomResource):
         return pulumi.runtime.exists_resource(None, 'openrouter:index/guardrail:Guardrail', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
+    @pulumi.getter(name="allowProvisionalProviders")
+    def allow_provisional_providers(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Whether requests may use provisional providers, whose security practices have not been reviewed by OpenRouter. false excludes them. true and null never override an account that excludes them. Inherits the account setting when not provided.
+        """
+        return pulumi.get(self, "allow_provisional_providers")
+
+    @_builtins.property
     @pulumi.getter(name="allowSafetyRetentionGoogle")
     def allow_safety_retention_google(self) -> pulumi.Output[_builtins.bool]:
         """
         Whether ZDR-only requests to google/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
         """
         return pulumi.get(self, "allow_safety_retention_google")
+
+    @_builtins.property
+    @pulumi.getter(name="allowSafetyRetentionOpenai")
+    def allow_safety_retention_openai(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Whether ZDR-only requests to openai/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. Applies only while OpenAI ZDR is on for the account or this guardrail; otherwise allow_safety_retention_other applies. Follows allow_safety_retention_other when null; on update, null clears a saved choice and omitting the field leaves it unchanged. While the account enforces ZDR for OpenAI or for other models, a guardrail can only be more restrictive than that account setting.
+        """
+        return pulumi.get(self, "allow_safety_retention_openai")
 
     @_builtins.property
     @pulumi.getter(name="allowSafetyRetentionOther")
@@ -1294,6 +1433,14 @@ class Guardrail(pulumi.CustomResource):
         return pulumi.get(self, "enforce_first_party_harness_models")
 
     @_builtins.property
+    @pulumi.getter(name="enforceVerifiedZdr")
+    def enforce_verified_zdr(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
+        """
+        return pulumi.get(self, "enforce_verified_zdr")
+
+    @_builtins.property
     @pulumi.getter(name="enforceZdr")
     @_utilities.deprecated("""This will be removed in a future release, please migrate away from it as soon as possible""")
     def enforce_zdr(self) -> pulumi.Output[_builtins.bool]:
@@ -1346,7 +1493,7 @@ class Guardrail(pulumi.CustomResource):
     @pulumi.getter(name="ignoredModels")
     def ignored_models(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        Array of model identifiers to exclude from routing (slug or canonical_slug accepted)
+        Array of model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model; `all` must be the only entry.
         """
         return pulumi.get(self, "ignored_models")
 

@@ -31,7 +31,7 @@ namespace Pulumi.Openrouter
         public Output<string> Interval { get; private set; } = null!;
 
         /// <summary>
-        /// Spending limit in USD. Must be greater than 0.
+        /// Spending limit in USD. Must be at least 0.000001 and less than 1000000.
         /// </summary>
         [Output("limitUsd")]
         public Output<double> LimitUsd { get; private set; } = null!;
@@ -120,7 +120,7 @@ namespace Pulumi.Openrouter
         public Input<string> Interval { get; set; } = null!;
 
         /// <summary>
-        /// Spending limit in USD. Must be greater than 0.
+        /// Spending limit in USD. Must be at least 0.000001 and less than 1000000.
         /// </summary>
         [Input("limitUsd", required: true)]
         public Input<double> LimitUsd { get; set; } = null!;
@@ -158,7 +158,7 @@ namespace Pulumi.Openrouter
         public Input<string>? Interval { get; set; }
 
         /// <summary>
-        /// Spending limit in USD. Must be greater than 0.
+        /// Spending limit in USD. Must be at least 0.000001 and less than 1000000.
         /// </summary>
         [Input("limitUsd")]
         public Input<double>? LimitUsd { get; set; }

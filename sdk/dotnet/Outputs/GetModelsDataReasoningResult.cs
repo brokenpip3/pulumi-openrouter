@@ -23,6 +23,10 @@ namespace Pulumi.Openrouter.Outputs
         /// </summary>
         public readonly bool Mandatory;
         /// <summary>
+        /// Present and `True` when the model supports Persistent reasoning in Codex. This is a separate mode, not a `reasoning.effort` value.
+        /// </summary>
+        public readonly bool Persistent;
+        /// <summary>
         /// Allowed reasoning effort values for this model, in descending effort order (highest first). Null means no allowlist — all gateway effort values are accepted.
         /// </summary>
         public readonly ImmutableArray<string> SupportedEfforts;
@@ -39,6 +43,8 @@ namespace Pulumi.Openrouter.Outputs
 
             bool mandatory,
 
+            bool persistent,
+
             ImmutableArray<string> supportedEfforts,
 
             bool supportsMaxTokens)
@@ -46,6 +52,7 @@ namespace Pulumi.Openrouter.Outputs
             DefaultEffort = defaultEffort;
             DefaultEnabled = defaultEnabled;
             Mandatory = mandatory;
+            Persistent = persistent;
             SupportedEfforts = supportedEfforts;
             SupportsMaxTokens = supportsMaxTokens;
         }

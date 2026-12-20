@@ -16,6 +16,13 @@ from .get_credits import *
 from .get_guardrail import *
 from .get_guardrail_key_assignments import *
 from .get_guardrail_member_assignments import *
+from .get_guardrail_policy_budget import *
+from .get_guardrail_policy_capacity import *
+from .get_guardrail_policy_model_availability import *
+from .get_guardrail_policy_moderation import *
+from .get_guardrail_policy_scim_group_assignment import *
+from .get_guardrail_policy_scim_group_assignments import *
+from .get_guardrail_policy_scim_group_opt_outs import *
 from .get_guardrails import *
 from .get_model import *
 from .get_models import *
@@ -28,24 +35,45 @@ from .get_presets import *
 from .get_private_endpoint import *
 from .get_providers import *
 from .get_scim_group_mapping import *
+from .get_scim_group_mappings import *
 from .get_scim_groups import *
+from .get_scim_organization_role_mappings import *
+from .get_shadow_rule import *
+from .get_shadow_rule_targets import *
+from .get_shadow_rules import *
 from .get_workspace import *
 from .get_workspace_budget import *
 from .get_workspace_budgets import *
 from .get_workspace_members import *
+from .get_workspace_routing_config import *
+from .get_workspace_routing_configs import *
 from .get_workspaces import *
 from .guardrail import *
 from .guardrail_key_assignment import *
 from .guardrail_member_assignment import *
+from .guardrail_policy_account_budget import *
+from .guardrail_policy_account_model_availability import *
+from .guardrail_policy_account_moderation import *
+from .guardrail_policy_api_key_assignment import *
+from .guardrail_policy_budget import *
+from .guardrail_policy_capacity import *
+from .guardrail_policy_member_assignment import *
+from .guardrail_policy_model_availability import *
+from .guardrail_policy_moderation import *
+from .guardrail_policy_scim_group_assignment import *
 from .observability_destination import *
 from .organization_settings import *
 from .private_endpoint import *
 from .provider import *
 from .scim_group_mapping import *
+from .scim_organization_role_mapping import *
+from .shadow_rule import *
 from .workspace import *
 from .workspace_budget import *
 from .workspace_default_guardrail import *
 from .workspace_member import *
+from .workspace_routing_config import *
+from .workspace_shadow_key import *
 from ._inputs import *
 from . import outputs
 
@@ -101,6 +129,86 @@ _utilities.register(
  },
  {
   "pkg": "openrouter",
+  "mod": "index/guardrailPolicyAccountBudget",
+  "fqn": "pulumi_openrouter",
+  "classes": {
+   "openrouter:index/guardrailPolicyAccountBudget:GuardrailPolicyAccountBudget": "GuardrailPolicyAccountBudget"
+  }
+ },
+ {
+  "pkg": "openrouter",
+  "mod": "index/guardrailPolicyAccountModelAvailability",
+  "fqn": "pulumi_openrouter",
+  "classes": {
+   "openrouter:index/guardrailPolicyAccountModelAvailability:GuardrailPolicyAccountModelAvailability": "GuardrailPolicyAccountModelAvailability"
+  }
+ },
+ {
+  "pkg": "openrouter",
+  "mod": "index/guardrailPolicyAccountModeration",
+  "fqn": "pulumi_openrouter",
+  "classes": {
+   "openrouter:index/guardrailPolicyAccountModeration:GuardrailPolicyAccountModeration": "GuardrailPolicyAccountModeration"
+  }
+ },
+ {
+  "pkg": "openrouter",
+  "mod": "index/guardrailPolicyApiKeyAssignment",
+  "fqn": "pulumi_openrouter",
+  "classes": {
+   "openrouter:index/guardrailPolicyApiKeyAssignment:GuardrailPolicyApiKeyAssignment": "GuardrailPolicyApiKeyAssignment"
+  }
+ },
+ {
+  "pkg": "openrouter",
+  "mod": "index/guardrailPolicyBudget",
+  "fqn": "pulumi_openrouter",
+  "classes": {
+   "openrouter:index/guardrailPolicyBudget:GuardrailPolicyBudget": "GuardrailPolicyBudget"
+  }
+ },
+ {
+  "pkg": "openrouter",
+  "mod": "index/guardrailPolicyCapacity",
+  "fqn": "pulumi_openrouter",
+  "classes": {
+   "openrouter:index/guardrailPolicyCapacity:GuardrailPolicyCapacity": "GuardrailPolicyCapacity"
+  }
+ },
+ {
+  "pkg": "openrouter",
+  "mod": "index/guardrailPolicyMemberAssignment",
+  "fqn": "pulumi_openrouter",
+  "classes": {
+   "openrouter:index/guardrailPolicyMemberAssignment:GuardrailPolicyMemberAssignment": "GuardrailPolicyMemberAssignment"
+  }
+ },
+ {
+  "pkg": "openrouter",
+  "mod": "index/guardrailPolicyModelAvailability",
+  "fqn": "pulumi_openrouter",
+  "classes": {
+   "openrouter:index/guardrailPolicyModelAvailability:GuardrailPolicyModelAvailability": "GuardrailPolicyModelAvailability"
+  }
+ },
+ {
+  "pkg": "openrouter",
+  "mod": "index/guardrailPolicyModeration",
+  "fqn": "pulumi_openrouter",
+  "classes": {
+   "openrouter:index/guardrailPolicyModeration:GuardrailPolicyModeration": "GuardrailPolicyModeration"
+  }
+ },
+ {
+  "pkg": "openrouter",
+  "mod": "index/guardrailPolicyScimGroupAssignment",
+  "fqn": "pulumi_openrouter",
+  "classes": {
+   "openrouter:index/guardrailPolicyScimGroupAssignment:GuardrailPolicyScimGroupAssignment": "GuardrailPolicyScimGroupAssignment"
+  }
+ },
+ {
+  "pkg": "openrouter",
   "mod": "index/observabilityDestination",
   "fqn": "pulumi_openrouter",
   "classes": {
@@ -133,6 +241,22 @@ _utilities.register(
  },
  {
   "pkg": "openrouter",
+  "mod": "index/scimOrganizationRoleMapping",
+  "fqn": "pulumi_openrouter",
+  "classes": {
+   "openrouter:index/scimOrganizationRoleMapping:ScimOrganizationRoleMapping": "ScimOrganizationRoleMapping"
+  }
+ },
+ {
+  "pkg": "openrouter",
+  "mod": "index/shadowRule",
+  "fqn": "pulumi_openrouter",
+  "classes": {
+   "openrouter:index/shadowRule:ShadowRule": "ShadowRule"
+  }
+ },
+ {
+  "pkg": "openrouter",
   "mod": "index/workspace",
   "fqn": "pulumi_openrouter",
   "classes": {
@@ -161,6 +285,22 @@ _utilities.register(
   "fqn": "pulumi_openrouter",
   "classes": {
    "openrouter:index/workspaceMember:WorkspaceMember": "WorkspaceMember"
+  }
+ },
+ {
+  "pkg": "openrouter",
+  "mod": "index/workspaceRoutingConfig",
+  "fqn": "pulumi_openrouter",
+  "classes": {
+   "openrouter:index/workspaceRoutingConfig:WorkspaceRoutingConfig": "WorkspaceRoutingConfig"
+  }
+ },
+ {
+  "pkg": "openrouter",
+  "mod": "index/workspaceShadowKey",
+  "fqn": "pulumi_openrouter",
+  "classes": {
+   "openrouter:index/workspaceShadowKey:WorkspaceShadowKey": "WorkspaceShadowKey"
   }
  }
 ]

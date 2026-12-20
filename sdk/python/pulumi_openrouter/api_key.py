@@ -29,18 +29,20 @@ class ApiKeyArgs:
                  limit: pulumi.Input[Optional[_builtins.float]] = None,
                  limit_reset: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input['ApiKeyTagArgs']]]] = None,
                  workspace_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a ApiKey resource.
 
-        :param pulumi.Input[_builtins.str] creator_user_id: Optional user ID of the key creator. Only meaningful for organization-owned keys where a specific member is creating the key. A workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
+        :param pulumi.Input[_builtins.str] creator_user_id: Optional user ID of the organization member who owns the key. Omit it or set it to null to create a workspace-owned key that belongs to the workspace instead of a member. The member must belong to the organization, and a workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
         :param pulumi.Input[_builtins.bool] disabled: Whether to disable the API key
         :param pulumi.Input[_builtins.str] expires_at: Optional ISO 8601 UTC expiration timestamp. Must include seconds (YYYY-MM-DDTHH:MM:SSZ; fractional seconds allowed); minute-precision timestamps are rejected. Requires replacement if changed.
         :param pulumi.Input['ApiKeyExternalArgs'] external: Optional partner-defined identity associated with the created API key. Requires replacement if changed.
-        :param pulumi.Input[_builtins.bool] include_byok_in_limit: Whether to include BYOK usage in the limit
-        :param pulumi.Input[_builtins.float] limit: New spending limit for the API key in USD
+        :param pulumi.Input[_builtins.bool] include_byok_in_limit: Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
+        :param pulumi.Input[_builtins.float] limit: New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.
         :param pulumi.Input[_builtins.str] limit_reset: New limit reset type for the API key (daily, weekly, monthly, or null for no reset). Resets happen automatically at midnight UTC, and weeks are Monday through Sunday. must be one of ["daily", "weekly", "monthly"]
         :param pulumi.Input[_builtins.str] name: New name for the API key
+        :param pulumi.Input[Sequence[pulumi.Input['ApiKeyTagArgs']]] tags: Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
         :param pulumi.Input[_builtins.str] workspace_id: Move the API key to this workspace. The key keeps its value; guardrail selections move with it, except direct guardrail assignments owned by the key's current workspace, which are removed along with the selections derived from them, while other workspace-scoped settings (presets, BYOK keys, broadcast destinations, routing rules) do not. Sending the key's current workspace is a no-op.
         """
         if creator_user_id is not None:
@@ -59,6 +61,8 @@ class ApiKeyArgs:
             pulumi.set(__self__, "limit_reset", limit_reset)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if tags is not None:
+            pulumi.set(__self__, "tags", tags)
         if workspace_id is not None:
             pulumi.set(__self__, "workspace_id", workspace_id)
 
@@ -66,7 +70,7 @@ class ApiKeyArgs:
     @pulumi.getter(name="creatorUserId")
     def creator_user_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Optional user ID of the key creator. Only meaningful for organization-owned keys where a specific member is creating the key. A workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
+        Optional user ID of the organization member who owns the key. Omit it or set it to null to create a workspace-owned key that belongs to the workspace instead of a member. The member must belong to the organization, and a workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
         """
         return pulumi.get(self, "creator_user_id")
 
@@ -114,7 +118,7 @@ class ApiKeyArgs:
     @pulumi.getter(name="includeByokInLimit")
     def include_byok_in_limit(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to include BYOK usage in the limit
+        Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
         """
         return pulumi.get(self, "include_byok_in_limit")
 
@@ -126,7 +130,7 @@ class ApiKeyArgs:
     @pulumi.getter
     def limit(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        New spending limit for the API key in USD
+        New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.
         """
         return pulumi.get(self, "limit")
 
@@ -157,6 +161,18 @@ class ApiKeyArgs:
     @name.setter
     def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ApiKeyTagArgs']]]]:
+        """
+        Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
+        """
+        return pulumi.get(self, "tags")
+
+    @tags.setter
+    def tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ApiKeyTagArgs']]]]):
+        pulumi.set(self, "tags", value)
 
     @_builtins.property
     @pulumi.getter(name="workspaceId")
@@ -193,6 +209,8 @@ class _ApiKeyState:
                  limit_remaining: pulumi.Input[Optional[_builtins.float]] = None,
                  limit_reset: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 propagation_seconds: pulumi.Input[Optional[_builtins.float]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input['ApiKeyTagArgs']]]] = None,
                  updated_at: pulumi.Input[Optional[_builtins.str]] = None,
                  usage: pulumi.Input[Optional[_builtins.float]] = None,
                  usage_daily: pulumi.Input[Optional[_builtins.float]] = None,
@@ -202,30 +220,32 @@ class _ApiKeyState:
         """
         Input properties used for looking up and filtering ApiKey resources.
 
-        :param pulumi.Input[_builtins.float] byok_usage: Total external BYOK usage (in USD) for the API key
+        :param pulumi.Input[_builtins.float] byok_usage: Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
         :param pulumi.Input[_builtins.float] byok_usage_daily: External BYOK usage (in USD) for the current UTC day
-        :param pulumi.Input[_builtins.float] byok_usage_monthly: External BYOK usage (in USD) for current UTC month
+        :param pulumi.Input[_builtins.float] byok_usage_monthly: External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
         :param pulumi.Input[_builtins.float] byok_usage_weekly: External BYOK usage (in USD) for the current UTC week (Monday-Sunday)
         :param pulumi.Input[_builtins.str] created_at: ISO 8601 timestamp of when the API key was created
-        :param pulumi.Input[_builtins.str] creator_user_id: Optional user ID of the key creator. Only meaningful for organization-owned keys where a specific member is creating the key. A workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
+        :param pulumi.Input[_builtins.str] creator_user_id: Optional user ID of the organization member who owns the key. Omit it or set it to null to create a workspace-owned key that belongs to the workspace instead of a member. The member must belong to the organization, and a workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
         :param pulumi.Input[_builtins.bool] disabled: Whether to disable the API key
         :param pulumi.Input[_builtins.str] expires_at: Optional ISO 8601 UTC expiration timestamp. Must include seconds (YYYY-MM-DDTHH:MM:SSZ; fractional seconds allowed); minute-precision timestamps are rejected. Requires replacement if changed.
         :param pulumi.Input['ApiKeyExternalArgs'] external: Optional partner-defined identity associated with the created API key. Requires replacement if changed.
         :param pulumi.Input[_builtins.str] external_user: Partner's end-user identifier used for attribution.
         :param pulumi.Input[_builtins.str] hash: The hash identifier of the API key to update
-        :param pulumi.Input[_builtins.bool] include_byok_in_limit: Whether to include BYOK usage in the limit
+        :param pulumi.Input[_builtins.bool] include_byok_in_limit: Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
         :param pulumi.Input[_builtins.str] key: The actual API key string (only shown once)
         :param pulumi.Input[_builtins.str] label: Human-readable label for the API key
         :param pulumi.Input[_builtins.str] last_used_at: ISO 8601 UTC timestamp of the most recent usage recorded for the API key, or null if no usage has been recorded since the end of 2025
-        :param pulumi.Input[_builtins.float] limit: New spending limit for the API key in USD
-        :param pulumi.Input[_builtins.float] limit_remaining: Remaining spending limit in USD
+        :param pulumi.Input[_builtins.float] limit: New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.
+        :param pulumi.Input[_builtins.float] limit_remaining: Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `include_byok_in_limit` is true.
         :param pulumi.Input[_builtins.str] limit_reset: New limit reset type for the API key (daily, weekly, monthly, or null for no reset). Resets happen automatically at midnight UTC, and weeks are Monday through Sunday. must be one of ["daily", "weekly", "monthly"]
         :param pulumi.Input[_builtins.str] name: New name for the API key
+        :param pulumi.Input[_builtins.float] propagation_seconds: Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
+        :param pulumi.Input[Sequence[pulumi.Input['ApiKeyTagArgs']]] tags: Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
         :param pulumi.Input[_builtins.str] updated_at: ISO 8601 timestamp of when the API key was last updated
-        :param pulumi.Input[_builtins.float] usage: Total OpenRouter credit usage (in USD) for the API key
-        :param pulumi.Input[_builtins.float] usage_daily: OpenRouter credit usage (in USD) for the current UTC day
-        :param pulumi.Input[_builtins.float] usage_monthly: OpenRouter credit usage (in USD) for the current UTC month
-        :param pulumi.Input[_builtins.float] usage_weekly: OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
+        :param pulumi.Input[_builtins.float] usage: Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byok_usage`, but a BYOK platform fee, where charged, is credit spend and is included here.
+        :param pulumi.Input[_builtins.float] usage_daily: OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
+        :param pulumi.Input[_builtins.float] usage_monthly: OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
+        :param pulumi.Input[_builtins.float] usage_weekly: OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
         :param pulumi.Input[_builtins.str] workspace_id: Move the API key to this workspace. The key keeps its value; guardrail selections move with it, except direct guardrail assignments owned by the key's current workspace, which are removed along with the selections derived from them, while other workspace-scoped settings (presets, BYOK keys, broadcast destinations, routing rules) do not. Sending the key's current workspace is a no-op.
         """
         if byok_usage is not None:
@@ -266,6 +286,10 @@ class _ApiKeyState:
             pulumi.set(__self__, "limit_reset", limit_reset)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if propagation_seconds is not None:
+            pulumi.set(__self__, "propagation_seconds", propagation_seconds)
+        if tags is not None:
+            pulumi.set(__self__, "tags", tags)
         if updated_at is not None:
             pulumi.set(__self__, "updated_at", updated_at)
         if usage is not None:
@@ -283,7 +307,7 @@ class _ApiKeyState:
     @pulumi.getter(name="byokUsage")
     def byok_usage(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        Total external BYOK usage (in USD) for the API key
+        Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
         """
         return pulumi.get(self, "byok_usage")
 
@@ -307,7 +331,7 @@ class _ApiKeyState:
     @pulumi.getter(name="byokUsageMonthly")
     def byok_usage_monthly(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        External BYOK usage (in USD) for current UTC month
+        External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
         """
         return pulumi.get(self, "byok_usage_monthly")
 
@@ -343,7 +367,7 @@ class _ApiKeyState:
     @pulumi.getter(name="creatorUserId")
     def creator_user_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Optional user ID of the key creator. Only meaningful for organization-owned keys where a specific member is creating the key. A workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
+        Optional user ID of the organization member who owns the key. Omit it or set it to null to create a workspace-owned key that belongs to the workspace instead of a member. The member must belong to the organization, and a workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
         """
         return pulumi.get(self, "creator_user_id")
 
@@ -415,7 +439,7 @@ class _ApiKeyState:
     @pulumi.getter(name="includeByokInLimit")
     def include_byok_in_limit(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to include BYOK usage in the limit
+        Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
         """
         return pulumi.get(self, "include_byok_in_limit")
 
@@ -463,7 +487,7 @@ class _ApiKeyState:
     @pulumi.getter
     def limit(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        New spending limit for the API key in USD
+        New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.
         """
         return pulumi.get(self, "limit")
 
@@ -475,7 +499,7 @@ class _ApiKeyState:
     @pulumi.getter(name="limitRemaining")
     def limit_remaining(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        Remaining spending limit in USD
+        Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `include_byok_in_limit` is true.
         """
         return pulumi.get(self, "limit_remaining")
 
@@ -508,6 +532,30 @@ class _ApiKeyState:
         pulumi.set(self, "name", value)
 
     @_builtins.property
+    @pulumi.getter(name="propagationSeconds")
+    def propagation_seconds(self) -> pulumi.Input[Optional[_builtins.float]]:
+        """
+        Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
+        """
+        return pulumi.get(self, "propagation_seconds")
+
+    @propagation_seconds.setter
+    def propagation_seconds(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "propagation_seconds", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ApiKeyTagArgs']]]]:
+        """
+        Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
+        """
+        return pulumi.get(self, "tags")
+
+    @tags.setter
+    def tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ApiKeyTagArgs']]]]):
+        pulumi.set(self, "tags", value)
+
+    @_builtins.property
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -523,7 +571,7 @@ class _ApiKeyState:
     @pulumi.getter
     def usage(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        Total OpenRouter credit usage (in USD) for the API key
+        Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byok_usage`, but a BYOK platform fee, where charged, is credit spend and is included here.
         """
         return pulumi.get(self, "usage")
 
@@ -535,7 +583,7 @@ class _ApiKeyState:
     @pulumi.getter(name="usageDaily")
     def usage_daily(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        OpenRouter credit usage (in USD) for the current UTC day
+        OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
         """
         return pulumi.get(self, "usage_daily")
 
@@ -547,7 +595,7 @@ class _ApiKeyState:
     @pulumi.getter(name="usageMonthly")
     def usage_monthly(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        OpenRouter credit usage (in USD) for the current UTC month
+        OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
         """
         return pulumi.get(self, "usage_monthly")
 
@@ -559,7 +607,7 @@ class _ApiKeyState:
     @pulumi.getter(name="usageWeekly")
     def usage_weekly(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
+        OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
         """
         return pulumi.get(self, "usage_weekly")
 
@@ -594,6 +642,7 @@ class ApiKey(pulumi.CustomResource):
                  limit: pulumi.Input[Optional[_builtins.float]] = None,
                  limit_reset: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ApiKeyTagArgs', 'ApiKeyTagArgsDict', 'outputs.ApiKeyTag']]]]] = None,
                  workspace_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
@@ -601,14 +650,15 @@ class ApiKey(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] creator_user_id: Optional user ID of the key creator. Only meaningful for organization-owned keys where a specific member is creating the key. A workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
+        :param pulumi.Input[_builtins.str] creator_user_id: Optional user ID of the organization member who owns the key. Omit it or set it to null to create a workspace-owned key that belongs to the workspace instead of a member. The member must belong to the organization, and a workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
         :param pulumi.Input[_builtins.bool] disabled: Whether to disable the API key
         :param pulumi.Input[_builtins.str] expires_at: Optional ISO 8601 UTC expiration timestamp. Must include seconds (YYYY-MM-DDTHH:MM:SSZ; fractional seconds allowed); minute-precision timestamps are rejected. Requires replacement if changed.
         :param pulumi.Input[Union['ApiKeyExternalArgs', 'ApiKeyExternalArgsDict', 'outputs.ApiKeyExternal']] external: Optional partner-defined identity associated with the created API key. Requires replacement if changed.
-        :param pulumi.Input[_builtins.bool] include_byok_in_limit: Whether to include BYOK usage in the limit
-        :param pulumi.Input[_builtins.float] limit: New spending limit for the API key in USD
+        :param pulumi.Input[_builtins.bool] include_byok_in_limit: Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
+        :param pulumi.Input[_builtins.float] limit: New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.
         :param pulumi.Input[_builtins.str] limit_reset: New limit reset type for the API key (daily, weekly, monthly, or null for no reset). Resets happen automatically at midnight UTC, and weeks are Monday through Sunday. must be one of ["daily", "weekly", "monthly"]
         :param pulumi.Input[_builtins.str] name: New name for the API key
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ApiKeyTagArgs', 'ApiKeyTagArgsDict', 'outputs.ApiKeyTag']]]] tags: Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
         :param pulumi.Input[_builtins.str] workspace_id: Move the API key to this workspace. The key keeps its value; guardrail selections move with it, except direct guardrail assignments owned by the key's current workspace, which are removed along with the selections derived from them, while other workspace-scoped settings (presets, BYOK keys, broadcast destinations, routing rules) do not. Sending the key's current workspace is a no-op.
         """
         ...
@@ -643,6 +693,7 @@ class ApiKey(pulumi.CustomResource):
                  limit: pulumi.Input[Optional[_builtins.float]] = None,
                  limit_reset: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ApiKeyTagArgs', 'ApiKeyTagArgsDict', 'outputs.ApiKeyTag']]]]] = None,
                  workspace_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -661,6 +712,7 @@ class ApiKey(pulumi.CustomResource):
             __props__.__dict__["limit"] = limit
             __props__.__dict__["limit_reset"] = limit_reset
             __props__.__dict__["name"] = name
+            __props__.__dict__["tags"] = tags
             __props__.__dict__["workspace_id"] = workspace_id
             __props__.__dict__["byok_usage"] = None
             __props__.__dict__["byok_usage_daily"] = None
@@ -673,6 +725,7 @@ class ApiKey(pulumi.CustomResource):
             __props__.__dict__["label"] = None
             __props__.__dict__["last_used_at"] = None
             __props__.__dict__["limit_remaining"] = None
+            __props__.__dict__["propagation_seconds"] = None
             __props__.__dict__["updated_at"] = None
             __props__.__dict__["usage"] = None
             __props__.__dict__["usage_daily"] = None
@@ -709,6 +762,8 @@ class ApiKey(pulumi.CustomResource):
             limit_remaining: pulumi.Input[Optional[_builtins.float]] = None,
             limit_reset: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            propagation_seconds: pulumi.Input[Optional[_builtins.float]] = None,
+            tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ApiKeyTagArgs', 'ApiKeyTagArgsDict', 'outputs.ApiKeyTag']]]]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
             usage: pulumi.Input[Optional[_builtins.float]] = None,
             usage_daily: pulumi.Input[Optional[_builtins.float]] = None,
@@ -722,30 +777,32 @@ class ApiKey(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.float] byok_usage: Total external BYOK usage (in USD) for the API key
+        :param pulumi.Input[_builtins.float] byok_usage: Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
         :param pulumi.Input[_builtins.float] byok_usage_daily: External BYOK usage (in USD) for the current UTC day
-        :param pulumi.Input[_builtins.float] byok_usage_monthly: External BYOK usage (in USD) for current UTC month
+        :param pulumi.Input[_builtins.float] byok_usage_monthly: External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
         :param pulumi.Input[_builtins.float] byok_usage_weekly: External BYOK usage (in USD) for the current UTC week (Monday-Sunday)
         :param pulumi.Input[_builtins.str] created_at: ISO 8601 timestamp of when the API key was created
-        :param pulumi.Input[_builtins.str] creator_user_id: Optional user ID of the key creator. Only meaningful for organization-owned keys where a specific member is creating the key. A workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
+        :param pulumi.Input[_builtins.str] creator_user_id: Optional user ID of the organization member who owns the key. Omit it or set it to null to create a workspace-owned key that belongs to the workspace instead of a member. The member must belong to the organization, and a workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
         :param pulumi.Input[_builtins.bool] disabled: Whether to disable the API key
         :param pulumi.Input[_builtins.str] expires_at: Optional ISO 8601 UTC expiration timestamp. Must include seconds (YYYY-MM-DDTHH:MM:SSZ; fractional seconds allowed); minute-precision timestamps are rejected. Requires replacement if changed.
         :param pulumi.Input[Union['ApiKeyExternalArgs', 'ApiKeyExternalArgsDict', 'outputs.ApiKeyExternal']] external: Optional partner-defined identity associated with the created API key. Requires replacement if changed.
         :param pulumi.Input[_builtins.str] external_user: Partner's end-user identifier used for attribution.
         :param pulumi.Input[_builtins.str] hash: The hash identifier of the API key to update
-        :param pulumi.Input[_builtins.bool] include_byok_in_limit: Whether to include BYOK usage in the limit
+        :param pulumi.Input[_builtins.bool] include_byok_in_limit: Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
         :param pulumi.Input[_builtins.str] key: The actual API key string (only shown once)
         :param pulumi.Input[_builtins.str] label: Human-readable label for the API key
         :param pulumi.Input[_builtins.str] last_used_at: ISO 8601 UTC timestamp of the most recent usage recorded for the API key, or null if no usage has been recorded since the end of 2025
-        :param pulumi.Input[_builtins.float] limit: New spending limit for the API key in USD
-        :param pulumi.Input[_builtins.float] limit_remaining: Remaining spending limit in USD
+        :param pulumi.Input[_builtins.float] limit: New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.
+        :param pulumi.Input[_builtins.float] limit_remaining: Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `include_byok_in_limit` is true.
         :param pulumi.Input[_builtins.str] limit_reset: New limit reset type for the API key (daily, weekly, monthly, or null for no reset). Resets happen automatically at midnight UTC, and weeks are Monday through Sunday. must be one of ["daily", "weekly", "monthly"]
         :param pulumi.Input[_builtins.str] name: New name for the API key
+        :param pulumi.Input[_builtins.float] propagation_seconds: Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ApiKeyTagArgs', 'ApiKeyTagArgsDict', 'outputs.ApiKeyTag']]]] tags: Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
         :param pulumi.Input[_builtins.str] updated_at: ISO 8601 timestamp of when the API key was last updated
-        :param pulumi.Input[_builtins.float] usage: Total OpenRouter credit usage (in USD) for the API key
-        :param pulumi.Input[_builtins.float] usage_daily: OpenRouter credit usage (in USD) for the current UTC day
-        :param pulumi.Input[_builtins.float] usage_monthly: OpenRouter credit usage (in USD) for the current UTC month
-        :param pulumi.Input[_builtins.float] usage_weekly: OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
+        :param pulumi.Input[_builtins.float] usage: Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byok_usage`, but a BYOK platform fee, where charged, is credit spend and is included here.
+        :param pulumi.Input[_builtins.float] usage_daily: OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
+        :param pulumi.Input[_builtins.float] usage_monthly: OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
+        :param pulumi.Input[_builtins.float] usage_weekly: OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
         :param pulumi.Input[_builtins.str] workspace_id: Move the API key to this workspace. The key keeps its value; guardrail selections move with it, except direct guardrail assignments owned by the key's current workspace, which are removed along with the selections derived from them, while other workspace-scoped settings (presets, BYOK keys, broadcast destinations, routing rules) do not. Sending the key's current workspace is a no-op.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -771,6 +828,8 @@ class ApiKey(pulumi.CustomResource):
         __props__.__dict__["limit_remaining"] = limit_remaining
         __props__.__dict__["limit_reset"] = limit_reset
         __props__.__dict__["name"] = name
+        __props__.__dict__["propagation_seconds"] = propagation_seconds
+        __props__.__dict__["tags"] = tags
         __props__.__dict__["updated_at"] = updated_at
         __props__.__dict__["usage"] = usage
         __props__.__dict__["usage_daily"] = usage_daily
@@ -801,6 +860,8 @@ class ApiKey(pulumi.CustomResource):
             limit_remaining: pulumi.Input[Optional[_builtins.float]] = None,
             limit_reset: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            propagation_seconds: pulumi.Input[Optional[_builtins.float]] = None,
+            tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ApiKeyTagArgs', 'ApiKeyTagArgsDict', 'outputs.ApiKeyTag']]]]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
             usage: pulumi.Input[Optional[_builtins.float]] = None,
             usage_daily: pulumi.Input[Optional[_builtins.float]] = None,
@@ -827,6 +888,8 @@ class ApiKey(pulumi.CustomResource):
         __props__["limitRemaining"] = limit_remaining
         __props__["limitReset"] = limit_reset
         __props__["name"] = name
+        __props__["propagationSeconds"] = propagation_seconds
+        __props__["tags"] = tags
         __props__["updatedAt"] = updated_at
         __props__["usage"] = usage
         __props__["usageDaily"] = usage_daily
@@ -839,7 +902,7 @@ class ApiKey(pulumi.CustomResource):
     @pulumi.getter(name="byokUsage")
     def byok_usage(self) -> pulumi.Output[_builtins.float]:
         """
-        Total external BYOK usage (in USD) for the API key
+        Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
         """
         return pulumi.get(self, "byok_usage")
 
@@ -855,7 +918,7 @@ class ApiKey(pulumi.CustomResource):
     @pulumi.getter(name="byokUsageMonthly")
     def byok_usage_monthly(self) -> pulumi.Output[_builtins.float]:
         """
-        External BYOK usage (in USD) for current UTC month
+        External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
         """
         return pulumi.get(self, "byok_usage_monthly")
 
@@ -879,7 +942,7 @@ class ApiKey(pulumi.CustomResource):
     @pulumi.getter(name="creatorUserId")
     def creator_user_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Optional user ID of the key creator. Only meaningful for organization-owned keys where a specific member is creating the key. A workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
+        Optional user ID of the organization member who owns the key. Omit it or set it to null to create a workspace-owned key that belongs to the workspace instead of a member. The member must belong to the organization, and a workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
         """
         return pulumi.get(self, "creator_user_id")
 
@@ -927,7 +990,7 @@ class ApiKey(pulumi.CustomResource):
     @pulumi.getter(name="includeByokInLimit")
     def include_byok_in_limit(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether to include BYOK usage in the limit
+        Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
         """
         return pulumi.get(self, "include_byok_in_limit")
 
@@ -959,7 +1022,7 @@ class ApiKey(pulumi.CustomResource):
     @pulumi.getter
     def limit(self) -> pulumi.Output[_builtins.float]:
         """
-        New spending limit for the API key in USD
+        New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.
         """
         return pulumi.get(self, "limit")
 
@@ -967,7 +1030,7 @@ class ApiKey(pulumi.CustomResource):
     @pulumi.getter(name="limitRemaining")
     def limit_remaining(self) -> pulumi.Output[_builtins.float]:
         """
-        Remaining spending limit in USD
+        Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `include_byok_in_limit` is true.
         """
         return pulumi.get(self, "limit_remaining")
 
@@ -988,6 +1051,22 @@ class ApiKey(pulumi.CustomResource):
         return pulumi.get(self, "name")
 
     @_builtins.property
+    @pulumi.getter(name="propagationSeconds")
+    def propagation_seconds(self) -> pulumi.Output[_builtins.float]:
+        """
+        Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
+        """
+        return pulumi.get(self, "propagation_seconds")
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> pulumi.Output[Sequence['outputs.ApiKeyTag']]:
+        """
+        Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
+        """
+        return pulumi.get(self, "tags")
+
+    @_builtins.property
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> pulumi.Output[_builtins.str]:
         """
@@ -999,7 +1078,7 @@ class ApiKey(pulumi.CustomResource):
     @pulumi.getter
     def usage(self) -> pulumi.Output[_builtins.float]:
         """
-        Total OpenRouter credit usage (in USD) for the API key
+        Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byok_usage`, but a BYOK platform fee, where charged, is credit spend and is included here.
         """
         return pulumi.get(self, "usage")
 
@@ -1007,7 +1086,7 @@ class ApiKey(pulumi.CustomResource):
     @pulumi.getter(name="usageDaily")
     def usage_daily(self) -> pulumi.Output[_builtins.float]:
         """
-        OpenRouter credit usage (in USD) for the current UTC day
+        OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
         """
         return pulumi.get(self, "usage_daily")
 
@@ -1015,7 +1094,7 @@ class ApiKey(pulumi.CustomResource):
     @pulumi.getter(name="usageMonthly")
     def usage_monthly(self) -> pulumi.Output[_builtins.float]:
         """
-        OpenRouter credit usage (in USD) for the current UTC month
+        OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
         """
         return pulumi.get(self, "usage_monthly")
 
@@ -1023,7 +1102,7 @@ class ApiKey(pulumi.CustomResource):
     @pulumi.getter(name="usageWeekly")
     def usage_weekly(self) -> pulumi.Output[_builtins.float]:
         """
-        OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
+        OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
         """
         return pulumi.get(self, "usage_weekly")
 

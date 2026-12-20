@@ -13,7 +13,7 @@ namespace Pulumi.Openrouter
     public partial class ApiKey : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Total external BYOK usage (in USD) for the API key
+        /// Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
         /// </summary>
         [Output("byokUsage")]
         public Output<double> ByokUsage { get; private set; } = null!;
@@ -25,7 +25,7 @@ namespace Pulumi.Openrouter
         public Output<double> ByokUsageDaily { get; private set; } = null!;
 
         /// <summary>
-        /// External BYOK usage (in USD) for current UTC month
+        /// External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
         /// </summary>
         [Output("byokUsageMonthly")]
         public Output<double> ByokUsageMonthly { get; private set; } = null!;
@@ -43,7 +43,7 @@ namespace Pulumi.Openrouter
         public Output<string> CreatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// Optional user ID of the key creator. Only meaningful for organization-owned keys where a specific member is creating the key. A workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
+        /// Optional user ID of the organization member who owns the key. Omit it or set it to null to create a workspace-owned key that belongs to the workspace instead of a member. The member must belong to the organization, and a workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
         /// </summary>
         [Output("creatorUserId")]
         public Output<string> CreatorUserId { get; private set; } = null!;
@@ -79,7 +79,7 @@ namespace Pulumi.Openrouter
         public Output<string> Hash { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to include BYOK usage in the limit
+        /// Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `Limit`.
         /// </summary>
         [Output("includeByokInLimit")]
         public Output<bool> IncludeByokInLimit { get; private set; } = null!;
@@ -103,13 +103,13 @@ namespace Pulumi.Openrouter
         public Output<string> LastUsedAt { get; private set; } = null!;
 
         /// <summary>
-        /// New spending limit for the API key in USD
+        /// New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.
         /// </summary>
         [Output("limit")]
         public Output<double> Limit { get; private set; } = null!;
 
         /// <summary>
-        /// Remaining spending limit in USD
+        /// Remaining spending limit in USD. Credit usage always counts toward `Limit`; BYOK usage counts only when `IncludeByokInLimit` is true.
         /// </summary>
         [Output("limitRemaining")]
         public Output<double> LimitRemaining { get; private set; } = null!;
@@ -127,31 +127,43 @@ namespace Pulumi.Openrouter
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
+        /// Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
+        /// </summary>
+        [Output("propagationSeconds")]
+        public Output<double> PropagationSeconds { get; private set; } = null!;
+
+        /// <summary>
+        /// Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
+        /// </summary>
+        [Output("tags")]
+        public Output<ImmutableArray<Outputs.ApiKeyTag>> Tags { get; private set; } = null!;
+
+        /// <summary>
         /// ISO 8601 timestamp of when the API key was last updated
         /// </summary>
         [Output("updatedAt")]
         public Output<string> UpdatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// Total OpenRouter credit usage (in USD) for the API key
+        /// Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `ByokUsage`, but a BYOK platform fee, where charged, is credit spend and is included here.
         /// </summary>
         [Output("usage")]
         public Output<double> Usage { get; private set; } = null!;
 
         /// <summary>
-        /// OpenRouter credit usage (in USD) for the current UTC day
+        /// OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
         /// </summary>
         [Output("usageDaily")]
         public Output<double> UsageDaily { get; private set; } = null!;
 
         /// <summary>
-        /// OpenRouter credit usage (in USD) for the current UTC month
+        /// OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
         /// </summary>
         [Output("usageMonthly")]
         public Output<double> UsageMonthly { get; private set; } = null!;
 
         /// <summary>
-        /// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
+        /// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
         /// </summary>
         [Output("usageWeekly")]
         public Output<double> UsageWeekly { get; private set; } = null!;
@@ -214,7 +226,7 @@ namespace Pulumi.Openrouter
     public sealed class ApiKeyArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Optional user ID of the key creator. Only meaningful for organization-owned keys where a specific member is creating the key. A workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
+        /// Optional user ID of the organization member who owns the key. Omit it or set it to null to create a workspace-owned key that belongs to the workspace instead of a member. The member must belong to the organization, and a workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
         /// </summary>
         [Input("creatorUserId")]
         public Input<string>? CreatorUserId { get; set; }
@@ -238,13 +250,13 @@ namespace Pulumi.Openrouter
         public Input<Inputs.ApiKeyExternalArgs>? External { get; set; }
 
         /// <summary>
-        /// Whether to include BYOK usage in the limit
+        /// Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `Limit`.
         /// </summary>
         [Input("includeByokInLimit")]
         public Input<bool>? IncludeByokInLimit { get; set; }
 
         /// <summary>
-        /// New spending limit for the API key in USD
+        /// New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.
         /// </summary>
         [Input("limit")]
         public Input<double>? Limit { get; set; }
@@ -261,6 +273,18 @@ namespace Pulumi.Openrouter
         [Input("name")]
         public Input<string>? Name { get; set; }
 
+        [Input("tags")]
+        private InputList<Inputs.ApiKeyTagArgs>? _tags;
+
+        /// <summary>
+        /// Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
+        /// </summary>
+        public InputList<Inputs.ApiKeyTagArgs> Tags
+        {
+            get => _tags ?? (_tags = new InputList<Inputs.ApiKeyTagArgs>());
+            set => _tags = value;
+        }
+
         /// <summary>
         /// Move the API key to this workspace. The key keeps its value; guardrail selections move with it, except direct guardrail assignments owned by the key's current workspace, which are removed along with the selections derived from them, while other workspace-scoped settings (presets, BYOK keys, broadcast destinations, routing rules) do not. Sending the key's current workspace is a no-op.
         /// </summary>
@@ -276,7 +300,7 @@ namespace Pulumi.Openrouter
     public sealed class ApiKeyState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Total external BYOK usage (in USD) for the API key
+        /// Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
         /// </summary>
         [Input("byokUsage")]
         public Input<double>? ByokUsage { get; set; }
@@ -288,7 +312,7 @@ namespace Pulumi.Openrouter
         public Input<double>? ByokUsageDaily { get; set; }
 
         /// <summary>
-        /// External BYOK usage (in USD) for current UTC month
+        /// External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
         /// </summary>
         [Input("byokUsageMonthly")]
         public Input<double>? ByokUsageMonthly { get; set; }
@@ -306,7 +330,7 @@ namespace Pulumi.Openrouter
         public Input<string>? CreatedAt { get; set; }
 
         /// <summary>
-        /// Optional user ID of the key creator. Only meaningful for organization-owned keys where a specific member is creating the key. A workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
+        /// Optional user ID of the organization member who owns the key. Omit it or set it to null to create a workspace-owned key that belongs to the workspace instead of a member. The member must belong to the organization, and a workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
         /// </summary>
         [Input("creatorUserId")]
         public Input<string>? CreatorUserId { get; set; }
@@ -342,7 +366,7 @@ namespace Pulumi.Openrouter
         public Input<string>? Hash { get; set; }
 
         /// <summary>
-        /// Whether to include BYOK usage in the limit
+        /// Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `Limit`.
         /// </summary>
         [Input("includeByokInLimit")]
         public Input<bool>? IncludeByokInLimit { get; set; }
@@ -376,13 +400,13 @@ namespace Pulumi.Openrouter
         public Input<string>? LastUsedAt { get; set; }
 
         /// <summary>
-        /// New spending limit for the API key in USD
+        /// New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.
         /// </summary>
         [Input("limit")]
         public Input<double>? Limit { get; set; }
 
         /// <summary>
-        /// Remaining spending limit in USD
+        /// Remaining spending limit in USD. Credit usage always counts toward `Limit`; BYOK usage counts only when `IncludeByokInLimit` is true.
         /// </summary>
         [Input("limitRemaining")]
         public Input<double>? LimitRemaining { get; set; }
@@ -400,31 +424,49 @@ namespace Pulumi.Openrouter
         public Input<string>? Name { get; set; }
 
         /// <summary>
+        /// Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
+        /// </summary>
+        [Input("propagationSeconds")]
+        public Input<double>? PropagationSeconds { get; set; }
+
+        [Input("tags")]
+        private InputList<Inputs.ApiKeyTagGetArgs>? _tags;
+
+        /// <summary>
+        /// Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
+        /// </summary>
+        public InputList<Inputs.ApiKeyTagGetArgs> Tags
+        {
+            get => _tags ?? (_tags = new InputList<Inputs.ApiKeyTagGetArgs>());
+            set => _tags = value;
+        }
+
+        /// <summary>
         /// ISO 8601 timestamp of when the API key was last updated
         /// </summary>
         [Input("updatedAt")]
         public Input<string>? UpdatedAt { get; set; }
 
         /// <summary>
-        /// Total OpenRouter credit usage (in USD) for the API key
+        /// Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `ByokUsage`, but a BYOK platform fee, where charged, is credit spend and is included here.
         /// </summary>
         [Input("usage")]
         public Input<double>? Usage { get; set; }
 
         /// <summary>
-        /// OpenRouter credit usage (in USD) for the current UTC day
+        /// OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
         /// </summary>
         [Input("usageDaily")]
         public Input<double>? UsageDaily { get; set; }
 
         /// <summary>
-        /// OpenRouter credit usage (in USD) for the current UTC month
+        /// OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
         /// </summary>
         [Input("usageMonthly")]
         public Input<double>? UsageMonthly { get; set; }
 
         /// <summary>
-        /// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
+        /// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
         /// </summary>
         [Input("usageWeekly")]
         public Input<double>? UsageWeekly { get; set; }
