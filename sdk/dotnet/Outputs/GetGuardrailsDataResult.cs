@@ -74,6 +74,10 @@ namespace Pulumi.Openrouter.Outputs
         /// </summary>
         public readonly bool EnforceFirstPartyHarnessModels;
         /// <summary>
+        /// Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
+        /// </summary>
+        public readonly bool EnforceVerifiedZdr;
+        /// <summary>
         /// Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and EnforceZdrOther instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
         /// </summary>
         public readonly bool EnforceZdr;
@@ -102,7 +106,7 @@ namespace Pulumi.Openrouter.Outputs
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Array of model CanonicalSlugs to exclude from routing
+        /// Array of model CanonicalSlugs to exclude from routing. `["all"]` blocks every model.
         /// </summary>
         public readonly ImmutableArray<string> IgnoredModels;
         /// <summary>
@@ -166,6 +170,8 @@ namespace Pulumi.Openrouter.Outputs
 
             bool enforceFirstPartyHarnessModels,
 
+            bool enforceVerifiedZdr,
+
             bool enforceZdr,
 
             bool enforceZdrAnthropic,
@@ -211,6 +217,7 @@ namespace Pulumi.Openrouter.Outputs
             EnableFreeModelTraining = enableFreeModelTraining;
             EnablePaidModelTraining = enablePaidModelTraining;
             EnforceFirstPartyHarnessModels = enforceFirstPartyHarnessModels;
+            EnforceVerifiedZdr = enforceVerifiedZdr;
             EnforceZdr = enforceZdr;
             EnforceZdrAnthropic = enforceZdrAnthropic;
             EnforceZdrGoogle = enforceZdrGoogle;

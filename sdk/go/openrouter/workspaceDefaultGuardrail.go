@@ -45,6 +45,8 @@ type WorkspaceDefaultGuardrail struct {
 	EnablePaidModelTraining pulumi.BoolOutput `pulumi:"enablePaidModelTraining"`
 	// Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.
 	EnforceFirstPartyHarnessModels pulumi.BoolOutput `pulumi:"enforceFirstPartyHarnessModels"`
+	// Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
+	EnforceVerifiedZdr pulumi.BoolOutput `pulumi:"enforceVerifiedZdr"`
 	// Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforceZdrOther instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
 	//
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
@@ -59,7 +61,7 @@ type WorkspaceDefaultGuardrail struct {
 	EnforceZdrOther pulumi.BoolOutput `pulumi:"enforceZdrOther"`
 	// Whether to enforce zero data retention for xAI models. Falls back to enforceZdr when not provided.
 	EnforceZdrXai pulumi.BoolOutput `pulumi:"enforceZdrXai"`
-	// Array of model identifiers to exclude from routing (slug or canonicalSlug accepted) Omit or set to null to remove the restriction.
+	// Array of model identifiers to exclude from routing (slug or canonicalSlug accepted). `["all"]` blocks every model; `all` must be the only entry. Omit or set to null to remove the restriction.
 	IgnoredModels pulumi.StringArrayOutput `pulumi:"ignoredModels"`
 	// List of provider IDs to exclude from routing Omit or set to null to remove the restriction.
 	IgnoredProviders pulumi.StringArrayOutput `pulumi:"ignoredProviders"`
@@ -140,6 +142,8 @@ type workspaceDefaultGuardrailState struct {
 	EnablePaidModelTraining *bool `pulumi:"enablePaidModelTraining"`
 	// Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.
 	EnforceFirstPartyHarnessModels *bool `pulumi:"enforceFirstPartyHarnessModels"`
+	// Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
+	EnforceVerifiedZdr *bool `pulumi:"enforceVerifiedZdr"`
 	// Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforceZdrOther instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
 	//
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
@@ -154,7 +158,7 @@ type workspaceDefaultGuardrailState struct {
 	EnforceZdrOther *bool `pulumi:"enforceZdrOther"`
 	// Whether to enforce zero data retention for xAI models. Falls back to enforceZdr when not provided.
 	EnforceZdrXai *bool `pulumi:"enforceZdrXai"`
-	// Array of model identifiers to exclude from routing (slug or canonicalSlug accepted) Omit or set to null to remove the restriction.
+	// Array of model identifiers to exclude from routing (slug or canonicalSlug accepted). `["all"]` blocks every model; `all` must be the only entry. Omit or set to null to remove the restriction.
 	IgnoredModels []string `pulumi:"ignoredModels"`
 	// List of provider IDs to exclude from routing Omit or set to null to remove the restriction.
 	IgnoredProviders []string `pulumi:"ignoredProviders"`
@@ -203,6 +207,8 @@ type WorkspaceDefaultGuardrailState struct {
 	EnablePaidModelTraining pulumi.BoolPtrInput
 	// Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.
 	EnforceFirstPartyHarnessModels pulumi.BoolPtrInput
+	// Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
+	EnforceVerifiedZdr pulumi.BoolPtrInput
 	// Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforceZdrOther instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
 	//
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
@@ -217,7 +223,7 @@ type WorkspaceDefaultGuardrailState struct {
 	EnforceZdrOther pulumi.BoolPtrInput
 	// Whether to enforce zero data retention for xAI models. Falls back to enforceZdr when not provided.
 	EnforceZdrXai pulumi.BoolPtrInput
-	// Array of model identifiers to exclude from routing (slug or canonicalSlug accepted) Omit or set to null to remove the restriction.
+	// Array of model identifiers to exclude from routing (slug or canonicalSlug accepted). `["all"]` blocks every model; `all` must be the only entry. Omit or set to null to remove the restriction.
 	IgnoredModels pulumi.StringArrayInput
 	// List of provider IDs to exclude from routing Omit or set to null to remove the restriction.
 	IgnoredProviders pulumi.StringArrayInput
@@ -274,6 +280,8 @@ type workspaceDefaultGuardrailArgs struct {
 	EnablePaidModelTraining *bool `pulumi:"enablePaidModelTraining"`
 	// Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.
 	EnforceFirstPartyHarnessModels *bool `pulumi:"enforceFirstPartyHarnessModels"`
+	// Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
+	EnforceVerifiedZdr *bool `pulumi:"enforceVerifiedZdr"`
 	// Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforceZdrOther instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
 	//
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
@@ -288,7 +296,7 @@ type workspaceDefaultGuardrailArgs struct {
 	EnforceZdrOther *bool `pulumi:"enforceZdrOther"`
 	// Whether to enforce zero data retention for xAI models. Falls back to enforceZdr when not provided.
 	EnforceZdrXai *bool `pulumi:"enforceZdrXai"`
-	// Array of model identifiers to exclude from routing (slug or canonicalSlug accepted) Omit or set to null to remove the restriction.
+	// Array of model identifiers to exclude from routing (slug or canonicalSlug accepted). `["all"]` blocks every model; `all` must be the only entry. Omit or set to null to remove the restriction.
 	IgnoredModels []string `pulumi:"ignoredModels"`
 	// List of provider IDs to exclude from routing Omit or set to null to remove the restriction.
 	IgnoredProviders []string `pulumi:"ignoredProviders"`
@@ -332,6 +340,8 @@ type WorkspaceDefaultGuardrailArgs struct {
 	EnablePaidModelTraining pulumi.BoolPtrInput
 	// Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.
 	EnforceFirstPartyHarnessModels pulumi.BoolPtrInput
+	// Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
+	EnforceVerifiedZdr pulumi.BoolPtrInput
 	// Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforceZdrOther instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
 	//
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
@@ -346,7 +356,7 @@ type WorkspaceDefaultGuardrailArgs struct {
 	EnforceZdrOther pulumi.BoolPtrInput
 	// Whether to enforce zero data retention for xAI models. Falls back to enforceZdr when not provided.
 	EnforceZdrXai pulumi.BoolPtrInput
-	// Array of model identifiers to exclude from routing (slug or canonicalSlug accepted) Omit or set to null to remove the restriction.
+	// Array of model identifiers to exclude from routing (slug or canonicalSlug accepted). `["all"]` blocks every model; `all` must be the only entry. Omit or set to null to remove the restriction.
 	IgnoredModels pulumi.StringArrayInput
 	// List of provider IDs to exclude from routing Omit or set to null to remove the restriction.
 	IgnoredProviders pulumi.StringArrayInput
@@ -526,6 +536,11 @@ func (o WorkspaceDefaultGuardrailOutput) EnforceFirstPartyHarnessModels() pulumi
 	return o.ApplyT(func(v *WorkspaceDefaultGuardrail) pulumi.BoolOutput { return v.EnforceFirstPartyHarnessModels }).(pulumi.BoolOutput)
 }
 
+// Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
+func (o WorkspaceDefaultGuardrailOutput) EnforceVerifiedZdr() pulumi.BoolOutput {
+	return o.ApplyT(func(v *WorkspaceDefaultGuardrail) pulumi.BoolOutput { return v.EnforceVerifiedZdr }).(pulumi.BoolOutput)
+}
+
 // Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforceZdrOther instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
 //
 // Deprecated: This will be removed in a future release, please migrate away from it as soon as possible
@@ -558,7 +573,7 @@ func (o WorkspaceDefaultGuardrailOutput) EnforceZdrXai() pulumi.BoolOutput {
 	return o.ApplyT(func(v *WorkspaceDefaultGuardrail) pulumi.BoolOutput { return v.EnforceZdrXai }).(pulumi.BoolOutput)
 }
 
-// Array of model identifiers to exclude from routing (slug or canonicalSlug accepted) Omit or set to null to remove the restriction.
+// Array of model identifiers to exclude from routing (slug or canonicalSlug accepted). `["all"]` blocks every model; `all` must be the only entry. Omit or set to null to remove the restriction.
 func (o WorkspaceDefaultGuardrailOutput) IgnoredModels() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *WorkspaceDefaultGuardrail) pulumi.StringArrayOutput { return v.IgnoredModels }).(pulumi.StringArrayOutput)
 }

@@ -28,24 +28,26 @@ type LookupWorkspaceArgs struct {
 
 // A collection of values returned by getWorkspace.
 type LookupWorkspaceResult struct {
-	CreatedAt                       string   `pulumi:"createdAt"`
-	CreatedBy                       string   `pulumi:"createdBy"`
-	DefaultGuardrailId              string   `pulumi:"defaultGuardrailId"`
-	DefaultImageModel               string   `pulumi:"defaultImageModel"`
-	DefaultProviderSort             string   `pulumi:"defaultProviderSort"`
-	DefaultTextModel                string   `pulumi:"defaultTextModel"`
-	Description                     string   `pulumi:"description"`
-	DisabledServerTools             []string `pulumi:"disabledServerTools"`
-	Id                              string   `pulumi:"id"`
-	IncludeByokInBudgets            bool     `pulumi:"includeByokInBudgets"`
-	IoLoggingApiKeyIds              []int    `pulumi:"ioLoggingApiKeyIds"`
-	IoLoggingSamplingRate           float64  `pulumi:"ioLoggingSamplingRate"`
-	IsDataDiscountLoggingEnabled    bool     `pulumi:"isDataDiscountLoggingEnabled"`
-	IsObservabilityBroadcastEnabled bool     `pulumi:"isObservabilityBroadcastEnabled"`
-	IsObservabilityIoLoggingEnabled bool     `pulumi:"isObservabilityIoLoggingEnabled"`
-	Name                            string   `pulumi:"name"`
-	Slug                            string   `pulumi:"slug"`
-	UpdatedAt                       string   `pulumi:"updatedAt"`
+	ApiKeyTagPolicy                 GetWorkspaceApiKeyTagPolicy `pulumi:"apiKeyTagPolicy"`
+	CreatedAt                       string                      `pulumi:"createdAt"`
+	CreatedBy                       string                      `pulumi:"createdBy"`
+	DefaultGuardrailId              string                      `pulumi:"defaultGuardrailId"`
+	DefaultImageModel               string                      `pulumi:"defaultImageModel"`
+	DefaultProviderSort             string                      `pulumi:"defaultProviderSort"`
+	DefaultTextModel                string                      `pulumi:"defaultTextModel"`
+	Description                     string                      `pulumi:"description"`
+	DisabledServerTools             []string                    `pulumi:"disabledServerTools"`
+	Id                              string                      `pulumi:"id"`
+	IncludeByokInBudgets            bool                        `pulumi:"includeByokInBudgets"`
+	IoLoggingApiKeyIds              []int                       `pulumi:"ioLoggingApiKeyIds"`
+	IoLoggingSamplingRate           float64                     `pulumi:"ioLoggingSamplingRate"`
+	IsDataDiscountLoggingEnabled    bool                        `pulumi:"isDataDiscountLoggingEnabled"`
+	IsObservabilityBroadcastEnabled bool                        `pulumi:"isObservabilityBroadcastEnabled"`
+	IsObservabilityIoLoggingEnabled bool                        `pulumi:"isObservabilityIoLoggingEnabled"`
+	Name                            string                      `pulumi:"name"`
+	ShadowApiKeyHash                string                      `pulumi:"shadowApiKeyHash"`
+	Slug                            string                      `pulumi:"slug"`
+	UpdatedAt                       string                      `pulumi:"updatedAt"`
 }
 
 func LookupWorkspaceOutput(ctx *pulumi.Context, args LookupWorkspaceOutputArgs, opts ...pulumi.InvokeOption) LookupWorkspaceResultOutput {
@@ -75,6 +77,10 @@ func (o LookupWorkspaceResultOutput) ToLookupWorkspaceResultOutput() LookupWorks
 
 func (o LookupWorkspaceResultOutput) ToLookupWorkspaceResultOutputWithContext(ctx context.Context) LookupWorkspaceResultOutput {
 	return o
+}
+
+func (o LookupWorkspaceResultOutput) ApiKeyTagPolicy() GetWorkspaceApiKeyTagPolicyOutput {
+	return o.ApplyT(func(v LookupWorkspaceResult) GetWorkspaceApiKeyTagPolicy { return v.ApiKeyTagPolicy }).(GetWorkspaceApiKeyTagPolicyOutput)
 }
 
 func (o LookupWorkspaceResultOutput) CreatedAt() pulumi.StringOutput {
@@ -139,6 +145,10 @@ func (o LookupWorkspaceResultOutput) IsObservabilityIoLoggingEnabled() pulumi.Bo
 
 func (o LookupWorkspaceResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupWorkspaceResult) string { return v.Name }).(pulumi.StringOutput)
+}
+
+func (o LookupWorkspaceResultOutput) ShadowApiKeyHash() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupWorkspaceResult) string { return v.ShadowApiKeyHash }).(pulumi.StringOutput)
 }
 
 func (o LookupWorkspaceResultOutput) Slug() pulumi.StringOutput {

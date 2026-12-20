@@ -103,6 +103,12 @@ namespace Pulumi.Openrouter
         public Output<bool> EnforceFirstPartyHarnessModels { get; private set; } = null!;
 
         /// <summary>
+        /// Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
+        /// </summary>
+        [Output("enforceVerifiedZdr")]
+        public Output<bool> EnforceVerifiedZdr { get; private set; } = null!;
+
+        /// <summary>
         /// Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and EnforceZdrOther instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
         /// </summary>
         [Output("enforceZdr")]
@@ -139,7 +145,7 @@ namespace Pulumi.Openrouter
         public Output<bool> EnforceZdrXai { get; private set; } = null!;
 
         /// <summary>
-        /// Array of model identifiers to exclude from routing (slug or CanonicalSlug accepted)
+        /// Array of model identifiers to exclude from routing (slug or CanonicalSlug accepted). `["all"]` blocks every model; `All` must be the only entry.
         /// </summary>
         [Output("ignoredModels")]
         public Output<ImmutableArray<string>> IgnoredModels { get; private set; } = null!;
@@ -348,6 +354,12 @@ namespace Pulumi.Openrouter
         public Input<bool>? EnforceFirstPartyHarnessModels { get; set; }
 
         /// <summary>
+        /// Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
+        /// </summary>
+        [Input("enforceVerifiedZdr")]
+        public Input<bool>? EnforceVerifiedZdr { get; set; }
+
+        /// <summary>
         /// Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and EnforceZdrOther instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
         /// </summary>
         [Input("enforceZdr")]
@@ -387,7 +399,7 @@ namespace Pulumi.Openrouter
         private InputList<string>? _ignoredModels;
 
         /// <summary>
-        /// Array of model identifiers to exclude from routing (slug or CanonicalSlug accepted)
+        /// Array of model identifiers to exclude from routing (slug or CanonicalSlug accepted). `["all"]` blocks every model; `All` must be the only entry.
         /// </summary>
         public InputList<string> IgnoredModels
         {
@@ -566,6 +578,12 @@ namespace Pulumi.Openrouter
         public Input<bool>? EnforceFirstPartyHarnessModels { get; set; }
 
         /// <summary>
+        /// Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
+        /// </summary>
+        [Input("enforceVerifiedZdr")]
+        public Input<bool>? EnforceVerifiedZdr { get; set; }
+
+        /// <summary>
         /// Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and EnforceZdrOther instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
         /// </summary>
         [Input("enforceZdr")]
@@ -605,7 +623,7 @@ namespace Pulumi.Openrouter
         private InputList<string>? _ignoredModels;
 
         /// <summary>
-        /// Array of model identifiers to exclude from routing (slug or CanonicalSlug accepted)
+        /// Array of model identifiers to exclude from routing (slug or CanonicalSlug accepted). `["all"]` blocks every model; `All` must be the only entry.
         /// </summary>
         public InputList<string> IgnoredModels
         {

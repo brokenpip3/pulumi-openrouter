@@ -43,7 +43,7 @@ namespace Pulumi.Openrouter
         public Output<string> CreatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// Optional user ID of the key creator. Only meaningful for organization-owned keys where a specific member is creating the key. A workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
+        /// Optional user ID of the organization member who owns the key. Omit it or set it to null to create a workspace-owned key that belongs to the workspace instead of a member. The member must belong to the organization, and a workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
         /// </summary>
         [Output("creatorUserId")]
         public Output<string> CreatorUserId { get; private set; } = null!;
@@ -103,7 +103,7 @@ namespace Pulumi.Openrouter
         public Output<string> LastUsedAt { get; private set; } = null!;
 
         /// <summary>
-        /// New spending limit for the API key in USD
+        /// New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.
         /// </summary>
         [Output("limit")]
         public Output<double> Limit { get; private set; } = null!;
@@ -125,6 +125,12 @@ namespace Pulumi.Openrouter
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
+
+        /// <summary>
+        /// Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
+        /// </summary>
+        [Output("propagationSeconds")]
+        public Output<double> PropagationSeconds { get; private set; } = null!;
 
         /// <summary>
         /// Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
@@ -220,7 +226,7 @@ namespace Pulumi.Openrouter
     public sealed class ApiKeyArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Optional user ID of the key creator. Only meaningful for organization-owned keys where a specific member is creating the key. A workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
+        /// Optional user ID of the organization member who owns the key. Omit it or set it to null to create a workspace-owned key that belongs to the workspace instead of a member. The member must belong to the organization, and a workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
         /// </summary>
         [Input("creatorUserId")]
         public Input<string>? CreatorUserId { get; set; }
@@ -250,7 +256,7 @@ namespace Pulumi.Openrouter
         public Input<bool>? IncludeByokInLimit { get; set; }
 
         /// <summary>
-        /// New spending limit for the API key in USD
+        /// New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.
         /// </summary>
         [Input("limit")]
         public Input<double>? Limit { get; set; }
@@ -324,7 +330,7 @@ namespace Pulumi.Openrouter
         public Input<string>? CreatedAt { get; set; }
 
         /// <summary>
-        /// Optional user ID of the key creator. Only meaningful for organization-owned keys where a specific member is creating the key. A workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
+        /// Optional user ID of the organization member who owns the key. Omit it or set it to null to create a workspace-owned key that belongs to the workspace instead of a member. The member must belong to the organization, and a workspace-scoped management key may only name a member of its own workspace. Requires replacement if changed.
         /// </summary>
         [Input("creatorUserId")]
         public Input<string>? CreatorUserId { get; set; }
@@ -394,7 +400,7 @@ namespace Pulumi.Openrouter
         public Input<string>? LastUsedAt { get; set; }
 
         /// <summary>
-        /// New spending limit for the API key in USD
+        /// New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.
         /// </summary>
         [Input("limit")]
         public Input<double>? Limit { get; set; }
@@ -416,6 +422,12 @@ namespace Pulumi.Openrouter
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
+
+        /// <summary>
+        /// Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
+        /// </summary>
+        [Input("propagationSeconds")]
+        public Input<double>? PropagationSeconds { get; set; }
 
         [Input("tags")]
         private InputList<Inputs.ApiKeyTagGetArgs>? _tags;
