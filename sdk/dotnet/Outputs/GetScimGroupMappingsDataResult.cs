@@ -17,7 +17,7 @@ namespace Pulumi.Openrouter.Outputs
         public readonly string Id;
         public readonly string OrganizationId;
         /// <summary>
-        /// Workspace role granted to members of the SCIM group. `Viewer` and `RestrictedViewer` are coming soon and not yet available (`Viewer` is read-only for the whole workspace; `RestrictedViewer` is read-only for the member’s own activity).
+        /// Workspace role granted to members of the SCIM group. `Viewer` is read-only for the whole workspace and `RestrictedViewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error.
         /// </summary>
         public readonly string Role;
         public readonly string ScimGroupId;

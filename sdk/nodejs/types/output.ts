@@ -5192,7 +5192,7 @@ export interface GetScimGroupMappingsData {
     id: string;
     organizationId: string;
     /**
-     * Workspace role granted to members of the SCIM group. `viewer` and `restrictedViewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restrictedViewer` is read-only for the member’s own activity).
+     * Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restrictedViewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error.
      */
     role: string;
     scimGroupId: string;
@@ -5217,7 +5217,7 @@ export interface GetScimOrganizationRoleMappingsData {
      */
     precedence: number;
     /**
-     * Organization role granted to members of the mapped SCIM group.
+     * Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.
      */
     role: string;
     scimGroupDisplayName: string;

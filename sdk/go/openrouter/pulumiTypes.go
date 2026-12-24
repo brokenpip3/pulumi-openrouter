@@ -58062,7 +58062,7 @@ type GetScimGroupMappingsData struct {
 	CreatedAt      string `pulumi:"createdAt"`
 	Id             string `pulumi:"id"`
 	OrganizationId string `pulumi:"organizationId"`
-	// Workspace role granted to members of the SCIM group. `viewer` and `restrictedViewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restrictedViewer` is read-only for the member’s own activity).
+	// Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restrictedViewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error.
 	Role        string `pulumi:"role"`
 	ScimGroupId string `pulumi:"scimGroupId"`
 	UpdatedAt   string `pulumi:"updatedAt"`
@@ -58084,7 +58084,7 @@ type GetScimGroupMappingsDataArgs struct {
 	CreatedAt      pulumi.StringInput `pulumi:"createdAt"`
 	Id             pulumi.StringInput `pulumi:"id"`
 	OrganizationId pulumi.StringInput `pulumi:"organizationId"`
-	// Workspace role granted to members of the SCIM group. `viewer` and `restrictedViewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restrictedViewer` is read-only for the member’s own activity).
+	// Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restrictedViewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error.
 	Role        pulumi.StringInput `pulumi:"role"`
 	ScimGroupId pulumi.StringInput `pulumi:"scimGroupId"`
 	UpdatedAt   pulumi.StringInput `pulumi:"updatedAt"`
@@ -58154,7 +58154,7 @@ func (o GetScimGroupMappingsDataOutput) OrganizationId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScimGroupMappingsData) string { return v.OrganizationId }).(pulumi.StringOutput)
 }
 
-// Workspace role granted to members of the SCIM group. `viewer` and `restrictedViewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restrictedViewer` is read-only for the member’s own activity).
+// Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restrictedViewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error.
 func (o GetScimGroupMappingsDataOutput) Role() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScimGroupMappingsData) string { return v.Role }).(pulumi.StringOutput)
 }
@@ -58320,7 +58320,7 @@ type GetScimOrganizationRoleMappingsData struct {
 	Id        string `pulumi:"id"`
 	// Resolution order when a user is in several mapped groups; lower wins.
 	Precedence int `pulumi:"precedence"`
-	// Organization role granted to members of the mapped SCIM group.
+	// Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.
 	Role                 string `pulumi:"role"`
 	ScimGroupDisplayName string `pulumi:"scimGroupDisplayName"`
 	// ID of the SCIM group (from `GET /scim/groups`). `null` when the identity provider group has not been synced yet.
@@ -58344,7 +58344,7 @@ type GetScimOrganizationRoleMappingsDataArgs struct {
 	Id        pulumi.StringInput `pulumi:"id"`
 	// Resolution order when a user is in several mapped groups; lower wins.
 	Precedence pulumi.IntInput `pulumi:"precedence"`
-	// Organization role granted to members of the mapped SCIM group.
+	// Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.
 	Role                 pulumi.StringInput `pulumi:"role"`
 	ScimGroupDisplayName pulumi.StringInput `pulumi:"scimGroupDisplayName"`
 	// ID of the SCIM group (from `GET /scim/groups`). `null` when the identity provider group has not been synced yet.
@@ -58416,7 +58416,7 @@ func (o GetScimOrganizationRoleMappingsDataOutput) Precedence() pulumi.IntOutput
 	return o.ApplyT(func(v GetScimOrganizationRoleMappingsData) int { return v.Precedence }).(pulumi.IntOutput)
 }
 
-// Organization role granted to members of the mapped SCIM group.
+// Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.
 func (o GetScimOrganizationRoleMappingsDataOutput) Role() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScimOrganizationRoleMappingsData) string { return v.Role }).(pulumi.StringOutput)
 }

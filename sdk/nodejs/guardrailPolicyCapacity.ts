@@ -92,9 +92,9 @@ export class GuardrailPolicyCapacity extends pulumi.CustomResource {
     declare public /*out*/ readonly reference: pulumi.Output<string>;
     declare public /*out*/ readonly updatedAt: pulumi.Output<string>;
     /**
-     * Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.
+     * Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
      */
-    declare public readonly workspaceId: pulumi.Output<string>;
+    declare public readonly workspaceId: pulumi.Output<string | undefined>;
 
     /**
      * Create a GuardrailPolicyCapacity resource with the given unique name, arguments, and options.
@@ -130,9 +130,6 @@ export class GuardrailPolicyCapacity extends pulumi.CustomResource {
             }
             if (args?.policyType === undefined && !opts.urn) {
                 throw new Error("Missing required property 'policyType'");
-            }
-            if (args?.workspaceId === undefined && !opts.urn) {
-                throw new Error("Missing required property 'workspaceId'");
             }
             resourceInputs["apiKeyHashes"] = args?.apiKeyHashes;
             resourceInputs["config"] = args?.config;
@@ -205,7 +202,7 @@ export interface GuardrailPolicyCapacityState {
     reference?: pulumi.Input<string | undefined>;
     updatedAt?: pulumi.Input<string | undefined>;
     /**
-     * Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.
+     * Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
      */
     workspaceId?: pulumi.Input<string | undefined>;
 }
@@ -248,7 +245,7 @@ export interface GuardrailPolicyCapacityArgs {
      */
     policyType: pulumi.Input<string>;
     /**
-     * Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.
+     * Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
      */
-    workspaceId: pulumi.Input<string>;
+    workspaceId?: pulumi.Input<string | undefined>;
 }
