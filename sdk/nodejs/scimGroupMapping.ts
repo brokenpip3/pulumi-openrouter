@@ -54,7 +54,7 @@ export class ScimGroupMapping extends pulumi.CustomResource {
     declare public readonly keepMembersEnum: pulumi.Output<string | undefined>;
     declare public /*out*/ readonly organizationId: pulumi.Output<string>;
     /**
-     * Workspace role granted to members of the SCIM group. `viewer` and `restrictedViewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restrictedViewer` is read-only for the member’s own activity). must be one of ["admin", "member", "viewer", "restrictedViewer"]
+     * Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restrictedViewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error. must be one of ["admin", "member", "viewer", "restrictedViewer"]
      */
     declare public readonly role: pulumi.Output<string>;
     /**
@@ -128,7 +128,7 @@ export interface ScimGroupMappingState {
     keepMembersEnum?: pulumi.Input<string | undefined>;
     organizationId?: pulumi.Input<string | undefined>;
     /**
-     * Workspace role granted to members of the SCIM group. `viewer` and `restrictedViewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restrictedViewer` is read-only for the member’s own activity). must be one of ["admin", "member", "viewer", "restrictedViewer"]
+     * Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restrictedViewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error. must be one of ["admin", "member", "viewer", "restrictedViewer"]
      */
     role?: pulumi.Input<string | undefined>;
     /**
@@ -155,7 +155,7 @@ export interface ScimGroupMappingArgs {
      */
     keepMembersEnum?: pulumi.Input<string | undefined>;
     /**
-     * Workspace role granted to members of the SCIM group. `viewer` and `restrictedViewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restrictedViewer` is read-only for the member’s own activity). must be one of ["admin", "member", "viewer", "restrictedViewer"]
+     * Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restrictedViewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error. must be one of ["admin", "member", "viewer", "restrictedViewer"]
      */
     role: pulumi.Input<string>;
     /**

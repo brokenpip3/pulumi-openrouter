@@ -23,7 +23,7 @@ type GuardrailPolicyScimGroupAssignment struct {
 	ModelAvailability pulumi.StringPtrOutput `pulumi:"modelAvailability"`
 	// ID of the moderation guardrail policy (`GuardrailPolicyModeration`) to attach to this SCIM group mapping. Omit or set to `null` to clear.
 	Moderation pulumi.StringPtrOutput `pulumi:"moderation"`
-	// ID of the capacity (`rateLimit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (a custom plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
+	// ID of the capacity (`rateLimit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (included with the Enterprise plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
 	RateLimit pulumi.StringPtrOutput `pulumi:"rateLimit"`
 	// SCIM group ID associated with the mapping.
 	ScimGroupId pulumi.StringOutput `pulumi:"scimGroupId"`
@@ -72,7 +72,7 @@ type guardrailPolicyScimGroupAssignmentState struct {
 	ModelAvailability *string `pulumi:"modelAvailability"`
 	// ID of the moderation guardrail policy (`GuardrailPolicyModeration`) to attach to this SCIM group mapping. Omit or set to `null` to clear.
 	Moderation *string `pulumi:"moderation"`
-	// ID of the capacity (`rateLimit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (a custom plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
+	// ID of the capacity (`rateLimit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (included with the Enterprise plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
 	RateLimit *string `pulumi:"rateLimit"`
 	// SCIM group ID associated with the mapping.
 	ScimGroupId *string `pulumi:"scimGroupId"`
@@ -89,7 +89,7 @@ type GuardrailPolicyScimGroupAssignmentState struct {
 	ModelAvailability pulumi.StringPtrInput
 	// ID of the moderation guardrail policy (`GuardrailPolicyModeration`) to attach to this SCIM group mapping. Omit or set to `null` to clear.
 	Moderation pulumi.StringPtrInput
-	// ID of the capacity (`rateLimit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (a custom plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
+	// ID of the capacity (`rateLimit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (included with the Enterprise plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
 	RateLimit pulumi.StringPtrInput
 	// SCIM group ID associated with the mapping.
 	ScimGroupId pulumi.StringPtrInput
@@ -116,7 +116,7 @@ type guardrailPolicyScimGroupAssignmentArgs struct {
 	ModelAvailability *string `pulumi:"modelAvailability"`
 	// ID of the moderation guardrail policy (`GuardrailPolicyModeration`) to attach to this SCIM group mapping. Omit or set to `null` to clear.
 	Moderation *string `pulumi:"moderation"`
-	// ID of the capacity (`rateLimit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (a custom plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
+	// ID of the capacity (`rateLimit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (included with the Enterprise plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
 	RateLimit *string `pulumi:"rateLimit"`
 }
 
@@ -130,7 +130,7 @@ type GuardrailPolicyScimGroupAssignmentArgs struct {
 	ModelAvailability pulumi.StringPtrInput
 	// ID of the moderation guardrail policy (`GuardrailPolicyModeration`) to attach to this SCIM group mapping. Omit or set to `null` to clear.
 	Moderation pulumi.StringPtrInput
-	// ID of the capacity (`rateLimit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (a custom plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
+	// ID of the capacity (`rateLimit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (included with the Enterprise plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
 	RateLimit pulumi.StringPtrInput
 }
 
@@ -241,7 +241,7 @@ func (o GuardrailPolicyScimGroupAssignmentOutput) Moderation() pulumi.StringPtrO
 	return o.ApplyT(func(v *GuardrailPolicyScimGroupAssignment) pulumi.StringPtrOutput { return v.Moderation }).(pulumi.StringPtrOutput)
 }
 
-// ID of the capacity (`rateLimit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (a custom plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
+// ID of the capacity (`rateLimit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (included with the Enterprise plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
 func (o GuardrailPolicyScimGroupAssignmentOutput) RateLimit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GuardrailPolicyScimGroupAssignment) pulumi.StringPtrOutput { return v.RateLimit }).(pulumi.StringPtrOutput)
 }

@@ -26951,7 +26951,7 @@ class GetScimGroupMappingsDataResult(dict):
                  updated_at: _builtins.str,
                  workspace_id: _builtins.str):
         """
-        :param _builtins.str role: Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).
+        :param _builtins.str role: Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restricted_viewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error.
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "id", id)
@@ -26980,7 +26980,7 @@ class GetScimGroupMappingsDataResult(dict):
     @pulumi.getter
     def role(self) -> _builtins.str:
         """
-        Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).
+        Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restricted_viewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error.
         """
         return pulumi.get(self, "role")
 
@@ -27059,7 +27059,7 @@ class GetScimOrganizationRoleMappingsDataResult(dict):
                  updated_at: _builtins.str):
         """
         :param _builtins.int precedence: Resolution order when a user is in several mapped groups; lower wins.
-        :param _builtins.str role: Organization role granted to members of the mapped SCIM group.
+        :param _builtins.str role: Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.
         :param _builtins.str scim_group_id: ID of the SCIM group (from `GET /scim/groups`). `null` when the identity provider group has not been synced yet.
         """
         pulumi.set(__self__, "created_at", created_at)
@@ -27092,7 +27092,7 @@ class GetScimOrganizationRoleMappingsDataResult(dict):
     @pulumi.getter
     def role(self) -> _builtins.str:
         """
-        Organization role granted to members of the mapped SCIM group.
+        Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.
         """
         return pulumi.get(self, "role")
 

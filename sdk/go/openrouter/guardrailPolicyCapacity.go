@@ -39,8 +39,8 @@ type GuardrailPolicyCapacity struct {
 	// `legacyMapping` when the policy is synced from a v1 guardrail, `accountDefault` when it is an account-wide default, otherwise `null`
 	Reference pulumi.StringOutput `pulumi:"reference"`
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
-	// Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.
-	WorkspaceId pulumi.StringOutput `pulumi:"workspaceId"`
+	// Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
+	WorkspaceId pulumi.StringPtrOutput `pulumi:"workspaceId"`
 }
 
 // NewGuardrailPolicyCapacity registers a new resource with the given unique name, arguments, and options.
@@ -55,9 +55,6 @@ func NewGuardrailPolicyCapacity(ctx *pulumi.Context,
 	}
 	if args.PolicyType == nil {
 		return nil, errors.New("invalid value for required argument 'PolicyType'")
-	}
-	if args.WorkspaceId == nil {
-		return nil, errors.New("invalid value for required argument 'WorkspaceId'")
 	}
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource GuardrailPolicyCapacity
@@ -106,7 +103,7 @@ type guardrailPolicyCapacityState struct {
 	// `legacyMapping` when the policy is synced from a v1 guardrail, `accountDefault` when it is an account-wide default, otherwise `null`
 	Reference *string `pulumi:"reference"`
 	UpdatedAt *string `pulumi:"updatedAt"`
-	// Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.
+	// Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
 	WorkspaceId *string `pulumi:"workspaceId"`
 }
 
@@ -135,7 +132,7 @@ type GuardrailPolicyCapacityState struct {
 	// `legacyMapping` when the policy is synced from a v1 guardrail, `accountDefault` when it is an account-wide default, otherwise `null`
 	Reference pulumi.StringPtrInput
 	UpdatedAt pulumi.StringPtrInput
-	// Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.
+	// Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
 	WorkspaceId pulumi.StringPtrInput
 }
 
@@ -167,8 +164,8 @@ type guardrailPolicyCapacityArgs struct {
 	OptedOutMemberIds []string `pulumi:"optedOutMemberIds"`
 	// must be "rateLimit"; Requires replacement if changed.
 	PolicyType string `pulumi:"policyType"`
-	// Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.
-	WorkspaceId string `pulumi:"workspaceId"`
+	// Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
+	WorkspaceId *string `pulumi:"workspaceId"`
 }
 
 // The set of arguments for constructing a GuardrailPolicyCapacity resource.
@@ -190,8 +187,8 @@ type GuardrailPolicyCapacityArgs struct {
 	OptedOutMemberIds pulumi.StringArrayInput
 	// must be "rateLimit"; Requires replacement if changed.
 	PolicyType pulumi.StringInput
-	// Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.
-	WorkspaceId pulumi.StringInput
+	// Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
+	WorkspaceId pulumi.StringPtrInput
 }
 
 func (GuardrailPolicyCapacityArgs) ElementType() reflect.Type {
@@ -344,9 +341,9 @@ func (o GuardrailPolicyCapacityOutput) UpdatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *GuardrailPolicyCapacity) pulumi.StringOutput { return v.UpdatedAt }).(pulumi.StringOutput)
 }
 
-// Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.
-func (o GuardrailPolicyCapacityOutput) WorkspaceId() pulumi.StringOutput {
-	return o.ApplyT(func(v *GuardrailPolicyCapacity) pulumi.StringOutput { return v.WorkspaceId }).(pulumi.StringOutput)
+// Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
+func (o GuardrailPolicyCapacityOutput) WorkspaceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GuardrailPolicyCapacity) pulumi.StringPtrOutput { return v.WorkspaceId }).(pulumi.StringPtrOutput)
 }
 
 type GuardrailPolicyCapacityArrayOutput struct{ *pulumi.OutputState }

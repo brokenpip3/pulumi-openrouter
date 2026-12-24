@@ -52,7 +52,7 @@ export class ScimOrganizationRoleMapping extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly precedence: pulumi.Output<number>;
     /**
-     * Organization role granted to members of the mapped SCIM group. Must be one of `admin` or `member`. Requires replacement if changed.
+     * Organization role granted to members of the mapped SCIM group. Must be one of `admin`, `member` or `viewer`. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error. Requires replacement if changed.
      */
     declare public readonly role: pulumi.Output<string>;
     /**
@@ -120,7 +120,7 @@ export interface ScimOrganizationRoleMappingState {
      */
     precedence?: pulumi.Input<number | undefined>;
     /**
-     * Organization role granted to members of the mapped SCIM group. Must be one of `admin` or `member`. Requires replacement if changed.
+     * Organization role granted to members of the mapped SCIM group. Must be one of `admin`, `member` or `viewer`. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error. Requires replacement if changed.
      */
     role?: pulumi.Input<string | undefined>;
     /**
@@ -142,7 +142,7 @@ export interface ScimOrganizationRoleMappingState {
  */
 export interface ScimOrganizationRoleMappingArgs {
     /**
-     * Organization role granted to members of the mapped SCIM group. Must be one of `admin` or `member`. Requires replacement if changed.
+     * Organization role granted to members of the mapped SCIM group. Must be one of `admin`, `member` or `viewer`. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error. Requires replacement if changed.
      */
     role: pulumi.Input<string>;
     /**
