@@ -25,7 +25,7 @@ namespace Pulumi.Openrouter
         public Output<int> Precedence { get; private set; } = null!;
 
         /// <summary>
-        /// Organization role granted to members of the mapped SCIM group. Must be one of `Admin` or `Member`. Requires replacement if changed.
+        /// Organization role granted to members of the mapped SCIM group. Must be one of `Admin`, `Member` or `Viewer`. `Viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error. Requires replacement if changed.
         /// </summary>
         [Output("role")]
         public Output<string> Role { get; private set; } = null!;
@@ -96,7 +96,7 @@ namespace Pulumi.Openrouter
     public sealed class ScimOrganizationRoleMappingArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Organization role granted to members of the mapped SCIM group. Must be one of `Admin` or `Member`. Requires replacement if changed.
+        /// Organization role granted to members of the mapped SCIM group. Must be one of `Admin`, `Member` or `Viewer`. `Viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error. Requires replacement if changed.
         /// </summary>
         [Input("role", required: true)]
         public Input<string> Role { get; set; } = null!;
@@ -128,7 +128,7 @@ namespace Pulumi.Openrouter
         public Input<int>? Precedence { get; set; }
 
         /// <summary>
-        /// Organization role granted to members of the mapped SCIM group. Must be one of `Admin` or `Member`. Requires replacement if changed.
+        /// Organization role granted to members of the mapped SCIM group. Must be one of `Admin`, `Member` or `Viewer`. `Viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error. Requires replacement if changed.
         /// </summary>
         [Input("role")]
         public Input<string>? Role { get; set; }

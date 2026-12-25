@@ -34505,7 +34505,7 @@ type GetModelDataPricing struct {
 	InputCacheWrite1h string `pulumi:"inputCacheWrite1h"`
 	// Price in USD per internal reasoning token
 	InternalReasoning string `pulumi:"internalReasoning"`
-	// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without minPromptTokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+	// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without minPromptTokens apply in order, then only the applicable entry with the highest min_prompt_tokens; an entry with minUnitIndex reprices only the units from that position on, beside the base price; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
 	Overrides []GetModelDataPricingOverride `pulumi:"overrides"`
 	// Price in USD per token for prompt (input) processing
 	Prompt string `pulumi:"prompt"`
@@ -34551,7 +34551,7 @@ type GetModelDataPricingArgs struct {
 	InputCacheWrite1h pulumi.StringInput `pulumi:"inputCacheWrite1h"`
 	// Price in USD per internal reasoning token
 	InternalReasoning pulumi.StringInput `pulumi:"internalReasoning"`
-	// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without minPromptTokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+	// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without minPromptTokens apply in order, then only the applicable entry with the highest min_prompt_tokens; an entry with minUnitIndex reprices only the units from that position on, beside the base price; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
 	Overrides GetModelDataPricingOverrideArrayInput `pulumi:"overrides"`
 	// Price in USD per token for prompt (input) processing
 	Prompt pulumi.StringInput `pulumi:"prompt"`
@@ -34647,7 +34647,7 @@ func (o GetModelDataPricingOutput) InternalReasoning() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelDataPricing) string { return v.InternalReasoning }).(pulumi.StringOutput)
 }
 
-// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without minPromptTokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without minPromptTokens apply in order, then only the applicable entry with the highest min_prompt_tokens; an entry with minUnitIndex reprices only the units from that position on, beside the base price; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
 func (o GetModelDataPricingOutput) Overrides() GetModelDataPricingOverrideArrayOutput {
 	return o.ApplyT(func(v GetModelDataPricing) []GetModelDataPricingOverride { return v.Overrides }).(GetModelDataPricingOverrideArrayOutput)
 }
@@ -34682,6 +34682,8 @@ type GetModelDataPricingOverride struct {
 	InputCacheWrite1h string `pulumi:"inputCacheWrite1h"`
 	// Condition: the entry applies when the total prompt tokens of a request are strictly greater than this threshold
 	MinPromptTokens float64 `pulumi:"minPromptTokens"`
+	// Condition: the prices in this entry apply only to the units from this position on, counted from 0 within the request. Earlier units keep the base price. For example, `min_unit_index: 200000` with a `prompt` price charges the first 200,000 prompt tokens at the base price and the rest at this price.
+	MinUnitIndex float64 `pulumi:"minUnitIndex"`
 	// Overridden price in USD per token for prompt (input) processing
 	Prompt string `pulumi:"prompt"`
 	// Condition: UTC weekdays the entry applies on, evaluated at the request instant. Scopes the utc_start/utc_end window (or, without a window, the whole UTC day) to the listed days. Absent means every day.
@@ -34718,6 +34720,8 @@ type GetModelDataPricingOverrideArgs struct {
 	InputCacheWrite1h pulumi.StringInput `pulumi:"inputCacheWrite1h"`
 	// Condition: the entry applies when the total prompt tokens of a request are strictly greater than this threshold
 	MinPromptTokens pulumi.Float64Input `pulumi:"minPromptTokens"`
+	// Condition: the prices in this entry apply only to the units from this position on, counted from 0 within the request. Earlier units keep the base price. For example, `min_unit_index: 200000` with a `prompt` price charges the first 200,000 prompt tokens at the base price and the rest at this price.
+	MinUnitIndex pulumi.Float64Input `pulumi:"minUnitIndex"`
 	// Overridden price in USD per token for prompt (input) processing
 	Prompt pulumi.StringInput `pulumi:"prompt"`
 	// Condition: UTC weekdays the entry applies on, evaluated at the request instant. Scopes the utc_start/utc_end window (or, without a window, the whole UTC day) to the listed days. Absent means every day.
@@ -34812,6 +34816,11 @@ func (o GetModelDataPricingOverrideOutput) InputCacheWrite1h() pulumi.StringOutp
 // Condition: the entry applies when the total prompt tokens of a request are strictly greater than this threshold
 func (o GetModelDataPricingOverrideOutput) MinPromptTokens() pulumi.Float64Output {
 	return o.ApplyT(func(v GetModelDataPricingOverride) float64 { return v.MinPromptTokens }).(pulumi.Float64Output)
+}
+
+// Condition: the prices in this entry apply only to the units from this position on, counted from 0 within the request. Earlier units keep the base price. For example, `min_unit_index: 200000` with a `prompt` price charges the first 200,000 prompt tokens at the base price and the rest at this price.
+func (o GetModelDataPricingOverrideOutput) MinUnitIndex() pulumi.Float64Output {
+	return o.ApplyT(func(v GetModelDataPricingOverride) float64 { return v.MinUnitIndex }).(pulumi.Float64Output)
 }
 
 // Overridden price in USD per token for prompt (input) processing
@@ -36045,7 +36054,7 @@ type GetModelsDataPricing struct {
 	InputCacheWrite1h string `pulumi:"inputCacheWrite1h"`
 	// Price in USD per internal reasoning token
 	InternalReasoning string `pulumi:"internalReasoning"`
-	// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without minPromptTokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+	// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without minPromptTokens apply in order, then only the applicable entry with the highest min_prompt_tokens; an entry with minUnitIndex reprices only the units from that position on, beside the base price; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
 	Overrides []GetModelsDataPricingOverride `pulumi:"overrides"`
 	// Price in USD per token for prompt (input) processing
 	Prompt string `pulumi:"prompt"`
@@ -36091,7 +36100,7 @@ type GetModelsDataPricingArgs struct {
 	InputCacheWrite1h pulumi.StringInput `pulumi:"inputCacheWrite1h"`
 	// Price in USD per internal reasoning token
 	InternalReasoning pulumi.StringInput `pulumi:"internalReasoning"`
-	// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without minPromptTokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+	// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without minPromptTokens apply in order, then only the applicable entry with the highest min_prompt_tokens; an entry with minUnitIndex reprices only the units from that position on, beside the base price; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
 	Overrides GetModelsDataPricingOverrideArrayInput `pulumi:"overrides"`
 	// Price in USD per token for prompt (input) processing
 	Prompt pulumi.StringInput `pulumi:"prompt"`
@@ -36187,7 +36196,7 @@ func (o GetModelsDataPricingOutput) InternalReasoning() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelsDataPricing) string { return v.InternalReasoning }).(pulumi.StringOutput)
 }
 
-// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without minPromptTokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+// Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without minPromptTokens apply in order, then only the applicable entry with the highest min_prompt_tokens; an entry with minUnitIndex reprices only the units from that position on, beside the base price; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
 func (o GetModelsDataPricingOutput) Overrides() GetModelsDataPricingOverrideArrayOutput {
 	return o.ApplyT(func(v GetModelsDataPricing) []GetModelsDataPricingOverride { return v.Overrides }).(GetModelsDataPricingOverrideArrayOutput)
 }
@@ -36222,6 +36231,8 @@ type GetModelsDataPricingOverride struct {
 	InputCacheWrite1h string `pulumi:"inputCacheWrite1h"`
 	// Condition: the entry applies when the total prompt tokens of a request are strictly greater than this threshold
 	MinPromptTokens float64 `pulumi:"minPromptTokens"`
+	// Condition: the prices in this entry apply only to the units from this position on, counted from 0 within the request. Earlier units keep the base price. For example, `min_unit_index: 200000` with a `prompt` price charges the first 200,000 prompt tokens at the base price and the rest at this price.
+	MinUnitIndex float64 `pulumi:"minUnitIndex"`
 	// Overridden price in USD per token for prompt (input) processing
 	Prompt string `pulumi:"prompt"`
 	// Condition: UTC weekdays the entry applies on, evaluated at the request instant. Scopes the utc_start/utc_end window (or, without a window, the whole UTC day) to the listed days. Absent means every day.
@@ -36258,6 +36269,8 @@ type GetModelsDataPricingOverrideArgs struct {
 	InputCacheWrite1h pulumi.StringInput `pulumi:"inputCacheWrite1h"`
 	// Condition: the entry applies when the total prompt tokens of a request are strictly greater than this threshold
 	MinPromptTokens pulumi.Float64Input `pulumi:"minPromptTokens"`
+	// Condition: the prices in this entry apply only to the units from this position on, counted from 0 within the request. Earlier units keep the base price. For example, `min_unit_index: 200000` with a `prompt` price charges the first 200,000 prompt tokens at the base price and the rest at this price.
+	MinUnitIndex pulumi.Float64Input `pulumi:"minUnitIndex"`
 	// Overridden price in USD per token for prompt (input) processing
 	Prompt pulumi.StringInput `pulumi:"prompt"`
 	// Condition: UTC weekdays the entry applies on, evaluated at the request instant. Scopes the utc_start/utc_end window (or, without a window, the whole UTC day) to the listed days. Absent means every day.
@@ -36352,6 +36365,11 @@ func (o GetModelsDataPricingOverrideOutput) InputCacheWrite1h() pulumi.StringOut
 // Condition: the entry applies when the total prompt tokens of a request are strictly greater than this threshold
 func (o GetModelsDataPricingOverrideOutput) MinPromptTokens() pulumi.Float64Output {
 	return o.ApplyT(func(v GetModelsDataPricingOverride) float64 { return v.MinPromptTokens }).(pulumi.Float64Output)
+}
+
+// Condition: the prices in this entry apply only to the units from this position on, counted from 0 within the request. Earlier units keep the base price. For example, `min_unit_index: 200000` with a `prompt` price charges the first 200,000 prompt tokens at the base price and the rest at this price.
+func (o GetModelsDataPricingOverrideOutput) MinUnitIndex() pulumi.Float64Output {
+	return o.ApplyT(func(v GetModelsDataPricingOverride) float64 { return v.MinUnitIndex }).(pulumi.Float64Output)
 }
 
 // Overridden price in USD per token for prompt (input) processing
@@ -58062,7 +58080,7 @@ type GetScimGroupMappingsData struct {
 	CreatedAt      string `pulumi:"createdAt"`
 	Id             string `pulumi:"id"`
 	OrganizationId string `pulumi:"organizationId"`
-	// Workspace role granted to members of the SCIM group. `viewer` and `restrictedViewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restrictedViewer` is read-only for the member’s own activity).
+	// Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restrictedViewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error.
 	Role        string `pulumi:"role"`
 	ScimGroupId string `pulumi:"scimGroupId"`
 	UpdatedAt   string `pulumi:"updatedAt"`
@@ -58084,7 +58102,7 @@ type GetScimGroupMappingsDataArgs struct {
 	CreatedAt      pulumi.StringInput `pulumi:"createdAt"`
 	Id             pulumi.StringInput `pulumi:"id"`
 	OrganizationId pulumi.StringInput `pulumi:"organizationId"`
-	// Workspace role granted to members of the SCIM group. `viewer` and `restrictedViewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restrictedViewer` is read-only for the member’s own activity).
+	// Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restrictedViewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error.
 	Role        pulumi.StringInput `pulumi:"role"`
 	ScimGroupId pulumi.StringInput `pulumi:"scimGroupId"`
 	UpdatedAt   pulumi.StringInput `pulumi:"updatedAt"`
@@ -58154,7 +58172,7 @@ func (o GetScimGroupMappingsDataOutput) OrganizationId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScimGroupMappingsData) string { return v.OrganizationId }).(pulumi.StringOutput)
 }
 
-// Workspace role granted to members of the SCIM group. `viewer` and `restrictedViewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restrictedViewer` is read-only for the member’s own activity).
+// Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restrictedViewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error.
 func (o GetScimGroupMappingsDataOutput) Role() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScimGroupMappingsData) string { return v.Role }).(pulumi.StringOutput)
 }
@@ -58320,7 +58338,7 @@ type GetScimOrganizationRoleMappingsData struct {
 	Id        string `pulumi:"id"`
 	// Resolution order when a user is in several mapped groups; lower wins.
 	Precedence int `pulumi:"precedence"`
-	// Organization role granted to members of the mapped SCIM group.
+	// Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.
 	Role                 string `pulumi:"role"`
 	ScimGroupDisplayName string `pulumi:"scimGroupDisplayName"`
 	// ID of the SCIM group (from `GET /scim/groups`). `null` when the identity provider group has not been synced yet.
@@ -58344,7 +58362,7 @@ type GetScimOrganizationRoleMappingsDataArgs struct {
 	Id        pulumi.StringInput `pulumi:"id"`
 	// Resolution order when a user is in several mapped groups; lower wins.
 	Precedence pulumi.IntInput `pulumi:"precedence"`
-	// Organization role granted to members of the mapped SCIM group.
+	// Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.
 	Role                 pulumi.StringInput `pulumi:"role"`
 	ScimGroupDisplayName pulumi.StringInput `pulumi:"scimGroupDisplayName"`
 	// ID of the SCIM group (from `GET /scim/groups`). `null` when the identity provider group has not been synced yet.
@@ -58416,7 +58434,7 @@ func (o GetScimOrganizationRoleMappingsDataOutput) Precedence() pulumi.IntOutput
 	return o.ApplyT(func(v GetScimOrganizationRoleMappingsData) int { return v.Precedence }).(pulumi.IntOutput)
 }
 
-// Organization role granted to members of the mapped SCIM group.
+// Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.
 func (o GetScimOrganizationRoleMappingsDataOutput) Role() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScimOrganizationRoleMappingsData) string { return v.Role }).(pulumi.StringOutput)
 }

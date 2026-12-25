@@ -37,7 +37,7 @@ namespace Pulumi.Openrouter
         public Output<string?> Moderation { get; private set; } = null!;
 
         /// <summary>
-        /// ID of the capacity (`RateLimit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (a custom plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
+        /// ID of the capacity (`RateLimit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (included with the Enterprise plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
         /// </summary>
         [Output("rateLimit")]
         public Output<string?> RateLimit { get; private set; } = null!;
@@ -126,7 +126,7 @@ namespace Pulumi.Openrouter
         public Input<string>? Moderation { get; set; }
 
         /// <summary>
-        /// ID of the capacity (`RateLimit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (a custom plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
+        /// ID of the capacity (`RateLimit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (included with the Enterprise plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
         /// </summary>
         [Input("rateLimit")]
         public Input<string>? RateLimit { get; set; }
@@ -164,7 +164,7 @@ namespace Pulumi.Openrouter
         public Input<string>? Moderation { get; set; }
 
         /// <summary>
-        /// ID of the capacity (`RateLimit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (a custom plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
+        /// ID of the capacity (`RateLimit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (included with the Enterprise plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
         /// </summary>
         [Input("rateLimit")]
         public Input<string>? RateLimit { get; set; }
