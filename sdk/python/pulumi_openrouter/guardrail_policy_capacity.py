@@ -23,19 +23,18 @@ class GuardrailPolicyCapacityArgs:
     def __init__(__self__, *,
                  config: pulumi.Input['GuardrailPolicyCapacityConfigArgs'],
                  policy_type: pulumi.Input[_builtins.str],
-                 workspace_id: pulumi.Input[_builtins.str],
                  api_key_hashes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  is_workspace_default: pulumi.Input[Optional[_builtins.bool]] = None,
                  member_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  move_existing_assignments: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  opted_out_api_key_hashes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 opted_out_member_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+                 opted_out_member_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 workspace_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a GuardrailPolicyCapacity resource.
 
         :param pulumi.Input[_builtins.str] policy_type: must be "rate_limit"; Requires replacement if changed.
-        :param pulumi.Input[_builtins.str] workspace_id: Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] api_key_hashes: API key hashes
         :param pulumi.Input[_builtins.bool] is_workspace_default: Make this the workspace default for its policy type. Defaults to `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] member_ids: Organization member user IDs
@@ -43,10 +42,10 @@ class GuardrailPolicyCapacityArgs:
         :param pulumi.Input[_builtins.str] name: Policy name
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] opted_out_api_key_hashes: API keys that should not inherit the policy when it is the workspace default
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] opted_out_member_ids: Members that should not inherit the policy when it is the workspace default
+        :param pulumi.Input[_builtins.str] workspace_id: Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
         """
         pulumi.set(__self__, "config", config)
         pulumi.set(__self__, "policy_type", policy_type)
-        pulumi.set(__self__, "workspace_id", workspace_id)
         if api_key_hashes is not None:
             pulumi.set(__self__, "api_key_hashes", api_key_hashes)
         if is_workspace_default is not None:
@@ -61,6 +60,8 @@ class GuardrailPolicyCapacityArgs:
             pulumi.set(__self__, "opted_out_api_key_hashes", opted_out_api_key_hashes)
         if opted_out_member_ids is not None:
             pulumi.set(__self__, "opted_out_member_ids", opted_out_member_ids)
+        if workspace_id is not None:
+            pulumi.set(__self__, "workspace_id", workspace_id)
 
     @_builtins.property
     @pulumi.getter
@@ -82,18 +83,6 @@ class GuardrailPolicyCapacityArgs:
     @policy_type.setter
     def policy_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "policy_type", value)
-
-    @_builtins.property
-    @pulumi.getter(name="workspaceId")
-    def workspace_id(self) -> pulumi.Input[_builtins.str]:
-        """
-        Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.
-        """
-        return pulumi.get(self, "workspace_id")
-
-    @workspace_id.setter
-    def workspace_id(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "workspace_id", value)
 
     @_builtins.property
     @pulumi.getter(name="apiKeyHashes")
@@ -179,6 +168,18 @@ class GuardrailPolicyCapacityArgs:
     def opted_out_member_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "opted_out_member_ids", value)
 
+    @_builtins.property
+    @pulumi.getter(name="workspaceId")
+    def workspace_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
+        """
+        return pulumi.get(self, "workspace_id")
+
+    @workspace_id.setter
+    def workspace_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "workspace_id", value)
+
 
 @pulumi.input_type
 class _GuardrailPolicyCapacityState:
@@ -211,7 +212,7 @@ class _GuardrailPolicyCapacityState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] overridden_member_ids: Members that have a different policy of this type assigned directly
         :param pulumi.Input[_builtins.str] policy_type: must be "rate_limit"; Requires replacement if changed.
         :param pulumi.Input[_builtins.str] reference: `legacy_mapping` when the policy is synced from a v1 guardrail, `account_default` when it is an account-wide default, otherwise `null`
-        :param pulumi.Input[_builtins.str] workspace_id: Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.
+        :param pulumi.Input[_builtins.str] workspace_id: Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
         """
         if api_key_hashes is not None:
             pulumi.set(__self__, "api_key_hashes", api_key_hashes)
@@ -396,7 +397,7 @@ class _GuardrailPolicyCapacityState:
     @pulumi.getter(name="workspaceId")
     def workspace_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.
+        Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
         """
         return pulumi.get(self, "workspace_id")
 
@@ -435,7 +436,7 @@ class GuardrailPolicyCapacity(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] opted_out_api_key_hashes: API keys that should not inherit the policy when it is the workspace default
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] opted_out_member_ids: Members that should not inherit the policy when it is the workspace default
         :param pulumi.Input[_builtins.str] policy_type: must be "rate_limit"; Requires replacement if changed.
-        :param pulumi.Input[_builtins.str] workspace_id: Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.
+        :param pulumi.Input[_builtins.str] workspace_id: Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
         """
         ...
     @overload
@@ -493,8 +494,6 @@ class GuardrailPolicyCapacity(pulumi.CustomResource):
             if policy_type is None and not opts.urn:
                 raise TypeError("Missing required property 'policy_type'")
             __props__.__dict__["policy_type"] = policy_type
-            if workspace_id is None and not opts.urn:
-                raise TypeError("Missing required property 'workspace_id'")
             __props__.__dict__["workspace_id"] = workspace_id
             __props__.__dict__["overridden_api_key_hashes"] = None
             __props__.__dict__["overridden_member_ids"] = None
@@ -542,7 +541,7 @@ class GuardrailPolicyCapacity(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] overridden_member_ids: Members that have a different policy of this type assigned directly
         :param pulumi.Input[_builtins.str] policy_type: must be "rate_limit"; Requires replacement if changed.
         :param pulumi.Input[_builtins.str] reference: `legacy_mapping` when the policy is synced from a v1 guardrail, `account_default` when it is an account-wide default, otherwise `null`
-        :param pulumi.Input[_builtins.str] workspace_id: Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.
+        :param pulumi.Input[_builtins.str] workspace_id: Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -698,9 +697,9 @@ class GuardrailPolicyCapacity(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="workspaceId")
-    def workspace_id(self) -> pulumi.Output[_builtins.str]:
+    def workspace_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.
+        Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
         """
         return pulumi.get(self, "workspace_id")
 

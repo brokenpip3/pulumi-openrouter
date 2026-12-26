@@ -19,7 +19,7 @@ export function getGuardrailPolicyCapacity(args: GetGuardrailPolicyCapacityArgs,
  */
 export interface GetGuardrailPolicyCapacityArgs {
     id: string;
-    workspaceId: string;
+    workspaceId?: string;
 }
 
 /**
@@ -39,7 +39,7 @@ export interface GetGuardrailPolicyCapacityResult {
     readonly policyType: string;
     readonly reference: string;
     readonly updatedAt: string;
-    readonly workspaceId: string;
+    readonly workspaceId?: string;
 }
 export function getGuardrailPolicyCapacityOutput(args: GetGuardrailPolicyCapacityOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetGuardrailPolicyCapacityResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -54,5 +54,5 @@ export function getGuardrailPolicyCapacityOutput(args: GetGuardrailPolicyCapacit
  */
 export interface GetGuardrailPolicyCapacityOutputArgs {
     id: pulumi.Input<string>;
-    workspaceId: pulumi.Input<string>;
+    workspaceId?: pulumi.Input<string | undefined>;
 }
