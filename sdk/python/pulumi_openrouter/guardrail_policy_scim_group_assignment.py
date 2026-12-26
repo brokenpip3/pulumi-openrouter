@@ -31,7 +31,7 @@ class GuardrailPolicyScimGroupAssignmentArgs:
         :param pulumi.Input[_builtins.str] budget: ID of the budget guardrail policy (`GuardrailPolicyBudget`) to attach to this SCIM group mapping. Omit or set to `null` to clear.
         :param pulumi.Input[_builtins.str] model_availability: ID of the model availability guardrail policy (`GuardrailPolicyModelAvailability`) to attach to this SCIM group mapping. Omit or set to `null` to clear.
         :param pulumi.Input[_builtins.str] moderation: ID of the moderation guardrail policy (`GuardrailPolicyModeration`) to attach to this SCIM group mapping. Omit or set to `null` to clear.
-        :param pulumi.Input[_builtins.str] rate_limit: ID of the capacity (`rate_limit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (a custom plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
+        :param pulumi.Input[_builtins.str] rate_limit: ID of the capacity (`rate_limit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (included with the Enterprise plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
         """
         pulumi.set(__self__, "mapping_id", mapping_id)
         if budget is not None:
@@ -95,7 +95,7 @@ class GuardrailPolicyScimGroupAssignmentArgs:
     @pulumi.getter(name="rateLimit")
     def rate_limit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ID of the capacity (`rate_limit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (a custom plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
+        ID of the capacity (`rate_limit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (included with the Enterprise plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
         """
         return pulumi.get(self, "rate_limit")
 
@@ -121,7 +121,7 @@ class _GuardrailPolicyScimGroupAssignmentState:
         :param pulumi.Input[_builtins.str] mapping_id: ID of the SCIM group mapping (`openrouter_scim_group_mapping.example.id`). Requires replacement if changed.
         :param pulumi.Input[_builtins.str] model_availability: ID of the model availability guardrail policy (`GuardrailPolicyModelAvailability`) to attach to this SCIM group mapping. Omit or set to `null` to clear.
         :param pulumi.Input[_builtins.str] moderation: ID of the moderation guardrail policy (`GuardrailPolicyModeration`) to attach to this SCIM group mapping. Omit or set to `null` to clear.
-        :param pulumi.Input[_builtins.str] rate_limit: ID of the capacity (`rate_limit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (a custom plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
+        :param pulumi.Input[_builtins.str] rate_limit: ID of the capacity (`rate_limit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (included with the Enterprise plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
         :param pulumi.Input[_builtins.str] scim_group_id: SCIM group ID associated with the mapping.
         :param pulumi.Input[_builtins.str] workspace_id: Workspace ID associated with the mapping.
         """
@@ -192,7 +192,7 @@ class _GuardrailPolicyScimGroupAssignmentState:
     @pulumi.getter(name="rateLimit")
     def rate_limit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ID of the capacity (`rate_limit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (a custom plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
+        ID of the capacity (`rate_limit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (included with the Enterprise plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
         """
         return pulumi.get(self, "rate_limit")
 
@@ -246,7 +246,7 @@ class GuardrailPolicyScimGroupAssignment(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] mapping_id: ID of the SCIM group mapping (`openrouter_scim_group_mapping.example.id`). Requires replacement if changed.
         :param pulumi.Input[_builtins.str] model_availability: ID of the model availability guardrail policy (`GuardrailPolicyModelAvailability`) to attach to this SCIM group mapping. Omit or set to `null` to clear.
         :param pulumi.Input[_builtins.str] moderation: ID of the moderation guardrail policy (`GuardrailPolicyModeration`) to attach to this SCIM group mapping. Omit or set to `null` to clear.
-        :param pulumi.Input[_builtins.str] rate_limit: ID of the capacity (`rate_limit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (a custom plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
+        :param pulumi.Input[_builtins.str] rate_limit: ID of the capacity (`rate_limit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (included with the Enterprise plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
         """
         ...
     @overload
@@ -323,7 +323,7 @@ class GuardrailPolicyScimGroupAssignment(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] mapping_id: ID of the SCIM group mapping (`openrouter_scim_group_mapping.example.id`). Requires replacement if changed.
         :param pulumi.Input[_builtins.str] model_availability: ID of the model availability guardrail policy (`GuardrailPolicyModelAvailability`) to attach to this SCIM group mapping. Omit or set to `null` to clear.
         :param pulumi.Input[_builtins.str] moderation: ID of the moderation guardrail policy (`GuardrailPolicyModeration`) to attach to this SCIM group mapping. Omit or set to `null` to clear.
-        :param pulumi.Input[_builtins.str] rate_limit: ID of the capacity (`rate_limit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (a custom plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
+        :param pulumi.Input[_builtins.str] rate_limit: ID of the capacity (`rate_limit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (included with the Enterprise plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
         :param pulumi.Input[_builtins.str] scim_group_id: SCIM group ID associated with the mapping.
         :param pulumi.Input[_builtins.str] workspace_id: Workspace ID associated with the mapping.
         """
@@ -396,7 +396,7 @@ class GuardrailPolicyScimGroupAssignment(pulumi.CustomResource):
     @pulumi.getter(name="rateLimit")
     def rate_limit(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        ID of the capacity (`rate_limit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (a custom plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
+        ID of the capacity (`rate_limit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (included with the Enterprise plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
         """
         return pulumi.get(self, "rate_limit")
 
