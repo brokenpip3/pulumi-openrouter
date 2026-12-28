@@ -13935,7 +13935,7 @@ class GetModelDataPricingResult(dict):
         :param _builtins.str input_cache_write: Price per cache-write token, in USD per token. For providers with multiple cache TTLs (e.g. Anthropic), this is the default (5-minute) cache-write rate.
         :param _builtins.str input_cache_write1h: Price per 1-hour cache-write token, in USD per token. Only present for providers that price an extended (1-hour) cache TTL separately, such as Anthropic.
         :param _builtins.str internal_reasoning: Price in USD per internal reasoning token
-        :param Sequence['GetModelDataPricingOverrideArgs'] overrides: Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+        :param Sequence['GetModelDataPricingOverrideArgs'] overrides: Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; an entry with min_unit_index reprices only the units from that position on, beside the base price; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
         :param _builtins.str prompt: Price in USD per token for prompt (input) processing
         :param _builtins.str request: Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
         :param _builtins.str web_search: Price in USD per web search
@@ -14057,7 +14057,7 @@ class GetModelDataPricingResult(dict):
     @pulumi.getter
     def overrides(self) -> Sequence['outputs.GetModelDataPricingOverrideResult']:
         """
-        Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+        Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; an entry with min_unit_index reprices only the units from that position on, beside the base price; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
         """
         return pulumi.get(self, "overrides")
 
@@ -14096,6 +14096,7 @@ class GetModelDataPricingOverrideResult(dict):
                  input_cache_write: _builtins.str,
                  input_cache_write1h: _builtins.str,
                  min_prompt_tokens: _builtins.float,
+                 min_unit_index: _builtins.float,
                  prompt: _builtins.str,
                  utc_days: Sequence[_builtins.str],
                  utc_end: _builtins.float,
@@ -14108,6 +14109,7 @@ class GetModelDataPricingOverrideResult(dict):
         :param _builtins.str input_cache_write: Overridden price in USD per cache-write token
         :param _builtins.str input_cache_write1h: Overridden price in USD per 1-hour cache-write token
         :param _builtins.float min_prompt_tokens: Condition: the entry applies when the total prompt tokens of a request are strictly greater than this threshold
+        :param _builtins.float min_unit_index: Condition: the prices in this entry apply only to the units from this position on, counted from 0 within the request. Earlier units keep the base price. For example, `min_unit_index: 200000` with a `prompt` price charges the first 200,000 prompt tokens at the base price and the rest at this price.
         :param _builtins.str prompt: Overridden price in USD per token for prompt (input) processing
         :param Sequence[_builtins.str] utc_days: Condition: UTC weekdays the entry applies on, evaluated at the request instant. Scopes the utc_start/utc_end window (or, without a window, the whole UTC day) to the listed days. Absent means every day.
         :param _builtins.float utc_end: Condition: exclusive end of a daily UTC time window as an HHMM clock number (e.g. 400 = 04:00)
@@ -14120,6 +14122,7 @@ class GetModelDataPricingOverrideResult(dict):
         pulumi.set(__self__, "input_cache_write", input_cache_write)
         pulumi.set(__self__, "input_cache_write1h", input_cache_write1h)
         pulumi.set(__self__, "min_prompt_tokens", min_prompt_tokens)
+        pulumi.set(__self__, "min_unit_index", min_unit_index)
         pulumi.set(__self__, "prompt", prompt)
         pulumi.set(__self__, "utc_days", utc_days)
         pulumi.set(__self__, "utc_end", utc_end)
@@ -14180,6 +14183,14 @@ class GetModelDataPricingOverrideResult(dict):
         Condition: the entry applies when the total prompt tokens of a request are strictly greater than this threshold
         """
         return pulumi.get(self, "min_prompt_tokens")
+
+    @_builtins.property
+    @pulumi.getter(name="minUnitIndex")
+    def min_unit_index(self) -> _builtins.float:
+        """
+        Condition: the prices in this entry apply only to the units from this position on, counted from 0 within the request. Earlier units keep the base price. For example, `min_unit_index: 200000` with a `prompt` price charges the first 200,000 prompt tokens at the base price and the rest at this price.
+        """
+        return pulumi.get(self, "min_unit_index")
 
     @_builtins.property
     @pulumi.getter
@@ -15043,7 +15054,7 @@ class GetModelsDataPricingResult(dict):
         :param _builtins.str input_cache_write: Price per cache-write token, in USD per token. For providers with multiple cache TTLs (e.g. Anthropic), this is the default (5-minute) cache-write rate.
         :param _builtins.str input_cache_write1h: Price per 1-hour cache-write token, in USD per token. Only present for providers that price an extended (1-hour) cache TTL separately, such as Anthropic.
         :param _builtins.str internal_reasoning: Price in USD per internal reasoning token
-        :param Sequence['GetModelsDataPricingOverrideArgs'] overrides: Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+        :param Sequence['GetModelsDataPricingOverrideArgs'] overrides: Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; an entry with min_unit_index reprices only the units from that position on, beside the base price; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
         :param _builtins.str prompt: Price in USD per token for prompt (input) processing
         :param _builtins.str request: Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
         :param _builtins.str web_search: Price in USD per web search
@@ -15165,7 +15176,7 @@ class GetModelsDataPricingResult(dict):
     @pulumi.getter
     def overrides(self) -> Sequence['outputs.GetModelsDataPricingOverrideResult']:
         """
-        Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+        Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; an entry with min_unit_index reprices only the units from that position on, beside the base price; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
         """
         return pulumi.get(self, "overrides")
 
@@ -15204,6 +15215,7 @@ class GetModelsDataPricingOverrideResult(dict):
                  input_cache_write: _builtins.str,
                  input_cache_write1h: _builtins.str,
                  min_prompt_tokens: _builtins.float,
+                 min_unit_index: _builtins.float,
                  prompt: _builtins.str,
                  utc_days: Sequence[_builtins.str],
                  utc_end: _builtins.float,
@@ -15216,6 +15228,7 @@ class GetModelsDataPricingOverrideResult(dict):
         :param _builtins.str input_cache_write: Overridden price in USD per cache-write token
         :param _builtins.str input_cache_write1h: Overridden price in USD per 1-hour cache-write token
         :param _builtins.float min_prompt_tokens: Condition: the entry applies when the total prompt tokens of a request are strictly greater than this threshold
+        :param _builtins.float min_unit_index: Condition: the prices in this entry apply only to the units from this position on, counted from 0 within the request. Earlier units keep the base price. For example, `min_unit_index: 200000` with a `prompt` price charges the first 200,000 prompt tokens at the base price and the rest at this price.
         :param _builtins.str prompt: Overridden price in USD per token for prompt (input) processing
         :param Sequence[_builtins.str] utc_days: Condition: UTC weekdays the entry applies on, evaluated at the request instant. Scopes the utc_start/utc_end window (or, without a window, the whole UTC day) to the listed days. Absent means every day.
         :param _builtins.float utc_end: Condition: exclusive end of a daily UTC time window as an HHMM clock number (e.g. 400 = 04:00)
@@ -15228,6 +15241,7 @@ class GetModelsDataPricingOverrideResult(dict):
         pulumi.set(__self__, "input_cache_write", input_cache_write)
         pulumi.set(__self__, "input_cache_write1h", input_cache_write1h)
         pulumi.set(__self__, "min_prompt_tokens", min_prompt_tokens)
+        pulumi.set(__self__, "min_unit_index", min_unit_index)
         pulumi.set(__self__, "prompt", prompt)
         pulumi.set(__self__, "utc_days", utc_days)
         pulumi.set(__self__, "utc_end", utc_end)
@@ -15288,6 +15302,14 @@ class GetModelsDataPricingOverrideResult(dict):
         Condition: the entry applies when the total prompt tokens of a request are strictly greater than this threshold
         """
         return pulumi.get(self, "min_prompt_tokens")
+
+    @_builtins.property
+    @pulumi.getter(name="minUnitIndex")
+    def min_unit_index(self) -> _builtins.float:
+        """
+        Condition: the prices in this entry apply only to the units from this position on, counted from 0 within the request. Earlier units keep the base price. For example, `min_unit_index: 200000` with a `prompt` price charges the first 200,000 prompt tokens at the base price and the rest at this price.
+        """
+        return pulumi.get(self, "min_unit_index")
 
     @_builtins.property
     @pulumi.getter
@@ -26951,7 +26973,7 @@ class GetScimGroupMappingsDataResult(dict):
                  updated_at: _builtins.str,
                  workspace_id: _builtins.str):
         """
-        :param _builtins.str role: Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).
+        :param _builtins.str role: Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restricted_viewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error.
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "id", id)
@@ -26980,7 +27002,7 @@ class GetScimGroupMappingsDataResult(dict):
     @pulumi.getter
     def role(self) -> _builtins.str:
         """
-        Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).
+        Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restricted_viewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error.
         """
         return pulumi.get(self, "role")
 
@@ -27059,7 +27081,7 @@ class GetScimOrganizationRoleMappingsDataResult(dict):
                  updated_at: _builtins.str):
         """
         :param _builtins.int precedence: Resolution order when a user is in several mapped groups; lower wins.
-        :param _builtins.str role: Organization role granted to members of the mapped SCIM group.
+        :param _builtins.str role: Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.
         :param _builtins.str scim_group_id: ID of the SCIM group (from `GET /scim/groups`). `null` when the identity provider group has not been synced yet.
         """
         pulumi.set(__self__, "created_at", created_at)
@@ -27092,7 +27114,7 @@ class GetScimOrganizationRoleMappingsDataResult(dict):
     @pulumi.getter
     def role(self) -> _builtins.str:
         """
-        Organization role granted to members of the mapped SCIM group.
+        Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.
         """
         return pulumi.get(self, "role")
 
