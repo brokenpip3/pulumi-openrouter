@@ -27,8 +27,8 @@ namespace Pulumi.Openrouter
         [Input("id", required: true)]
         public string Id { get; set; } = null!;
 
-        [Input("workspaceId", required: true)]
-        public string WorkspaceId { get; set; } = null!;
+        [Input("workspaceId")]
+        public string? WorkspaceId { get; set; }
 
         public GetGuardrailPolicyCapacityArgs()
         {
@@ -41,8 +41,8 @@ namespace Pulumi.Openrouter
         [Input("id", required: true)]
         public Input<string> Id { get; set; } = null!;
 
-        [Input("workspaceId", required: true)]
-        public Input<string> WorkspaceId { get; set; } = null!;
+        [Input("workspaceId")]
+        public Input<string>? WorkspaceId { get; set; }
 
         public GetGuardrailPolicyCapacityInvokeArgs()
         {
@@ -67,7 +67,7 @@ namespace Pulumi.Openrouter
         public readonly string PolicyType;
         public readonly string Reference;
         public readonly string UpdatedAt;
-        public readonly string WorkspaceId;
+        public readonly string? WorkspaceId;
 
         [OutputConstructor]
         private GetGuardrailPolicyCapacityResult(
@@ -97,7 +97,7 @@ namespace Pulumi.Openrouter
 
             string updatedAt,
 
-            string workspaceId)
+            string? workspaceId)
         {
             ApiKeyHashes = apiKeyHashes;
             Config = config;

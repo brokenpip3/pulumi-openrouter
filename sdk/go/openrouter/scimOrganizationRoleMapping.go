@@ -19,7 +19,7 @@ type ScimOrganizationRoleMapping struct {
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// Resolution order when a user belongs to several mapped groups; lower values take precedence.
 	Precedence pulumi.IntOutput `pulumi:"precedence"`
-	// Organization role granted to members of the mapped SCIM group. Must be one of `admin` or `member`. Requires replacement if changed.
+	// Organization role granted to members of the mapped SCIM group. Must be one of `admin`, `member` or `viewer`. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error. Requires replacement if changed.
 	Role pulumi.StringOutput `pulumi:"role"`
 	// Display name of the mapped SCIM group.
 	ScimGroupDisplayName pulumi.StringOutput `pulumi:"scimGroupDisplayName"`
@@ -69,7 +69,7 @@ type scimOrganizationRoleMappingState struct {
 	CreatedAt *string `pulumi:"createdAt"`
 	// Resolution order when a user belongs to several mapped groups; lower values take precedence.
 	Precedence *int `pulumi:"precedence"`
-	// Organization role granted to members of the mapped SCIM group. Must be one of `admin` or `member`. Requires replacement if changed.
+	// Organization role granted to members of the mapped SCIM group. Must be one of `admin`, `member` or `viewer`. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error. Requires replacement if changed.
 	Role *string `pulumi:"role"`
 	// Display name of the mapped SCIM group.
 	ScimGroupDisplayName *string `pulumi:"scimGroupDisplayName"`
@@ -84,7 +84,7 @@ type ScimOrganizationRoleMappingState struct {
 	CreatedAt pulumi.StringPtrInput
 	// Resolution order when a user belongs to several mapped groups; lower values take precedence.
 	Precedence pulumi.IntPtrInput
-	// Organization role granted to members of the mapped SCIM group. Must be one of `admin` or `member`. Requires replacement if changed.
+	// Organization role granted to members of the mapped SCIM group. Must be one of `admin`, `member` or `viewer`. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error. Requires replacement if changed.
 	Role pulumi.StringPtrInput
 	// Display name of the mapped SCIM group.
 	ScimGroupDisplayName pulumi.StringPtrInput
@@ -105,7 +105,7 @@ func ScimOrganizationRoleMappingExists(ctx *pulumi.Context,
 }
 
 type scimOrganizationRoleMappingArgs struct {
-	// Organization role granted to members of the mapped SCIM group. Must be one of `admin` or `member`. Requires replacement if changed.
+	// Organization role granted to members of the mapped SCIM group. Must be one of `admin`, `member` or `viewer`. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error. Requires replacement if changed.
 	Role string `pulumi:"role"`
 	// ID of the SCIM group (from `data.openrouter_scim_groups`). Requires replacement if changed.
 	ScimGroupId string `pulumi:"scimGroupId"`
@@ -113,7 +113,7 @@ type scimOrganizationRoleMappingArgs struct {
 
 // The set of arguments for constructing a ScimOrganizationRoleMapping resource.
 type ScimOrganizationRoleMappingArgs struct {
-	// Organization role granted to members of the mapped SCIM group. Must be one of `admin` or `member`. Requires replacement if changed.
+	// Organization role granted to members of the mapped SCIM group. Must be one of `admin`, `member` or `viewer`. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error. Requires replacement if changed.
 	Role pulumi.StringInput
 	// ID of the SCIM group (from `data.openrouter_scim_groups`). Requires replacement if changed.
 	ScimGroupId pulumi.StringInput
@@ -216,7 +216,7 @@ func (o ScimOrganizationRoleMappingOutput) Precedence() pulumi.IntOutput {
 	return o.ApplyT(func(v *ScimOrganizationRoleMapping) pulumi.IntOutput { return v.Precedence }).(pulumi.IntOutput)
 }
 
-// Organization role granted to members of the mapped SCIM group. Must be one of `admin` or `member`. Requires replacement if changed.
+// Organization role granted to members of the mapped SCIM group. Must be one of `admin`, `member` or `viewer`. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error. Requires replacement if changed.
 func (o ScimOrganizationRoleMappingOutput) Role() pulumi.StringOutput {
 	return o.ApplyT(func(v *ScimOrganizationRoleMapping) pulumi.StringOutput { return v.Role }).(pulumi.StringOutput)
 }
