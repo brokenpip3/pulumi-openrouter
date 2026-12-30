@@ -85,10 +85,10 @@ namespace Pulumi.Openrouter
         public Output<string> UpdatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.
+        /// Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
         /// </summary>
         [Output("workspaceId")]
-        public Output<string> WorkspaceId { get; private set; } = null!;
+        public Output<string?> WorkspaceId { get; private set; } = null!;
 
 
         /// <summary>
@@ -213,10 +213,10 @@ namespace Pulumi.Openrouter
         public Input<string> PolicyType { get; set; } = null!;
 
         /// <summary>
-        /// Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.
+        /// Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
         /// </summary>
-        [Input("workspaceId", required: true)]
-        public Input<string> WorkspaceId { get; set; } = null!;
+        [Input("workspaceId")]
+        public Input<string>? WorkspaceId { get; set; }
 
         public GuardrailPolicyCapacityArgs()
         {
@@ -335,7 +335,7 @@ namespace Pulumi.Openrouter
         public Input<string>? UpdatedAt { get; set; }
 
         /// <summary>
-        /// Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.
+        /// Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
         /// </summary>
         [Input("workspaceId")]
         public Input<string>? WorkspaceId { get; set; }
