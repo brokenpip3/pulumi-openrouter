@@ -23,8 +23,8 @@ func LookupGuardrailPolicyCapacity(ctx *pulumi.Context, args *LookupGuardrailPol
 
 // A collection of arguments for invoking getGuardrailPolicyCapacity.
 type LookupGuardrailPolicyCapacityArgs struct {
-	Id          string `pulumi:"id"`
-	WorkspaceId string `pulumi:"workspaceId"`
+	Id          string  `pulumi:"id"`
+	WorkspaceId *string `pulumi:"workspaceId"`
 }
 
 // A collection of values returned by getGuardrailPolicyCapacity.
@@ -42,7 +42,7 @@ type LookupGuardrailPolicyCapacityResult struct {
 	PolicyType             string                           `pulumi:"policyType"`
 	Reference              string                           `pulumi:"reference"`
 	UpdatedAt              string                           `pulumi:"updatedAt"`
-	WorkspaceId            string                           `pulumi:"workspaceId"`
+	WorkspaceId            *string                          `pulumi:"workspaceId"`
 }
 
 func LookupGuardrailPolicyCapacityOutput(ctx *pulumi.Context, args LookupGuardrailPolicyCapacityOutputArgs, opts ...pulumi.InvokeOption) LookupGuardrailPolicyCapacityResultOutput {
@@ -52,8 +52,8 @@ func LookupGuardrailPolicyCapacityOutput(ctx *pulumi.Context, args LookupGuardra
 
 // A collection of arguments for invoking getGuardrailPolicyCapacity.
 type LookupGuardrailPolicyCapacityOutputArgs struct {
-	Id          pulumi.StringInput `pulumi:"id"`
-	WorkspaceId pulumi.StringInput `pulumi:"workspaceId"`
+	Id          pulumi.StringInput    `pulumi:"id"`
+	WorkspaceId pulumi.StringPtrInput `pulumi:"workspaceId"`
 }
 
 func (LookupGuardrailPolicyCapacityOutputArgs) ElementType() reflect.Type {
@@ -127,8 +127,8 @@ func (o LookupGuardrailPolicyCapacityResultOutput) UpdatedAt() pulumi.StringOutp
 	return o.ApplyT(func(v LookupGuardrailPolicyCapacityResult) string { return v.UpdatedAt }).(pulumi.StringOutput)
 }
 
-func (o LookupGuardrailPolicyCapacityResultOutput) WorkspaceId() pulumi.StringOutput {
-	return o.ApplyT(func(v LookupGuardrailPolicyCapacityResult) string { return v.WorkspaceId }).(pulumi.StringOutput)
+func (o LookupGuardrailPolicyCapacityResultOutput) WorkspaceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LookupGuardrailPolicyCapacityResult) *string { return v.WorkspaceId }).(pulumi.StringPtrOutput)
 }
 
 func init() {
