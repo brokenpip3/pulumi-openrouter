@@ -21,7 +21,7 @@ type ScimGroupMapping struct {
 	// String form of `boolean`, must be one of ["true", "false"]. Only takes effect when the mapping is destroyed or replaced: sent to DELETE /scim/group-mappings/{id} as keep_members. If neither this attribute nor `boolean` is set, the provider sends `true`. Conflicts with `boolean`.
 	KeepMembersEnum pulumi.StringPtrOutput `pulumi:"keepMembersEnum"`
 	OrganizationId  pulumi.StringOutput    `pulumi:"organizationId"`
-	// Workspace role granted to members of the SCIM group. `viewer` and `restrictedViewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restrictedViewer` is read-only for the member’s own activity). must be one of ["admin", "member", "viewer", "restrictedViewer"]
+	// Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restrictedViewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error. must be one of ["admin", "member", "viewer", "restrictedViewer"]
 	Role pulumi.StringOutput `pulumi:"role"`
 	// Requires replacement if changed.
 	ScimGroupId pulumi.StringOutput `pulumi:"scimGroupId"`
@@ -75,7 +75,7 @@ type scimGroupMappingState struct {
 	// String form of `boolean`, must be one of ["true", "false"]. Only takes effect when the mapping is destroyed or replaced: sent to DELETE /scim/group-mappings/{id} as keep_members. If neither this attribute nor `boolean` is set, the provider sends `true`. Conflicts with `boolean`.
 	KeepMembersEnum *string `pulumi:"keepMembersEnum"`
 	OrganizationId  *string `pulumi:"organizationId"`
-	// Workspace role granted to members of the SCIM group. `viewer` and `restrictedViewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restrictedViewer` is read-only for the member’s own activity). must be one of ["admin", "member", "viewer", "restrictedViewer"]
+	// Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restrictedViewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error. must be one of ["admin", "member", "viewer", "restrictedViewer"]
 	Role *string `pulumi:"role"`
 	// Requires replacement if changed.
 	ScimGroupId *string `pulumi:"scimGroupId"`
@@ -91,7 +91,7 @@ type ScimGroupMappingState struct {
 	// String form of `boolean`, must be one of ["true", "false"]. Only takes effect when the mapping is destroyed or replaced: sent to DELETE /scim/group-mappings/{id} as keep_members. If neither this attribute nor `boolean` is set, the provider sends `true`. Conflicts with `boolean`.
 	KeepMembersEnum pulumi.StringPtrInput
 	OrganizationId  pulumi.StringPtrInput
-	// Workspace role granted to members of the SCIM group. `viewer` and `restrictedViewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restrictedViewer` is read-only for the member’s own activity). must be one of ["admin", "member", "viewer", "restrictedViewer"]
+	// Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restrictedViewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error. must be one of ["admin", "member", "viewer", "restrictedViewer"]
 	Role pulumi.StringPtrInput
 	// Requires replacement if changed.
 	ScimGroupId pulumi.StringPtrInput
@@ -115,7 +115,7 @@ type scimGroupMappingArgs struct {
 	Boolean *bool `pulumi:"boolean"`
 	// String form of `boolean`, must be one of ["true", "false"]. Only takes effect when the mapping is destroyed or replaced: sent to DELETE /scim/group-mappings/{id} as keep_members. If neither this attribute nor `boolean` is set, the provider sends `true`. Conflicts with `boolean`.
 	KeepMembersEnum *string `pulumi:"keepMembersEnum"`
-	// Workspace role granted to members of the SCIM group. `viewer` and `restrictedViewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restrictedViewer` is read-only for the member’s own activity). must be one of ["admin", "member", "viewer", "restrictedViewer"]
+	// Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restrictedViewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error. must be one of ["admin", "member", "viewer", "restrictedViewer"]
 	Role string `pulumi:"role"`
 	// Requires replacement if changed.
 	ScimGroupId string `pulumi:"scimGroupId"`
@@ -129,7 +129,7 @@ type ScimGroupMappingArgs struct {
 	Boolean pulumi.BoolPtrInput
 	// String form of `boolean`, must be one of ["true", "false"]. Only takes effect when the mapping is destroyed or replaced: sent to DELETE /scim/group-mappings/{id} as keep_members. If neither this attribute nor `boolean` is set, the provider sends `true`. Conflicts with `boolean`.
 	KeepMembersEnum pulumi.StringPtrInput
-	// Workspace role granted to members of the SCIM group. `viewer` and `restrictedViewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restrictedViewer` is read-only for the member’s own activity). must be one of ["admin", "member", "viewer", "restrictedViewer"]
+	// Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restrictedViewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error. must be one of ["admin", "member", "viewer", "restrictedViewer"]
 	Role pulumi.StringInput
 	// Requires replacement if changed.
 	ScimGroupId pulumi.StringInput
@@ -242,7 +242,7 @@ func (o ScimGroupMappingOutput) OrganizationId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ScimGroupMapping) pulumi.StringOutput { return v.OrganizationId }).(pulumi.StringOutput)
 }
 
-// Workspace role granted to members of the SCIM group. `viewer` and `restrictedViewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restrictedViewer` is read-only for the member’s own activity). must be one of ["admin", "member", "viewer", "restrictedViewer"]
+// Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restrictedViewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error. must be one of ["admin", "member", "viewer", "restrictedViewer"]
 func (o ScimGroupMappingOutput) Role() pulumi.StringOutput {
 	return o.ApplyT(func(v *ScimGroupMapping) pulumi.StringOutput { return v.Role }).(pulumi.StringOutput)
 }
