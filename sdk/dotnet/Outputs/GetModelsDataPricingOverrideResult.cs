@@ -42,6 +42,10 @@ namespace Pulumi.Openrouter.Outputs
         /// </summary>
         public readonly double MinPromptTokens;
         /// <summary>
+        /// Condition: the prices in this entry apply only to the units from this position on, counted from 0 within the request. Earlier units keep the base price. For example, `min_unit_index: 200000` with a `Prompt` price charges the first 200,000 prompt tokens at the base price and the rest at this price.
+        /// </summary>
+        public readonly double MinUnitIndex;
+        /// <summary>
         /// Overridden price in USD per token for prompt (input) processing
         /// </summary>
         public readonly string Prompt;
@@ -74,6 +78,8 @@ namespace Pulumi.Openrouter.Outputs
 
             double minPromptTokens,
 
+            double minUnitIndex,
+
             string prompt,
 
             ImmutableArray<string> utcDays,
@@ -89,6 +95,7 @@ namespace Pulumi.Openrouter.Outputs
             InputCacheWrite = inputCacheWrite;
             InputCacheWrite1h = inputCacheWrite1h;
             MinPromptTokens = minPromptTokens;
+            MinUnitIndex = minUnitIndex;
             Prompt = prompt;
             UtcDays = utcDays;
             UtcEnd = utcEnd;
