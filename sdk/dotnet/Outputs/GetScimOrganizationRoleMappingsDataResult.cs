@@ -20,7 +20,7 @@ namespace Pulumi.Openrouter.Outputs
         /// </summary>
         public readonly int Precedence;
         /// <summary>
-        /// Organization role granted to members of the mapped SCIM group.
+        /// Organization role granted to members of the mapped SCIM group. `Viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.
         /// </summary>
         public readonly string Role;
         public readonly string ScimGroupDisplayName;

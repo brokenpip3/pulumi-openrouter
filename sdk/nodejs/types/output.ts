@@ -1042,7 +1042,7 @@ export interface GetModelDataPricing {
      */
     internalReasoning: string;
     /**
-     * Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without minPromptTokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+     * Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without minPromptTokens apply in order, then only the applicable entry with the highest min_prompt_tokens; an entry with minUnitIndex reprices only the units from that position on, beside the base price; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
      */
     overrides: outputs.GetModelDataPricingOverride[];
     /**
@@ -1088,6 +1088,10 @@ export interface GetModelDataPricingOverride {
      * Condition: the entry applies when the total prompt tokens of a request are strictly greater than this threshold
      */
     minPromptTokens: number;
+    /**
+     * Condition: the prices in this entry apply only to the units from this position on, counted from 0 within the request. Earlier units keep the base price. For example, `min_unit_index: 200000` with a `prompt` price charges the first 200,000 prompt tokens at the base price and the rest at this price.
+     */
+    minUnitIndex: number;
     /**
      * Overridden price in USD per token for prompt (input) processing
      */
@@ -1444,7 +1448,7 @@ export interface GetModelsDataPricing {
      */
     internalReasoning: string;
     /**
-     * Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without minPromptTokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
+     * Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without minPromptTokens apply in order, then only the applicable entry with the highest min_prompt_tokens; an entry with minUnitIndex reprices only the units from that position on, beside the base price; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
      */
     overrides: outputs.GetModelsDataPricingOverride[];
     /**
@@ -1490,6 +1494,10 @@ export interface GetModelsDataPricingOverride {
      * Condition: the entry applies when the total prompt tokens of a request are strictly greater than this threshold
      */
     minPromptTokens: number;
+    /**
+     * Condition: the prices in this entry apply only to the units from this position on, counted from 0 within the request. Earlier units keep the base price. For example, `min_unit_index: 200000` with a `prompt` price charges the first 200,000 prompt tokens at the base price and the rest at this price.
+     */
+    minUnitIndex: number;
     /**
      * Overridden price in USD per token for prompt (input) processing
      */
@@ -5192,7 +5200,7 @@ export interface GetScimGroupMappingsData {
     id: string;
     organizationId: string;
     /**
-     * Workspace role granted to members of the SCIM group. `viewer` and `restrictedViewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restrictedViewer` is read-only for the member’s own activity).
+     * Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restrictedViewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error.
      */
     role: string;
     scimGroupId: string;
@@ -5217,7 +5225,7 @@ export interface GetScimOrganizationRoleMappingsData {
      */
     precedence: number;
     /**
-     * Organization role granted to members of the mapped SCIM group.
+     * Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.
      */
     role: string;
     scimGroupDisplayName: string;

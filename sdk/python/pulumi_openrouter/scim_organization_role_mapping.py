@@ -24,7 +24,7 @@ class ScimOrganizationRoleMappingArgs:
         """
         The set of arguments for constructing a ScimOrganizationRoleMapping resource.
 
-        :param pulumi.Input[_builtins.str] role: Organization role granted to members of the mapped SCIM group. Must be one of `admin` or `member`. Requires replacement if changed.
+        :param pulumi.Input[_builtins.str] role: Organization role granted to members of the mapped SCIM group. Must be one of `admin`, `member` or `viewer`. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error. Requires replacement if changed.
         :param pulumi.Input[_builtins.str] scim_group_id: ID of the SCIM group (from `data.openrouter_scim_groups`). Requires replacement if changed.
         """
         pulumi.set(__self__, "role", role)
@@ -34,7 +34,7 @@ class ScimOrganizationRoleMappingArgs:
     @pulumi.getter
     def role(self) -> pulumi.Input[_builtins.str]:
         """
-        Organization role granted to members of the mapped SCIM group. Must be one of `admin` or `member`. Requires replacement if changed.
+        Organization role granted to members of the mapped SCIM group. Must be one of `admin`, `member` or `viewer`. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error. Requires replacement if changed.
         """
         return pulumi.get(self, "role")
 
@@ -69,7 +69,7 @@ class _ScimOrganizationRoleMappingState:
 
         :param pulumi.Input[_builtins.str] created_at: ISO 8601 timestamp of when the mapping was created.
         :param pulumi.Input[_builtins.int] precedence: Resolution order when a user belongs to several mapped groups; lower values take precedence.
-        :param pulumi.Input[_builtins.str] role: Organization role granted to members of the mapped SCIM group. Must be one of `admin` or `member`. Requires replacement if changed.
+        :param pulumi.Input[_builtins.str] role: Organization role granted to members of the mapped SCIM group. Must be one of `admin`, `member` or `viewer`. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error. Requires replacement if changed.
         :param pulumi.Input[_builtins.str] scim_group_display_name: Display name of the mapped SCIM group.
         :param pulumi.Input[_builtins.str] scim_group_id: ID of the SCIM group (from `data.openrouter_scim_groups`). Requires replacement if changed.
         :param pulumi.Input[_builtins.str] updated_at: ISO 8601 timestamp of when the mapping was last updated.
@@ -115,7 +115,7 @@ class _ScimOrganizationRoleMappingState:
     @pulumi.getter
     def role(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Organization role granted to members of the mapped SCIM group. Must be one of `admin` or `member`. Requires replacement if changed.
+        Organization role granted to members of the mapped SCIM group. Must be one of `admin`, `member` or `viewer`. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error. Requires replacement if changed.
         """
         return pulumi.get(self, "role")
 
@@ -174,7 +174,7 @@ class ScimOrganizationRoleMapping(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] role: Organization role granted to members of the mapped SCIM group. Must be one of `admin` or `member`. Requires replacement if changed.
+        :param pulumi.Input[_builtins.str] role: Organization role granted to members of the mapped SCIM group. Must be one of `admin`, `member` or `viewer`. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error. Requires replacement if changed.
         :param pulumi.Input[_builtins.str] scim_group_id: ID of the SCIM group (from `data.openrouter_scim_groups`). Requires replacement if changed.
         """
         ...
@@ -247,7 +247,7 @@ class ScimOrganizationRoleMapping(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] created_at: ISO 8601 timestamp of when the mapping was created.
         :param pulumi.Input[_builtins.int] precedence: Resolution order when a user belongs to several mapped groups; lower values take precedence.
-        :param pulumi.Input[_builtins.str] role: Organization role granted to members of the mapped SCIM group. Must be one of `admin` or `member`. Requires replacement if changed.
+        :param pulumi.Input[_builtins.str] role: Organization role granted to members of the mapped SCIM group. Must be one of `admin`, `member` or `viewer`. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error. Requires replacement if changed.
         :param pulumi.Input[_builtins.str] scim_group_display_name: Display name of the mapped SCIM group.
         :param pulumi.Input[_builtins.str] scim_group_id: ID of the SCIM group (from `data.openrouter_scim_groups`). Requires replacement if changed.
         :param pulumi.Input[_builtins.str] updated_at: ISO 8601 timestamp of when the mapping was last updated.
@@ -302,7 +302,7 @@ class ScimOrganizationRoleMapping(pulumi.CustomResource):
     @pulumi.getter
     def role(self) -> pulumi.Output[_builtins.str]:
         """
-        Organization role granted to members of the mapped SCIM group. Must be one of `admin` or `member`. Requires replacement if changed.
+        Organization role granted to members of the mapped SCIM group. Must be one of `admin`, `member` or `viewer`. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error. Requires replacement if changed.
         """
         return pulumi.get(self, "role")
 
